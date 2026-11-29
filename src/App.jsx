@@ -1021,22 +1021,26 @@ function Dashboard({ state, update, switchLang }) {
           <div
             className="hero-search-hotbar"
             data-testid="hero-search-hotbar"
-            aria-label={state.lang === "zh" ? "热门搜索与最近浏览" : "Popular searches"}
+            aria-label={state.lang === "zh" ? "热门搜索" : "Popular searches"}
           >
-            <span className="hero-hotbar-group">
-              <span className="hero-hotbar-label">
-                {state.lang === "zh" ? "热门：" : "Popular:"}
-              </span>
-              {(state.lang === "zh"
-                ? ["Zotero", "LaTeX", "文献综述", "SCI 润色", "学术配图", "实验代码", "审稿回复"]
-                : ["Zotero", "LaTeX", "literature review", "SCI polish", "scientific plot", "rebuttal"]
-              ).map((word) => {
-                const isCurrent = state.query.trim().toLowerCase() === word.toLowerCase();
-                return (
+            <span className="hero-hotbar-label">
+              {state.lang === "zh" ? "热门搜索" : "Popular"}
+            </span>
+            {(state.lang === "zh"
+              ? ["Zotero", "LaTeX", "文献综述", "SCI 润色", "学术配图", "审稿回复"]
+              : ["Zotero", "LaTeX", "literature review", "SCI polish", "scientific plot", "rebuttal"]
+            ).map((word, idx) => {
+              const isCurrent = state.query.trim().toLowerCase() === word.toLowerCase();
+              return (
+                <React.Fragment key={word}>
+                  {idx > 0 && (
+                    <i className="hero-hotbar-dot" aria-hidden="true">
+                      ·
+                    </i>
+                  )}
                   <button
-                    key={word}
                     type="button"
-                    className={`hero-hotbar-chip${isCurrent ? " is-active" : ""}`}
+                    className={`hero-hotbar-link${isCurrent ? " is-active" : ""}`}
                     aria-pressed={isCurrent}
                     onClick={() =>
                       update((s) => ({
@@ -1048,31 +1052,9 @@ function Dashboard({ state, update, switchLang }) {
                   >
                     {word}
                   </button>
-                );
-              })}
-            </span>
-            {state.recent?.length > 0 && (
-              <span className="hero-hotbar-group hero-hotbar-recent" data-testid="search-recent-repos">
-                <i className="hero-hotbar-sep" aria-hidden="true">·</i>
-                <span className="hero-hotbar-label">
-                  {state.lang === "zh" ? "最近浏览：" : "Recent:"}
-                </span>
-                {state.recent
-                  .slice(0, 2)
-                  .map((repo) => items.find((it) => it.repo === repo))
-                  .filter(Boolean)
-                  .map((it) => (
-                    <button
-                      key={it.repo}
-                      type="button"
-                      className="hero-hotbar-chip is-repo"
-                      onClick={() => update((prev) => ({ ...prev, repo: it.repo }))}
-                    >
-                      {it.repo.split("/").pop()}
-                    </button>
-                  ))}
-              </span>
-            )}
+                </React.Fragment>
+              );
+            })}
           </div>
 
           <HeroPosterAd

@@ -34,6 +34,7 @@ export default function SearchSuggestions({
   state,
   update,
   items,
+  allItems = items,
   taskOptions,
   taskIds,
   t,
@@ -84,6 +85,14 @@ export default function SearchSuggestions({
       ]
     : [];
   const open = focused && expanded && options.length > 0;
+  const recentViewedItems =
+    focused && expanded && !q
+      ? (state.recent || [])
+          .slice(0, 3)
+          .map((repo) => (allItems || items).find((it) => it.repo === repo))
+          .filter(Boolean)
+      : [];
+  const showRecentBar = recentViewedItems.length > 0;
   const activeOption = open && options[active];
 
   useEffect(() => {
@@ -148,7 +157,7 @@ export default function SearchSuggestions({
         choose(activeOption);
       } else dismiss();
     } else if (event.key === "Escape") {
-      if (open) {
+      if (open || showRecentBar) {
         event.preventDefault();
         event.stopPropagation();
       }
@@ -218,6 +227,30 @@ export default function SearchSuggestions({
           <div className="search-suggestion-hint">
             {t("searchSuggestionHint")}
           </div>
+        </div>
+      )}
+      {showRecentBar && (
+        <div
+          className="search-popup search-recent-bar"
+          data-testid="search-recent-repos"
+          onPointerDown={(event) => event.preventDefault()}
+        >
+          <span className="search-recent-label">
+            {zh ? "最近浏览" : "Recent"}
+          </span>
+          {recentViewedItems.map((it) => (
+            <button
+              key={it.repo}
+              type="button"
+              className="search-recent-item"
+              onClick={() => {
+                dismiss();
+                update((prev) => ({ ...prev, repo: it.repo }));
+              }}
+            >
+              {it.repo.split("/").pop()}
+            </button>
+          ))}
         </div>
       )}
     </>
