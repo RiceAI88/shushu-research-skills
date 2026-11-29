@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-11-28",
+  "reviewed_at": "2026-11-29",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -4814,6 +4814,72 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-11-28",
+      "evidence": true
+    },
+    "xuec699-sudo/math-modeling-skills": {
+      "disciplines": [
+        "science"
+      ],
+      "majors": [
+        "mathematics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-11-29",
+      "evidence": true
+    },
+    "yy/scholar-kit": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-11-29",
+      "evidence": true
+    },
+    "xxiaer/source-first": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-11-29",
+      "evidence": true
+    },
+    "kuangjux/papers-and-learning-notes": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-11-29",
+      "evidence": true
+    },
+    "golab-ai/huntianling": {
+      "disciplines": [
+        "medicine",
+        "science",
+        "engineering"
+      ],
+      "majors": [
+        "bioinformatics",
+        "pharmacy",
+        "chemistry",
+        "materials"
+      ],
+      "common": true,
+      "reviewed_at": "2026-11-29",
+      "evidence": true
+    },
+    "smith-2758/humanizer-zh-academic": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-11-29",
+      "evidence": true
+    },
+    "lunarxuan/paper-deconstruction": {
+      "disciplines": [
+        "literature"
+      ],
+      "majors": [
+        "linguistics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-11-29",
       "evidence": true
     }
   }

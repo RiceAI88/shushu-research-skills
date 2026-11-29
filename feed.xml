@@ -5,71 +5,71 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 28 Nov 2026 10:37:52 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 10:38:36 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>scutan90/DeepLearning-500-questions (57,736★, +4/7d)</title>
-      <link>https://github.com/scutan90/DeepLearning-500-questions</link>
-      <guid isPermaLink="false">https://riceai985.cc/#scutan90/DeepLearning-500-questions</guid>
-      <description>深度学习500问，以问答形式对常用的概率知识、线性代数、机器学习、深度学习、计算机视觉等热点问题进行阐述，以帮助自己及有需要的读者。 全书分为18个章节，50余万字。由于水平有限，书中不妥之处恳请广大读者批评指正。 未完待续............ 如有意合作，联系scutjy2015@163.com 版权所有，违权必究 Tan 2018.06</description>
-      <category>Deep Research</category>
-      <pubDate>Sat, 28 Nov 2026 10:37:52 +0000</pubDate>
-    </item>
-    <item>
-      <title>Leey21/awesome-ai-research-writing (36,393★, +23/7d)</title>
-      <link>https://github.com/Leey21/awesome-ai-research-writing</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Leey21/awesome-ai-research-writing</guid>
-      <description>Elevate your AI research writing, no more tedious polishing ✨</description>
-      <category>Paper Writing</category>
-      <pubDate>Sat, 28 Nov 2026 10:37:52 +0000</pubDate>
-    </item>
-    <item>
-      <title>aiming-lab/AutoResearchClaw (14,967★, +9/7d)</title>
-      <link>https://github.com/aiming-lab/AutoResearchClaw</link>
-      <guid isPermaLink="false">https://riceai985.cc/#aiming-lab/AutoResearchClaw</guid>
-      <description>Fully autonomous &amp; self-evolving research from idea to paper. Chat an Idea. Get a Paper. 🦞</description>
-      <category>General Research</category>
-      <pubDate>Sat, 28 Nov 2026 10:37:52 +0000</pubDate>
-    </item>
-    <item>
-      <title>Dod-o/Statistical-Learning-Method_Code (11,646★, +0/7d)</title>
-      <link>https://github.com/Dod-o/Statistical-Learning-Method_Code</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Dod-o/Statistical-Learning-Method_Code</guid>
-      <description>手写实现李航《统计学习方法》书中全部算法</description>
-      <category>Deep Research</category>
-      <pubDate>Sat, 28 Nov 2026 10:37:52 +0000</pubDate>
-    </item>
-    <item>
-      <title>Companion-Inc/feynman (10,157★, +1/7d)</title>
-      <link>https://github.com/Companion-Inc/feynman</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Companion-Inc/feynman</guid>
-      <description>The open source AI research agent.</description>
-      <category>Deep Research</category>
-      <pubDate>Sat, 28 Nov 2026 10:37:52 +0000</pubDate>
-    </item>
-    <item>
-      <title>Future-House/paper-qa (9,686★, +8/7d)</title>
-      <link>https://github.com/Future-House/paper-qa</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Future-House/paper-qa</guid>
-      <description>High accuracy RAG for answering questions from scientific documents with citations</description>
-      <category>General Research</category>
-      <pubDate>Sat, 28 Nov 2026 10:37:52 +0000</pubDate>
-    </item>
-    <item>
-      <title>HKUDS/AI-Researcher (5,913★, +3/7d)</title>
-      <link>https://github.com/HKUDS/AI-Researcher</link>
-      <guid isPermaLink="false">https://riceai985.cc/#HKUDS/AI-Researcher</guid>
-      <description>[NeurIPS2025] &quot;AI-Researcher: Autonomous Scientific Innovation&quot; -- A production-ready version: https://novix.science/chat</description>
-      <category>General Research</category>
-      <pubDate>Sat, 28 Nov 2026 10:37:52 +0000</pubDate>
-    </item>
-    <item>
-      <title>EvoScientist/EvoScientist (5,136★, +0/7d)</title>
+      <title>EvoScientist/EvoScientist (5,138★, +2/7d)</title>
       <link>https://github.com/EvoScientist/EvoScientist</link>
       <guid isPermaLink="false">https://riceai985.cc/#EvoScientist/EvoScientist</guid>
       <description>🔬 Harness Vibe Research with Self-evolving AI Scientists</description>
       <category>General Research</category>
-      <pubDate>Sat, 28 Nov 2026 10:37:52 +0000</pubDate>
+      <pubDate>Sun, 29 Nov 2026 10:38:36 +0000</pubDate>
+    </item>
+    <item>
+      <title>RUC-NLPIR/Arbor (1,158★, +1/7d)</title>
+      <link>https://github.com/RUC-NLPIR/Arbor</link>
+      <guid isPermaLink="false">https://riceai985.cc/#RUC-NLPIR/Arbor</guid>
+      <description>A generalist autonomous research agent — runs experiments, researches, and iteratively optimizes, autonomously.</description>
+      <category>Deep Research</category>
+      <pubDate>Sun, 29 Nov 2026 10:38:36 +0000</pubDate>
+    </item>
+    <item>
+      <title>NeuroAIHub/BrainPilot (1,077★, +0/7d)</title>
+      <link>https://github.com/NeuroAIHub/BrainPilot</link>
+      <guid isPermaLink="false">https://riceai985.cc/#NeuroAIHub/BrainPilot</guid>
+      <description>BrainPilot: Automating Brain Discovery with Agentic Research</description>
+      <category>Deep Research</category>
+      <pubDate>Sun, 29 Nov 2026 10:38:36 +0000</pubDate>
+    </item>
+    <item>
+      <title>OSU-NLP-Group/GUI-Agents-Paper-List (936★, +0/7d)</title>
+      <link>https://github.com/OSU-NLP-Group/GUI-Agents-Paper-List</link>
+      <guid isPermaLink="false">https://riceai985.cc/#OSU-NLP-Group/GUI-Agents-Paper-List</guid>
+      <description>Awesome GUI Agent Paper List</description>
+      <category>Discipline Specific</category>
+      <pubDate>Sun, 29 Nov 2026 10:38:36 +0000</pubDate>
+    </item>
+    <item>
+      <title>yaojingang/GEOLab (813★, +1/7d)</title>
+      <link>https://github.com/yaojingang/GEOLab</link>
+      <guid isPermaLink="false">https://riceai985.cc/#yaojingang/GEOLab</guid>
+      <description>GEO research library for papers, datasets, white papers, experiments, and high-quality articles.</description>
+      <category>Experiments</category>
+      <pubDate>Sun, 29 Nov 2026 10:38:36 +0000</pubDate>
+    </item>
+    <item>
+      <title>XiudingCai/Awesome-Mamba-Collection (773★, +0/7d)</title>
+      <link>https://github.com/XiudingCai/Awesome-Mamba-Collection</link>
+      <guid isPermaLink="false">https://riceai985.cc/#XiudingCai/Awesome-Mamba-Collection</guid>
+      <description>A curated collection of papers, tutorials, videos, and other valuable resources related to Mamba.</description>
+      <category>Deep Research</category>
+      <pubDate>Sun, 29 Nov 2026 10:38:36 +0000</pubDate>
+    </item>
+    <item>
+      <title>Future-House/robin (766★, +0/7d)</title>
+      <link>https://github.com/Future-House/robin</link>
+      <guid isPermaLink="false">https://riceai985.cc/#Future-House/robin</guid>
+      <description>Robin: A multi-agent system for automating scientific discovery</description>
+      <category>Deep Research</category>
+      <pubDate>Sun, 29 Nov 2026 10:38:36 +0000</pubDate>
+    </item>
+    <item>
+      <title>andrehuang/research-companion (729★, +0/7d)</title>
+      <link>https://github.com/andrehuang/research-companion</link>
+      <guid isPermaLink="false">https://riceai985.cc/#andrehuang/research-companion</guid>
+      <description>Strategic research thinking agents for Claude Code — idea evaluation, project triage, and structured brainstorming. Helps you decide which papers to write, not just how to write them.</description>
+      <category>Experiments</category>
+      <pubDate>Sun, 29 Nov 2026 10:38:36 +0000</pubDate>
     </item>
   </channel>
 </rss>

@@ -4561,5 +4561,68 @@
     "source_sha": "89323b85df2345a280d6dbca3997fbc4f974fa42",
     "reviewed_at": "2026-11-28",
     "review_kind": "documentation_only"
+  },
+  "xuec699-sudo/math-modeling-skills": {
+    "use_zh": "数学与数学建模",
+    "use_en": "Mathematics and mathematical modeling",
+    "source_quote": "Math Modeling Contest Agent",
+    "source_url": "https://github.com/xuec699-sudo/math-modeling-skills/blob/main/README.md",
+    "source_sha": "0924eac8ebd68e90c594b30eaf21b6ab625f5f65",
+    "reviewed_at": "2026-11-29",
+    "review_kind": "documentation_only"
+  },
+  "yy/scholar-kit": {
+    "use_zh": "支持多源文献检索与追踪、模拟审稿与返修回复、论文排版与格式处理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Academic research skills for AI agents: literature search, citation management, LaTeX checks, math verification, manuscript critique, and submission preparation. Each skill is a directory containing `SKILL.md`…",
+    "source_url": "https://github.com/yy/scholar-kit/blob/main/README.md",
+    "source_sha": "4633ef9772deeb266fb9c9030e256782cf79c85c",
+    "reviewed_at": "2026-11-29",
+    "review_kind": "documentation_only"
+  },
+  "xxiaer/source-first": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Agent 在学术综述与课设/毕设场景下最容易犯两个错误：**编造不存在的参考文献**，以及**只按 Star 数推荐跑不起来的工程项目**。",
+    "source_url": "https://github.com/XXiaer/source-first/blob/main/README.md",
+    "source_sha": "16a2b030c9c7ea2bb38f706b46716940c9162076",
+    "reviewed_at": "2026-11-29",
+    "review_kind": "documentation_only"
+  },
+  "kuangjux/papers-and-learning-notes": {
+    "use_zh": "支持论文精读与研究笔记、前沿论文合集与研读清单的科研技能",
+    "use_en": "Paper reading, translation and structured notes",
+    "source_quote": "在线阅读 · 全部笔记目录 · LLM 学习路线",
+    "source_url": "https://github.com/KuangjuX/Papers-and-Learning-Notes/blob/main/README.md",
+    "source_sha": "f7c984a7a17b08cadc811318b38105894e99fdbf",
+    "reviewed_at": "2026-11-29",
+    "review_kind": "documentation_only"
+  },
+  "golab-ai/huntianling": {
+    "use_zh": "面向分子建模与药物发现的科研辅助技能",
+    "use_en": "Bioinformatics and omics analysis; Pharmacy and drug discovery",
+    "source_quote": "Skills Reaction and synthesis planning: Retrosynthetic route prediction, forward synthesis product prediction, reaction yield and selectivity prediction Physicochemical property prediction (Suiren fine-tuned m…",
+    "source_url": "https://github.com/golab-ai/Huntianling/blob/master/README.md",
+    "source_sha": "4cba18de1d4cc208aa35716b295faf70786c6e0e",
+    "reviewed_at": "2026-11-29",
+    "review_kind": "documentation_only"
+  },
+  "smith-2758/humanizer-zh-academic": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "旧版静态提示词版本已归档到分支 `legacy/main-v1-static-skill`。当前 `main` 为交互式 skill 版本，会先确认严肃度与角色，再执行去 AI 改写。",
+    "source_url": "https://github.com/Smith-2758/Humanizer-zh-academic/blob/main/README.md",
+    "source_sha": "7f1a19df2053759bb845e6e56f6a9b896072e065",
+    "reviewed_at": "2026-11-29",
+    "review_kind": "documentation_only"
+  },
+  "lunarxuan/paper-deconstruction": {
+    "use_zh": "语言学与语料库研究",
+    "use_en": "Linguistics and corpus analysis",
+    "source_quote": "| 维度 | 普通 PDF 摘要 / 精读工具 | 通用论文写作 Prompt | **Paper Deconstruction** | | :--- | :--- | :--- | :--- | | **核心目标** | 帮你快速“读懂”内容 | 用固定套路直接“代写” | **逆向拆解目标刊会范文，用你的真实材料起草** | | **选文方式** | 被动接收单篇 PDF | 无范文依据 | 按刊会、Track…",
+    "source_url": "https://github.com/LunarXuan/paper-deconstruction/blob/main/README.md",
+    "source_sha": "10a89c6ecb53f4acd83b63144750ac4c24251e87",
+    "reviewed_at": "2026-11-29",
+    "review_kind": "documentation_only"
   }
 }

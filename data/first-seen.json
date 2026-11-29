@@ -320,6 +320,11 @@
       "first_seen_at": "2026-10-28T08:55:06Z",
       "first_seen_is_baseline": false
     },
+    "aminghuf/academic-papers-guide": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
+      "first_seen_is_baseline": false
+    },
     "amusi/cvpr2026-papers-with-code": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
@@ -1358,6 +1363,11 @@
       "first_seen_at": "2026-11-14T06:02:17Z",
       "first_seen_is_baseline": false
     },
+    "golab-ai/huntianling": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
+      "first_seen_is_baseline": false
+    },
     "golden2002/legal-research-skill": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -1386,6 +1396,11 @@
     "grotyx/academic_writing_c_claudecode": {
       "first_seen_date": "2026-11-27",
       "first_seen_at": "2026-11-27T06:39:35Z",
+      "first_seen_is_baseline": false
+    },
+    "groundbreakerlhy/ccf-rank": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
       "first_seen_is_baseline": false
     },
     "guanyingc/latex_paper_writing_tips": {
@@ -1522,6 +1537,11 @@
     "hilab-git/ssl4mis": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "hiseaa/artifact-editorial-poster": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
       "first_seen_is_baseline": false
     },
     "hithesis/hithesis": {
@@ -1996,6 +2016,11 @@
       "first_seen_at": "2026-11-12T03:33:40Z",
       "first_seen_is_baseline": false
     },
+    "kuangjux/papers-and-learning-notes": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
+      "first_seen_is_baseline": false
+    },
     "kyegomez/awesome-multi-agent-papers": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -2239,6 +2264,11 @@
       "first_seen_at": "2026-11-25T11:44:10Z",
       "first_seen_is_baseline": false
     },
+    "lunarxuan/paper-deconstruction": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
+      "first_seen_is_baseline": false
+    },
     "lunarxuan/paper-reading-tutor": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -2318,6 +2348,11 @@
     "mattwang1230/legal-paper-framework-humanizer-zh": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "maurovm/thesis_template": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
       "first_seen_is_baseline": false
     },
     "max-api-next/academic-agents-studio": {
@@ -2851,6 +2886,11 @@
       "first_seen_at": "2026-11-05T09:48:29Z",
       "first_seen_is_baseline": false
     },
+    "quenithai/diffusion-large-language-models-paper-list": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
+      "first_seen_is_baseline": false
+    },
     "quenithai/t2i-generation-paper-list": {
       "first_seen_date": "2026-11-26",
       "first_seen_at": "2026-11-26T08:00:33Z",
@@ -3208,6 +3248,11 @@
       "first_seen_at": "2026-11-25T16:14:32Z",
       "first_seen_is_baseline": false
     },
+    "smith-2758/humanizer-zh-academic": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
+      "first_seen_is_baseline": false
+    },
     "snipp-zha/paper-to-patent-skill": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -3327,6 +3372,11 @@
     "susannalles/minimaleditions": {
       "first_seen_date": "2026-11-26",
       "first_seen_at": "2026-11-26T08:00:33Z",
+      "first_seen_is_baseline": false
+    },
+    "sustainet-guardian/aletheia-probe": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
       "first_seen_is_baseline": false
     },
     "sustech-cra/sustech-master-thesis": {
@@ -3450,6 +3500,11 @@
     "torolex/research-os-studio": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
+      "first_seen_is_baseline": false
+    },
+    "touhid-alam/q1-paper-anatomy": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
       "first_seen_is_baseline": false
     },
     "trae1oung/paper-plot-skills": {
@@ -3749,6 +3804,11 @@
       "first_seen_at": "2026-11-20T10:32:13Z",
       "first_seen_is_baseline": false
     },
+    "xuec699-sudo/math-modeling-skills": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
+      "first_seen_is_baseline": false
+    },
     "xueruisu/paper-prism": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T16:14:32Z",
@@ -3771,6 +3831,11 @@
     "xuzhougeng/wisp-science": {
       "first_seen_date": "2026-11-14",
       "first_seen_at": "2026-11-14T09:21:34Z",
+      "first_seen_is_baseline": false
+    },
+    "xxiaer/source-first": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
       "first_seen_is_baseline": false
     },
     "xyzlll506/paperwalk": {
@@ -3918,6 +3983,11 @@
     "yushui2022/mathmodel-skill": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "yy/scholar-kit": {
+      "first_seen_date": "2026-11-29",
+      "first_seen_at": "2026-11-29T10:38:36Z",
       "first_seen_is_baseline": false
     },
     "yzbbds520/awesome-literature-review": {
