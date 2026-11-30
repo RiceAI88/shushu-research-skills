@@ -54,6 +54,8 @@ export function SkillUsageGuide({
   preferredAgent = "all",
   detailsInfo = {},
   onOpenGuide,
+  activeSubskill = null,
+  onClearSubskill,
 }) {
   const zh = lang === "zh";
   const message = useFeedback();
@@ -62,13 +64,28 @@ export function SkillUsageGuide({
   const slotInputRefs = useRef({});
   useEffect(() => {
     setSlotValues({});
-  }, [item?.repo, lang]);
+  }, [item?.repo, lang, activeSubskill?.p]);
 
   const installation = installationFor(item);
   const location = classifyInstallLocation(installation, lang);
   const thresholds = deriveSetupThresholds(item, installation, detailsInfo, lang);
   const supportHints = drawerSupportHintsFor(item, installation, thresholds);
-  const example = usagePromptFor(item, lang);
+  const baseExample = usagePromptFor(item, lang);
+  const example = activeSubskill
+    ? {
+        scenario: activeSubskill.n,
+        prompt: zh
+          ? `请使用 ${item.repo} 技能库中的 ${activeSubskill.n} 子技能，处理当前目录下的【你的论文或数据文件】，按该技能规范输出结构化结果。`
+          : `Using the ${activeSubskill.n} sub-skill from ${item.repo}, process [your manuscript or data file] in this folder and output structured results.`,
+        output: zh
+          ? `调用「${activeSubskill.n}」子技能规范完成当前课题任务。`
+          : `Executes the ${activeSubskill.n} sub-skill workflow on your local files.`,
+        isCurated: true,
+      }
+    : baseExample;
+  const clientAutoInstallPrompt = zh
+    ? `请帮我把这个科研 Skill 仓库下载并配置到当前工作区的 skills 目录中，装好后确认已生效并告诉我第一步怎么用：https://github.com/${item?.repo}`
+    : `Please download and configure this research Skill into my current workspace's skills directory, verify it is active, and show me how to start: https://github.com/${item?.repo}`;
   const editableSlots = extractEditablePlaceholders(example.prompt, item);
   const editableTokenSet = new Set(editableSlots.map((s) => s.token));
   const filledUsagePrompt = applyPromptPlaceholders(example.prompt, slotValues);
@@ -142,20 +159,41 @@ export function SkillUsageGuide({
             <PlatformTags item={item} t={t} />
           </div>
           {(envText || depText) && (
-            <div className="usage-prereq-box">
-              {envText && (
-                <p>
-                  <strong>{zh ? "运行环境：" : "Environment: "}</strong>
-                  {envText}
-                </p>
-              )}
-              {depText && (
-                <p>
-                  <strong>{zh ? "前置依赖：" : "Dependencies: "}</strong>
-                  {depText}
-                </p>
-              )}
-            </div>
+            <details className="usage-prereq-fold">
+              <summary>
+                <span>
+                  {zh ? "查看运行环境与前置依赖说明" : "Environment & dependency details"}
+                </span>
+                <svg
+                  className="dropdown-caret"
+                  width="11"
+                  height="11"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 4.5L6 8l3.5-3.5" />
+                </svg>
+              </summary>
+              <div className="usage-prereq-box">
+                {envText && (
+                  <p>
+                    <strong>{zh ? "运行环境：" : "Environment: "}</strong>
+                    {envText}
+                  </p>
+                )}
+                {depText && (
+                  <p>
+                    <strong>{zh ? "前置依赖：" : "Dependencies: "}</strong>
+                    {depText}
+                  </p>
+                )}
+              </div>
+            </details>
           )}
           {supportHints.needsAgentAccess && (
             <p className="usage-support-tip" data-testid="drawer-recharge-tip">
@@ -202,16 +240,46 @@ export function SkillUsageGuide({
           </h3>
         </div>
         <div className="usage-step-body">
-          {installation.command ? (
-            <div className={`install-location-banner location-${location.kind}`}>
-              <span className="install-location-badge">{location.badge}</span>
-              <p>{location.hint}</p>
+          {!isReference && (
+            <div className="client-install-strip" data-testid="client-auto-install">
+              <div className="client-install-copy-meta">
+                <strong>
+                  {zh ? "客户端一句话自动装（推荐新手）" : "One-click AI Client setup"}
+                </strong>
+                <span>
+                  {zh
+                    ? "复制发给 Antigravity / Claude Code / Codex 客户端对话框，让 AI 自动拉取配置"
+                    : "Paste into Antigravity / Claude Code / Codex chat for automatic setup"}
+                </span>
+              </div>
+              <button
+                type="button"
+                className={`client-install-copy-btn${copiedKey === "client-install" ? " is-copied" : ""}`}
+                data-testid="copy-client-install"
+                onClick={() => {
+                  trackEvent("copy_client_auto_install", { repo: item?.repo });
+                  handleCopy(
+                    "client-install",
+                    clientAutoInstallPrompt,
+                    zh
+                      ? "已复制客户端安装口令，直接粘贴到 AI 客户端对话框发送即可"
+                      : "Client setup prompt copied—paste into your AI client chat",
+                  );
+                }}
+              >
+                {copiedKey === "client-install"
+                  ? zh
+                    ? "✓ 已复制口令"
+                    : "✓ Copied"
+                  : zh
+                    ? "复制客户端口令"
+                    : "Copy client prompt"}
+              </button>
             </div>
-          ) : (
+          )}
+          {!installation.command && (
             <p className="install-doc-concise">
-              {zh
-                ? "暂未提炼单行命令，请直接查阅官方仓库说明配置："
-                : "No single-line command yet—check official repository docs:"}
+              {location.hint}
             </p>
           )}
           <InstallationActions
@@ -278,13 +346,30 @@ export function SkillUsageGuide({
             >
               <div className="usage-prompt-card-top">
                 <span className="usage-prompt-kind">
-                  {example.isCurated
-                    ? zh
+                  {activeSubskill ? (
+                    <>
+                      {zh
+                        ? `子技能「${activeSubskill.n}」调用示例`
+                        : `Sub-skill: ${activeSubskill.n}`}
+                      {onClearSubskill && (
+                        <button
+                          type="button"
+                          className="usage-subskill-reset"
+                          onClick={onClearSubskill}
+                        >
+                          {zh ? "恢复默认 ×" : "Reset ×"}
+                        </button>
+                      )}
+                    </>
+                  ) : example.isCurated ? (
+                    zh
                       ? "✨ 本项目实战示例"
                       : "✨ Tailored example"
-                    : zh
-                      ? "📝 科研场景示范模板"
-                      : "📝 Research prompt template"}
+                  ) : zh ? (
+                    "📝 科研场景示范模板"
+                  ) : (
+                    "📝 Research prompt template"
+                  )}
                 </span>
                 <Button
                   size="small"

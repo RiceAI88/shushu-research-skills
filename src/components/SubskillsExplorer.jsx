@@ -9,7 +9,13 @@ import { loadSubskillsCatalog, matchSubskillsForItem } from "../subskillsLoader"
 /**
  * 面向多技能合集仓库的子技能目录浏览器：支持毫秒级搜索、点选复制调用词与直达官方 SKILL.md
  */
-export function SubskillsExplorer({ item, lang = "zh", initialFilter = "" }) {
+export function SubskillsExplorer({
+  item,
+  lang = "zh",
+  initialFilter = "",
+  activeSubskill = null,
+  onSelectSubskill,
+}) {
   const zh = lang === "zh";
   const message = useFeedback();
   const [catalog, setCatalog] = useState(null);
@@ -58,23 +64,26 @@ export function SubskillsExplorer({ item, lang = "zh", initialFilter = "" }) {
   if (!entry || allSubskills.length < 2) return null;
 
   const isSearching = Boolean(query.trim());
-  const defaultLimit = 10;
+  const defaultLimit = 8;
   const shown = isSearching || expanded ? filtered.slice(0, 60) : filtered.slice(0, defaultLimit);
   const branch = encodeURIComponent(entry.branch || item?.default_branch || "main");
   const totalCount = Math.max(entry.total || 0, allSubskills.length);
 
   const buildSubskillPrompt = (sub) =>
     zh
-      ? `请使用 ${item.repo} 技能库中的【${sub.n}】子技能，帮我处理当前目录下的研究任务（请先简要说明所需输入材料，再按规范执行）。`
-      : `Using the [${sub.n}] sub-skill from ${item.repo}, help me run this workflow on the files in my current folder (briefly confirm expected inputs first).`;
+      ? `请使用 ${item.repo} 技能库中的【${sub.n}】子技能，处理当前目录下的【你的论文或数据文件】（请先说明所需输入材料，再按规范执行）。`
+      : `Using the [${sub.n}] sub-skill from ${item.repo}, process [your manuscript or data file] in my current folder (briefly confirm expected inputs first).`;
 
   const handleCopySubskill = async (sub) => {
+    onSelectSubskill?.(sub);
     try {
       await copyText(buildSubskillPrompt(sub));
       setCopiedName(sub.p);
       trackEvent("copy_subskill_prompt", { repo: item.repo, subskill: sub.n });
       message.success(
-        zh ? `已复制「${sub.n}」子技能调用词` : `Copied prompt for ${sub.n}`,
+        zh
+          ? `已复制「${sub.n}」调用词并同步至下方示例`
+          : `Copied prompt for ${sub.n}`,
       );
       window.setTimeout(() => {
         setCopiedName((cur) => (cur === sub.p ? "" : cur));
@@ -118,9 +127,14 @@ export function SubskillsExplorer({ item, lang = "zh", initialFilter = "" }) {
         <div className="subskills-grid">
           {shown.map((sub) => {
             const copied = copiedName === sub.p;
+            const selected = activeSubskill?.p === sub.p;
             const fileUrl = `https://github.com/${item.repo}/blob/${branch}/${sub.p}`;
             return (
-              <div key={sub.p} className="subskill-pill" data-testid="subskill-pill">
+              <div
+                key={sub.p}
+                className={`subskill-pill${selected ? " is-selected" : ""}`}
+                data-testid="subskill-pill"
+              >
                 <button
                   type="button"
                   className="subskill-copy-btn"

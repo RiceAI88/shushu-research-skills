@@ -76,6 +76,9 @@ test("stage quick-picks, shared toolkit pack banner, and zero-CLI Web AI guide w
   await expect(drawer.getByTestId("setup-thresholds")).toBeVisible();
   await expect(drawer.getByTestId("share-peer-btn")).toBeVisible();
   await expect(drawer.getByTestId("web-ai-helper")).toHaveCount(0);
+  await expect(drawer.getByTestId("copy-client-install")).toBeVisible();
+  await drawer.getByTestId("copy-client-install").click();
+  await expect(drawer.getByTestId("copy-client-install")).toContainText("已复制口令");
   await drawer.locator(".drawer-guide-footnote button").click();
   const guidesModule = page.getByTestId("agent-guides-module");
   await expect(guidesModule).toBeVisible();

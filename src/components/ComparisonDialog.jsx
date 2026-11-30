@@ -1,7 +1,10 @@
 import { installationFor, installMetricFor, reviewedInstallSnapshot } from "../practical";
-import React from "react";
+import React, { useState } from "react";
 import { Modal, Tag, Tooltip } from "antd";
 import { DownloadOutlined, StarOutlined } from "@ant-design/icons";
+import { copyText } from "../clipboard";
+import { useFeedback } from "./FeedbackProvider";
+import { trackEvent } from "../analytics";
 import { ComparisonChart } from "./TrendCharts";
 import { PlatformTags } from "./PracticalInfo";
 import { InstallationActions } from "./InstallationActions";
@@ -35,8 +38,31 @@ export default function ComparisonDialog({
   history,
   t,
 }) {
+  const message = useFeedback();
+  const [copiedRepo, setCopiedRepo] = useState("");
   const fmt = (value) =>
     new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US").format(value || 0);
+  const copyClientSetup = async (repo) => {
+    const text =
+      lang === "zh"
+        ? `请帮我把这个科研 Skill 仓库下载并配置到当前工作区的 skills 目录中，装好后确认已生效并告诉我第一步怎么用：https://github.com/${repo}`
+        : `Please download and configure this research Skill into my current workspace's skills directory, verify it is active, and show me how to start: https://github.com/${repo}`;
+    try {
+      await copyText(text);
+      setCopiedRepo(repo);
+      trackEvent("copy_client_auto_install", { repo, slot: "comparison" });
+      message.success(
+        lang === "zh"
+          ? "已复制客户端安装口令，粘贴到 AI 客户端对话框即可自动安装"
+          : "Client setup prompt copied",
+      );
+      window.setTimeout(() => {
+        setCopiedRepo((cur) => (cur === repo ? "" : cur));
+      }, 1800);
+    } catch {
+      message.error(t("copyFailed"));
+    }
+  };
   const selected = repos
     .map((repo) => items.find((item) => item.repo === repo))
     .filter(Boolean);
@@ -226,6 +252,15 @@ export default function ComparisonDialog({
                           </Tooltip>
                         );
                       })()}
+                      {item.skills_count > 0 && (
+                        <span>
+                          {item.skills_count}
+                          {item.skills_count_complete === false ? "+" : ""}{" "}
+                          {item.skills_count === 1 && item.skills_count_complete !== false
+                            ? "skill"
+                            : "skills"}
+                        </span>
+                      )}
                       {delta !== 0 && (
                         <span className="comparison-col-delta">
                           {lang === "zh" ? "7日 " : "7d "}
@@ -235,23 +270,43 @@ export default function ComparisonDialog({
                       )}
                       {license && <span>{license}</span>}
                     </div>
-                    {lang === "zh" && item.curated_use_zh && (
+                    {((lang === "zh" ? item.curated_use_zh : item.curated_use_en) ||
+                      item.description) && (
                       <div className="comparison-col-summary">
-                        {item.curated_use_zh}
+                        {(lang === "zh" ? item.curated_use_zh : item.curated_use_en) ||
+                          item.description}
                       </div>
                     )}
-                    {onOpenRepo && (
-                      <button
-                        type="button"
-                        className="comparison-open-guide-btn"
-                        data-testid="comparison-open-guide"
-                        onClick={() => onOpenRepo(item.repo)}
-                      >
-                        {lang === "zh"
-                          ? "查看 3 步安装与提示词 ›"
-                          : "Setup & prompt guide ›"}
-                      </button>
-                    )}
+                    <div className="comparison-header-actions">
+                      {item.repository_kind === "skill" && (
+                        <button
+                          type="button"
+                          className={`comparison-copy-client-btn${copiedRepo === item.repo ? " is-copied" : ""}`}
+                          data-testid="comparison-copy-client"
+                          onClick={() => copyClientSetup(item.repo)}
+                        >
+                          {copiedRepo === item.repo
+                            ? lang === "zh"
+                              ? "✓ 已复制口令"
+                              : "✓ Copied"
+                            : lang === "zh"
+                              ? "复制客户端口令"
+                              : "Copy client setup"}
+                        </button>
+                      )}
+                      {onOpenRepo && (
+                        <button
+                          type="button"
+                          className="comparison-open-guide-btn"
+                          data-testid="comparison-open-guide"
+                          onClick={() => onOpenRepo(item.repo)}
+                        >
+                          {lang === "zh"
+                            ? "查看上手详情 ›"
+                            : "Setup guide ›"}
+                        </button>
+                      )}
+                    </div>
                   </th>
                 );
               })}

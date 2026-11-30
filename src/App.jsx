@@ -1042,13 +1042,24 @@ function Dashboard({ state, update, switchLang }) {
                     type="button"
                     className={`hero-hotbar-link${isCurrent ? " is-active" : ""}`}
                     aria-pressed={isCurrent}
-                    onClick={() =>
+                    onClick={() => {
                       update((s) => ({
                         ...s,
                         section: "ranking",
                         query: isCurrent ? "" : word,
-                      }))
-                    }
+                      }));
+                      if (!isCurrent && window.scrollY < 140) {
+                        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                        const target = document.querySelector(".filters");
+                        if (target) {
+                          const top = Math.max(
+                            0,
+                            window.scrollY + target.getBoundingClientRect().top - 12,
+                          );
+                          window.scrollTo({ top, behavior: reduce ? "instant" : "smooth" });
+                        }
+                      }
+                    }}
                   >
                     {word}
                   </button>
@@ -1907,6 +1918,10 @@ function Dashboard({ state, update, switchLang }) {
               setComparisonRequested(true);
               update((s) => ({ ...s, compare: repos.slice(0, 3) }));
               setCompareOpen(true);
+            }}
+            onOpenGuides={() => {
+              setBotOpen(false);
+              update((s) => ({ ...s, section: "guides", guide: "" }));
             }}
           />
         </DeferredFeature>

@@ -1,5 +1,5 @@
 import { DisciplineEvidence } from "./DisciplineEvidence";
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import installationDetails from "../../config/installation-details.json";
 import { Descriptions, Space, Tag } from "antd";
 import { RESEARCH_TASKS, matchesResearchTask } from "../domain";
@@ -24,6 +24,7 @@ export function RepositoryDrawer({
   fmt,
 }) {
   const contentRef = useRef(null);
+  const [activeSubskill, setActiveSubskill] = useState(null);
   const similarSkills = useMemo(() => {
     if (!item) return [];
     const itemTasks = RESEARCH_TASKS.filter((task) =>
@@ -58,6 +59,7 @@ export function RepositoryDrawer({
   }, [item, allItems, items]);
 
   useEffect(() => {
+    setActiveSubskill(null);
     const body = contentRef.current?.closest(".ant-drawer-body");
     if (body) body.scrollTop = 0;
     contentRef.current?.querySelectorAll("details[open]").forEach((details) => {
@@ -129,7 +131,15 @@ export function RepositoryDrawer({
       <section className="drawer-module-card drawer-overview-card">
         <SummaryText item={item} t={t} lang={state.lang} full />
       </section>
-      <SubskillsExplorer item={item} lang={state.lang} initialFilter={state.query} />
+      {Boolean(state.query?.trim()) && (
+        <SubskillsExplorer
+          item={item}
+          lang={state.lang}
+          initialFilter={state.query}
+          activeSubskill={activeSubskill}
+          onSelectSubskill={setActiveSubskill}
+        />
+      )}
       <SkillUsageGuide
         item={item}
         lang={state.lang}
@@ -137,7 +147,18 @@ export function RepositoryDrawer({
         preferredAgent={state.agent}
         detailsInfo={installationDetails[item.repo]}
         onOpenGuide={onOpenGuide}
+        activeSubskill={activeSubskill}
+        onClearSubskill={() => setActiveSubskill(null)}
       />
+      {!state.query?.trim() && (
+        <SubskillsExplorer
+          item={item}
+          lang={state.lang}
+          initialFilter={state.query}
+          activeSubskill={activeSubskill}
+          onSelectSubskill={setActiveSubskill}
+        />
+      )}
       <dl className="drawer-health drawer-overview-metrics drawer-module-card">
         <div>
           <dt>Stars</dt>

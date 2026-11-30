@@ -5,13 +5,13 @@ import { trackEvent } from "../analytics.js";
 
 const QUICK_QUESTIONS = {
   zh: [
-    "本科毕设不会敲命令行，写论文和 Word 排版用哪个？",
+    "本科毕设写论文与 Word 排版，推荐哪款好上手的？",
     "经管研究生做 DID 因果识别与 Stata 实证推荐哪几个？",
-    "想画顶刊统计配图和可编辑 Visio 架构图怎么选？",
+    "想画 Nature 级统计配图和可编辑架构流程图怎么选？",
     "医学科研查 PubMed、精读英文文献和写综述配什么？",
   ],
   en: [
-    "Undergraduate thesis starter with no CLI setup?",
+    "Best easy-to-use Skills for undergraduate thesis writing & formatting?",
     "Best Skills for econometrics, DID, and Stata tables?",
     "Publication-ready plots and editable architecture diagrams?",
     "Biomedical PubMed search and literature synthesis workflow?",
@@ -35,8 +35,8 @@ function loadSessionMessages() {
 const CONVERSATIONAL_STARTER_CHIPS = {
   zh: [
     {
-      label: "🎓 本科毕设免命令行写作与排版",
-      query: "本科毕设不会敲命令行，写论文和 Word 排版用哪个？",
+      label: "🎓 本科毕设论文写作与排版推荐",
+      query: "本科毕设写论文与 Word 排版，推荐哪款好上手的？",
     },
     {
       label: "📈 经管 Stata / DID 实证推荐",
@@ -49,8 +49,8 @@ const CONVERSATIONAL_STARTER_CHIPS = {
   ],
   en: [
     {
-      label: "🎓 Zero-CLI undergrad thesis starter",
-      query: "Undergraduate thesis starter with no CLI setup?",
+      label: "🎓 Undergrad thesis & formatting starter",
+      query: "Best easy-to-use Skills for undergraduate thesis writing & formatting?",
     },
     {
       label: "📈 Econometrics & Stata DID Skills",
@@ -86,12 +86,12 @@ function buildFollowUpChips(messages, lang = "zh") {
   if (!baseTopic) return [];
 
   const chips = [];
-  if (!/免命令行|网页版|不会敲命令|零基础|免安装|no[- ]?cli|web/i.test(lastUser)) {
+  if (!/好装|零基础|客户端|小白|简单|easy|starter|client/i.test(lastUser)) {
     chips.push({
-      label: zh ? "✨ 只要免命令行网页版能用的" : "✨ Zero-CLI / Web AI only",
+      label: zh ? "✨ 优先挑零基础好上手的" : "✨ Beginner-friendly picks",
       query: zh
-        ? `${baseTopic}，要求零基础免命令行、网页版 AI 直接能用`
-        : `${baseTopic}, zero-CLI and usable directly in Web AI`,
+        ? `${baseTopic}，优先挑零基础客户端好装、文档清晰的`
+        : `${baseTopic}, beginner-friendly with easy client setup`,
     });
   }
   if (!/润色|去ai|降重|polish|humaniz/i.test(lastUser)) {
@@ -137,6 +137,7 @@ export default function ShushuAssistant({
   onOpenRepo,
   onApplyPack,
   onCompareRepos,
+  onOpenGuides,
 }) {
   const zh = lang === "zh";
   const contextSummary = summarizePageContext(pageState, lang);
@@ -405,6 +406,18 @@ export default function ShushuAssistant({
                   idx === messages.length - 1 &&
                   followUps.length > 0 && (
                     <div className="shushu-followups" data-testid="shushu-followups">
+                      {onOpenGuides && (!msg.picks || msg.picks.length === 0) && (
+                        <button
+                          type="button"
+                          className="shushu-followup-chip is-guide-link"
+                          onClick={() => {
+                            trackEvent("open_guides_from_shushu");
+                            onOpenGuides();
+                          }}
+                        >
+                          {zh ? "📖 查看 5 分钟客户端装机教程 ›" : "📖 5-min AI Client Setup Guide ›"}
+                        </button>
+                      )}
                       {followUps.map((chip) => (
                         <button
                           key={chip.label}

@@ -75,8 +75,8 @@ export function matchConversationalIntent(query, lang = "zh", context = {}) {
     return {
       intent: "identity",
       reply: zh
-        ? "我叫**科研鼠鼠** 🐹！是本站的 AI 选工具学长～\n我熟读了站里收录的 **460+ 个真实开源科研 Skill**，专门帮大家按专业挑工具、避开停更老项目，绝不瞎编不存在的仓库。\n\n直接告诉我你的**专业 + 卡住的科研环节**（比如：「经管硕士想做 DID 实证」、「本科生不会代码想给论文降 AI 味」），我马上帮你挑最省事的 2～3 个！"
-        : "I'm **Research Hamster (科研鼠鼠)** 🐹—your AI Skill advisor on this site!\nI'm grounded in **460+ verified open-source research Skills** indexed here, helping you pick practical tools by discipline without hallucinating fake repos.\n\nTell me your **field + current bottleneck** (e.g., \"econometrics DID in Stata\" or \"undergrad thesis formatting without CLI\"), and I'll shortlist the best 2–3 Skills!",
+        ? "我叫**科研鼠鼠** 🐹！是本站的 AI 选工具学长～\n我熟读了站里收录的 **500+ 个真实开源科研 Skill**，专门帮大家按专业挑工具、避开停更老项目，绝不瞎编不存在的仓库。\n\n直接告诉我你的**专业 + 卡住的科研环节**（比如：「经管硕士想做 DID 实证」、「零基础想用客户端给论文润色排版」），我马上帮你挑最顺手的 2～3 个！"
+        : "I'm **Research Hamster (科研鼠鼠)** 🐹—your AI Skill advisor on this site!\nI'm grounded in **500+ verified open-source research Skills** indexed here, helping you pick practical tools by discipline without hallucinating fake repos.\n\nTell me your **field + current bottleneck** (e.g., \"econometrics DID in Stata\" or \"thesis formatting in an AI client\"), and I'll shortlist the best 2–3 Skills!",
     };
   }
 
@@ -89,8 +89,8 @@ export function matchConversationalIntent(query, lang = "zh", context = {}) {
     return {
       intent: "skill_faq",
       reply: zh
-        ? "简单说，**科研 Skill** 就是研究者整理好的「AI 专用科研工作流（`SKILL.md` 规则说明 + 自动化脚本）」🐹：\n- **零代码用法**：点开站里带 **「免安装 · 网页直用」** 的卡片，一键复制站内生成好的提示词，粘贴进网页版 **DeepSeek / Kimi / ChatGPT** 就能直接干活！\n- **命令行用法**：如果你装了 Claude Code、Codex 或 Cursor，复制一行命令就能把整套技能装进本地。\n\n告诉我你的专业或正在写的论文环节，我先给你挑两个最好上手的试试？"
-        : "In short, a **Research Skill** is a reusable AI workflow (`SKILL.md` instructions + optional scripts) built for academic tasks 🐹:\n- **Zero-CLI**: Open any card badged **Zero-install · Web AI**, copy the ready-made prompt, and paste it straight into **ChatGPT, Claude, or DeepSeek** on the web.\n- **CLI Agents**: Copy a one-line command to install it into Claude Code, Codex, or Cursor.\n\nTell me your discipline or paper stage, and I'll pick 2–3 easy starters for you!",
+        ? "简单说，**科研 Skill** 就是研究者整理好的「AI 专用科研工作流（`SKILL.md` 规则说明 + 自动化脚本）」🐹：\n- **零命令行客户端用法**：装好 **Antigravity / Claude Code / Codex 可视化客户端**后，点开本站任意卡片复制**「客户端安装口令」**发进对话框，AI 就会自动帮你挂载好！\n- **终端命令用法**：习惯命令行的同学也可以直接复制单行 `npx` 命令快速安装。\n\n如果还没装过客户端，可点下方按钮看 5 分钟图文装机指南；或者直接告诉我你的专业，我先帮你挑两个最好用的！"
+        : "In short, a **Research Skill** is a reusable AI workflow (`SKILL.md` instructions + optional scripts) built for academic tasks 🐹:\n- **Zero-CLI Client Setup**: Open any card and copy the **Client Auto-Install Prompt** straight into your **Antigravity, Claude Code, or Codex desktop client** chat.\n- **Terminal CLI**: Or run the one-line `npx` install command directly.\n\nTell me your discipline or paper stage, and I'll pick 2–3 top starters for you!",
     };
   }
 
@@ -103,8 +103,8 @@ export function matchConversationalIntent(query, lang = "zh", context = {}) {
     return {
       intent: "capabilities",
       reply: zh
-        ? "我可以帮你省掉去 GitHub 大海捞针的时间 🐹：\n1. **按学科精准挑工具**：覆盖经管、医学、生信、计算机、理工、人文社科 13 个学科，自动过滤长期停更项目。\n2. **区分上手门槛**：不会敲命令行？我可以只挑能复制进 **DeepSeek / Kimi / ChatGPT** 网页版直用的 Skill。\n3. **多工具同台对比**：挑出候选后点「⚖️ 横向对比参数」，一眼看清该选谁。\n\n直接告诉我：**你学什么专业、最近最头疼论文哪一步？**"
-        : "Here's how I can save you hours of GitHub searching 🐹:\n1. **Discipline-matched picks** across 13 academic fields while filtering out stale repos.\n2. **Zero-CLI filtering** for Skills you can paste straight into Web ChatGPT / Claude / DeepSeek.\n3. **Side-by-side comparison** of candidate Skills.\n\nJust tell me **your major + which research step you're stuck on**!",
+        ? "我可以帮你省掉去 GitHub 大海捞针的时间 🐹：\n1. **按学科精准挑工具**：覆盖理学、工学、医学、经管、法学、人文等 13 个学科门类，自动过滤长期停更项目。\n2. **零命令行客户端直装**：挑好工具后，复制一句话发给 **Antigravity / Claude Code / Codex 客户端**就能自动配好。\n3. **多工具同台对比**：挑出候选后点「⚖️ 横向对比参数」，一眼看清该选谁。\n\n直接告诉我：**你学什么专业、最近最头疼论文哪一步？**"
+        : "Here's how I can save you hours of GitHub searching 🐹:\n1. **Discipline-matched picks** across 13 academic fields while filtering out stale repos.\n2. **One-click client setup** for Antigravity, Claude Code, Codex, and Cursor.\n3. **Side-by-side comparison** of candidate Skills.\n\nJust tell me **your major + which research step you're stuck on**!",
     };
   }
 
@@ -393,8 +393,8 @@ export function buildLocalAdvisorReply(query, candidates, lang = "zh", context =
       )
       .join("\n");
     const tip = wantsBeginner
-      ? "\n\nTip: No CLI needed—open any pick below and expand **Use directly in Web AI chat** to paste its `SKILL.md` into ChatGPT, Claude, or DeepSeek."
-      : "\n\nClick any card below to view its Before/After preview, setup guide, and ready-to-copy prompt.";
+      ? "\n\nTip: No terminal CLI needed—open any pick below and click **Copy client prompt** to let your Antigravity, Claude Code, or Codex desktop client set up `SKILL.md` automatically."
+      : "\n\nClick any card below to view its Before/After preview, one-click client setup, and ready-to-copy prompt.";
     return intro + "\n\n" + bullets + tip;
   }
 
@@ -408,15 +408,15 @@ export function buildLocalAdvisorReply(query, candidates, lang = "zh", context =
     .map((c, idx) => {
       const modeTip =
         c.mode === "command"
-          ? "支持一行命令安装"
+          ? "支持客户端一句话安装"
           : "提供完整技能说明";
       return `${idx + 1}. **${c.repo}**（★${c.stars.toLocaleString("en-US")}）：${c.summary}（${modeTip}）。`;
     })
     .join("\n");
 
   const tip = wantsBeginner
-    ? "\n\n💡 **零基础省事用法**：不用折腾命令行！直接点下方卡片打开详情，展开「在网页版 DeepSeek / Kimi / ChatGPT 直接用」，把仓库里的 `SKILL.md` 复制粘贴进网页对话框就能立刻用。"
-    : "\n\n👇 点击下方任意卡片可直接打开**站内上手指南**（查看效果预览、复制安装命令与实战提示词），也可以一键打包这组工具清单。";
+    ? "\n\n💡 **零命令行用法**：不用自己敲终端！点开下方卡片直接点**「复制客户端口令」**，粘贴进 Antigravity / Claude Code / Codex 客户端对话框就能自动配置好 `SKILL.md` 立即使用。"
+    : "\n\n👇 点击下方任意卡片可直接打开**站内上手指南**（支持一键复制客户端安装口令与实战提示词），也可以一键打包对比这组清单。";
 
   return `${intro}\n\n${bullets}${tip}`;
 }
