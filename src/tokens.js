@@ -1,23 +1,23 @@
-// 统一明暗主题设计令牌：同时供 Ant Design ConfigProvider 与图表组件复用
+// 统一明暗主题设计令牌（Notion / Arc 暖白纸感 + 翡翠绿）：同时供 Ant Design ConfigProvider 与图表组件复用
 export const THEME_TOKENS = {
   light: {
     primary: "#0D9F6E",
     primaryStrong: "#059669",
-    primaryHover: "#047857",
+    primaryHover: "#0B7A55",
     link: "#0D9F6E",
     linkHover: "#059669",
-    linkActive: "#047857",
-    bgLayout: "#F4F7FA",
+    linkActive: "#0B7A55",
+    bgLayout: "#FBFAF7",
     bgContainer: "#FFFFFF",
-    tableHeaderBg: "#FFFFFF",
-    text: "#0F172A",
-    textSecondary: "#64748B",
-    border: "#EAEFF4",
-    // 鲜橙点缀色（与 tokens.css 的 --prs-warm / --prs-warm-strong 一致）
-    warm: "#F26A1B",
-    warmStrong: "#EA580C",
-    // 高区分度图表对比三色组（翠绿 / 天蓝 / 鲜橙）
-    chartSeries: ["#0D9F6E", "#0284C7", "#F26A1B"],
+    tableHeaderBg: "#FBFAF7",
+    text: "#2F2D28",
+    textSecondary: "#78746C",
+    border: "#EAE6DD",
+    // 温润琥珀点缀色（与 tokens.css 的 --prs-warm / --prs-warm-strong 一致）
+    warm: "#D97736",
+    warmStrong: "#C26324",
+    // 高区分度图表对比三色组（翡翠绿 / 天蓝 / 琥珀棕橙）
+    chartSeries: ["#0D9F6E", "#0284C7", "#D97736"],
   },
   dark: {
     primary: "#34D399",
@@ -27,14 +27,14 @@ export const THEME_TOKENS = {
     link: "#34D399",
     linkHover: "#6EE7B7",
     linkActive: "#34D399",
-    bgLayout: "#0B111E",
-    bgContainer: "#111A2C",
-    tableHeaderBg: "#162032",
-    text: "#F1F5F9",
-    textSecondary: "#94A3B8",
-    border: "#1E293B",
-    warm: "#FF7A1A",
-    warmStrong: "#FF8A3D",
-    chartSeries: ["#34D399", "#38BDF8", "#FF7A1A"],
+    bgLayout: "#191816",
+    bgContainer: "#21201D",
+    tableHeaderBg: "#262521",
+    text: "#F0EDE6",
+    textSecondary: "#9B968C",
+    border: "#33312C",
+    warm: "#E58E49",
+    warmStrong: "#F0A060",
+    chartSeries: ["#34D399", "#38BDF8", "#E58E49"],
   },
 };

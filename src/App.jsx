@@ -727,8 +727,8 @@ function Dashboard({ state, update, switchLang }) {
             </span>
             <span className="top-notice-item top-notice-muted">
               {state.lang === "zh"
-                ? "📌 性质说明：保留作者原始简介与可核验安装指引"
-                : "📌 Preserves original descriptions & verified install commands"}
+                ? "性质说明：保留作者原始简介与可核验安装指引"
+                : "Preserves original descriptions & verified install commands"}
             </span>
             <button
               type="button"
@@ -739,8 +739,8 @@ function Dashboard({ state, update, switchLang }) {
               onClick={() => openCommunity("top_notice")}
             >
               {state.lang === "zh"
-                ? "💬 加入各专业科研交流群 ›"
-                : "💬 Join research community ›"}
+                ? "加入各专业科研交流群 ›"
+                : "Join research community ›"}
             </button>
           </div>
         </div>
@@ -1026,7 +1026,6 @@ function Dashboard({ state, update, switchLang }) {
           </div>
 
           {state.section !== "insights" && (
-            <>
               <div
                 className="hero-search-hotbar"
                 data-testid="hero-search-hotbar"
@@ -1076,12 +1075,6 @@ function Dashboard({ state, update, switchLang }) {
                   );
                 })}
               </div>
-
-              <HeroPosterAd
-                lang={state.lang}
-                hidden={Boolean(state.query && visible.length === 0)}
-              />
-            </>
           )}
         </section>
       </header>
@@ -1669,6 +1662,10 @@ function Dashboard({ state, update, switchLang }) {
                 </div>
               </div>
             )}
+            <HeroPosterAd
+              lang={state.lang}
+              hidden={Boolean(state.query && visible.length === 0)}
+            />
             {(visible.length > 0 || !items.length || state.todayOnly) && (
               <DailyArrivals {...{ items, state, update, t }} />
             )}

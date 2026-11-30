@@ -32,7 +32,7 @@ test("reference palette, right-hand search and default cards give a compact firs
   );
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(244, 247, 250)",
+    "rgb(251, 250, 247)",
   );
   await expect(page.getByTestId("hero-live-pill")).toBeVisible();
   const title = await page.locator("h1").boundingBox();

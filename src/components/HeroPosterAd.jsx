@@ -77,6 +77,7 @@ export function HeroPosterAd({ lang = "zh", hidden = false }) {
               {zh ? "从一个题目，到一篇论文初稿。" : "From a topic to a first draft."}
             </strong>
             <span className="hero-dual-badge">{zh ? "智一刻 AI" : "Zhi1ke AI"}</span>
+            <span className="hero-dual-promo-tag">{zh ? "推广" : "Partner"}</span>
           </span>
           <span className="hero-dual-sub">
             {zh ? (

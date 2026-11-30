@@ -6834,3 +6834,579 @@ a:focus-visible,
     padding: 3px 12px;
   }
 }
+
+/* ==========================================================================
+ * Notion / Arc 式学术温度设计系统（暖白纸感 + 宋体标题 + 去框留白 + 三层卡片）
+ * ========================================================================== */
+
+/* 1. 画布与顶栏公告、导航去框化 */
+body {
+  background: var(--prs-bg);
+  color: var(--prs-text);
+  -webkit-font-smoothing: antialiased;
+}
+.site-header,
+[data-theme="dark"] .site-header {
+  background: transparent;
+}
+.top-notice-bar,
+[data-theme="dark"] .top-notice-bar {
+  background: transparent;
+  border-bottom: 1px solid var(--prs-border);
+  color: var(--prs-muted);
+}
+.top-notice-inner {
+  min-height: 32px;
+  padding-block: 4px;
+}
+.notice-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--prs-warm);
+}
+.top-notice-action,
+[data-theme="dark"] .top-notice-action {
+  padding: 2px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--prs-text);
+  font-weight: 500;
+}
+.top-notice-action:hover {
+  background: var(--prs-tag-bg);
+  color: var(--prs-primary);
+}
+
+.site-nav,
+[data-theme="dark"] .site-nav {
+  border-bottom: 0;
+}
+@media (min-width: 1080px) {
+  .site-nav .nav-primary-group {
+    border-right: 0;
+    padding-right: 4px;
+  }
+}
+.brand {
+  color: var(--prs-text);
+  font-weight: 560;
+}
+.site-nav .nav-primary-group > .ant-btn,
+.site-nav .nav-utility-group > .ant-btn,
+.site-nav .nav-guides-entry.ant-btn {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--prs-body);
+  font-weight: 450;
+  border-radius: 999px;
+}
+.site-nav .nav-primary-group > .ant-btn:hover,
+.site-nav .nav-utility-group > .ant-btn:hover,
+.site-nav .nav-guides-entry.ant-btn:hover {
+  background: var(--prs-tag-bg);
+  border-color: transparent;
+  color: var(--prs-text);
+}
+.site-nav .nav-guides-entry.ant-btn {
+  color: var(--prs-text);
+}
+.site-nav .nav-guides-entry.is-active.ant-btn {
+  background: var(--prs-tint);
+  color: var(--prs-primary-hover);
+}
+[data-theme="dark"] .site-nav .nav-guides-entry.is-active.ant-btn {
+  color: var(--prs-primary);
+}
+.nav-guides-badge,
+[data-theme="dark"] .nav-guides-badge {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--prs-primary);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.site-nav .page-tabs,
+[data-theme="dark"] .site-nav .page-tabs {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.site-nav .page-tabs::before,
+[data-theme="dark"] .site-nav .page-tabs::before {
+  background: var(--prs-tag-bg);
+  box-shadow: none;
+}
+.site-nav .page-tabs .ant-btn[aria-selected="true"],
+.site-nav .page-tabs .ant-btn[aria-selected="true"]:not(:disabled):hover,
+.site-nav .page-tabs .ant-btn[aria-selected="true"]:not(:disabled):active {
+  color: var(--prs-text);
+  font-weight: 550;
+}
+.site-nav .lite-segmented {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* 2. 首屏：去胶囊指标条 + 宋体学术标题 + 温润搜索框 */
+.hero.hero-centered {
+  padding: 26px 0 14px;
+}
+.hero-live-pill {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 2px 6px;
+  margin-bottom: 10px;
+}
+.hero-live-dot {
+  background: var(--prs-warm);
+  box-shadow: 0 0 0 3px rgb(var(--prs-warm-rgb) / 0.16);
+}
+.hero-stat-chip strong.is-warm {
+  color: var(--prs-text);
+}
+.hero.hero-centered h1 {
+  font-family: var(--prs-serif);
+  font-size: clamp(28px, 3.5vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--prs-text);
+  margin-bottom: 18px;
+}
+.hero.hero-centered h1 em {
+  color: var(--prs-primary);
+  font-weight: 600;
+}
+.hero-toolbar.hero-search-stage {
+  width: min(760px, 100%);
+  margin-bottom: 8px;
+}
+.hero-toolbar > .hero-search .ant-input-affix-wrapper {
+  min-height: 46px;
+  border-radius: 14px;
+  border-color: var(--prs-border-strong);
+  background: var(--prs-panel);
+  box-shadow: 0 1px 2px rgba(55, 53, 47, 0.04);
+}
+.hero-toolbar > .hero-search .ant-input-affix-wrapper:hover,
+.hero-toolbar > .hero-search .ant-input-affix-wrapper-focused {
+  border-color: rgb(var(--prs-primary-rgb) / 0.48);
+  box-shadow: 0 0 0 3px rgb(var(--prs-primary-rgb) / 0.1);
+}
+.hero-search-kbd {
+  background: var(--prs-tag-bg);
+  border-color: var(--prs-border);
+  box-shadow: none;
+}
+.hero-search-hotbar {
+  margin-bottom: 0;
+}
+.hero-hotbar-label,
+.hero-hotbar-dot {
+  color: var(--prs-faint);
+}
+.hero-hotbar-link {
+  color: var(--prs-body);
+}
+
+/* 3. 学科与论文阶段无框化：靠顶部细线与留白分区，选中态柔和鼠尾草绿 */
+.discipline-selector,
+.discipline-selector:has(+ .stage-quick-bar) {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--prs-border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px 0 6px;
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+.discipline-selector-heading {
+  margin-bottom: 10px;
+}
+.discipline-selector-title,
+.discipline-selector-heading h2 {
+  font-size: 14.5px;
+  font-weight: 560;
+  color: var(--prs-text);
+}
+.discipline-row-label,
+.stage-quick-label {
+  color: var(--prs-faint);
+  font-size: 12px;
+  font-weight: 450;
+}
+.discipline-options button,
+.discipline-majors button,
+.stage-pill,
+[data-theme="dark"] .discipline-options button:not([aria-pressed="true"]),
+[data-theme="dark"] .discipline-majors button:not([aria-pressed="true"]),
+[data-theme="dark"] .stage-pill:not(.is-active) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--prs-body);
+  border-radius: 999px;
+  font-weight: 450;
+}
+.discipline-options button:hover,
+.discipline-majors button:hover,
+.stage-pill:hover,
+[data-theme="dark"] .discipline-options button:not([aria-pressed="true"]):hover,
+[data-theme="dark"] .discipline-majors button:not([aria-pressed="true"]):hover,
+[data-theme="dark"] .stage-pill:not(.is-active):hover {
+  background: var(--prs-tag-bg);
+  border-color: transparent;
+  color: var(--prs-text);
+}
+.discipline-options button[aria-pressed="true"],
+.discipline-majors button[aria-pressed="true"],
+.stage-pill.is-active {
+  background: var(--prs-tint);
+  border-color: transparent;
+  color: var(--prs-primary-hover);
+  font-weight: 520;
+  box-shadow: none;
+}
+[data-theme="dark"] .discipline-options button[aria-pressed="true"],
+[data-theme="dark"] .discipline-majors button[aria-pressed="true"],
+[data-theme="dark"] .stage-pill.is-active {
+  background: var(--prs-tint);
+  border-color: transparent;
+  color: var(--prs-primary);
+}
+.discipline-options button[aria-pressed="true"] span,
+.discipline-options button[aria-pressed="true"] small,
+[data-theme="dark"] .discipline-options button[aria-pressed="true"] span,
+.stage-pill.is-active .stage-pill-icon {
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  opacity: 0.88;
+}
+.stage-quick-bar {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 0 8px;
+  margin-bottom: 4px;
+}
+
+/* 4. 吸顶任务栏、排序栏、合作服务条与今日新增去框化 */
+.filters,
+.filters:has(.sticky-search-slot) {
+  background: color-mix(in srgb, var(--prs-bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--prs-border);
+}
+.filters .popover-trigger,
+.view-controls .lite-segmented {
+  background: var(--prs-panel);
+  border: 1px solid var(--prs-border);
+  box-shadow: none;
+  border-radius: 999px;
+}
+.ranking-section,
+.ranking-section.panel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.ranking-sort-shortcuts {
+  background: transparent;
+  padding: 0;
+  gap: 3px;
+}
+.ranking-sort-shortcuts .ant-btn {
+  border-radius: 999px;
+  color: var(--prs-muted);
+}
+.ranking-sort-shortcuts .ant-btn[aria-pressed="true"] {
+  background: var(--prs-tag-bg);
+  color: var(--prs-text);
+  font-weight: 550;
+  box-shadow: none;
+}
+.overview-toggle-btn,
+.overview-toggle-btn span {
+  color: var(--prs-body);
+}
+.ranking-header .quick-fav-toggle:not(.is-active),
+.ranking-header .export-menu summary,
+.ranking-header .scope-control .popover-trigger,
+.ranking-header .popover-trigger {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--prs-body);
+  border-radius: 999px;
+}
+.ranking-header .quick-fav-toggle:not(.is-active):hover,
+.ranking-header .export-menu summary:hover,
+.ranking-header .export-menu[open] summary,
+.ranking-header .scope-control .popover-trigger:hover,
+.ranking-header .scope-control .popover-trigger[aria-expanded="true"],
+.ranking-header .popover-trigger:hover {
+  background: var(--prs-tag-bg);
+  border-color: transparent;
+  color: var(--prs-text);
+}
+
+/* 合作服务条位于结果列表开头：内敛深灰行动字 + 合规「推广」浅标 */
+.ranking-section > .hero-poster-wrap.hero-dual-strip {
+  margin: 4px 0 6px;
+  border-radius: 14px;
+  border-color: var(--prs-border);
+  background: var(--prs-panel);
+  box-shadow: none;
+}
+.hero-dual-icon.is-warm,
+.hero-dual-icon.is-jade {
+  background: var(--prs-tag-bg);
+  color: var(--prs-body);
+}
+.hero-dual-promo-tag {
+  flex: 0 0 auto;
+  padding: 0 5px;
+  border: 1px solid var(--prs-border-strong);
+  border-radius: 4px;
+  font-size: 10.5px;
+  line-height: 16px;
+  color: var(--prs-muted);
+  white-space: nowrap;
+}
+.hero-dual-card.is-warm .hero-dual-cta,
+.hero-dual-card.is-jade .hero-dual-cta {
+  color: var(--prs-body);
+}
+.hero-dual-card.is-warm:hover .hero-dual-cta {
+  color: var(--prs-warm-strong);
+}
+.hero-dual-card.is-jade:hover .hero-dual-cta {
+  color: var(--prs-primary);
+}
+
+/* 今日新增 / 本周新上榜：去白卡外框，化为轻巧信息行 */
+.daily-arrivals {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--prs-border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 10px 2px;
+  margin-bottom: 14px;
+}
+.daily-arrivals-title h2 strong {
+  color: var(--prs-warm-strong);
+}
+
+/* 5. 结果卡片：Notion 暖白圆角阴影 + 三层主次分明阅读动线 */
+.repository-grid {
+  gap: 16px;
+}
+.repository-card {
+  border: 1px solid var(--prs-border);
+  border-radius: 16px;
+  background: var(--prs-panel);
+  box-shadow: var(--prs-shadow-sm);
+}
+.repository-card:hover {
+  border-color: var(--prs-border-strong);
+  box-shadow: var(--prs-shadow-md);
+}
+.repository-card .panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 16px 18px;
+}
+.repository-card .card-top {
+  order: 0;
+  margin-bottom: 6px;
+}
+.repository-card .card-title-row {
+  order: 1;
+  margin-bottom: 6px;
+}
+.repository-card .practical-description {
+  order: 2;
+  margin-bottom: 10px;
+}
+.repository-card .card-key-metrics {
+  order: 3;
+  margin: 0 0 10px;
+}
+.repository-card .project-facts,
+.repository-card .card-subskill-hit {
+  order: 4;
+  margin-bottom: 10px;
+}
+.repository-card .card-info-footer {
+  order: 5;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--prs-border);
+}
+
+/* 排名去掉彩色底块，改为温润琥珀暖棕纯数字；右上角操作钮默认浅灰降噪（保持 opacity:1 可点可测） */
+.repository-card .card-rank,
+.repository-card .card-rank.medal-rank {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--prs-warm);
+  font-size: 12px;
+  font-weight: 540;
+}
+.repository-card .card-top-updated {
+  color: var(--prs-faint);
+  font-size: 12px;
+}
+.repository-card .card-top-updated::before {
+  content: "·";
+  margin: 0 6px 0 4px;
+}
+.repository-card .card-actions .ant-btn:not([aria-pressed="true"]),
+.repository-card .card-actions .repository-external {
+  color: var(--prs-faint);
+}
+.repository-card:hover .card-actions .ant-btn:not([aria-pressed="true"]),
+.repository-card:hover .card-actions .repository-external {
+  color: var(--prs-body);
+}
+.repository-card .repository-owner {
+  color: var(--prs-muted);
+  font-size: 12px;
+}
+.repository-card .repo-title {
+  font-size: 16px;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+  color: var(--prs-text);
+}
+.repository-card .practical-description.has-curated-use .curated-use-line {
+  font-size: 13.5px;
+  font-weight: 510;
+  color: var(--prs-text);
+}
+.repository-card .practical-description .description-clamp {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--prs-muted);
+  -webkit-line-clamp: 2;
+}
+.repository-card .card-key-metrics,
+.repository-card .card-key-metrics strong {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--prs-body);
+}
+.repository-card .card-metric-icon {
+  color: var(--prs-faint);
+}
+.repository-card .card-growth .growth-value > span {
+  display: none;
+}
+.repository-card .card-growth strong {
+  color: var(--prs-primary);
+  font-weight: 540;
+}
+.repository-card .card-growth:not(.no-growth) strong::before {
+  content: "▲ ";
+  font-size: 9px;
+  vertical-align: 1px;
+}
+.repository-card .discipline-card-fit,
+.repository-card .card-tasks {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--prs-muted);
+  font-size: 12px;
+  font-weight: 450;
+}
+.repository-card .discipline-card-fit + .card-tasks::before {
+  content: "·";
+  margin: 0 6px;
+  color: var(--prs-faint);
+}
+.repository-card .card-info-footer,
+.repository-card .card-platforms,
+.repository-card .card-project-type,
+.repository-card .card-maintenance {
+  color: var(--prs-faint);
+  font-size: 12px;
+}
+
+/* 6. 吉祥物名牌收敛为深褐墨色，隐藏气泡口号 */
+.shushu-mascot-dock .shushu-mascot-speech {
+  display: none;
+}
+.shushu-mascot-plate {
+  background: #2f2d28;
+  border-color: rgba(255, 255, 255, 0.72);
+  color: #fbfaf7;
+  box-shadow: 0 4px 14px rgba(47, 45, 40, 0.22);
+}
+[data-theme="dark"] .shushu-mascot-plate {
+  background: #33312c;
+  border-color: rgba(240, 237, 230, 0.22);
+  color: #f0ede6;
+}
+
+/* 7. 移动端响应式精调：严守首屏紧凑度与卡片指标 <180px 高度预算 */
+@media (max-width: 760px) {
+  .hero.hero-centered {
+    padding: 12px 0 8px;
+  }
+  .hero-live-pill {
+    margin-bottom: 6px;
+  }
+  .hero.hero-centered h1 {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  .discipline-selector,
+  .discipline-selector:has(+ .stage-quick-bar) {
+    padding: 12px 0 4px;
+    margin-top: 6px;
+  }
+  .stage-quick-bar {
+    padding: 2px 0 6px;
+  }
+  .daily-arrivals {
+    padding: 8px 0;
+    margin-bottom: 10px;
+  }
+  .repository-card .panel-body {
+    padding: 13px 15px;
+  }
+  .repository-card .card-top,
+  .repository-card .card-title-row {
+    margin-bottom: 4px;
+  }
+  .repository-card .card-key-metrics {
+    order: 2;
+    margin-bottom: 7px;
+  }
+  .repository-card .practical-description {
+    order: 3;
+    margin-bottom: 8px;
+  }
+  .repository-card .practical-description .description-clamp {
+    line-height: 1.48;
+  }
+}
+@media (max-width: 520px) {
+  .hero-dual-promo-tag {
+    display: none;
+  }
+}
