@@ -352,6 +352,7 @@ export function RepositoryViews({
                     type="button"
                     className="repo-name repo-title"
                     aria-label={item.repo}
+                    title={item.repo}
                     onClick={(event) => {
                       event.stopPropagation();
                       open(item);

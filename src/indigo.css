@@ -6889,7 +6889,7 @@ body {
 }
 .brand {
   color: var(--prs-text);
-  font-weight: 560;
+  font-weight: 600;
 }
 .site-nav .nav-primary-group > .ant-btn,
 .site-nav .nav-utility-group > .ant-btn,
@@ -6898,7 +6898,7 @@ body {
   background: transparent;
   box-shadow: none;
   color: var(--prs-body);
-  font-weight: 450;
+  font-weight: 400;
   border-radius: 999px;
 }
 .site-nav .nav-primary-group > .ant-btn:hover,
@@ -6942,7 +6942,7 @@ body {
 .site-nav .page-tabs .ant-btn[aria-selected="true"]:not(:disabled):hover,
 .site-nav .page-tabs .ant-btn[aria-selected="true"]:not(:disabled):active {
   color: var(--prs-text);
-  font-weight: 550;
+  font-weight: 500;
 }
 .site-nav .lite-segmented {
   background: transparent;
@@ -7029,14 +7029,14 @@ body {
 .discipline-selector-title,
 .discipline-selector-heading h2 {
   font-size: 14.5px;
-  font-weight: 560;
+  font-weight: 600;
   color: var(--prs-text);
 }
 .discipline-row-label,
 .stage-quick-label {
   color: var(--prs-faint);
   font-size: 12px;
-  font-weight: 450;
+  font-weight: 400;
 }
 .discipline-options button,
 .discipline-majors button,
@@ -7049,7 +7049,7 @@ body {
   box-shadow: none;
   color: var(--prs-body);
   border-radius: 999px;
-  font-weight: 450;
+  font-weight: 400;
 }
 .discipline-options button:hover,
 .discipline-majors button:hover,
@@ -7067,7 +7067,7 @@ body {
   background: var(--prs-tint);
   border-color: transparent;
   color: var(--prs-primary-hover);
-  font-weight: 520;
+  font-weight: 500;
   box-shadow: none;
 }
 [data-theme="dark"] .discipline-options button[aria-pressed="true"],
@@ -7127,7 +7127,7 @@ body {
 .ranking-sort-shortcuts .ant-btn[aria-pressed="true"] {
   background: var(--prs-tag-bg);
   color: var(--prs-text);
-  font-weight: 550;
+  font-weight: 500;
   box-shadow: none;
 }
 .overview-toggle-btn,
@@ -7263,7 +7263,8 @@ body {
   box-shadow: none;
   color: var(--prs-warm);
   font-size: 12px;
-  font-weight: 540;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 .repository-card .card-top-updated {
   color: var(--prs-faint);
@@ -7281,24 +7282,54 @@ body {
 .repository-card:hover .card-actions .repository-external {
   color: var(--prs-body);
 }
+/* 卡片标题行统一为单行紧凑高度（16px 作者 + 2px 间距 + 22px 标题 = 40px），消灭单行标题下方的断层留白 */
+.repository-card .card-title-row {
+  min-height: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  gap: 2px;
+  margin-bottom: 8px;
+}
 .repository-card .repository-owner {
   color: var(--prs-muted);
   font-size: 12px;
+  font-weight: 400;
 }
 .repository-card .repo-title {
-  font-size: 16px;
-  font-weight: 580;
-  letter-spacing: -0.015em;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  line-height: 22px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--prs-text);
 }
-.repository-card .practical-description.has-curated-use .curated-use-line {
+/* 三阶字重主次：标题 600 → 中文导读 400 深灰（避免中英混排伪粗粘连） → 英文简介 400 浅灰 */
+.repository-card .practical-description.has-curated-use {
+  gap: 4px;
+}
+.repository-card .practical-description.has-curated-use .curated-use-line,
+.repository-card .curated-use-line {
   font-size: 13.5px;
-  font-weight: 510;
-  color: var(--prs-text);
+  font-weight: 400;
+  line-height: 20px;
+  height: 20px;
+  max-height: 20px;
+  color: var(--prs-body);
 }
+.repository-card .practical-description.has-curated-use .description-clamp,
 .repository-card .practical-description .description-clamp {
   font-size: 13px;
-  line-height: 1.55;
+  font-weight: 400;
+  line-height: 19px;
+  height: 38px;
+  min-height: 38px;
+  max-height: 38px;
   color: var(--prs-muted);
   -webkit-line-clamp: 2;
 }
@@ -7306,6 +7337,7 @@ body {
 .repository-card .card-key-metrics strong {
   font-size: 12.5px;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--prs-body);
 }
 .repository-card .card-metric-icon {
@@ -7316,7 +7348,8 @@ body {
 }
 .repository-card .card-growth strong {
   color: var(--prs-primary);
-  font-weight: 540;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 .repository-card .card-growth:not(.no-growth) strong::before {
   content: "▲ ";
@@ -7331,7 +7364,7 @@ body {
   background: transparent;
   color: var(--prs-muted);
   font-size: 12px;
-  font-weight: 450;
+  font-weight: 400;
 }
 .repository-card .discipline-card-fit + .card-tasks::before {
   content: "·";
