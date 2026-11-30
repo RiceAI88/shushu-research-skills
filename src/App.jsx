@@ -314,6 +314,10 @@ export default function App() {
   );
 }
 function Dashboard({ state, update, switchLang }) {
+  // 回访用户（已有收藏或浏览记录）仅在首次挂载时判定，避免会话中途首屏跳动
+  const [returningVisitor] = useState(
+    () => (state.recent?.length || 0) + (state.favorites?.length || 0) > 0,
+  );
   const [historyData, setHistoryData] = useState(
     () => window.ACADEMIC_SKILLS_HISTORY || null,
   );
@@ -884,7 +888,7 @@ function Dashboard({ state, update, switchLang }) {
           </div>
         </Reveal>
         <section
-          className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}`}
+          className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}${returningVisitor ? " is-returning" : ""}`}
           hidden={state.section === "guides"}
         >
           {state.section !== "insights" && (
@@ -999,9 +1003,6 @@ function Dashboard({ state, update, switchLang }) {
                     Find research <em>Skills for your discipline</em>
                   </>
                 )}
-              </Reveal>
-              <Reveal as="p" kind="hero" order={1} className="hero-subtitle">
-                {t("heroSubtitle")}
               </Reveal>
             </>
           )}
@@ -1499,9 +1500,9 @@ function Dashboard({ state, update, switchLang }) {
                   </Button>
                 )}
                 <ScopeControl {...{state,update,relatedCount}} />
-                <details className="curated-packs-menu" data-testid="curated-packs-menu">
+                <details className="export-menu more-menu" data-testid="curated-packs-menu">
                   <summary>
-                    <span>{t("curatedPacks")}</span>
+                    <span>{state.lang === "zh" ? "更多" : "More"}</span>
                     <svg
                       className="dropdown-caret"
                       width="11"
@@ -1518,19 +1519,25 @@ function Dashboard({ state, update, switchLang }) {
                     </svg>
                   </summary>
                   <div
-                    className="export-options curated-packs-options"
+                    className="export-options more-menu-options"
                     role="group"
-                    aria-label={t("curatedPacks")}
+                    aria-label={t("exportMenu")}
+                    onClick={(e) => {
+                      if (e.target.closest("button:not(:disabled), a")) {
+                        const detailsEl = e.currentTarget.closest("details");
+                        if (detailsEl) detailsEl.open = false;
+                      }
+                    }}
                   >
+                    {/* 课题组工具包与导出合并为单一「更多」菜单，减少工具栏入口数量 */}
+                    <p className="more-menu-heading">{t("curatedPacks")}</p>
                     {CURATED_PACKS.map((p) => (
                       <button
                         key={p.id}
                         type="button"
                         className="curated-pack-option"
                         data-testid={`curated-pack-${p.id}`}
-                        onClick={(e) => {
-                          const detailsEl = e.currentTarget.closest("details");
-                          if (detailsEl) detailsEl.open = false;
+                        onClick={() => {
                           trackEvent("apply_curated_pack", { id: p.id });
                           update((s) => ({
                             ...s,
@@ -1549,37 +1556,7 @@ function Dashboard({ state, update, switchLang }) {
                         <small>{p[`desc_${state.lang}`]}</small>
                       </button>
                     ))}
-                  </div>
-                </details>
-                <details className="export-menu">
-                  <summary>
-                    <span>{t("exportMenu")}</span>
-                    <svg
-                      className="dropdown-caret"
-                      width="11"
-                      height="11"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M2.5 4.5L6 8l3.5-3.5" />
-                    </svg>
-                  </summary>
-                  <div
-                    className="export-options"
-                    role="group"
-                    aria-label={t("exportMenu")}
-                    onClick={(e) => {
-                      if (e.target.closest("button:not(:disabled), a")) {
-                        const detailsEl = e.currentTarget.closest("details");
-                        if (detailsEl) detailsEl.open = false;
-                      }
-                    }}
-                  >
+                    <p className="more-menu-heading">{t("exportMenu")}</p>
                     <button
                       type="button"
                       disabled={!state.favorites.length}
@@ -1835,7 +1812,7 @@ function Dashboard({ state, update, switchLang }) {
       />
       {!state.repo && (
         <div
-          className={`shushu-mascot-dock${botOpen ? " is-open" : ""}${state.compare.length > 0 ? " above-comparison" : ""}`}
+          className={`shushu-mascot-dock${botOpen ? " is-open" : ""}${stickySearchVisible && !botOpen && !petRoam ? " is-docked" : ""}${state.compare.length > 0 ? " above-comparison" : ""}`}
         >
           <button
             type="button"

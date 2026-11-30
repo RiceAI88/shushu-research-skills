@@ -6808,3 +6808,86 @@ a:focus-visible,
     padding: 18px 16px;
   }
 }
+
+/* P0：首屏去掉重复副标题后补足标题与搜索框间距；回访用户收起大标题（保留给读屏器） */
+.hero.hero-centered h1 {
+  margin-bottom: 18px;
+}
+.hero.hero-centered.is-returning h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.hero.hero-centered.is-returning .hero-live-pill {
+  margin-bottom: 14px;
+}
+@media (max-width: 760px) {
+  .hero.hero-centered h1 {
+    margin-bottom: 10px;
+  }
+  .hero.hero-centered.is-returning .hero-live-pill {
+    margin-bottom: 8px;
+  }
+}
+
+/* P0：「课题组工具包」与「导出」合并为单一「更多」菜单 */
+.more-menu-options {
+  min-width: 280px;
+  max-width: min(332px, 88vw);
+  max-height: min(520px, 72vh);
+  overflow-y: auto;
+}
+.more-menu-heading {
+  margin: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--prs-muted);
+  text-align: left;
+}
+.more-menu-heading:not(:first-child) {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--prs-border);
+}
+
+/* P0：滚动离开首屏后吉祥物收成小胶囊，悬停再展开，减少对卡片与表格操作列的遮挡 */
+.shushu-mascot-dock.is-docked .shushu-mascot-speech {
+  display: none;
+}
+.shushu-mascot-dock.is-docked .shushu-mascot-stage {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(10px) scale(0.65);
+  pointer-events: none;
+}
+.shushu-mascot-dock.is-docked .shushu-mascot-plate {
+  margin-top: 0;
+  padding: 5px 13px;
+}
+.shushu-mascot-dock.is-docked .shushu-roam-toggle {
+  max-width: 0;
+  margin-left: 0;
+  padding-inline: 0;
+  border-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (hover: hover) and (min-width: 761px) {
+  .shushu-mascot-dock.is-docked:hover .shushu-mascot-stage {
+    max-height: 66px;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .shushu-mascot-dock.is-docked:hover .shushu-mascot-plate {
+    margin-top: -8px;
+    padding: 3px 12px;
+  }
+}

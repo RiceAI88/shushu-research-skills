@@ -467,7 +467,7 @@ export function RepositoryViews({
           badges={(item) => <QualityBadges item={item} t={t} />}
           dataSource={entries}
           pagination={false}
-          scroll={{ x: 1310 }}
+          scroll={{ x: 1200 }}
           tableLayout="fixed"
           sticky={{ offsetHeader: filterHeight }}
           size="middle"

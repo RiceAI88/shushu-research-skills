@@ -108,7 +108,7 @@ export default function RepositoryTable({
     {
       title: "#",
       dataIndex: "rank",
-      width: 68,
+      width: 56,
       render: (rank, item) => (
         <span className="card-rank-group">
           <span
@@ -129,7 +129,6 @@ export default function RepositoryTable({
     {
       title: t("repo"),
       key: "repo",
-      width: 356,
       render: (_, item) => (
         <div className="table-repository">
           <div className="table-repo-head">
@@ -165,13 +164,13 @@ export default function RepositoryTable({
     {
       title: t("drAgent"),
       key: "platforms",
-      width: 184,
+      width: 156,
       render: (_, item) => <PlatformTags item={item} t={t} compact />,
     },
     {
       title: t("installation"),
       key: "installation",
-      width: 158,
+      width: 132,
       render: (_, item) => (
         <InstallationActions item={item} lang={state.lang} t={t} compact />
       ),
@@ -179,7 +178,7 @@ export default function RepositoryTable({
     {
       title: t("sceneHeading"),
       key: "scene",
-      width: 132,
+      width: 124,
       render: (_, item) => (
         <SceneTags item={item} t={t} activeTask={state.task} />
       ),
@@ -187,7 +186,7 @@ export default function RepositoryTable({
     {
       title: sortHeading("Stars", "stars", t("rankByStars")),
       key: "stars",
-      width: 104,
+      width: 100,
       align: "right",
       render: (_, item) => (
         <div className="reference-metrics table-metrics">
@@ -203,7 +202,7 @@ export default function RepositoryTable({
     {
       title: sortHeading(t("shortInstalls"), "installs", t("sortInstallsAction")),
       key: "installs",
-      width: 96,
+      width: 88,
       align: "right",
       render: (_, item) => {
         const info = installMetricFor(item, state.lang);
@@ -220,7 +219,7 @@ export default function RepositoryTable({
     {
       title: sortHeading(t("shortDelta7"), "delta7", t("sortDelta7Action")),
       key: "delta7",
-      width: 108,
+      width: 92,
       align: "right",
       render: (_, item) => (
         <span
@@ -233,7 +232,7 @@ export default function RepositoryTable({
     {
       title: t("actions"),
       key: "actions",
-      width: 110,
+      width: 104,
       fixed: "right",
       render: (_, item) => (
         <div className="table-row-actions">
