@@ -1530,13 +1530,14 @@ function Dashboard({ state, update, switchLang }) {
                     }}
                   >
                     {/* 课题组工具包与导出合并为单一「更多」菜单，减少工具栏入口数量 */}
-                    <p className="more-menu-heading">{t("curatedPacks")}</p>
+                    <span className="more-menu-heading">{t("curatedPacks")}</span>
                     {CURATED_PACKS.map((p) => (
                       <button
                         key={p.id}
                         type="button"
                         className="curated-pack-option"
                         data-testid={`curated-pack-${p.id}`}
+                        title={p[`desc_${state.lang}`]}
                         onClick={() => {
                           trackEvent("apply_curated_pack", { id: p.id });
                           update((s) => ({
@@ -1553,10 +1554,9 @@ function Dashboard({ state, update, switchLang }) {
                         }}
                       >
                         <strong>{p[state.lang]}</strong>
-                        <small>{p[`desc_${state.lang}`]}</small>
                       </button>
                     ))}
-                    <p className="more-menu-heading">{t("exportMenu")}</p>
+                    <span className="more-menu-heading">{t("exportMenu")}</span>
                     <button
                       type="button"
                       disabled={!state.favorites.length}
@@ -1578,18 +1578,16 @@ function Dashboard({ state, update, switchLang }) {
                     >
                       {t("exportFav")}
                     </button>
-                    <a
-                      download="rankings.json"
-                      href={localFile("data/rankings.json")}
-                    >
-                      {t("downloadJson")}
-                    </a>
-                    <a
-                      download="rankings.csv"
-                      href={localFile("data/rankings.csv")}
-                    >
-                      {t("downloadCsv")}
-                    </a>
+                    {/* JSON / CSV 下载合并为一行，缩短菜单高度 */}
+                    <div className="more-menu-downloads">
+                      <span>{state.lang === "zh" ? "下载数据" : "Download"}</span>
+                      <a download="rankings.json" href={localFile("data/rankings.json")}>
+                        JSON
+                      </a>
+                      <a download="rankings.csv" href={localFile("data/rankings.csv")}>
+                        CSV
+                      </a>
+                    </div>
                   </div>
                 </details>
               </Space>
