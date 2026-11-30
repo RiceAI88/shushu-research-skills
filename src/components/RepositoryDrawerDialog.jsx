@@ -121,9 +121,11 @@ export function RepositoryDrawerDialog({
         activeItem ? (
           <div className="drawer-header-wrap">
             <div className="drawer-top-meta">
-              <div className="drawer-eyebrow">
+              <div className="drawer-eyebrow" title={category || undefined}>
                 <span className="drawer-rank-pill">#{activeItem.rank}</span>
-                {category && <span>{category}</span>}
+                {category && (
+                  <span className="drawer-eyebrow-tasks">{category}</span>
+                )}
               </div>
               <nav className="detail-navigation" aria-label={t("drBrowse")}>
                 <Button

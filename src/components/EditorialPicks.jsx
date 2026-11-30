@@ -5,7 +5,7 @@ import React from "react";
 import { editorialPicks } from "../practical";
 import { PlatformTags } from "./PracticalInfo";
 import { InstallationActions } from "./InstallationActions";
-export function EditorialPicks({ items, state, t }) {
+export function EditorialPicks({ items, state, t, onOpenRepo }) {
   const picks = editorialPicks(items);
   if (!picks.length) return null;
   return (
@@ -36,22 +36,49 @@ export function EditorialPicks({ items, state, t }) {
               <summary
                 aria-label={`${pick[`title_${state.lang}`]} · ${t("editorialMore")}`}
               >
-                <span className="editorial-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>{" "}
-                <span className="editorial-title">
-                  {pick[`title_${state.lang}`]}
+                <span className="editorial-summary-main">
+                  <span className="editorial-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="editorial-title">
+                    {pick[`title_${state.lang}`]}
+                  </span>
                 </span>
+                <svg
+                  className="dropdown-caret editorial-caret"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 4.5L6 8l3.5-3.5" />
+                </svg>
               </summary>
               <div className="editorial-expanded">
-                <a
-                  className="editorial-repo"
-                  href={pick.source_url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {pick.repo}
-                </a>
+                <div className="editorial-repo-row">
+                  <a
+                    className="editorial-repo"
+                    href={pick.source_url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {pick.repo}
+                  </a>
+                  {onOpenRepo && (
+                    <button
+                      type="button"
+                      className="editorial-open-drawer-btn"
+                      onClick={() => onOpenRepo(pick.repo)}
+                    >
+                      {state.lang === "zh" ? "打开站内指南 ›" : "Open guide ›"}
+                    </button>
+                  )}
+                </div>
                 <p className="editorial-audience" data-testid="pick-audience">
                   <strong>{t("pickAudience")}</strong>
                   {pick[`audience_${state.lang}`]}

@@ -884,14 +884,15 @@ function Dashboard({ state, update, switchLang }) {
           </div>
         </Reveal>
         <section
-          className="hero hero-centered container"
+          className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}`}
           hidden={state.section === "guides"}
         >
-          <div
-            className="hero-live-pill"
-            data-testid="hero-live-pill"
-            aria-label={state.lang === "zh" ? "核心收录指标" : "Key directory metrics"}
-          >
+          {state.section !== "insights" && (
+            <div
+              className="hero-live-pill"
+              data-testid="hero-live-pill"
+              aria-label={state.lang === "zh" ? "核心收录指标" : "Key directory metrics"}
+            >
             <button
               type="button"
               className="hero-stat-chip"
@@ -983,22 +984,27 @@ function Dashboard({ state, update, switchLang }) {
                 )}
               </span>
             </button>
-          </div>
+            </div>
+          )}
 
-          <Reveal as="h1" kind="hero" tabIndex={-1}>
-            {state.lang === "zh" ? (
-              <>
-                找到适合你专业的<em>科研 Skills</em>
-              </>
-            ) : (
-              <>
-                Find research <em>Skills for your discipline</em>
-              </>
-            )}
-          </Reveal>
-          <Reveal as="p" kind="hero" order={1} className="hero-subtitle">
-            {t("heroSubtitle")}
-          </Reveal>
+          {state.section !== "insights" && (
+            <>
+              <Reveal as="h1" kind="hero" tabIndex={-1}>
+                {state.lang === "zh" ? (
+                  <>
+                    找到适合你专业的<em>科研 Skills</em>
+                  </>
+                ) : (
+                  <>
+                    Find research <em>Skills for your discipline</em>
+                  </>
+                )}
+              </Reveal>
+              <Reveal as="p" kind="hero" order={1} className="hero-subtitle">
+                {t("heroSubtitle")}
+              </Reveal>
+            </>
+          )}
 
           <div className="hero-toolbar hero-search-stage">
             <SearchBox
@@ -1018,60 +1024,64 @@ function Dashboard({ state, update, switchLang }) {
             )}
           </div>
 
-          <div
-            className="hero-search-hotbar"
-            data-testid="hero-search-hotbar"
-            aria-label={state.lang === "zh" ? "热门搜索" : "Popular searches"}
-          >
-            <span className="hero-hotbar-label">
-              {state.lang === "zh" ? "热门搜索" : "Popular"}
-            </span>
-            {(state.lang === "zh"
-              ? ["Zotero", "LaTeX", "文献综述", "SCI 润色", "学术配图", "审稿回复"]
-              : ["Zotero", "LaTeX", "literature review", "SCI polish", "scientific plot", "rebuttal"]
-            ).map((word, idx) => {
-              const isCurrent = state.query.trim().toLowerCase() === word.toLowerCase();
-              return (
-                <React.Fragment key={word}>
-                  {idx > 0 && (
-                    <i className="hero-hotbar-dot" aria-hidden="true">
-                      ·
-                    </i>
-                  )}
-                  <button
-                    type="button"
-                    className={`hero-hotbar-link${isCurrent ? " is-active" : ""}`}
-                    aria-pressed={isCurrent}
-                    onClick={() => {
-                      update((s) => ({
-                        ...s,
-                        section: "ranking",
-                        query: isCurrent ? "" : word,
-                      }));
-                      if (!isCurrent && window.scrollY < 140) {
-                        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-                        const target = document.querySelector(".filters");
-                        if (target) {
-                          const top = Math.max(
-                            0,
-                            window.scrollY + target.getBoundingClientRect().top - 12,
-                          );
-                          window.scrollTo({ top, behavior: reduce ? "instant" : "smooth" });
-                        }
-                      }
-                    }}
-                  >
-                    {word}
-                  </button>
-                </React.Fragment>
-              );
-            })}
-          </div>
+          {state.section !== "insights" && (
+            <>
+              <div
+                className="hero-search-hotbar"
+                data-testid="hero-search-hotbar"
+                aria-label={state.lang === "zh" ? "热门搜索" : "Popular searches"}
+              >
+                <span className="hero-hotbar-label">
+                  {state.lang === "zh" ? "热门搜索" : "Popular"}
+                </span>
+                {(state.lang === "zh"
+                  ? ["Zotero", "LaTeX", "文献综述", "SCI 润色", "学术配图", "审稿回复"]
+                  : ["Zotero", "LaTeX", "literature review", "SCI polish", "scientific plot", "rebuttal"]
+                ).map((word, idx) => {
+                  const isCurrent = state.query.trim().toLowerCase() === word.toLowerCase();
+                  return (
+                    <React.Fragment key={word}>
+                      {idx > 0 && (
+                        <i className="hero-hotbar-dot" aria-hidden="true">
+                          ·
+                        </i>
+                      )}
+                      <button
+                        type="button"
+                        className={`hero-hotbar-link${isCurrent ? " is-active" : ""}`}
+                        aria-pressed={isCurrent}
+                        onClick={() => {
+                          update((s) => ({
+                            ...s,
+                            section: "ranking",
+                            query: isCurrent ? "" : word,
+                          }));
+                          if (!isCurrent && window.scrollY < 140) {
+                            const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                            const target = document.querySelector(".filters");
+                            if (target) {
+                              const top = Math.max(
+                                0,
+                                window.scrollY + target.getBoundingClientRect().top - 12,
+                              );
+                              window.scrollTo({ top, behavior: reduce ? "instant" : "smooth" });
+                            }
+                          }
+                        }}
+                      >
+                        {word}
+                      </button>
+                    </React.Fragment>
+                  );
+                })}
+              </div>
 
-          <HeroPosterAd
-            lang={state.lang}
-            hidden={Boolean(state.query && visible.length === 0)}
-          />
+              <HeroPosterAd
+                lang={state.lang}
+                hidden={Boolean(state.query && visible.length === 0)}
+              />
+            </>
+          )}
         </section>
       </header>
       <main
@@ -1085,11 +1095,12 @@ function Dashboard({ state, update, switchLang }) {
         {state.section !== "guides" && (
           <>
             <DisciplineSelector items={disciplineItems} visible={visible} state={state} update={update} />
-            <section
-              className="stage-quick-bar"
-              data-testid="stage-quick-bar"
-              aria-label={state.lang === "zh" ? "论文阶段急救包" : "Research stage quick-picks"}
-            >
+            {state.section === "ranking" && (
+              <section
+                className="stage-quick-bar"
+                data-testid="stage-quick-bar"
+                aria-label={state.lang === "zh" ? "论文阶段急救包" : "Research stage quick-picks"}
+              >
           <div className="stage-quick-row">
             <span className="stage-quick-label">
               {state.lang === "zh" ? "阶段组合" : "Stage kits"}
@@ -1148,7 +1159,8 @@ function Dashboard({ state, update, switchLang }) {
               </button>
             </p>
           )}
-        </section>
+              </section>
+            )}
         <section
           ref={filterRef}
           className="filters"
@@ -1225,34 +1237,35 @@ function Dashboard({ state, update, switchLang }) {
             <ActionPopover label={state.lang === "zh" ? "筛选" : "Filters"} filter lang={state.lang} count={Number(state.agent !== "all") + Number(!["rank","stars"].includes(state.sort)) + Number(state.favOnly) + Number(Boolean(state.recentOnly)) + Number(Boolean(state.activeOnly))}>
             {() => <DeferredFeature t={t} loadingFallback={<OverlaySkeleton kind="filters" lang={state.lang}/>}><FilterControls {...{state,update,t,platformIds}} /></DeferredFeature>}
             </ActionPopover>
-            <div className="view-controls">
-              <Segmented
-                aria-label="View"
-                value={state.view}
-                onChange={(view) => update((s) => ({ ...s, view }))}
-                options={[
-                  {
-                    value: "table",
-                    icon: (
-                      <Tooltip title={t("viewTable")}>
-                        <BarsOutlined aria-hidden="true" />
-                      </Tooltip>
-                    ),
-                    label: <span className="sr-only">{t("viewTable")}</span>,
-                  },
-                  {
-                    value: "card",
-                    icon: (
-                      <Tooltip title={t("viewCard")}>
-                        <AppstoreOutlined aria-hidden="true" />
-                      </Tooltip>
-                    ),
-                    label: <span className="sr-only">{t("viewCard")}</span>,
-                  },
-                ]}
-              />
-
-            </div>
+            {state.section === "ranking" && (
+              <div className="view-controls">
+                <Segmented
+                  aria-label="View"
+                  value={state.view}
+                  onChange={(view) => update((s) => ({ ...s, view }))}
+                  options={[
+                    {
+                      value: "table",
+                      icon: (
+                        <Tooltip title={t("viewTable")}>
+                          <BarsOutlined aria-hidden="true" />
+                        </Tooltip>
+                      ),
+                      label: <span className="sr-only">{t("viewTable")}</span>,
+                    },
+                    {
+                      value: "card",
+                      icon: (
+                        <Tooltip title={t("viewCard")}>
+                          <AppstoreOutlined aria-hidden="true" />
+                        </Tooltip>
+                      ),
+                      label: <span className="sr-only">{t("viewCard")}</span>,
+                    },
+                  ]}
+                />
+              </div>
+            )}
           </div>
         </section>
 
@@ -1707,7 +1720,14 @@ function Dashboard({ state, update, switchLang }) {
             />
           </Panel>
           <div id="beginner-paths">
-            {editorialPicks(visible).length > 0 && <ViewportEditorialPicks items={visible} state={state} t={t} />}
+            {editorialPicks(visible).length > 0 && (
+              <ViewportEditorialPicks
+                items={visible}
+                state={state}
+                t={t}
+                onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}
+              />
+            )}
           </div>
         </div>
         <div
