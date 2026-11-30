@@ -4686,5 +4686,20 @@
     "at": "2026-11-29T10:10:09Z",
     "repo": "touhid-alam/q1-paper-anatomy",
     "action": "added"
+  },
+  {
+    "at": "2026-11-30T11:26:36Z",
+    "repo": "pmichaillat/latex-presentation",
+    "action": "added"
+  },
+  {
+    "at": "2026-11-30T11:26:36Z",
+    "repo": "aidaslab/awesome-diffusion-llm",
+    "action": "added"
+  },
+  {
+    "at": "2026-11-30T11:26:36Z",
+    "repo": "pryndor/lixplore_cli",
+    "action": "added"
   }
 ]

@@ -229,6 +229,11 @@
       "first_seen_at": "2026-10-28T08:55:06Z",
       "first_seen_is_baseline": false
     },
+    "aidaslab/awesome-diffusion-llm": {
+      "first_seen_date": "2026-11-30",
+      "first_seen_at": "2026-11-30T12:00:06Z",
+      "first_seen_is_baseline": false
+    },
     "aiming-lab/autoresearchclaw": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -2816,6 +2821,11 @@
       "first_seen_at": "2026-11-20T10:32:13Z",
       "first_seen_is_baseline": false
     },
+    "pmichaillat/latex-presentation": {
+      "first_seen_date": "2026-11-30",
+      "first_seen_at": "2026-11-30T12:00:06Z",
+      "first_seen_is_baseline": false
+    },
     "poco-ai/agentero": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
@@ -2844,6 +2854,11 @@
     "promethe-us/awesome-jev": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T16:14:32Z",
+      "first_seen_is_baseline": false
+    },
+    "pryndor/lixplore_cli": {
+      "first_seen_date": "2026-11-30",
+      "first_seen_at": "2026-11-30T12:00:06Z",
       "first_seen_is_baseline": false
     },
     "pytorchconnectomics/pytorch_connectomics": {
