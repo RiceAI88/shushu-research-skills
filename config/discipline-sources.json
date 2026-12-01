@@ -4624,5 +4624,77 @@
     "source_sha": "10a89c6ecb53f4acd83b63144750ac4c24251e87",
     "reviewed_at": "2026-11-29",
     "review_kind": "documentation_only"
+  },
+  "topdu/openocr": {
+    "use_zh": "人工智能与深度学习：实验设计与复现评测、前沿论文合集与研读清单技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "OpenOCR: An Open-Source Toolkit for General-OCR Research and Applications",
+    "source_url": "https://github.com/Topdu/OpenOCR/blob/main/README.md",
+    "source_sha": "3f606b4b39d2a9ebd98af1525a0077a65b822583",
+    "reviewed_at": "2026-12-01",
+    "review_kind": "documentation_only"
+  },
+  "scodive/researchgpt": {
+    "use_zh": "跨学科通用科研辅助工作流",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "输入一个研究想法，生成带有文献来源、方法、评估方案和局限的可编辑论文初稿。可以在本机网页填入自己的模型 API Key，也可以直接使用已登录的 Codex 或 DeepSeek Harness。只有想法时交付研究提案，提供测量记录后可生成实证初稿。",
+    "source_url": "https://github.com/Scodive/ResearchGPT/blob/main/README.md",
+    "source_sha": "f3b7f8cd488993e93d6090cde87988ff537e2cdd",
+    "reviewed_at": "2026-12-01",
+    "review_kind": "documentation_only"
+  },
+  "gems-uff/noworkflow": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary research, data analysis and reproducibility",
+    "source_quote": "noWorkflow is a tool designed to automatically trace the provenance of a Python script without requiring changes to the original code, thereby providing users with the creation and analysis of a detailed histo…",
+    "source_url": "https://github.com/gems-uff/noworkflow/blob/main/README.md",
+    "source_sha": "013ecd05fbb7bbdddbd68151137a3efb8aaa1775",
+    "reviewed_at": "2026-12-01",
+    "review_kind": "documentation_only"
+  },
+  "galaxyxora-cloud/paper-reading-skill": {
+    "use_zh": "支持论文精读与研究笔记的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "项目由 Skill 指令和可选的 Python 工具库组成，只有对话模式和工作模式。两种模式都完成单篇论文的学习、证据审视、近期文献检索、知识地图与可验证的改进建议；工作模式还可完成 PDF 解析、图表裁剪、HTML 生成和浏览器检查。运行时使用宿主提供的模型与工具，不固定模型版本或 API；对话模式只需安装 Skill。",
+    "source_url": "https://github.com/galaxyxora-cloud/paper-reading-skill/blob/main/README.md",
+    "source_sha": "e89c25cdde308a9e4f1f66376aafa87c8fd0a70d",
+    "reviewed_at": "2026-12-01",
+    "review_kind": "documentation_only"
+  },
+  "yujie-jason-zhang/horizon-academic-writing": {
+    "use_zh": "支持模拟审稿与返修回复、学术润色与降 AI 痕迹、学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Horizon Academic Writing",
+    "source_url": "https://github.com/yujie-jason-zhang/horizon-academic-writing/blob/main/README.md",
+    "source_sha": "5a299f687802d008997e458b72976b22bf112421",
+    "reviewed_at": "2026-12-01",
+    "review_kind": "documentation_only"
+  },
+  "sliday/genealogy-research": {
+    "use_zh": "支持论文精读与研究笔记的科研技能",
+    "use_en": "Historical archives and textual study",
+    "source_quote": "Genealogy Research Skill Family ancestry discovery. Going deep to discover and _validate_ your true roots.",
+    "source_url": "https://github.com/sliday/genealogy-research/blob/main/README.md",
+    "source_sha": "715194eaa7f802d2c63988bea204ff47b4add023",
+    "reviewed_at": "2026-12-01",
+    "review_kind": "documentation_only"
+  },
+  "bimajanuri/paper-review-skill": {
+    "use_zh": "支持Zotero 与参考文献管理、模拟审稿与返修回复、论文排版与格式处理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Paper Review helps AI agents turn a set of academic papers into a clear, traceable literature matrix. It can search online sources, read a local collection of PDF or LaTeX files, or combine both. The workflow…",
+    "source_url": "https://github.com/bimajanuri/paper-review-skill/blob/main/README.md",
+    "source_sha": "516daefdb54fe93379e3f545c3aa41c68deb2c70",
+    "reviewed_at": "2026-12-01",
+    "review_kind": "documentation_only"
+  },
+  "xcl2005/academic-paper-writing-skill": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "[//]: # \"Academic Paper Writing Skill is an evidence-first Agent Skill for research ideation, academic search, literature review, statistics, scientific writing, peer review, rebuttals, theses, and paper-to-pr…",
+    "source_url": "https://github.com/xcl2005/academic-paper-writing-skill/blob/main/README.md",
+    "source_sha": "382b3d49ffdc7ce7f958e22ea1c56105bdd322df",
+    "reviewed_at": "2026-12-01",
+    "review_kind": "documentation_only"
   }
 }

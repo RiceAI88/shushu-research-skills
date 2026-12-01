@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-11-29",
+  "reviewed_at": "2026-12-01",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -4880,6 +4880,66 @@
       ],
       "common": false,
       "reviewed_at": "2026-11-29",
+      "evidence": true
+    },
+    "topdu/openocr": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-01",
+      "evidence": true
+    },
+    "scodive/researchgpt": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-01",
+      "evidence": true
+    },
+    "gems-uff/noworkflow": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-01",
+      "evidence": true
+    },
+    "galaxyxora-cloud/paper-reading-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-01",
+      "evidence": true
+    },
+    "yujie-jason-zhang/horizon-academic-writing": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-01",
+      "evidence": true
+    },
+    "sliday/genealogy-research": {
+      "disciplines": [
+        "history"
+      ],
+      "majors": [
+        "history"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-01",
+      "evidence": true
+    },
+    "bimajanuri/paper-review-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-01",
+      "evidence": true
+    },
+    "xcl2005/academic-paper-writing-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-01",
       "evidence": true
     }
   }

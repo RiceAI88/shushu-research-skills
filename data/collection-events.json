@@ -4701,5 +4701,106 @@
     "at": "2026-11-30T11:26:36Z",
     "repo": "pryndor/lixplore_cli",
     "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "gudehhh666/awesome_scientific_agent",
+    "action": "renamed",
+    "to": "einwangxm/awesome_scientific_agent"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "einwangxm/awesome_scientific_agent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "jaechang-hits/sciagent-skills",
+    "action": "pending",
+    "reason": "http_404"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "lawrenceriver/figfox-gen-skill",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "academic",
+      "research",
+      "paper",
+      "scientific",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "scodive/researchgpt",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "gems-uff/noworkflow",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "galaxyxora-cloud/paper-reading-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "yujie-jason-zhang/horizon-academic-writing",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "hyf020908/langgraph-agentops-studio",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "sliday/genealogy-research",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "bimajanuri/paper-review-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "xcl2005/academic-paper-writing-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "opengithubs/weekly",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "topdu/openocr",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "tencent-hunyuan/hyra-results",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "wind-gone/awesome-olap-paper",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "wind-gone/awesome-ai4db-paper",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-01T19:03:30Z",
+    "repo": "daydayup-xq/cns-paper-figure-gallery",
+    "action": "added"
   }
 ]

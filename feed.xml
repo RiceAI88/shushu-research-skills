@@ -5,71 +5,71 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:00:06 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 19:40:59 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>EvoScientist/EvoScientist (5,141★, +3/7d)</title>
+      <title>EvoScientist/EvoScientist (5,146★, +5/7d)</title>
       <link>https://github.com/EvoScientist/EvoScientist</link>
       <guid isPermaLink="false">https://riceai985.cc/#EvoScientist/EvoScientist</guid>
       <description>🔬 Harness Vibe Research with Self-evolving AI Scientists</description>
       <category>General Research</category>
-      <pubDate>Mon, 30 Nov 2026 12:00:06 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 19:40:59 +0000</pubDate>
     </item>
     <item>
-      <title>HuangCongQing/3D-Point-Clouds (637★, +0/7d)</title>
-      <link>https://github.com/HuangCongQing/3D-Point-Clouds</link>
-      <guid isPermaLink="false">https://riceai985.cc/#HuangCongQing/3D-Point-Clouds</guid>
-      <description>🔥3D点云目标检测&amp;语义分割(深度学习)-SOTA方法,代码,论文,数据集等</description>
+      <title>OpenGithubs/weekly (1,903★, +0/7d)</title>
+      <link>https://github.com/OpenGithubs/weekly</link>
+      <guid isPermaLink="false">https://riceai985.cc/#OpenGithubs/weekly</guid>
+      <description>Github精选开源项目周刊,每周一更新 , 欢迎投稿,平台会定期分享!</description>
       <category>Deep Research</category>
-      <pubDate>Mon, 30 Nov 2026 12:00:06 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 19:40:59 +0000</pubDate>
     </item>
     <item>
-      <title>Coder-World04/ML-AI-Research-Papers---Solved (618★, +2/7d)</title>
-      <link>https://github.com/Coder-World04/ML-AI-Research-Papers---Solved</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Coder-World04/ML-AI-Research-Papers---Solved</guid>
-      <description>This repository contains everything you need to become proficient in ML/AI Research and Research Papers</description>
+      <title>Topdu/OpenOCR (1,502★, +0/7d)</title>
+      <link>https://github.com/Topdu/OpenOCR</link>
+      <guid isPermaLink="false">https://riceai985.cc/#Topdu/OpenOCR</guid>
+      <description>OpenOCR: An Open-Source Toolkit for General-OCR Research and Applications, integrates a unified training and evaluation benchmark, commercial-grade OCR and Document Parsing systems, and faithful repr…</description>
+      <category>Experiments</category>
+      <pubDate>Tue, 01 Dec 2026 19:40:59 +0000</pubDate>
+    </item>
+    <item>
+      <title>pmichaillat/latex-presentation (301★, +0/7d)</title>
+      <link>https://github.com/pmichaillat/latex-presentation</link>
+      <guid isPermaLink="false">https://riceai985.cc/#pmichaillat/latex-presentation</guid>
+      <description>Minimalist LaTeX template for academic presentations</description>
+      <category>Paper Writing</category>
+      <pubDate>Tue, 01 Dec 2026 19:40:59 +0000</pubDate>
+    </item>
+    <item>
+      <title>hongramirez/mendeley (294★, +0/7d)</title>
+      <link>https://github.com/hongramirez/mendeley</link>
+      <guid isPermaLink="false">https://riceai985.cc/#hongramirez/mendeley</guid>
+      <description>Mendeley for Windows 10/11. Organizes research papers into a searchable library, reads and annotates PDFs, and generates citations and bibliographies in Word, LaTeX or LibreOffice as you write.</description>
+      <category>Paper Writing</category>
+      <pubDate>Tue, 01 Dec 2026 19:40:59 +0000</pubDate>
+    </item>
+    <item>
+      <title>Tencent-Hunyuan/Hyra-results (269★, +0/7d)</title>
+      <link>https://github.com/Tencent-Hunyuan/Hyra-results</link>
+      <guid isPermaLink="false">https://riceai985.cc/#Tencent-Hunyuan/Hyra-results</guid>
+      <description>Research artifacts from Hyra (/ˈhaɪ.rɑː/)</description>
+      <category>General Research</category>
+      <pubDate>Tue, 01 Dec 2026 19:40:59 +0000</pubDate>
+    </item>
+    <item>
+      <title>WildDataX/suppr-mcp (257★, +0/7d)</title>
+      <link>https://github.com/WildDataX/suppr-mcp</link>
+      <guid isPermaLink="false">https://riceai985.cc/#WildDataX/suppr-mcp</guid>
+      <description>超能文献|AI驱动的文档翻译与学术搜索服务。支持PDF、DOCX、PPTX等多格式文档的高质量翻译（支持11种语言），特别优化了数学公式翻译。同时提供PubMed学术文献智能搜索功能。更多访问：https://suppr.wilddata.cn</description>
+      <category>Deep Research</category>
+      <pubDate>Tue, 01 Dec 2026 19:40:59 +0000</pubDate>
+    </item>
+    <item>
+      <title>xuec699-sudo/math-modeling-skills (248★, +1/7d)</title>
+      <link>https://github.com/xuec699-sudo/math-modeling-skills</link>
+      <guid isPermaLink="false">https://riceai985.cc/#xuec699-sudo/math-modeling-skills</guid>
+      <description>工业级数学建模竞赛 Agent · 支持国赛/五一赛/美赛 · 双模式（全自动 + 人工把关）· 6 维问题分流 · 5 人评审团 · 模型依赖 DAG · 一站式论文产出</description>
       <category>Discipline Specific</category>
-      <pubDate>Mon, 30 Nov 2026 12:00:06 +0000</pubDate>
-    </item>
-    <item>
-      <title>Leey21/arxiv-translator (526★, +0/7d)</title>
-      <link>https://github.com/Leey21/arxiv-translator</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Leey21/arxiv-translator</guid>
-      <description>arXiv? No. ChineseXiv.</description>
-      <category>Deep Research</category>
-      <pubDate>Mon, 30 Nov 2026 12:00:06 +0000</pubDate>
-    </item>
-    <item>
-      <title>Desbordante/desbordante-core (523★, +0/7d)</title>
-      <link>https://github.com/Desbordante/desbordante-core</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Desbordante/desbordante-core</guid>
-      <description>Desbordante is a high-performance data profiler that is capable of discovering many different patterns in data using various algorithms. It also allows to run data cleaning scenarios using these algo…</description>
-      <category>Deep Research</category>
-      <pubDate>Mon, 30 Nov 2026 12:00:06 +0000</pubDate>
-    </item>
-    <item>
-      <title>SocialCatalystLab/ape-papers (447★, +0/7d)</title>
-      <link>https://github.com/SocialCatalystLab/ape-papers</link>
-      <guid isPermaLink="false">https://riceai985.cc/#SocialCatalystLab/ape-papers</guid>
-      <description>Can policy evaluation be automated? Or inevitably create hallucinated AI slop? We are trying to find out.</description>
-      <category>Experiments</category>
-      <pubDate>Mon, 30 Nov 2026 12:00:06 +0000</pubDate>
-    </item>
-    <item>
-      <title>skJack/kelip-paper-reading (414★, +5/7d)</title>
-      <link>https://github.com/skJack/kelip-paper-reading</link>
-      <guid isPermaLink="false">https://riceai985.cc/#skJack/kelip-paper-reading</guid>
-      <description></description>
-      <category>Deep Research</category>
-      <pubDate>Mon, 30 Nov 2026 12:00:06 +0000</pubDate>
-    </item>
-    <item>
-      <title>TheDesignFounder/DreamLayer-Eval (412★, +0/7d)</title>
-      <link>https://github.com/TheDesignFounder/DreamLayer-Eval</link>
-      <guid isPermaLink="false">https://riceai985.cc/#TheDesignFounder/DreamLayer-Eval</guid>
-      <description>DreamLayer Eval: open-source benchmarking for image and video diffusion models. Automate prompts, seeds, and metrics for reproducible results. A research project from DreamLayer AI (dreamlayer.io).</description>
-      <category>Experiments</category>
-      <pubDate>Mon, 30 Nov 2026 12:00:06 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 19:40:59 +0000</pubDate>
     </item>
   </channel>
 </rss>

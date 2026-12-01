@@ -467,6 +467,11 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "bimajanuri/paper-review-skill": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
+      "first_seen_is_baseline": false
+    },
     "binary-husky/gpt_academic": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
@@ -895,6 +900,11 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "daydayup-xq/cns-paper-figure-gallery": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
+      "first_seen_is_baseline": false
+    },
     "daylily-huang/scholarflow": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
@@ -1091,6 +1101,11 @@
     "eimp-lab/hypoloom": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
+      "first_seen_is_baseline": false
+    },
+    "einwangxm/awesome_scientific_agent": {
+      "first_seen_date": "2026-11-26",
+      "first_seen_at": "2026-11-26T08:00:33Z",
       "first_seen_is_baseline": false
     },
     "eldergenix/plato-scientific-research-autonomous-agent": {
@@ -1319,6 +1334,11 @@
       "first_seen_at": "2026-11-02T09:50:45Z",
       "first_seen_is_baseline": false
     },
+    "galaxyxora-cloud/paper-reading-skill": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
+      "first_seen_is_baseline": false
+    },
     "ganzhi-black/humanities-thesis-skill": {
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
@@ -1326,6 +1346,11 @@
     "gaoyuan-0423/biomedical-paper-reader": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:17:18Z",
+      "first_seen_is_baseline": false
+    },
+    "gems-uff/noworkflow": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
       "first_seen_is_baseline": false
     },
     "genggng/hermes-arxiv-agent": {
@@ -1660,6 +1685,11 @@
     "hwang847/codex-paper-reader": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "hyf020908/langgraph-agentops-studio": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
       "first_seen_is_baseline": false
     },
     "hzm8341/pi0.6": {
@@ -2667,6 +2697,11 @@
       "first_seen_at": "2026-11-25T16:14:32Z",
       "first_seen_is_baseline": false
     },
+    "opengithubs/weekly": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
+      "first_seen_is_baseline": false
+    },
     "openjiuwen-ai/sciencediscovery": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:17:18Z",
@@ -3110,6 +3145,11 @@
       "first_seen_at": "2026-11-18T10:37:33Z",
       "first_seen_is_baseline": false
     },
+    "scodive/researchgpt": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
+      "first_seen_is_baseline": false
+    },
     "scottcjn/silicon-archaeology-skill": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -3242,6 +3282,11 @@
     "skyming/awesome-ai-agent": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "sliday/genealogy-research": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
       "first_seen_is_baseline": false
     },
     "smaniches/semantic-scholar-mcp": {
@@ -3434,6 +3479,11 @@
       "first_seen_at": "2026-10-28T05:55:35Z",
       "first_seen_is_baseline": false
     },
+    "tencent-hunyuan/hyra-results": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
+      "first_seen_is_baseline": false
+    },
     "tengda89757-edu/medical-meta-analysis-writing": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -3510,6 +3560,11 @@
     "toddmaustin/research-prompts": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "topdu/openocr": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
       "first_seen_is_baseline": false
     },
     "torolex/research-os-studio": {
@@ -3715,6 +3770,16 @@
       "first_seen_at": "2026-11-25T16:14:32Z",
       "first_seen_is_baseline": false
     },
+    "wind-gone/awesome-ai4db-paper": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
+      "first_seen_is_baseline": false
+    },
+    "wind-gone/awesome-olap-paper": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
+      "first_seen_is_baseline": false
+    },
     "wooly99/geng-academic-fraud-detector": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
@@ -3755,6 +3820,11 @@
     "wzhe06/reco-papers": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "xcl2005/academic-paper-writing-skill": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
       "first_seen_is_baseline": false
     },
     "xiangyu-ge/sci-writing-geors": {
@@ -3983,6 +4053,11 @@
     "yuanzhao321/scientific-writing-zh": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "yujie-jason-zhang/horizon-academic-writing": {
+      "first_seen_date": "2026-12-01",
+      "first_seen_at": "2026-12-01T19:40:59Z",
       "first_seen_is_baseline": false
     },
     "yunjiaxi/awesome-search-agent-papers": {
