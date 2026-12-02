@@ -7,17 +7,31 @@ import { copyText } from "../clipboard";
 import { clientInstallPrompt } from "../practical";
 import { trackEvent } from "../analytics";
 
-// 取近 7 日 Stars 净增最高的 Skills 仓库（排除停更与非 Skill 项目）
+// 本周精选与上升榜排除名单（不出现在首屏推荐区，仍保留在常规客观榜单中）
+const SPOTLIGHT_EXCLUDED = new Set(["yuan1z0825/nature-skills"]);
+
+function isSpotlightExcluded(repo = "") {
+  const normalized = String(repo).trim().toLowerCase();
+  return SPOTLIGHT_EXCLUDED.has(normalized) || normalized.endsWith("/nature-skills");
+}
+
+// 取近 7 日 Stars 净增最高的 Skills 仓库（排除停更、非 Skill 与精选排除项）
 export function weeklyRising(items, limit = 6) {
   return items
-    .filter((i) => i.repository_kind === "skill" && !i.stale && Number(i.star_delta_7d) > 0)
+    .filter(
+      (i) =>
+        i.repository_kind === "skill" &&
+        !i.stale &&
+        Number(i.star_delta_7d) > 0 &&
+        !isSpotlightExcluded(i.repo),
+    )
     .sort((a, b) => (b.star_delta_7d || 0) - (a.star_delta_7d || 0))
     .slice(0, limit);
 }
 
 /**
  * 本周精选主角区：
- * - 左侧大卡：7 日增长第一的仓库，给首页一个明确的视觉主角
+ * - 左侧大卡：近 7 日高增精选仓库，给首页一个明确的视觉主角
  * - 右侧上升榜：第 2–6 名，一行一个，点击直接打开详情
  */
 export function FeaturedSpotlight({ items, state, update, t, fmt }) {
@@ -42,7 +56,7 @@ export function FeaturedSpotlight({ items, state, update, t, fmt }) {
     >
       <article className="featured-main">
         <span className="featured-eyebrow">
-          {zh ? "本周精选 · 7 日增长第一" : "Featured · #1 growth this week"}
+          {zh ? "本周精选 · 近期飙升" : "Featured · Surging this week"}
         </span>
         <div className="featured-head">
           <RepoAvatar owner={owner} size={56} />

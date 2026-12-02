@@ -101,6 +101,7 @@ test("weekly spotlight opens quick-start drawer, copies client prompt and steps 
   await page.goto("./");
   const spotlight = page.getByTestId("featured-spotlight");
   await expect(spotlight).toBeVisible();
+  await expect(spotlight).not.toContainText("nature-skills");
   await spotlight.getByTestId("featured-copy").click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
