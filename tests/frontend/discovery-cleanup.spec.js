@@ -1,12 +1,19 @@
-import {test,expect} from './fixtures.js';
+import {test,expect,openDisciplines} from './fixtures.js';
 for (const width of [1280,390,320]) test(`filter panel and honest counts at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});
  const filterRequests=[];
  page.on('request',r=>{if(/\/assets\/FilterControls-.*\.js$/.test(r.url()))filterRequests.push(r.url());});
  await page.goto('./#discipline=science');
  expect(filterRequests).toHaveLength(0);
+ await expect(page.getByTestId('discipline-trigger')).toContainText('理学');
+ await openDisciplines(page);
  await expect(page.locator('[data-discipline="science"]')).toHaveText(/^理学\d+$/);
- await expect(page.locator('.discipline-selector-heading')).toContainText(/当前结果 \d+：专业适用 \d+ ＋ 通用 \d+/);
+ await expect(page.locator('.discipline-heading-meta')).toContainText(/当前结果 \d+：专业适用 \d+ ＋ 通用 \d+/);
+ if (width > 760) {
+  await page.keyboard.press('Escape');
+ } else {
+  await page.locator('.discipline-overlay .ant-drawer-close').click();
+ }
  await expect(page.locator('#agentFilter')).not.toBeVisible();
  const trigger=page.getByRole('button',{name:/^筛选/});
  await trigger.click();
@@ -39,8 +46,8 @@ test('clear visitor copy and recommendation link',async({page})=>{
  await expect(page.locator('.top-notice-partner')).toHaveCount(0);
  await expect(page.locator('.top-notice-bar')).toHaveCount(0);
  await expect(page.getByTestId('sponsor-card')).toHaveCount(1);
- // 分类说明随学科上下文出现：选中学科后在标题行提供
- await page.locator('[data-discipline="science"]').click();
+ // 分类说明位于「全部专业」浮层标题栏中
+ await openDisciplines(page);
  await expect(page.getByRole('dialog',{name:'分类说明'})).not.toBeVisible();
  await page.getByRole('button',{name:'分类说明',exact:true}).click();
  await expect(page.getByRole('dialog',{name:'分类说明'})).toContainText('尚未核验专业归属');

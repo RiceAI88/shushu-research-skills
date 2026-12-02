@@ -1,4 +1,4 @@
-import { test, expect, openScope } from './fixtures.js';
+import { test, expect, openScope, openDisciplines } from './fixtures.js';
 import { readFileSync } from 'node:fs';
 import { filterItems, restoreState } from '../../src/domain.js';
 const data=JSON.parse(readFileSync(new URL('../../data/rankings.json',import.meta.url),'utf8'));
@@ -7,8 +7,11 @@ test('profession filters use real counts, specialists first, and share via URL',
  await page.goto('./#discipline=medicine&major=bioinformatics&common=0');
  const expected=filterItems(data.items,restoreState(null,'#discipline=medicine&major=bioinformatics&common=0',{},data.items));
  await expect(page.getByTestId('repo-card')).toHaveCount(Math.min(expected.length,30));
+ await expect(page.getByTestId('discipline-trigger')).toContainText('医学 · 生物信息学');
+ await openDisciplines(page);
  await expect(page.locator('[data-discipline="medicine"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('[data-major="bioinformatics"]')).toHaveAttribute('aria-pressed','true');
+ await page.keyboard.press('Escape');
  await openScope(page);
  await expect(page.getByRole('switch',{name:'包含通用科研 Skills'})).toHaveAttribute('aria-checked','false');
  await page.keyboard.press('Escape');
@@ -18,21 +21,30 @@ test('profession filters use real counts, specialists first, and share via URL',
  await expect(drawer.getByRole('link',{name:'查看官方文档 ↗'})).toHaveAttribute('href',/^https:\/\/github.com\//);
  await page.keyboard.press('Escape');
  await page.reload();
+ await expect(page.getByTestId('discipline-trigger')).toContainText('医学 · 生物信息学');
+ await openDisciplines(page);
  await expect(page.locator('[data-major="bioinformatics"]')).toHaveAttribute('aria-pressed','true');
 });
 
 test('common tools can be disabled and an uncovered discipline stays honest',async({page})=>{
  await page.goto('./#discipline=law');
- await expect(page.locator('.discipline-selector h2')).toContainText('法学');
+ await expect(page.getByTestId('discipline-trigger')).toContainText('法学');
+ await openDisciplines(page);
+ await expect(page.locator('#discipline-selector-title')).toContainText('法学');
+ await page.keyboard.press('Escape');
  const before=await page.getByTestId('repo-card').count();
  await openScope(page);
  await page.getByRole('switch',{name:'包含通用科研 Skills'}).click();
  await expect.poll(()=>page.getByTestId('repo-card').count()).toBeLessThan(before);
+ await page.keyboard.press('Escape');
+ await openDisciplines(page);
  await page.locator('[data-discipline="history"]').click();
+ await page.keyboard.press('Escape');
  await page.getByRole('searchbox').fill('no-reviewed-repository-xyz');
  await expect(page.locator('.discipline-empty-note')).toBeVisible();
  await expect(page.getByTestId('repo-card')).toHaveCount(0);
  await page.getByRole('searchbox').clear();
+ await openDisciplines(page);
  await page.locator('[data-discipline="all"]').click();
  await expect(page.getByTestId('repo-card')).toHaveCount(30);
 });
@@ -47,7 +59,7 @@ test('profession insights use actual counts and retain legacy charts behind more
  await page.getByTestId('more-charts').locator(':scope > summary').click();
  await expect(page.locator('.plot-host svg')).toHaveCount(4);
  await page.locator('[data-chart-discipline="economics"]').click();
- await expect(page.locator('[data-discipline="economics"]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.getByTestId('discipline-trigger')).toContainText('经济学');
  await expect(page.getByRole('tab',{name:'今日榜单',exact:true})).toHaveAttribute('aria-selected','true');
 });
 

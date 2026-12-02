@@ -3,12 +3,12 @@ import { test, expect, openScope } from "./fixtures.js";
 test("desktop section headings and actions share a compact aligned row", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
-  const header = page.locator(".ranking-header");
-  await expect(header.locator("h2")).toBeVisible();
-  const offset = await header.evaluate((el) => {
-    const title = el.querySelector(".ranking-status-line").getBoundingClientRect();
-    const actions = el.querySelector(":scope > .ant-space").getBoundingClientRect();
-    return Math.abs(title.y + title.height / 2 - actions.y - actions.height / 2);
+  const bar = page.locator(".filters.single-filter-bar");
+  await expect(bar).toBeVisible();
+  const offset = await bar.evaluate((el) => {
+    const left = el.querySelector(".filter-bar-left").getBoundingClientRect();
+    const right = el.querySelector(".filter-bar-right").getBoundingClientRect();
+    return Math.abs(left.y + left.height / 2 - right.y - right.height / 2);
   });
   expect(offset).toBeLessThan(1);
   await page.getByRole("tab", { name: "数据洞察", exact: true }).click();

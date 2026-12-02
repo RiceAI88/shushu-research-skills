@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures.js";
+import { test, expect, openDisciplines, chooseSort } from "./fixtures.js";
 
 test("stage quick-picks, shared toolkit pack banner, and zero-CLI Web AI guide work end to end", async ({
   page,
@@ -223,19 +223,15 @@ test("static skill SEO page, auto preview for new repos, direct web prompt, and 
 
   // 3. 选择“经济学”后重新访问首页，展示上次浏览专业提示并支持一键切回
   await page.goto("./");
+  await openDisciplines(page);
   await page.locator('[data-discipline="economics"]').click();
-  await expect(page.locator('[data-discipline="economics"]')).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(page.getByTestId("discipline-trigger")).toContainText("经济学");
+  await page.keyboard.press("Escape");
   await page.goto("./");
   const hint = page.getByTestId("returning-discipline-hint");
   await expect(hint).toContainText("经济学");
   await hint.locator(".returning-discipline-apply").click();
-  await expect(page.locator('[data-discipline="economics"]')).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(page.getByTestId("discipline-trigger")).toContainText("经济学");
 });
 
 test("Shushu mascot trigger transitions smoothly without DOM snap under standard motion", async ({
@@ -280,15 +276,14 @@ test("lazy history loading, deep subskill search handoff, and zero-login recomme
   await expect(page.getByTestId("repo-card").first()).toBeVisible();
   expect(historyRequests).toHaveLength(0);
 
-  // 0. 验证「下载量」快捷排序按钮可切换 #sort=installs，再次点击可回退默认排序，且卡片悬停显示中文解释气泡
-  const dlSortBtn = page.getByRole("button", { name: "下载量", exact: true });
-  await dlSortBtn.click();
+  // 0. 验证排序下拉「下载量」可切换 #sort=installs，再次选择可回退默认排序，且卡片悬停显示中文解释气泡
+  await chooseSort(page, "下载量");
   await expect(page).toHaveURL(/#sort=installs/);
   const firstInstalls = page.getByTestId("repo-card").first().getByTestId("card-installs");
   await expect(firstInstalls).toBeVisible();
   await firstInstalls.hover();
   await expect(page.getByRole("tooltip")).toContainText("下载量：");
-  await dlSortBtn.click();
+  await chooseSort(page, "下载量");
   await expect(page).not.toHaveURL(/sort=installs/);
 
   // 1. 首页大搜索框穿透检索合集仓库内的具体子技能（如 scanpy）

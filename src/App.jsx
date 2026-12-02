@@ -3,7 +3,11 @@ import { growthState } from "./projectFacts";
 import { ScopeControl } from "./components/ScopeControl";
 import { ActionPopover } from "./components/ActionPopover";
 import { ScopeSwitch } from "./components/ScopeSwitch";
-import { DisciplineSelector } from "./components/DisciplineSelector";
+import {
+  DisciplineSelector,
+  DisciplineContextNotice,
+} from "./components/DisciplineSelector";
+import { SortDropdown } from "./components/SortDropdown";
 import { SlidingTaskList } from "./components/SlidingTaskList";
 import { Reveal, useSiteReducedMotion } from "./components/SiteMotion";
 import { DailyArrivals } from "./components/DailyArrivals";
@@ -1064,114 +1068,193 @@ function Dashboard({ state, update, switchLang }) {
             {showSpotlight && (
               <FeaturedSpotlight items={items} state={state} update={update} t={t} fmt={fmt} />
             )}
-            <DisciplineSelector items={disciplineItems} visible={visible} state={state} update={update} />
-        <section
-          ref={filterRef}
-          className="filters"
-          aria-label="Ranking controls"
-        >
-          <div className="sticky-search-slot">
-            <SearchBox
-              inactive={!stickySearchVisible}
-              inputRef={stickySearch}
-              state={state}
-              update={update}
-              items={visible}
-              taskOptions={taskOptions}
-              t={t}
-              onBlur={syncStickySearch}
-              inputId="stickySearchInput"
-              compact
-            />
-          </div>{" "}
-          <section className="task-navigation" aria-labelledby="taskHeading">
-            <h2 id="taskHeading" className="sr-only">
-              {t("taskHeading")}
-            </h2>
-            <span className="sr-only" id="taskCountHint">
-              {t("taskCountHint")}
-            </span>
-            <SlidingTaskList value={state.task} title={t("taskCountHint")}>
-              <Button
-                type="text"
-                data-task="all"
-                aria-label={t("taskAll")}
-                aria-pressed={state.task === "all"}
-                aria-description={`${taskCounts.all} ${t("repos")}`}
-                onClick={() =>
-                  update((previous) => ({
-                    ...previous,
-                    task: "all",
-                    category: "all",
-                  }))
-                }
-              >
-                {state.lang === "zh" ? "全部" : "All"}{" "}
-                <span className="task-count" aria-hidden="true">
-                  {taskCounts.all}
-                </span>
-              </Button>
-              {RESEARCH_TASKS.map((task) => (
-                <Button
-                  key={task.id}
-                  type="text"
-                  data-task={task.id}
-                  aria-label={t(taskLabels[task.id])}
-                  aria-description={`${taskCounts[task.id]} ${t("repos")}`}
-                  disabled={taskCounts[task.id] === 0 && state.task !== task.id}
-                  aria-pressed={state.task === task.id}
+            <section
+              ref={filterRef}
+              className="filters single-filter-bar"
+              aria-label="Ranking controls"
+            >
+              <div className="sticky-search-slot">
+                <SearchBox
+                  inactive={!stickySearchVisible}
+                  inputRef={stickySearch}
+                  state={state}
+                  update={update}
+                  items={visible}
+                  taskOptions={taskOptions}
+                  t={t}
+                  onBlur={syncStickySearch}
+                  inputId="stickySearchInput"
+                  compact
+                />
+              </div>
+              <div className="filter-bar-left">
+                <DisciplineSelector
+                  items={disciplineItems}
+                  visible={visible}
+                  state={state}
+                  update={update}
+                />
+                <span className="filter-bar-divider" aria-hidden="true" />
+                <section className="task-navigation" aria-labelledby="taskHeading">
+                  <h2 id="taskHeading" className="sr-only">
+                    {t("taskHeading")}
+                  </h2>
+                  <span className="sr-only" id="taskCountHint">
+                    {t("taskCountHint")}
+                  </span>
+                  <SlidingTaskList value={state.task} title={t("taskCountHint")}>
+                    <Button
+                      type="text"
+                      data-task="all"
+                      aria-label={t("taskAll")}
+                      aria-pressed={state.task === "all"}
+                      aria-description={`${taskCounts.all} ${t("repos")}`}
+                      onClick={() =>
+                        update((previous) => ({
+                          ...previous,
+                          task: "all",
+                          category: "all",
+                        }))
+                      }
+                    >
+                      <span>{state.lang === "zh" ? "全部" : "All"}</span>
+                      <span className="task-count" aria-hidden="true">
+                        {taskCounts.all}
+                      </span>
+                    </Button>
+                    {RESEARCH_TASKS.map((task) => (
+                      <Button
+                        key={task.id}
+                        type="text"
+                        data-task={task.id}
+                        aria-label={t(taskLabels[task.id])}
+                        aria-description={`${taskCounts[task.id]} ${t("repos")}`}
+                        disabled={taskCounts[task.id] === 0 && state.task !== task.id}
+                        aria-pressed={state.task === task.id}
+                        onClick={() =>
+                          update((s) => ({
+                            ...s,
+                            task: task.id,
+                            category: "all",
+                          }))
+                        }
+                      >
+                        <span>{t(taskLabels[task.id])}</span>
+                        <span className="task-count" aria-hidden="true">
+                          {taskCounts[task.id]}
+                        </span>
+                      </Button>
+                    ))}
+                  </SlidingTaskList>
+                  <p className="task-count-note sr-only">{t("taskCountNote")}</p>
+                </section>
+              </div>
+              <div className="filter-fields filter-bar-right">
+                {state.section === "ranking" && (
+                  <span
+                    className="toolbar-result-count"
+                    data-testid="toolbar-result-count"
+                  >
+                    {state.lang === "zh"
+                      ? `${fmt(visible.length)} 款`
+                      : `${fmt(visible.length)}`}
+                  </span>
+                )}
+                {state.section === "ranking" && (
+                  <SortDropdown state={state} update={update} t={t} />
+                )}
+                <button
+                  type="button"
+                  className={`toolbar-btn quick-fav-toggle is-compact${state.favOnly ? " is-active" : ""}${state.favorites.length > 0 ? " has-items" : ""}`}
+                  data-testid="quick-favorites-toggle"
+                  aria-pressed={Boolean(state.favOnly)}
+                  title={
+                    state.lang === "zh"
+                      ? "查看我收藏的科研 Skills（快捷键 f）"
+                      : "View my saved Skills (shortcut: f)"
+                  }
                   onClick={() =>
                     update((s) => ({
                       ...s,
-                      task: task.id,
-                      category: "all",
+                      section: "ranking",
+                      favOnly: !s.favOnly,
                     }))
                   }
                 >
-                  {t(taskLabels[task.id])}{" "}
-                  <span className="task-count" aria-hidden="true">
-                    {taskCounts[task.id]}
+                  {state.favOnly || state.favorites.length > 0 ? (
+                    <StarFilled className="quick-fav-icon is-saved" aria-hidden="true" />
+                  ) : (
+                    <StarOutlined className="quick-fav-icon" aria-hidden="true" />
+                  )}
+                  <span className="quick-fav-text">
+                    {state.lang === "zh" ? "收藏" : "Saved"}
                   </span>
-                </Button>
-              ))}
-            </SlidingTaskList>
-            <p className="task-count-note sr-only">{t("taskCountNote")}</p>
-          </section>
-          <div className="filter-fields">
-            <ActionPopover label={state.lang === "zh" ? "筛选" : "Filters"} filter lang={state.lang} count={Number(state.agent !== "all") + Number(!["rank","stars","fit"].includes(state.sort)) + Number(state.favOnly) + Number(Boolean(state.recentOnly)) + Number(Boolean(state.activeOnly)) + Number(Boolean(state.stage)) + Number(Boolean(state.includeRelated))}>
-            {() => <DeferredFeature t={t} loadingFallback={<OverlaySkeleton kind="filters" lang={state.lang}/>}><FilterControls {...{state,update,t,platformIds,relatedCount}} /></DeferredFeature>}
-            </ActionPopover>
-            {state.section === "ranking" && (
-              <div className="view-controls">
-                <Segmented
-                  aria-label="View"
-                  value={state.view}
-                  onChange={(view) => update((s) => ({ ...s, view }))}
-                  options={[
-                    {
-                      value: "table",
-                      icon: (
-                        <Tooltip title={t("viewTable")}>
-                          <BarsOutlined aria-hidden="true" />
-                        </Tooltip>
-                      ),
-                      label: <span className="sr-only">{t("viewTable")}</span>,
-                    },
-                    {
-                      value: "card",
-                      icon: (
-                        <Tooltip title={t("viewCard")}>
-                          <AppstoreOutlined aria-hidden="true" />
-                        </Tooltip>
-                      ),
-                      label: <span className="sr-only">{t("viewCard")}</span>,
-                    },
-                  ]}
-                />
+                  {state.favorites.length > 0 && (
+                    <b className="quick-fav-count">{state.favorites.length}</b>
+                  )}
+                </button>
+                <ActionPopover
+                  label={state.lang === "zh" ? "筛选" : "Filters"}
+                  filter
+                  lang={state.lang}
+                  count={
+                    Number(state.agent !== "all") +
+                    Number(!["rank", "stars", "fit"].includes(state.sort)) +
+                    Number(state.favOnly) +
+                    Number(Boolean(state.recentOnly)) +
+                    Number(Boolean(state.activeOnly)) +
+                    Number(Boolean(state.stage)) +
+                    Number(Boolean(state.includeRelated))
+                  }
+                >
+                  {() => (
+                    <DeferredFeature
+                      t={t}
+                      loadingFallback={<OverlaySkeleton kind="filters" lang={state.lang} />}
+                    >
+                      <FilterControls
+                        {...{ state, update, t, platformIds, relatedCount }}
+                      />
+                    </DeferredFeature>
+                  )}
+                </ActionPopover>
+                {state.section === "ranking" && (
+                  <div className="view-controls">
+                    <Segmented
+                      aria-label="View"
+                      value={state.view}
+                      onChange={(view) => update((s) => ({ ...s, view }))}
+                      options={[
+                        {
+                          value: "table",
+                          icon: (
+                            <Tooltip title={t("viewTable")}>
+                              <BarsOutlined aria-hidden="true" />
+                            </Tooltip>
+                          ),
+                          label: <span className="sr-only">{t("viewTable")}</span>,
+                        },
+                        {
+                          value: "card",
+                          icon: (
+                            <Tooltip title={t("viewCard")}>
+                              <AppstoreOutlined aria-hidden="true" />
+                            </Tooltip>
+                          ),
+                          label: <span className="sr-only">{t("viewCard")}</span>,
+                        },
+                      ]}
+                    />
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        </section>
+            </section>
+            <DisciplineContextNotice
+              items={disciplineItems}
+              visible={visible}
+              state={state}
+              update={update}
+            />
 
         <ActiveFilters
           {...{ state, update, t }}
@@ -1216,199 +1299,12 @@ function Dashboard({ state, update, switchLang }) {
             className="ranking-section"
             bodyStyle={{ padding: 0 }}
           >
-            <div className="ranking-header">
-              <div>
-                <h2 className="sr-only">
-                  {t("tableTitle")}{" "}
-                  {visible.length !== scopeItems.length && (
-                    <Tag>{fmt(visible.length)}</Tag>
-                  )}
-                </h2>
-                <div className="ranking-status-line">
-                  <span className="ranking-sort-shortcuts" role="group" aria-label={t("sortLabel")}>
-                    <Button
-                      type="text"
-                      size="small"
-                      aria-pressed={["rank", "stars", "fit"].includes(state.sort)}
-                      onClick={() =>
-                        update((s) => ({
-                          ...s,
-                          sort: s.discipline !== "all" ? "fit" : "rank",
-                        }))
-                      }
-                    >
-                      Stars
-                    </Button>
-                    {[
-                      ["installs", "sortInstalls"],
-                      ["delta7", "sortDelta7"],
-                      ["newest", "sortNewest"],
-                    ].map(([sort, label]) => (
-                      <Button
-                        key={sort}
-                        type="text"
-                        size="small"
-                        aria-pressed={state.sort === sort}
-                        onClick={() =>
-                          update((s) => ({
-                            ...s,
-                            sort:
-                              s.sort === sort
-                                ? s.discipline !== "all"
-                                  ? "fit"
-                                  : "rank"
-                                : sort,
-                          }))
-                        }
-                      >
-                        {t(label)}
-                      </Button>
-                    ))}
-                  </span>
-                  {(state.sort === "fit" && state.discipline !== "all") ||
-                  ["trend", "updated", "delta30"].includes(state.sort) ? (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>
-                        {state.sort === "fit" && state.discipline !== "all"
-                          ? state.lang === "zh"
-                            ? "专业适用优先"
-                            : "Discipline fit first"
-                          : t(
-                              {
-                                trend: "sortTrend",
-                                updated: "sortUpdated",
-                                delta30: "sortDelta30",
-                              }[state.sort],
-                            )}
-                      </span>
-                    </>
-                  ) : null}
-                </div>
-              </div>
-              <Space wrap size={8}>
-                <button
-                  type="button"
-                  className={`quick-fav-toggle is-compact${state.favOnly ? " is-active" : ""}${state.favorites.length > 0 ? " has-items" : ""}`}
-                  data-testid="quick-favorites-toggle"
-                  aria-pressed={Boolean(state.favOnly)}
-                  title={
-                    state.lang === "zh"
-                      ? "查看我收藏的科研 Skills（快捷键 f）"
-                      : "View my saved Skills (shortcut: f)"
-                  }
-                  onClick={() =>
-                    update((s) => ({
-                      ...s,
-                      section: "ranking",
-                      favOnly: !s.favOnly,
-                    }))
-                  }
-                >
-                  {state.favOnly || state.favorites.length > 0 ? (
-                    <StarFilled className="quick-fav-icon is-saved" aria-hidden="true" />
-                  ) : (
-                    <StarOutlined className="quick-fav-icon" aria-hidden="true" />
-                  )}
-                  <span className="quick-fav-text">
-                    {state.lang === "zh" ? "我的收藏" : "Saved"}
-                  </span>
-                  {state.favorites.length > 0 && (
-                    <b className="quick-fav-count">{state.favorites.length}</b>
-                  )}
-                </button>
-                <details className="export-menu more-menu" data-testid="curated-packs-menu">
-                  <summary>
-                    <span>{state.lang === "zh" ? "更多" : "More"}</span>
-                    <svg
-                      className="dropdown-caret"
-                      width="11"
-                      height="11"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M2.5 4.5L6 8l3.5-3.5" />
-                    </svg>
-                  </summary>
-                  <div
-                    className="export-options more-menu-options"
-                    role="group"
-                    aria-label={t("exportMenu")}
-                    onClick={(e) => {
-                      if (e.target.closest("button:not(:disabled), a")) {
-                        const detailsEl = e.currentTarget.closest("details");
-                        if (detailsEl) detailsEl.open = false;
-                      }
-                    }}
-                  >
-                    {/* 课题组工具包与导出合并为单一「更多」菜单，减少工具栏入口数量 */}
-                    <span className="more-menu-heading">{t("curatedPacks")}</span>
-                    {CURATED_PACKS.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        className="curated-pack-option"
-                        data-testid={`curated-pack-${p.id}`}
-                        title={p[`desc_${state.lang}`]}
-                        onClick={() => {
-                          trackEvent("apply_curated_pack", { id: p.id });
-                          update((s) => ({
-                            ...s,
-                            section: "ranking",
-                            pack: p.repos,
-                            packTitle: p[s.lang].replace(/^[^\p{L}\p{N}]+\s*/u, ""),
-                            query: "",
-                            task: "all",
-                            discipline: "all",
-                            major: "all",
-                            stage: "",
-                          }));
-                        }}
-                      >
-                        <strong>{p[state.lang]}</strong>
-                      </button>
-                    ))}
-                    <span className="more-menu-heading">{t("exportMenu")}</span>
-                    <button
-                      type="button"
-                      disabled={!state.favorites.length}
-                      onClick={() => shareFavoritesPack(false)}
-                    >
-                      {state.lang === "zh" ? "复制收藏清单文案" : "Copy toolkit card"}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!state.favorites.length}
-                      onClick={() => shareFavoritesPack(true)}
-                    >
-                      {state.lang === "zh" ? "复制收藏清单链接" : "Copy toolkit link"}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!state.favorites.length}
-                      onClick={exportFavorites}
-                    >
-                      {t("exportFav")}
-                    </button>
-                    {/* JSON / CSV 下载合并为一行，缩短菜单高度 */}
-                    <div className="more-menu-downloads">
-                      <span>{state.lang === "zh" ? "下载数据" : "Download"}</span>
-                      <a download="rankings.json" href={localFile("data/rankings.json")}>
-                        JSON
-                      </a>
-                      <a download="rankings.csv" href={localFile("data/rankings.csv")}>
-                        CSV
-                      </a>
-                    </div>
-                  </div>
-                </details>
-              </Space>
-            </div>
+            <h2 className="sr-only">
+              {t("tableTitle")}{" "}
+              {visible.length !== scopeItems.length && (
+                <Tag>{fmt(visible.length)}</Tag>
+              )}
+            </h2>
             {state.pack?.length > 0 && (
               <div
                 className="shared-pack-banner"
@@ -1511,38 +1407,126 @@ function Dashboard({ state, update, switchLang }) {
               }}
             />
           </Panel>
-          {/* 数据更新状态与数据概览：从列表顶部移到列表末尾，首屏只保留核心浏览路径 */}
+          {/* 数据更新状态、数据概览与工具包导出：下沉至列表末尾，首屏只保留核心浏览路径 */}
           <div className="ranking-data-line" data-testid="ranking-data-line">
-                  <UpdateStatus
-                    generatedAt={dataset.metadata?.generated_at}
-                    collection={dataset.metadata?.collection}
-                    lang={state.lang}
-                    t={t}
-                    compact
-                  />
-                  <Button
-                    type="link"
-                    className="overview-toggle-btn"
-                    onClick={() => setOverviewOpen((value) => !value)}
-                    aria-expanded={overviewOpen}
-                    aria-controls="data-overview"
+            <UpdateStatus
+              generatedAt={dataset.metadata?.generated_at}
+              collection={dataset.metadata?.collection}
+              lang={state.lang}
+              t={t}
+              compact
+            />
+            <Button
+              type="link"
+              className="overview-toggle-btn"
+              onClick={() => setOverviewOpen((value) => !value)}
+              aria-expanded={overviewOpen}
+              aria-controls="data-overview"
+            >
+              <span>{t("dataOverview")}</span>
+              <svg
+                className={`dropdown-caret${overviewOpen ? " is-open" : ""}`}
+                width="11"
+                height="11"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2.5 4.5L6 8l3.5-3.5" />
+              </svg>
+            </Button>
+            <details className="export-menu more-menu" data-testid="curated-packs-menu">
+              <summary>
+                <span>{state.lang === "zh" ? "更多" : "More"}</span>
+                <svg
+                  className="dropdown-caret"
+                  width="11"
+                  height="11"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 4.5L6 8l3.5-3.5" />
+                </svg>
+              </summary>
+              <div
+                className="export-options more-menu-options"
+                role="group"
+                aria-label={t("exportMenu")}
+                onClick={(e) => {
+                  if (e.target.closest("button:not(:disabled), a")) {
+                    const detailsEl = e.currentTarget.closest("details");
+                    if (detailsEl) detailsEl.open = false;
+                  }
+                }}
+              >
+                <span className="more-menu-heading">{t("curatedPacks")}</span>
+                {CURATED_PACKS.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className="curated-pack-option"
+                    data-testid={`curated-pack-${p.id}`}
+                    title={p[`desc_${state.lang}`]}
+                    onClick={() => {
+                      trackEvent("apply_curated_pack", { id: p.id });
+                      update((s) => ({
+                        ...s,
+                        section: "ranking",
+                        pack: p.repos,
+                        packTitle: p[s.lang].replace(/^[^\p{L}\p{N}]+\s*/u, ""),
+                        query: "",
+                        task: "all",
+                        discipline: "all",
+                        major: "all",
+                        stage: "",
+                      }));
+                    }}
                   >
-                    <span>{t("dataOverview")}</span>
-                    <svg
-                      className={`dropdown-caret${overviewOpen ? " is-open" : ""}`}
-                      width="11"
-                      height="11"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M2.5 4.5L6 8l3.5-3.5" />
-                    </svg>
-                  </Button>
+                    <strong>{p[state.lang]}</strong>
+                  </button>
+                ))}
+                <span className="more-menu-heading">{t("exportMenu")}</span>
+                <button
+                  type="button"
+                  disabled={!state.favorites.length}
+                  onClick={() => shareFavoritesPack(false)}
+                >
+                  {state.lang === "zh" ? "复制收藏清单文案" : "Copy toolkit card"}
+                </button>
+                <button
+                  type="button"
+                  disabled={!state.favorites.length}
+                  onClick={() => shareFavoritesPack(true)}
+                >
+                  {state.lang === "zh" ? "复制收藏清单链接" : "Copy toolkit link"}
+                </button>
+                <button
+                  type="button"
+                  disabled={!state.favorites.length}
+                  onClick={exportFavorites}
+                >
+                  {t("exportFav")}
+                </button>
+                <div className="more-menu-downloads">
+                  <span>{state.lang === "zh" ? "下载数据" : "Download"}</span>
+                  <a download="rankings.json" href={localFile("data/rankings.json")}>
+                    JSON
+                  </a>
+                  <a download="rankings.csv" href={localFile("data/rankings.csv")}>
+                    CSV
+                  </a>
+                </div>
+              </div>
+            </details>
                 <section
                   id="data-overview"
                   hidden={!overviewOpen}

@@ -8688,3 +8688,535 @@ html body .ranking-table .card-rank.medal-rank {
 html body .repository-card .card-updated-line.card-maintenance {
   color: var(--prs-warm);
 }
+
+
+/* ==========================================================================
+ * 筛选区重设计（方案 A）：单行极简工具栏 + 整块胶囊滑块动画 + 双栏专业浮层
+ * ========================================================================== */
+
+/* 1. 单行工具栏主体：左「专业触发钮 + 分隔竖线 + 任务滑块」，右「结果数 + 排序 + 收藏 + 筛选 + 视图」 */
+html body .filters.single-filter-bar,
+html body .filters.single-filter-bar:has(.sticky-search-slot) {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px !important;
+  margin: 4px 0 18px;
+  padding: 10px 0 !important;
+  border-top: 1px solid var(--prs-border);
+  border-bottom: 1px solid var(--prs-border);
+  background: color-mix(in srgb, var(--prs-bg) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+html body .sticky-search-active .filters.single-filter-bar {
+  border-top-color: transparent;
+}
+.filter-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.filter-bar-divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 18px;
+  background: var(--prs-border-strong);
+}
+html body .filters.single-filter-bar .task-navigation {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+html body .filters.single-filter-bar .filter-bar-right {
+  display: flex !important;
+  align-items: center;
+  gap: 6px !important;
+  flex: 0 0 auto;
+  width: auto !important;
+  margin: 0;
+  padding: 0 !important;
+}
+
+/* 2. 任务胶囊栏：隐藏尾部碎数字，切换时整块实心圆角滑块平滑滑动 */
+html body .filters.single-filter-bar .task-list {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html body .filters.single-filter-bar .task-list::-webkit-scrollbar {
+  display: none;
+}
+html body .filters.single-filter-bar .task-list .task-count {
+  display: none !important;
+}
+html body .filters.single-filter-bar .task-selection-indicator {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  left: 0;
+  z-index: 0;
+  width: var(--task-line-width, 0px);
+  height: 32px;
+  border-radius: 8px;
+  background: var(--prs-pill-dark) !important;
+  transform: translate3d(var(--task-line-x, 0px), -50%, 0);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .filters.single-filter-bar .task-selection-indicator {
+    transition: none !important;
+  }
+}
+html body .filters.single-filter-bar .task-list .ant-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 11px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--prs-muted) !important;
+  font-size: 13.5px;
+  font-weight: 400;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+html body .filters.single-filter-bar .task-list .ant-btn:not([aria-pressed="true"]):not(:disabled):hover {
+  color: var(--prs-text) !important;
+  background: transparent !important;
+}
+html body .filters.single-filter-bar .task-list .ant-btn[aria-pressed="true"],
+html body .filters.single-filter-bar .task-list .ant-btn[aria-pressed="true"]:not(:disabled):hover,
+html body .filters.single-filter-bar .task-list .ant-btn[aria-pressed="true"]:not(:disabled):active {
+  color: var(--prs-panel) !important;
+  font-weight: 500;
+  background: transparent !important;
+}
+html body .filters.single-filter-bar .task-list .ant-btn:focus-visible {
+  outline: 2px solid var(--prs-primary);
+  outline-offset: 2px;
+}
+
+/* 3. 左侧「全部专业」按钮与右侧统一 32px 工具按钮组 */
+html body .discipline-selector {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.discipline-trigger,
+.toolbar-btn,
+html body .filters.single-filter-bar .popover-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 10px !important;
+  border: 1px solid var(--prs-border) !important;
+  border-radius: 8px !important;
+  background: var(--prs-panel) !important;
+  color: var(--prs-body) !important;
+  font: inherit;
+  font-size: 13px !important;
+  font-weight: 400;
+  white-space: nowrap;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.discipline-trigger {
+  border-color: var(--prs-border-strong) !important;
+  color: var(--prs-text) !important;
+  font-weight: 500;
+  padding: 0 11px !important;
+}
+.discipline-trigger-label {
+  max-width: 156px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.discipline-trigger:hover,
+.toolbar-btn:hover,
+html body .filters.single-filter-bar .popover-trigger:hover {
+  border-color: var(--prs-border-strong) !important;
+  color: var(--prs-text) !important;
+}
+.discipline-trigger.is-active,
+.discipline-trigger.is-active:hover,
+html body .filters.single-filter-bar .quick-fav-toggle.is-active {
+  border-color: var(--prs-pill-dark) !important;
+  background: var(--prs-pill-dark) !important;
+  color: var(--prs-panel) !important;
+}
+html body .filters.single-filter-bar .quick-fav-toggle.is-active .quick-fav-icon,
+html body .filters.single-filter-bar .quick-fav-toggle.is-active .quick-fav-count {
+  color: var(--prs-panel) !important;
+  background: transparent;
+}
+.toolbar-caret {
+  opacity: 0.6;
+  transition: transform 160ms ease;
+}
+.toolbar-caret.is-open {
+  transform: rotate(180deg);
+}
+.toolbar-result-count {
+  margin-right: 4px;
+  color: var(--prs-faint);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html body .filters.single-filter-bar .view-controls .lite-segmented {
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--prs-border);
+  border-radius: 8px;
+  background: var(--prs-panel);
+}
+
+/* 4. 排序下拉菜单 */
+.sort-dropdown-overlay .ant-popover-inner,
+.sort-dropdown-overlay .ant-popover-container {
+  border: 1px solid var(--prs-border);
+  border-radius: 10px !important;
+  background: var(--prs-panel) !important;
+  box-shadow: var(--prs-shadow-md) !important;
+}
+.sort-dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 148px;
+}
+.sort-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--prs-body);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.sort-dropdown-item:hover {
+  background: var(--prs-tag-bg);
+  color: var(--prs-text);
+}
+.sort-dropdown-item.is-active {
+  background: var(--prs-tag-bg);
+  color: var(--prs-text);
+  font-weight: 600;
+}
+
+/* 5. 双栏专业选择浮层（左门类双列网格 + 右二级专业胶囊） */
+.discipline-overlay .ant-popover-inner,
+.discipline-overlay .ant-popover-container {
+  border: 1px solid var(--prs-border);
+  border-radius: 14px !important;
+  background: var(--prs-panel) !important;
+  box-shadow: var(--prs-shadow-md) !important;
+}
+.discipline-popover-body {
+  width: min(540px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+html body .discipline-popover-body .discipline-selector-heading {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--prs-border);
+}
+html body .discipline-popover-body .discipline-selector-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html body .discipline-popover-body .discipline-selector-title h2 {
+  margin: 0;
+  color: var(--prs-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+html body .discipline-popover-body .discipline-selector-title h2 em {
+  font-style: normal;
+  color: var(--prs-primary);
+}
+.discipline-popover-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--prs-muted);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.discipline-popover-close:hover {
+  background: var(--prs-tag-bg);
+  color: var(--prs-text);
+}
+.discipline-columns {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 16px;
+}
+.discipline-col-heading {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--prs-faint);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+html body .discipline-popover-body .discipline-options {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+html body .discipline-popover-body .discipline-options button {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 9px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: var(--prs-body) !important;
+  font-size: 13px;
+}
+html body .discipline-popover-body .discipline-options button:hover {
+  background: var(--prs-tag-bg) !important;
+  color: var(--prs-text) !important;
+}
+html body .discipline-popover-body .discipline-options button small {
+  color: var(--prs-faint);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+html body .discipline-popover-body .discipline-options button[aria-pressed="true"],
+html body .discipline-popover-body .discipline-options button[aria-pressed="true"]:hover {
+  background: var(--prs-pill-dark) !important;
+  color: var(--prs-panel) !important;
+  font-weight: 500;
+}
+html body .discipline-popover-body .discipline-options button[aria-pressed="true"] span,
+html body .discipline-popover-body .discipline-options button[aria-pressed="true"] small {
+  color: var(--prs-panel) !important;
+}
+html body .discipline-popover-body .discipline-options button[aria-pressed="true"] small {
+  opacity: 0.72;
+}
+.discipline-col-right {
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  border-left: 1px solid var(--prs-border);
+  min-width: 0;
+}
+html body .discipline-popover-body .discipline-majors,
+.discipline-quick-majors {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin: 0;
+  padding: 0 !important;
+}
+html body .discipline-popover-body .discipline-majors button,
+.discipline-quick-major-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  border: 1px solid var(--prs-border) !important;
+  border-radius: 7px !important;
+  background: var(--prs-bg) !important;
+  color: var(--prs-body) !important;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+html body .discipline-popover-body .discipline-majors button:hover,
+.discipline-quick-major-btn:hover {
+  border-color: var(--prs-border-strong) !important;
+  color: var(--prs-text) !important;
+}
+html body .discipline-popover-body .discipline-majors button small,
+.discipline-quick-major-btn small {
+  color: var(--prs-faint);
+  font-size: 11.5px;
+}
+html body .discipline-popover-body .discipline-majors button[aria-pressed="true"],
+html body .discipline-popover-body .discipline-majors button[aria-pressed="true"]:hover {
+  border-color: rgb(var(--prs-primary-rgb) / 0.35) !important;
+  background: var(--prs-tint) !important;
+  color: var(--prs-primary-hover) !important;
+  font-weight: 600;
+}
+html[data-theme="dark"] body .discipline-popover-body .discipline-majors button[aria-pressed="true"] {
+  color: var(--prs-primary) !important;
+}
+html body .discipline-popover-body .discipline-majors button[aria-pressed="true"] span,
+html body .discipline-popover-body .discipline-majors button[aria-pressed="true"] small {
+  color: inherit !important;
+  opacity: 1;
+}
+.discipline-col-hint {
+  margin: 0 0 10px;
+  color: var(--prs-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+html body .discipline-popover-body .discipline-heading-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--prs-border);
+  color: var(--prs-muted);
+  font-size: 12px;
+}
+
+/* 回访记忆条与空专业说明条 */
+.discipline-context-strip {
+  margin: -6px 0 14px;
+}
+.ranking-data-line .more-menu > summary {
+  border-color: transparent;
+  background: transparent;
+  color: var(--prs-muted);
+  font-size: 12.5px;
+}
+.ranking-data-line .update-status {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 6. 响应式：中屏隐藏冗余文字，手机端上下紧凑两行且零横向溢出 */
+@media (max-width: 1240px) {
+  .toolbar-result-count {
+    display: none;
+  }
+}
+@media (max-width: 1024px) {
+  html body .filters.single-filter-bar .quick-fav-text {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  html body .filters.single-filter-bar,
+  html body .filters.single-filter-bar:has(.sticky-search-slot) {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px !important;
+    margin: 2px 0 14px;
+    padding: 8px 0 !important;
+  }
+  .filter-bar-left {
+    display: contents;
+  }
+  .filter-bar-divider {
+    display: none;
+  }
+  html body .filters.single-filter-bar .discipline-selector {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  html body .filters.single-filter-bar .filter-bar-right {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    gap: 5px !important;
+  }
+  html body .filters.single-filter-bar .task-navigation {
+    grid-column: 1 / -1 !important;
+    grid-row: 2;
+    width: 100%;
+  }
+  .discipline-trigger,
+  .toolbar-btn,
+  html body .filters.single-filter-bar .popover-trigger {
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 12.5px !important;
+  }
+  .discipline-trigger-label {
+    max-width: 96px;
+  }
+  .sort-dropdown-trigger > span {
+    max-width: 78px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html body .filters.single-filter-bar .task-selection-indicator {
+    height: 30px;
+  }
+  html body .filters.single-filter-bar .task-list .ant-btn {
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 10px !important;
+    font-size: 13px;
+  }
+  .discipline-popover-body {
+    width: 100%;
+  }
+  .discipline-columns {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .discipline-col-right {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: 0;
+    border-top: 1px solid var(--prs-border);
+  }
+}

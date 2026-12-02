@@ -14,7 +14,10 @@ for (const width of [1440, 390]) {
       .evaluateAll((elements) =>
         elements.map((element) => {
           const parent = element.getBoundingClientRect();
-          return [...element.children].map((child) => {
+          const visibleChildren = [...element.children].filter(
+            (child) => getComputedStyle(child).display !== "none",
+          );
+          return visibleChildren.map((child) => {
             const box = child.getBoundingClientRect();
             return {
               height: box.height,
@@ -36,10 +39,12 @@ for (const width of [1440, 390]) {
       .locator(".task-list button")
       .evaluateAll((elements) =>
         elements.map((element) =>
-          [...element.children].map((child) => {
-            const style = getComputedStyle(child);
-            return `${style.fontSize}/${style.lineHeight}/${style.fontFamily}`;
-          }),
+          [...element.children]
+            .filter((child) => getComputedStyle(child).display !== "none")
+            .map((child) => {
+              const style = getComputedStyle(child);
+              return `${style.fontSize}/${style.lineHeight}/${style.fontFamily}`;
+            }),
         ),
       );
     for (const fonts of typography) expect(new Set(fonts).size).toBe(1);

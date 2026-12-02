@@ -25,7 +25,9 @@ for (const theme of ["light", "dark"])
     const after = await button.boundingBox();
     expect(after.width).toBe(before.width);
     expect(after.height).toBe(before.height);
-    await expect(selected).toHaveCSS("border-bottom-width", "2px");
+    await expect(selected).toHaveCSS("border-bottom-width", "0px");
+    const pill = page.locator(".task-selection-indicator");
+    expect((await pill.boundingBox()).height).toBeGreaterThanOrEqual(30);
     await page
       .getByRole("button", { name: "全部 Skills", exact: true })
       .focus();
@@ -35,7 +37,7 @@ for (const theme of ["light", "dark"])
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/task=find/);
     await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(button).toHaveCSS("border-bottom-width", "2px");
+    await expect(button).toHaveCSS("border-bottom-width", "0px");
     await page.setViewportSize({ width: 390, height: 844 });
     await expect.poll(() => page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

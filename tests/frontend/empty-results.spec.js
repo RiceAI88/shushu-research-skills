@@ -58,20 +58,20 @@ test("empty search aligns filter bar and count pills, and hands natural-language
   const empty = page.getByTestId("ranking-empty");
   await expect(empty).toBeVisible();
 
-  // 验证当前筛选栏左边缘与下方榜单头部严格左对齐，且关键词胶囊内文字与数字垂直居中对齐
+  // 验证当前已选筛选条左边缘与上方单行工具栏严格左对齐，且关键词胶囊内文字与数字垂直居中对齐
   const alignment = await page.evaluate(() => {
     const filterLeft = document
       .querySelector('[data-testid="active-filters"]')
       .getBoundingClientRect().left;
-    const headerLeft = document
-      .querySelector(".ranking-header")
+    const barLeft = document
+      .querySelector(".filters")
       .getBoundingClientRect().left;
     const pill = document.querySelector(".ranking-empty-keyword-pill");
     const [label, count] = pill.querySelectorAll("span");
     const lb = label.getBoundingClientRect();
     const cb = count.getBoundingClientRect();
     return {
-      leftDiff: Math.abs(filterLeft - headerLeft),
+      leftDiff: Math.abs(filterLeft - barLeft),
       centerDiff: Math.abs(lb.top + lb.height / 2 - (cb.top + cb.height / 2)),
     };
   });

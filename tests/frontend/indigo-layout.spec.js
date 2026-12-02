@@ -39,16 +39,18 @@ test("neutral palette, centered search, weekly spotlight and cards follow the fi
   const title = await page.locator("h1").boundingBox();
   const search = await page.locator("#searchInput").boundingBox();
   expect(search.y).toBeGreaterThan(title.y + title.height);
-  // 层级顺序：搜索 → 本周精选 → 学科 → 任务栏 → 卡片
+  // 层级顺序：搜索 → 本周精选 → 单行筛选栏（内含专业触发钮 + 胶囊滑块） → 卡片
   const spotlight = await page.getByTestId("featured-spotlight").boundingBox();
   const disciplines = await page.getByTestId("discipline-selector").boundingBox();
   const filters = await page.locator(".filters").boundingBox();
   const first = await page.getByTestId("repo-card").first().boundingBox();
   expect(spotlight.y).toBeGreaterThan(search.y + search.height);
-  expect(disciplines.y).toBeGreaterThan(spotlight.y + spotlight.height);
-  expect(filters.y).toBeGreaterThan(disciplines.y);
+  expect(filters.y).toBeGreaterThan(spotlight.y + spotlight.height);
+  expect(
+    Math.abs(disciplines.y + disciplines.height / 2 - (filters.y + filters.height / 2)),
+  ).toBeLessThan(2);
   expect(first.y).toBeGreaterThan(filters.y + filters.height);
-  expect(first.y).toBeLessThan(filters.y + filters.height + 120);
+  expect(first.y).toBeLessThan(filters.y + filters.height + 60);
   await expect(page.locator(".task-selection-indicator")).toHaveCSS(
     "background-color",
     "rgb(10, 10, 10)",

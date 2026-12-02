@@ -28,7 +28,7 @@ test("compact first screen groups stats below controls and exposes visitor copy"
   await page.locator("#beginner-paths").scrollIntoViewIfNeeded();
   await expect(page.locator(".editorial-preview")).toHaveCount(4);
   await expect(page.locator(".editorial-review-notice:visible")).toHaveCount(0);
-  await expect(page.locator(".ranking-header")).not.toContainText("精准过滤");
+  await expect(page.locator(".filters")).not.toContainText("精准过滤");
   await page.locator(".export-menu summary").click();
   await expect(
     page.getByRole("button", { name: "导出收藏", exact: true }),

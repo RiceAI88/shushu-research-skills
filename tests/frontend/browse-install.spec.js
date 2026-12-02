@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures.js";
+import { test, expect, chooseSort } from "./fixtures.js";
 import { readFileSync } from "node:fs";
 const data = JSON.parse(
   readFileSync(new URL("../../data/rankings.json", import.meta.url), "utf8"),
@@ -166,7 +166,7 @@ test("scope and sorting remain clear without duplicate single-filter chips", asy
   await expect(page.getByTestId("featured-spotlight")).toHaveCount(0);
   expect(
     await page
-      .locator(".ranking-header h2")
+      .locator("#rankings h2.sr-only")
       .evaluate((el) => getComputedStyle(el).position),
   ).toBe("absolute");
   await page.getByRole("button", {name:/^筛选/}).click();
@@ -175,12 +175,13 @@ test("scope and sorting remain clear without duplicate single-filter chips", asy
     .locator(".ant-select-item-option")
     .filter({ hasText: /^Codex$/ })
     .click();
+  await page.keyboard.press("Escape");
   await expect(
     page.getByTestId("active-filters").locator("[data-filter-key]"),
   ).toHaveCount(2);
-  await page.getByRole("button", { name: "上升最快", exact: true }).click();
+  await chooseSort(page, "上升最快");
   await expect(page).toHaveURL(/sort=delta7/);
-  await page.getByRole("button", { name: "最新收录", exact: true }).click();
+  await chooseSort(page, "最新收录");
   await expect(page).toHaveURL(/sort=newest/);
   await page.reload();
   await expect(page).toHaveURL(/sort=newest/);

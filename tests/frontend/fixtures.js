@@ -34,3 +34,17 @@ export async function openScope(page) {
  if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
  await expect(trigger).toHaveAttribute('aria-expanded','true');
 }
+
+// 打开单行筛选栏左侧的「全部专业」双栏浮层（桌面 Popover / 手机 Drawer）
+export async function openDisciplines(page) {
+ const trigger=page.getByTestId('discipline-trigger');
+ if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
+ await expect(trigger).toHaveAttribute('aria-expanded','true');
+}
+
+// 通过单行筛选栏右侧的排序下拉切换排序方式
+export async function chooseSort(page, label) {
+ const trigger=page.getByTestId('sort-dropdown-trigger');
+ if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
+ await page.locator('.sort-dropdown-menu').getByRole('button',{name:label,exact:true}).click();
+}
