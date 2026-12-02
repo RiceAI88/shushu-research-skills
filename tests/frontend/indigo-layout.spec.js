@@ -46,9 +46,14 @@ test("neutral palette, centered search, weekly spotlight and cards follow the fi
   const first = await page.getByTestId("repo-card").first().boundingBox();
   expect(spotlight.y).toBeGreaterThan(search.y + search.height);
   expect(filters.y).toBeGreaterThan(spotlight.y + spotlight.height);
+  await expect(page.getByTestId("discipline-selector")).toHaveCSS(
+    "border-top-width",
+    "0px",
+  );
+  await expect(page.locator(".filters")).toHaveCSS("border-top-width", "0px");
   expect(
     Math.abs(disciplines.y + disciplines.height / 2 - (filters.y + filters.height / 2)),
-  ).toBeLessThan(2);
+  ).toBeLessThan(1);
   expect(first.y).toBeGreaterThan(filters.y + filters.height);
   expect(first.y).toBeLessThan(filters.y + filters.height + 60);
   await expect(page.locator(".task-selection-indicator")).toHaveCSS(
