@@ -221,12 +221,13 @@ test("static skill SEO page, auto preview for new repos, direct web prompt, and 
   expect(new URL(page.url()).hash).toBe("");
   await expect(page.getByTestId("agent-guides-module")).toContainText("Google Antigravity 客户端零基础安装");
 
-  // 3. 选择“经济学”后重新访问首页，展示上次浏览专业提示并支持一键切回
+  // 3. 选择“经济学”并点「确定」生效后重新访问首页，展示上次浏览专业提示并支持一键切回
   await page.goto("./");
   await openDisciplines(page);
   await page.locator('[data-discipline="economics"]').click();
+  await expect(page).not.toHaveURL(/discipline=economics/);
+  await page.getByTestId("discipline-apply").click();
   await expect(page.getByTestId("discipline-trigger")).toContainText("经济学");
-  await page.keyboard.press("Escape");
   await page.goto("./");
   const hint = page.getByTestId("returning-discipline-hint");
   await expect(hint).toContainText("经济学");

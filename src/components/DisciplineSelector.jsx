@@ -1,7 +1,8 @@
 import { ActionPopover } from "./ActionPopover";
 import { ScopeSwitch } from "./ScopeSwitch";
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Drawer, Popover } from "antd";
+import { filterItems } from "../domain";
 import {
   DISCIPLINES,
   disciplineCounts,
@@ -13,13 +14,13 @@ import {
 
 const PREF_KEY = "ars-last-discipline";
 
-// 未选学科门类时右侧展示的高频二级专业快捷入口
+// 未选学科门类时右侧展示的 6 个高频二级专业直达项（与 config/disciplines.json 精确对齐）
 const QUICK_MAJORS = [
   ["engineering", "ai"],
-  ["engineering", "cs"],
+  ["engineering", "computer-science"],
   ["science", "biology"],
-  ["medicine", "clinical-medicine"],
-  ["economics", "applied-economics"],
+  ["medicine", "clinical"],
+  ["economics", "finance"],
   ["science", "statistics"],
 ];
 
@@ -32,12 +33,13 @@ function readSavedDiscipline() {
   }
 }
 
-export function chooseDisciplineState(prev, id, major = "all") {
+export function chooseDisciplineState(prev, id, major = "all", includeCommon) {
   return {
     ...prev,
     discipline: id,
     major,
     repo: null,
+    ...(typeof includeCommon === "boolean" ? { includeCommon } : {}),
     ...(id === "all"
       ? prev.sort === "fit"
         ? { sort: "rank" }
@@ -49,20 +51,38 @@ export function chooseDisciplineState(prev, id, major = "all") {
 }
 
 /**
- * 单行筛选栏最左侧的专业选择器：
- * - 常态为轻量白底胶囊「全部专业 ▾」，选中后变为墨黑实心胶囊「理学 · 物理学 ▾」
- * - 桌面端弹出左门类、右具体专业的双栏面板；移动端弹出底部抽屉
+ * 单行筛选栏左侧的专业选择器：
+ * - 去图标极简轻胶囊按钮（未选为柔和灰底「全部专业 ▾」，选中为绿点浅翡底「理学 · 物理学 ▾」）
+ * - 浮层内采用暂存草稿（draft）交互：点选学科门类、二级专业或「包含通用」开关仅实时预览数量，
+ *   点击底部「确定」后才一次性提交筛选，彻底消除点选过程中的背景页面跳动
  */
 export function DisciplineSelector({ items, visible, state, update }) {
   const zh = state.lang === "zh";
   const lang = state.lang;
-  const group = selectedDiscipline(state);
-  const activeMajor = group?.majors.find((m) => m.id === state.major) || null;
+  const committedGroup = selectedDiscipline(state);
+  const committedMajor =
+    committedGroup?.majors.find((m) => m.id === state.major) || null;
+
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(() => matchMedia("(max-width:760px)").matches);
+  const [draft, setDraft] = useState(() => ({
+    discipline: state.discipline,
+    major: state.major,
+    includeCommon: state.includeCommon !== false,
+  }));
+
   const triggerRef = useRef(null);
   const panelRef = useRef(null);
   const id = useId();
+
+  // 每次打开浮层或外部 URL 状态变化时，将草稿同步为当前已生效的筛选值
+  useEffect(() => {
+    setDraft({
+      discipline: state.discipline,
+      major: state.major,
+      includeCommon: state.includeCommon !== false,
+    });
+  }, [state.discipline, state.major, state.includeCommon, open]);
 
   useEffect(() => {
     const query = matchMedia("(max-width:760px)");
@@ -74,8 +94,7 @@ export function DisciplineSelector({ items, visible, state, update }) {
     return () => query.removeEventListener("change", changed);
   }, []);
 
-  // rc-trigger 退场动画期间同步隐藏无障碍角色，避免与详情抽屉发生 role="dialog" 冲突
-  const syncA11y = ( isVisible ) => {
+  const syncA11y = (isVisible) => {
     if (!panelRef.current) return;
     if (isVisible) panelRef.current.removeAttribute("aria-hidden");
     else panelRef.current.setAttribute("aria-hidden", "true");
@@ -85,7 +104,6 @@ export function DisciplineSelector({ items, visible, state, update }) {
     if (!open || mobile) return undefined;
     const onKey = (event) => {
       if (event.key !== "Escape") return;
-      // 若顶层「分类说明」原生 popover 正处于展开态，先关闭内层说明
       const openInfo = document.querySelector(".action-popover-panel:popover-open");
       if (openInfo) return;
       event.stopPropagation();
@@ -100,29 +118,51 @@ export function DisciplineSelector({ items, visible, state, update }) {
   const counts = disciplineCounts(items);
   const uniqueItems = uniqueRepositories(items);
 
+  // 仅在已确认生效的专业变化时写入回访记忆
   useEffect(() => {
-    if (!group) return;
-    const next = { id: group.id, count: counts[group.id] || 0 };
+    if (!committedGroup) return;
+    const next = { id: committedGroup.id, count: counts[committedGroup.id] || 0 };
     try {
       localStorage.setItem(PREF_KEY, JSON.stringify(next));
     } catch {
       /* ignore */
     }
-  }, [group?.id, counts[group?.id]]);
+  }, [committedGroup?.id, counts[committedGroup?.id]]);
 
-  const majorCounts = group
+  const draftGroup = DISCIPLINES.find((d) => d.id === draft.discipline) || null;
+  const majorCounts = draftGroup
     ? Object.fromEntries(
-        group.majors.map((m) => [
+        draftGroup.majors.map((m) => [
           m.id,
           uniqueItems.filter(
-            (i) => disciplineFit(i, { discipline: group.id, major: m.id }) === "specific",
+            (i) =>
+              disciplineFit(i, { discipline: draftGroup.id, major: m.id }) ===
+              "specific",
           ).length,
         ]),
       )
     : {};
 
-  const specific = visible.filter((i) => disciplineFit(i, state) === "specific").length;
-  const common = visible.filter((i) => disciplineFit(i, state) === "common").length;
+  // 基于暂存草稿实时计算预计结果数，完全不触碰背后页面列表
+  const previewState = useMemo(
+    () => ({
+      ...state,
+      discipline: draft.discipline,
+      major: draft.major,
+      includeCommon: draft.includeCommon,
+    }),
+    [state, draft.discipline, draft.major, draft.includeCommon],
+  );
+  const previewVisible = useMemo(
+    () => (open ? filterItems(items, previewState) : visible),
+    [open, items, previewState, visible],
+  );
+  const previewSpecific = draftGroup
+    ? previewVisible.filter((i) => disciplineFit(i, previewState) === "specific").length
+    : 0;
+  const previewCommon = draftGroup
+    ? previewVisible.filter((i) => disciplineFit(i, previewState) === "common").length
+    : 0;
 
   const handleOpenChange = (next) => {
     syncA11y(next);
@@ -134,18 +174,25 @@ export function DisciplineSelector({ items, visible, state, update }) {
     triggerRef.current?.focus();
   };
 
-  const choose = (nextId) => {
-    update((s) => chooseDisciplineState(s, nextId, "all"));
-    if (nextId === "all") close();
+  const applyDraft = () => {
+    update((s) =>
+      chooseDisciplineState(s, draft.discipline, draft.major, draft.includeCommon),
+    );
+    close();
   };
 
-  const triggerText = !group
+  const isDefaultDraft =
+    draft.discipline === "all" &&
+    draft.major === "all" &&
+    draft.includeCommon !== false;
+
+  const triggerText = !committedGroup
     ? zh
       ? "全部专业"
       : "All disciplines"
-    : activeMajor
-      ? `${group[lang]} · ${activeMajor[lang]}`
-      : group[lang];
+    : committedMajor
+      ? `${committedGroup[lang]} · ${committedMajor[lang]}`
+      : committedGroup[lang];
 
   const dialogTitle = zh ? "选择学科与专业" : "Choose discipline";
   const closeLabel = zh ? "关闭" : "Close";
@@ -155,12 +202,12 @@ export function DisciplineSelector({ items, visible, state, update }) {
       <div className="discipline-selector-heading">
         <div className="discipline-selector-title">
           <h2 id="discipline-selector-title">
-            {group ? (
+            {draftGroup ? (
               <>
                 {zh ? "我是 " : "For "}
-                <em>{professionLabel(state, lang)}</em>
+                <em>{professionLabel(previewState, lang)}</em>
                 {zh
-                  ? state.major === "all"
+                  ? draft.major === "all"
                     ? " 类专业的学生"
                     : " 专业的学生"
                   : " students"}
@@ -204,8 +251,10 @@ export function DisciplineSelector({ items, visible, state, update }) {
             <button
               type="button"
               data-discipline="all"
-              aria-pressed={!group}
-              onClick={() => choose("all")}
+              aria-pressed={!draftGroup}
+              onClick={() =>
+                setDraft((d) => ({ ...d, discipline: "all", major: "all" }))
+              }
             >
               <span>{zh ? "全部" : "All"}</span>
               <small aria-hidden="true">{uniqueItems.length}</small>
@@ -216,8 +265,14 @@ export function DisciplineSelector({ items, visible, state, update }) {
                 type="button"
                 data-discipline={d.id}
                 className={counts[d.id] ? "" : "discipline-zero"}
-                aria-pressed={state.discipline === d.id}
-                onClick={() => choose(d.id)}
+                aria-pressed={draft.discipline === d.id}
+                onClick={() =>
+                  setDraft((prev) => ({
+                    ...prev,
+                    discipline: d.id,
+                    major: "all",
+                  }))
+                }
               >
                 <span>{d[lang]}</span>
                 <small aria-hidden="true">{counts[d.id]}</small>
@@ -227,10 +282,10 @@ export function DisciplineSelector({ items, visible, state, update }) {
         </div>
 
         <div className="discipline-col-right">
-          {group ? (
+          {draftGroup ? (
             <>
               <span className="discipline-col-heading">
-                {zh ? `${group.zh} · 具体专业` : `${group.en} · Majors`}
+                {zh ? `${draftGroup.zh} · 具体专业` : `${draftGroup.en} · Majors`}
               </span>
               <div
                 className="discipline-majors"
@@ -240,50 +295,44 @@ export function DisciplineSelector({ items, visible, state, update }) {
                 <button
                   type="button"
                   data-major="all"
-                  aria-pressed={state.major === "all"}
-                  onClick={() => {
-                    update((s) => ({ ...s, major: "all" }));
-                    close();
-                  }}
+                  aria-pressed={draft.major === "all"}
+                  onClick={() => setDraft((d) => ({ ...d, major: "all" }))}
                 >
-                  {zh ? `全部${group.zh}` : `All ${group.en}`}
+                  {zh ? `全部${draftGroup.zh}` : `All ${draftGroup.en}`}
                 </button>
-                {group.majors
-                  .filter((m) => majorCounts[m.id] > 0 || state.major === m.id)
+                {draftGroup.majors
+                  .filter((m) => majorCounts[m.id] > 0 || draft.major === m.id)
                   .map((m) => (
                     <button
                       key={m.id}
                       type="button"
                       data-major={m.id}
                       className={majorCounts[m.id] ? "" : "discipline-zero"}
-                      aria-pressed={state.major === m.id}
-                      onClick={() => {
-                        update((s) => ({ ...s, major: m.id }));
-                        close();
-                      }}
+                      aria-pressed={draft.major === m.id}
+                      onClick={() => setDraft((d) => ({ ...d, major: m.id }))}
                     >
                       <span>{m[lang]}</span>
                       <small aria-hidden="true">{majorCounts[m.id]}</small>
                     </button>
                   ))}
               </div>
-              <div className="discipline-heading-meta">
-                <span>
-                  {zh
-                    ? `当前结果 ${visible.length}：专业适用 ${specific} ＋ 通用 ${common}`
-                    : `Results ${visible.length}: ${specific} specialized + ${common} general`}
+              <label className="discipline-common-row">
+                <span className="discipline-common-copy">
+                  <strong>{zh ? "同时显示跨专业通用工具" : "Include general tools"}</strong>
+                  <small>
+                    {zh
+                      ? "除了本专业专属项目外，一并保留文献、写作、绘图等跨学科 Skills"
+                      : "Keep cross-disciplinary writing, search, and plotting Skills"}
+                  </small>
                 </span>
-                <label className="discipline-common-toggle">
-                  <span>{zh ? "包含通用" : "Include general"}</span>
-                  <ScopeSwitch
-                    checked={state.includeCommon !== false}
-                    aria-label={zh ? "混排跨专业通用工具" : "Show cross-disciplinary tools"}
-                    onChange={(includeCommon) =>
-                      update((s) => ({ ...s, includeCommon }))
-                    }
-                  />
-                </label>
-              </div>
+                <ScopeSwitch
+                  checked={draft.includeCommon !== false}
+                  aria-label={zh ? "混排跨专业通用工具" : "Show cross-disciplinary tools"}
+                  onChange={(includeCommon) =>
+                    setDraft((d) => ({ ...d, includeCommon }))
+                  }
+                />
+              </label>
             </>
           ) : (
             <>
@@ -292,8 +341,8 @@ export function DisciplineSelector({ items, visible, state, update }) {
               </span>
               <p className="discipline-col-hint">
                 {zh
-                  ? "在左侧选择学科门类可查看全部二级专业，或直接点选高频方向："
-                  : "Pick a discipline on the left to browse all majors, or jump to a popular field:"}
+                  ? "先在左侧点选学科门类，或直接选择下方高频方向，选好后点右下角「确定」生效："
+                  : "Select a discipline on the left or pick a popular field below, then click Apply:"}
               </p>
               <div className="discipline-quick-majors">
                 {QUICK_MAJORS.map(([discId, majorId]) => {
@@ -310,10 +359,13 @@ export function DisciplineSelector({ items, visible, state, update }) {
                       key={`${discId}-${majorId}`}
                       type="button"
                       className="discipline-quick-major-btn"
-                      onClick={() => {
-                        update((s) => chooseDisciplineState(s, discId, majorId));
-                        close();
-                      }}
+                      onClick={() =>
+                        setDraft((d) => ({
+                          ...d,
+                          discipline: discId,
+                          major: majorId,
+                        }))
+                      }
                     >
                       <span>{maj[lang]}</span>
                       {c > 0 && <small aria-hidden="true">{c}</small>}
@@ -325,6 +377,50 @@ export function DisciplineSelector({ items, visible, state, update }) {
           )}
         </div>
       </div>
+
+      {/* 底部确认栏：实时预览匹配数量，点击「确定」才刷新页面列表 */}
+      <div className="discipline-popover-footer">
+        <div className="discipline-heading-meta">
+          {draftGroup ? (
+            <span>
+              {zh
+                ? `当前结果 ${previewVisible.length}：专业适用 ${previewSpecific} ＋ 通用 ${previewCommon}`
+                : `Preview ${previewVisible.length}: ${previewSpecific} specialized + ${previewCommon} general`}
+            </span>
+          ) : (
+            <span>
+              {zh
+                ? `当前范围：全部专业（共 ${previewVisible.length} 款）`
+                : `Scope: All disciplines (${previewVisible.length} Skills)`}
+            </span>
+          )}
+        </div>
+        <div className="discipline-footer-actions">
+          <button
+            type="button"
+            className="discipline-reset-btn"
+            data-testid="discipline-reset"
+            disabled={isDefaultDraft}
+            onClick={() =>
+              setDraft({
+                discipline: "all",
+                major: "all",
+                includeCommon: true,
+              })
+            }
+          >
+            {zh ? "重置" : "Reset"}
+          </button>
+          <button
+            type="button"
+            className="discipline-apply-btn"
+            data-testid="discipline-apply"
+            onClick={applyDraft}
+          >
+            {zh ? "确定" : "Apply"}
+          </button>
+        </div>
+      </div>
     </div>
   );
 
@@ -332,28 +428,16 @@ export function DisciplineSelector({ items, visible, state, update }) {
     <button
       ref={triggerRef}
       type="button"
-      className={`discipline-trigger${group ? " is-active" : ""}`}
+      className={`discipline-trigger${committedGroup ? " is-active" : ""}${open ? " is-open" : ""}`}
       data-testid="discipline-trigger"
       aria-expanded={open}
       aria-controls={id}
       aria-haspopup="dialog"
       onClick={mobile ? () => handleOpenChange(!open) : undefined}
     >
-      <svg
-        className="discipline-trigger-icon"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M22 10L12 5 2 10l10 5 10-5z" />
-        <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
-      </svg>
+      {committedGroup && (
+        <i className="discipline-active-dot" aria-hidden="true" />
+      )}
       <span className="discipline-trigger-label">{triggerText}</span>
       <svg
         className={`toolbar-caret${open ? " is-open" : ""}`}
@@ -373,10 +457,7 @@ export function DisciplineSelector({ items, visible, state, update }) {
   );
 
   return (
-    <div
-      className="discipline-selector"
-      data-testid="discipline-selector"
-    >
+    <div className="discipline-selector" data-testid="discipline-selector">
       {mobile ? (
         <>
           {triggerButton}
@@ -390,7 +471,7 @@ export function DisciplineSelector({ items, visible, state, update }) {
             className="discipline-overlay"
             rootClassName="discipline-overlay"
             styles={{
-              section: { borderRadius: "18px 18px 0 0", maxHeight: "82dvh" },
+              section: { borderRadius: "18px 18px 0 0", maxHeight: "84dvh" },
               body: { padding: 18 },
             }}
           >

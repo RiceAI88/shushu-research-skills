@@ -9220,3 +9220,216 @@ html body .discipline-popover-body .discipline-heading-meta {
     border-top: 1px solid var(--prs-border);
   }
 }
+
+
+/* ==========================================================================
+ * 细节打磨（v7）：
+ * 1. 全站底层科技微粒流场背景层叠关系
+ * 2. 筛选栏去除上方多余横线 + 左侧「全部专业」按钮去图标极简胶囊化
+ * 3. 专业选择浮层底部「重置 + 确定」暂存确认栏
+ * 4. 结果卡片恢复「深灰中文一句话定位 + 浅灰 2 行 GitHub 原版简介」双层展示
+ * ========================================================================== */
+
+/* 1. 全站底层微粒画布：利用 .prs-page 独立层叠上下文与 z-index:-1 垫于所有内容下方，不破坏顶栏/主体/页脚原有浮层层级 */
+.prs-page {
+  position: relative;
+  isolation: isolate;
+}
+.ambient-particles-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 2. 去除筛选栏上方多余横线；左侧「全部专业」改为无描边柔和轻胶囊，选中态配翡翠绿圆点 */
+html body .filters.single-filter-bar,
+html body .filters.single-filter-bar:has(.sticky-search-slot) {
+  border-top: 0 !important;
+  margin-top: 0;
+  padding: 10px 0 !important;
+}
+html body .discipline-trigger {
+  gap: 6px;
+  padding: 0 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: var(--prs-tag-bg) !important;
+  color: var(--prs-text) !important;
+  font-size: 13.5px !important;
+  font-weight: 500;
+}
+html body .discipline-trigger:hover,
+html body .discipline-trigger.is-open {
+  border-color: transparent !important;
+  background: color-mix(in srgb, var(--prs-text) 9%, var(--prs-panel)) !important;
+  color: var(--prs-text) !important;
+}
+html body .discipline-trigger.is-active,
+html body .discipline-trigger.is-active:hover {
+  border-color: rgb(var(--prs-primary-rgb) / 0.24) !important;
+  background: var(--prs-tint) !important;
+  color: var(--prs-primary-hover) !important;
+  font-weight: 600;
+}
+html[data-theme="dark"] body .discipline-trigger.is-active,
+html[data-theme="dark"] body .discipline-trigger.is-active:hover {
+  color: var(--prs-primary) !important;
+}
+.discipline-active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--prs-primary);
+  flex: 0 0 auto;
+}
+
+/* 3. 专业选择浮层：右侧通用工具开关行 + 底部「重置 / 确定」操作栏 */
+.discipline-common-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--prs-border);
+  cursor: pointer;
+}
+.discipline-common-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.discipline-common-copy strong {
+  color: var(--prs-text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.discipline-common-copy small {
+  color: var(--prs-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.discipline-popover-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--prs-border);
+}
+html body .discipline-popover-body .discipline-heading-meta {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--prs-muted);
+  font-size: 12.5px;
+}
+.discipline-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.discipline-reset-btn,
+.discipline-apply-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.discipline-reset-btn {
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  color: var(--prs-body);
+}
+.discipline-reset-btn:hover:not(:disabled) {
+  border-color: var(--prs-border-strong);
+  color: var(--prs-text);
+}
+.discipline-reset-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.discipline-apply-btn {
+  border: 1px solid var(--prs-pill-dark);
+  background: var(--prs-pill-dark);
+  color: var(--prs-panel);
+}
+.discipline-apply-btn:hover {
+  opacity: 0.88;
+}
+
+/* 4. 结果卡片：恢复项目自带的 GitHub 原版简介（第 1 行中文定位 + 第 2-3 行浅灰原文简介） */
+html body .repository-card .practical-description {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 58px;
+  margin: 0 0 14px;
+}
+html body .repository-card .practical-description.has-curated-use .curated-use-line {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 20px;
+  color: var(--prs-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 20px;
+}
+html body .repository-card .practical-description.has-curated-use .description-clamp {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: auto;
+  min-height: 0;
+  max-height: 38px;
+  margin: 0;
+  white-space: normal;
+  color: var(--prs-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19px;
+}
+html body .repository-card .practical-description:not(.has-curated-use) .description-clamp {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 60px;
+  margin: 0;
+  color: var(--prs-body);
+  font-size: 13.5px;
+  line-height: 20px;
+}
+
+@media (max-width: 760px) {
+  html body .filters.single-filter-bar,
+  html body .filters.single-filter-bar:has(.sticky-search-slot) {
+    padding: 4px 0 10px !important;
+  }
+  html body .repository-card .practical-description {
+    min-height: 0;
+    margin-bottom: 10px;
+  }
+}
+
+/* 卡片悬停或聚焦浮现操作钮时，同步隐去右上角排名数字，避免暗色/半透明下透字重叠 */
+@media (hover: hover) {
+  html body .repository-card:hover .card-rank-group,
+  html body .repository-card:focus-within .card-rank-group,
+  html body .repository-card:has(.card-actions.has-selection) .card-rank-group {
+    opacity: 0;
+  }
+}

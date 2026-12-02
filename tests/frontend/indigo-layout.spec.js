@@ -104,6 +104,16 @@ test("weekly spotlight opens quick-start drawer, copies client prompt and steps 
   const spotlight = page.getByTestId("featured-spotlight");
   await expect(spotlight).toBeVisible();
   await expect(spotlight).not.toContainText("nature-skills");
+  await expect(page.getByTestId("ambient-particles")).toBeVisible();
+  // 卡片同时展示中文一句话定位与项目自带的原版简介
+  const firstCard = page.getByTestId("repo-card").first();
+  await expect(firstCard.getByTestId("card-cn-summary")).toBeVisible();
+  await expect(firstCard.locator(".description-clamp")).toBeVisible();
+  // 切换下方任务滑块时，上方精选区保持常驻不变
+  const beforeText = await spotlight.innerText();
+  await page.locator('[data-task="find"]').click();
+  await expect(spotlight).toBeVisible();
+  expect(await spotlight.innerText()).toBe(beforeText);
   await spotlight.getByTestId("featured-copy").click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))

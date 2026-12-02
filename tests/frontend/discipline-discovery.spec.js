@@ -39,13 +39,17 @@ test('common tools can be disabled and an uncovered discipline stays honest',asy
  await page.keyboard.press('Escape');
  await openDisciplines(page);
  await page.locator('[data-discipline="history"]').click();
- await page.keyboard.press('Escape');
+ // 点选仅更新浮层草稿，点击「确定」后才提交筛选
+ await expect(page).toHaveURL(/discipline=law/);
+ await page.getByTestId('discipline-apply').click();
+ await expect(page).toHaveURL(/discipline=history/);
  await page.getByRole('searchbox').fill('no-reviewed-repository-xyz');
  await expect(page.locator('.discipline-empty-note')).toBeVisible();
  await expect(page.getByTestId('repo-card')).toHaveCount(0);
  await page.getByRole('searchbox').clear();
  await openDisciplines(page);
  await page.locator('[data-discipline="all"]').click();
+ await page.getByTestId('discipline-apply').click();
  await expect(page.getByTestId('repo-card')).toHaveCount(30);
 });
 

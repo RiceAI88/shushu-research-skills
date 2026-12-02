@@ -88,7 +88,11 @@ export function FeaturedSpotlight({ items, state, update, t, fmt }) {
             </span>
           )}
         </div>
-        <ProjectFacts item={hero} state={state} t={t} />
+        <ProjectFacts
+          item={hero}
+          state={{ lang: state.lang, discipline: "all", major: "all", task: "all" }}
+          t={t}
+        />
         <div className="featured-actions">
           <Button
             className="featured-btn is-primary"

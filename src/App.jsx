@@ -12,6 +12,7 @@ import { SlidingTaskList } from "./components/SlidingTaskList";
 import { Reveal, useSiteReducedMotion } from "./components/SiteMotion";
 import { DailyArrivals } from "./components/DailyArrivals";
 import { FeaturedSpotlight } from "./components/FeaturedSpotlight";
+import { AmbientParticles } from "./components/AmbientParticles";
 import { loadSubskillsCatalog } from "./subskillsLoader";
 import { BackToTop } from "./components/BackToTop";
 import { trackEvent } from "./analytics";
@@ -683,19 +684,11 @@ function Dashboard({ state, update, switchLang }) {
       message.error(t("copyFailed"));
     }
   }
-  // 本周精选只在「无任何筛选」的默认浏览态出现，避免筛选后把结果推到首屏以下
-  // 列表视图面向高密度浏览，不插入精选区
+  // 本周精选与上升榜固定常驻：切换下方专业、科研任务滑块、筛选或视图时不收起、不跳动（仅在顶部搜索或专属工具包/今日筛选下让位）
   const showSpotlight =
     state.section === "ranking" &&
-    state.view === "card" &&
     !state.query &&
-    state.discipline === "all" &&
-    state.task === "all" &&
-    !state.stage &&
     !state.pack?.length &&
-    !state.favOnly &&
-    !state.recentOnly &&
-    !state.newOnly &&
     !state.todayOnly;
   const recentCount = recentlyUpdatedCount(
     scopeItems,
@@ -706,6 +699,7 @@ function Dashboard({ state, update, switchLang }) {
     <div
       className={`prs-page${stickySearchVisible ? " sticky-search-active" : ""}`}
     >
+      <AmbientParticles theme={state.theme} />
       <a
         className="skip-link"
         href="#main"

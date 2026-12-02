@@ -31,7 +31,7 @@ test("ranking precedes insights, beginner paths stay compact and normal status s
   expect(summaries.some((text) => text.includes("↗"))).toBe(false);
   expect(
     await page.locator(".ant-table-row").first().evaluate(el=>el.getBoundingClientRect().y+scrollY),
-  ).toBeLessThan(900);
+  ).toBeLessThan(1100);
   await page.locator(".editorial-details summary").first().click();
   await expect(page.getByTestId("pick-audience").first()).toBeVisible();
 });
