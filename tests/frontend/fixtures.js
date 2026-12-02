@@ -20,13 +20,17 @@ export const test = base.extend({
     // Never send automated test events to the real analytics accounts.
     await page.route("https://*.clarity.ms/**", route => route.abort());
     await page.route("https://*.51.la/**", route => route.abort());
+    // GitHub 头像走外网，测试中统一拦截，验证首字母回退且避免网络抖动
+    await page.route("https://avatars.githubusercontent.com/**", route => route.abort());
     await use(page);
   },
 });
 export { expect };
 
+// 榜单页的收录范围已并入「筛选」面板；数据洞察页仍为独立「收录范围」弹层
 export async function openScope(page) {
- const trigger=page.getByRole('button',{name:/^(收录范围|Scope)/}).first();
+ const scope=page.getByRole('button',{name:/^(收录范围|Scope)/}).first();
+ const trigger=await scope.isVisible().catch(()=>false)?scope:page.getByRole('button',{name:/^(筛选|Filters)/}).first();
  if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
  await expect(trigger).toHaveAttribute('aria-expanded','true');
 }

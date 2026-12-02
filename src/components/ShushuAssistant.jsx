@@ -297,16 +297,16 @@ export default function ShushuAssistant({
         {contextSummary && (
           <div className="shushu-context-bar" data-testid="shushu-context-bar">
             {zh
-              ? `🎯 已结合当前筛选：${contextSummary}`
-              : `🎯 Grounded in active filter: ${contextSummary}`}
+              ? `已结合当前筛选：${contextSummary}`
+              : `Grounded in active filter: ${contextSummary}`}
           </div>
         )}
         {messages.length === 0 ? (
           <div className="shushu-bot-welcome">
             <p>
               {zh
-                ? "告诉我你的【专业 + 想做的科研任务 + 是否习惯用命令行】，我直接帮你挑最省事的 2～3 个 Skill："
-                : "Tell me your discipline, research task, and whether you prefer zero-CLI tools:"}
+                ? "告诉我你的【专业方向 + 当前论文/实验任务】，我直接帮你挑最省事的 2～3 款科研 Skill："
+                : "Tell me your discipline and current research task, and I'll pick 2–3 verified Skills:"}
             </p>
             <div className="shushu-bot-starters">
               {(QUICK_QUESTIONS[lang] || QUICK_QUESTIONS.zh).map((q) => (
@@ -484,8 +484,8 @@ export default function ShushuAssistant({
           maxLength={240}
           placeholder={
             zh
-              ? "例如：临床医学研一，不会编程，想做 Meta 分析…"
-              : "e.g. Economics grad student writing DID regressions…"
+              ? "如：临床医学研一，想做 Meta 分析"
+              : "e.g. Economics grad running DID"
           }
           aria-label={zh ? "向鼠鼠提问选工具" : "Ask Hamster AI advisor"}
           onChange={(e) => setInput(e.target.value)}

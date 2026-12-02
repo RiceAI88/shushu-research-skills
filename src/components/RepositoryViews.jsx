@@ -12,12 +12,15 @@ import {
   SwapOutlined,
 } from "@ant-design/icons";
 import {
-  PlatformTags,
   SummaryText,
   CopyInstallButton,
 } from "./PracticalInfo";
 import { useFeedback } from "./FeedbackProvider";
 import { DeferredFeature } from "./DeferredFeature";
+import { RepoAvatar } from "./RepoAvatar";
+import { SponsorCard } from "./SponsorCard";
+// 原生推广卡插在第 6 张结果卡之后（列表第 7 位）
+const SPONSOR_SLOT = 5;
 const RepositoryTable = lazy(() => import("./RepositoryTable"));
 const EmptyResults = lazy(() =>
   import("./EmptyResults").then((m) => ({ default: m.EmptyResults })),
@@ -296,74 +299,83 @@ export function RepositoryViews({
                     open(item);
                 }}
               >
-                <div className="card-top">
-                  <div className="card-rank-group">
-                    <span
-                      className={`card-rank${item.rank <= 3 ? ` medal-rank medal-${item.rank}` : ""}`}
+                <div className="card-head">
+                  <RepoAvatar owner={item.repo.split("/")[0]} size={40} />
+                  <div className="card-title-row">
+                    <button
+                      type="button"
+                      className="repo-name repo-title"
+                      aria-label={item.repo}
+                      title={item.repo}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        open(item);
+                      }}
                     >
-                      {String(item.rank).padStart(2, "0")}
+                      <SearchHighlight
+                        text={item.repo.split("/").slice(1).join("/")}
+                        query={state.query}
+                      />
+                    </button>
+                    <span className="repository-owner">
+                      {item.repo.split("/")[0]}
                     </span>
-                     {item.new_today && (
-                       <Tooltip
-                         title={t("dailyBadge")}
-                         trigger={["hover", "focus"]}
-                       >
-                         <span
-                           className="daily-new-badge"
-                           tabIndex={0}
-                           aria-label={t("dailyBadge")}
-                         >
-                           {t("newShort")}
-                         </span>
-                       </Tooltip>
-                     )}
-                     <time
-                       data-testid="card-updated"
-                       className="card-top-updated"
-                       dateTime={item.last_push_date}
-                       title={`${state.lang === "zh" ? "最近提交日期" : "Last push date"}: ${item.last_push_date || "—"} (UTC)`}
-                     >
-                       {updateDateLabel(item.last_push_date, state.lang)}
-                     </time>
-                   </div>
-                  <div
-                    className={`card-actions${state.favorites.includes(item.repo) || state.compare.includes(item.repo) ? " has-selection" : ""}`}
-                  >
-                    {actions(item)}
-                    <CopyInstallButton item={item} t={t} iconOnly />
-                    <a
-                      className="repository-external"
-                      href={safeExternalUrl(item.url) || undefined}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${t("drOpenRepo")} ${item.repo}`}
-                      title="GitHub"
-                      onClick={(event) => event.stopPropagation()}
+                  </div>
+                  <div className="card-top">
+                    <div className="card-rank-group">
+                      <span
+                        className={`card-rank${item.rank <= 3 ? ` medal-rank medal-${item.rank}` : ""}`}
+                        aria-label={`${state.lang === "zh" ? "排名" : "Rank"} ${item.rank}`}
+                      >
+                        {String(item.rank).padStart(2, "0")}
+                      </span>
+                      {item.new_today && (
+                        <Tooltip title={t("dailyBadge")} trigger={["hover", "focus"]}>
+                          <span
+                            className="daily-new-badge"
+                            tabIndex={0}
+                            aria-label={t("dailyBadge")}
+                          >
+                            {t("newShort")}
+                          </span>
+                        </Tooltip>
+                      )}
+                    </div>
+                    {/* 操作按钮：桌面端悬停或键盘聚焦时浮现，触屏设备常显 */}
+                    <div
+                      className={`card-actions${state.favorites.includes(item.repo) || state.compare.includes(item.repo) ? " has-selection" : ""}`}
                     >
-                      ↗
-                    </a>
+                      {actions(item)}
+                      <CopyInstallButton item={item} t={t} iconOnly />
+                      <a
+                        className="repository-external"
+                        href={safeExternalUrl(item.url) || undefined}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${t("drOpenRepo")} ${item.repo}`}
+                        title="GitHub"
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        ↗
+                      </a>
+                    </div>
                   </div>
                 </div>
-                <div className="card-title-row">
-                  <span className="repository-owner">
-                    {item.repo.split("/")[0]}
-                  </span>
-                  <button
-                    type="button"
-                    className="repo-name repo-title"
-                    aria-label={item.repo}
-                    title={item.repo}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      open(item);
-                    }}
-                  >
-                    <SearchHighlight
-                      text={item.repo.split("/").slice(1).join("/")}
-                      query={state.query}
-                    />
-                  </button>
-                </div>
+                <SummaryText item={item} t={t} query={state.query} lang={state.lang} />
+                {state.query && (() => {
+                  const hits = matchSubskillsForItem(item, state.query);
+                  if (!hits.length) return null;
+                  const firstHit = hits[0].n;
+                  return (
+                    <div className="card-subskill-hit" data-testid="card-subskill-hit">
+                      <span>
+                        {state.lang === "zh"
+                          ? `命中子技能：${firstHit}${hits.length > 1 ? ` 等 ${hits.length} 项` : ""} ›`
+                          : `Matched sub-skill: ${firstHit}${hits.length > 1 ? ` +${hits.length - 1}` : ""} ›`}
+                      </span>
+                    </div>
+                  );
+                })()}
                 <div className="card-key-metrics">
                   <div className="card-primary-stats">
                     <Tooltip
@@ -382,10 +394,7 @@ export function RepositoryViews({
                             : `GitHub Stars ${fmt(item.stars)}`
                         }
                       >
-                        <StarOutlined
-                          className="card-metric-icon"
-                          aria-hidden="true"
-                        />
+                        <StarOutlined className="card-metric-icon" aria-hidden="true" />
                         <strong>{fmt(item.stars)}</strong>
                       </div>
                     </Tooltip>
@@ -399,55 +408,30 @@ export function RepositoryViews({
                             data-testid="card-installs"
                             aria-label={installInfo.tooltip}
                           >
-                            <DownloadOutlined
-                              className="card-metric-icon"
-                              aria-hidden="true"
-                            />
+                            <DownloadOutlined className="card-metric-icon" aria-hidden="true" />
                             <strong>{installInfo.compact}</strong>
                           </div>
                         </Tooltip>
                       );
                     })()}
                   </div>
-                  <div
-                    className={`card-growth${item.star_delta_7d ? "" : " no-growth"}`}
-                  >
-                    <GrowthValue {...{item,history,generatedAt,fmt}} lang={state.lang} withPeriod />
+                  <div className={`card-growth${item.star_delta_7d ? "" : " no-growth"}`}>
+                    <GrowthValue {...{item,history,generatedAt,fmt}} lang={state.lang} />
                   </div>
                 </div>
-                <SummaryText item={item} t={t} query={state.query} lang={state.lang} />
-                {state.query && (() => {
-                  const hits = matchSubskillsForItem(item, state.query);
-                  if (!hits.length) return null;
-                  const firstHit = hits[0].n;
-                  return (
-                    <div className="card-subskill-hit" data-testid="card-subskill-hit">
-                      <span>
-                        {state.lang === "zh"
-                          ? `🧩 命中子技能：${firstHit}${hits.length > 1 ? ` 等 ${hits.length} 项` : ""} ›`
-                          : `🧩 Matched sub-skill: ${firstHit}${hits.length > 1 ? ` +${hits.length - 1}` : ""} ›`}
-                      </span>
-                    </div>
-                  );
-                })()}
+                <div className="card-foot">
                 <ProjectFacts {...{item,state,t}} />
-                <div
-                  className="card-info-footer"
-                  data-guide-cue={state.lang === "zh" ? "上手指南 ›" : "Guide ›"}
+                <time
+                  data-testid="card-updated"
+                  className={`card-updated-line${item.inactive90 ? " card-maintenance" : ""}`}
+                  dateTime={item.last_push_date}
+                  title={`${state.lang === "zh" ? "最近提交日期" : "Last push date"}: ${item.last_push_date || "—"} (UTC)`}
                 >
-                  <PlatformTags item={item} t={t} compact />
-                  {item.inactive90 ? (
-                    <span
-                      className="card-maintenance"
-                      title={item.last_push_date}
-                    >
-                      {t("inactive90")}
-                    </span>
-                  ) : (
-                    <QualityBadges item={item} t={t} compact />
-                  )}
+                  {item.inactive90 ? t("inactive90") : updateDateLabel(item.last_push_date, state.lang)}
+                </time>
                 </div>
               </Panel>
+              {index === SPONSOR_SLOT && <SponsorCard lang={state.lang} />}
             </React.Fragment>
           ))}
         </div>
@@ -485,6 +469,7 @@ export function RepositoryViews({
           })}
         />
       </DeferredFeature>
+      <SponsorCard lang={state.lang} variant="row" />
       {more}
     </>
   );

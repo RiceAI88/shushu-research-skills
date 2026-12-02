@@ -35,7 +35,7 @@ test("clear-all action restores the full ranking", async ({ page }) => {
   await page.getByTestId("ranking-empty").locator('[data-empty-action="clear-all"]').click();
   await expect(page.getByTestId("ranking-empty")).toHaveCount(0);
   await expect(page.getByRole("searchbox").first()).toHaveValue("");
-  await expect(page.getByTestId("daily-arrivals")).toBeVisible();
+  await expect(page.getByTestId("featured-spotlight")).toBeVisible();
 });
 
 test("empty search aligns filter bar and count pills, and hands natural-language query to Shushu AI", async ({

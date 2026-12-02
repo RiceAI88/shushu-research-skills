@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "antd";
 import { CheckOutlined, CopyOutlined } from "@ant-design/icons";
-import { installationFor } from "../practical";
+import { installationFor, clientInstallPrompt } from "../practical";
 import {
   applyPromptPlaceholders,
   classifyInstallLocation,
@@ -12,7 +12,7 @@ import {
 } from "../usageGuide";
 import { AGENT_PLATFORMS } from "../domain";
 import { trackEvent } from "../analytics";
-import { PlatformTags } from "./PracticalInfo";
+import { PlatformTags, InstallationMode } from "./PracticalInfo";
 import { InstallationActions } from "./InstallationActions";
 import { OutputPreviewCard } from "./OutputPreviewCard";
 import { useFeedback } from "./FeedbackProvider";
@@ -61,10 +61,14 @@ export function SkillUsageGuide({
   const message = useFeedback();
   const [copiedKey, setCopiedKey] = useState("");
   const [slotValues, setSlotValues] = useState({});
+  const [installTab, setInstallTab] = useState("client");
   const slotInputRefs = useRef({});
   useEffect(() => {
     setSlotValues({});
   }, [item?.repo, lang, activeSubskill?.p]);
+  useEffect(() => {
+    setInstallTab("client");
+  }, [item?.repo]);
 
   const installation = installationFor(item);
   const location = classifyInstallLocation(installation, lang);
@@ -83,9 +87,7 @@ export function SkillUsageGuide({
         isCurated: true,
       }
     : baseExample;
-  const clientAutoInstallPrompt = zh
-    ? `请帮我把这个科研 Skill 仓库下载并配置到当前工作区的 skills 目录中，装好后确认已生效并告诉我第一步怎么用：https://github.com/${item?.repo}`
-    : `Please download and configure this research Skill into my current workspace's skills directory, verify it is active, and show me how to start: https://github.com/${item?.repo}`;
+  const clientAutoInstallPrompt = clientInstallPrompt(item?.repo, zh ? "zh" : "en");
   const editableSlots = extractEditablePlaceholders(example.prompt, item);
   const editableTokenSet = new Set(editableSlots.map((s) => s.token));
   const filledUsagePrompt = applyPromptPlaceholders(example.prompt, slotValues);
@@ -156,7 +158,7 @@ export function SkillUsageGuide({
           )}
           <div className="drawer-platforms">
             <span>{t("drAgent")}</span>
-            <PlatformTags item={item} t={t} />
+            <PlatformTags item={item} t={t} maxVisible={5} />
           </div>
           {(envText || depText) && (
             <details className="usage-prereq-fold">
@@ -197,7 +199,6 @@ export function SkillUsageGuide({
           )}
           {supportHints.needsAgentAccess && (
             <p className="usage-support-tip" data-testid="drawer-recharge-tip">
-              <span aria-hidden="true">💡</span>
               <span>
                 {zh
                   ? "还没有 ChatGPT / Claude / Gemini / Codex 额度或海外卡？可查看 "
@@ -223,7 +224,7 @@ export function SkillUsageGuide({
         </div>
       </div>
 
-      {/* 第 2 步：执行安装（含执行位置标注 + 让 AI 帮你装兜底） */}
+      {/* 第 2 步：执行安装（三合一分段切换：客户端一句话 / 命令行 / 国内镜像） */}
       <div className="usage-step drawer-module-card">
         <div className="usage-step-header">
           <span className="usage-step-num" aria-hidden="true">
@@ -238,84 +239,195 @@ export function SkillUsageGuide({
                 ? "安装到你的 AI Agent"
                 : "Install into your AI Agent"}
           </h3>
+          {/* 安装方式徽标常驻标题行：切换页签时不丢失「命令安装 / 需手动安装」等核验结论 */}
+          {!isReference && rawCmd && <InstallationMode item={item} t={t} />}
         </div>
         <div className="usage-step-body">
-          {!isReference && (
-            <div className="client-install-strip" data-testid="client-auto-install">
-              <div className="client-install-copy-meta">
-                <strong>
-                  {zh ? "客户端一句话自动装（推荐新手）" : "One-click AI Client setup"}
-                </strong>
-                <span>
-                  {zh
-                    ? "复制发给 Antigravity / Claude Code / Codex 客户端对话框，让 AI 自动拉取配置"
-                    : "Paste into Antigravity / Claude Code / Codex chat for automatic setup"}
-                </span>
+          {!isReference && rawCmd ? (
+            <div className="install-method-switcher">
+              <div
+                className="install-method-tabs"
+                role="tablist"
+                aria-label={zh ? "安装方式选择" : "Installation methods"}
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={installTab === "client"}
+                  className={`install-method-tab${installTab === "client" ? " is-active" : ""}`}
+                  data-testid="install-tab-client"
+                  onClick={() => setInstallTab("client")}
+                >
+                  {zh ? "客户端自动装（推荐）" : "AI Client (Recommended)"}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={installTab === "cli"}
+                  className={`install-method-tab${installTab === "cli" ? " is-active" : ""}`}
+                  data-testid="install-tab-cli"
+                  onClick={() => setInstallTab("cli")}
+                >
+                  {zh ? "终端命令行" : "Terminal CLI"}
+                </button>
+                {mirrorCmd && (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={installTab === "mirror"}
+                    className={`install-method-tab${installTab === "mirror" ? " is-active" : ""}`}
+                    data-testid="install-tab-mirror"
+                    onClick={() => setInstallTab("mirror")}
+                  >
+                    {zh ? "国内镜像加速" : "CN Mirror"}
+                  </button>
+                )}
               </div>
-              <button
-                type="button"
-                className={`client-install-copy-btn${copiedKey === "client-install" ? " is-copied" : ""}`}
-                data-testid="copy-client-install"
-                onClick={() => {
-                  trackEvent("copy_client_auto_install", { repo: item?.repo });
-                  handleCopy(
-                    "client-install",
-                    clientAutoInstallPrompt,
-                    zh
-                      ? "已复制客户端安装口令，直接粘贴到 AI 客户端对话框发送即可"
-                      : "Client setup prompt copied—paste into your AI client chat",
-                  );
-                }}
-              >
-                {copiedKey === "client-install"
-                  ? zh
-                    ? "✓ 已复制口令"
-                    : "✓ Copied"
-                  : zh
-                    ? "复制客户端口令"
-                    : "Copy client prompt"}
-              </button>
+
+              {installTab === "client" && (
+                <div className="client-install-strip install-command-block" data-testid="client-auto-install">
+                  <div className="client-install-copy-meta">
+                    <strong>
+                      {zh
+                        ? "复制发给 Antigravity / Claude Code / Codex 客户端对话框"
+                        : "Paste into Antigravity / Claude Code / Codex chat"}
+                    </strong>
+                    <span>
+                      {zh
+                        ? "AI 会自动拉取并挂载该 Skill 到当前论文目录，全程零命令行"
+                        : "Your AI client will automatically fetch and mount this Skill"}
+                    </span>
+                  </div>
+                  <Button
+                    size="small"
+                    type="primary"
+                    className={`client-install-copy-btn${copiedKey === "client-install" ? " is-copied" : ""}`}
+                    data-testid="copy-client-install"
+                    data-install={item?.repo}
+                    onClick={() => {
+                      trackEvent("copy_client_auto_install", { repo: item?.repo });
+                      handleCopy(
+                        "client-install",
+                        clientAutoInstallPrompt,
+                        zh
+                          ? "已复制客户端安装口令，直接粘贴到 AI 客户端对话框发送即可"
+                          : "Client setup prompt copied—paste into your AI client chat",
+                      );
+                    }}
+                  >
+                    {copiedKey === "client-install"
+                      ? zh
+                        ? "✓ 已复制口令"
+                        : "✓ Copied"
+                      : zh
+                        ? "复制客户端口令"
+                        : "Copy client prompt"}
+                  </Button>
+                </div>
+              )}
+
+              {installTab === "cli" && (
+                <InstallationActions
+                  item={item}
+                  lang={lang}
+                  t={t}
+                  details
+                  hideExtras
+                  hideMode
+                />
+              )}
+
+              {installTab === "mirror" && mirrorCmd && (
+                <div className="install-command-block" data-testid="campus-mirror-tip">
+                  <div className="install-command-heading">
+                    <span className="install-command-title">
+                      <span>{zh ? "国内镜像源加速命令" : "Mirror-accelerated command"}</span>
+                    </span>
+                    <Button
+                      size="small"
+                      type="primary"
+                      icon={
+                        copiedKey === "mirror-cmd" ? (
+                          <CheckOutlined aria-hidden="true" />
+                        ) : (
+                          <CopyOutlined aria-hidden="true" />
+                        )
+                      }
+                      onClick={() =>
+                        handleCopy(
+                          "mirror-cmd",
+                          mirrorCmd,
+                          zh ? "已复制国内镜像源加速命令" : "Mirror command copied",
+                        )
+                      }
+                    >
+                      {copiedKey === "mirror-cmd"
+                        ? zh
+                          ? "已复制"
+                          : "Copied"
+                        : zh
+                          ? "复制加速命令"
+                          : "Copy mirror cmd"}
+                    </Button>
+                  </div>
+                  <pre className="install-command" tabIndex={0}>
+                    {mirrorCmd}
+                  </pre>
+                </div>
+              )}
             </div>
-          )}
-          {!installation.command && (
-            <p className="install-doc-concise">
-              {location.hint}
-            </p>
-          )}
-          <InstallationActions
-            item={item}
-            lang={lang}
-            t={t}
-            details
-            hideExtras
-          />
-          {mirrorCmd && (
-            <div className="campus-mirror-tip" data-testid="campus-mirror-tip">
-              <span>
-                {zh
-                  ? "⚡ 校园网终端下载慢？可用国内镜像源一键安装："
-                  : "⚡ Slow network? Copy mirror-accelerated command:"}
-              </span>
-              <button
-                type="button"
-                className="campus-mirror-copy"
-                onClick={() =>
-                  handleCopy(
-                    "mirror-cmd",
-                    mirrorCmd,
-                    zh ? "已复制国内镜像源加速命令" : "Mirror command copied",
-                  )
-                }
-              >
-                {copiedKey === "mirror-cmd"
-                  ? zh
-                    ? "✓ 已复制加速命令"
-                    : "✓ Copied"
-                  : zh
-                    ? "复制国内源加速命令"
-                    : "Copy mirror command"}
-              </button>
-            </div>
+          ) : (
+            <>
+              {!isReference && (
+                <div className="client-install-strip" data-testid="client-auto-install">
+                  <div className="client-install-copy-meta">
+                    <strong>
+                      {zh ? "客户端一句话自动装（推荐新手）" : "One-click AI Client setup"}
+                    </strong>
+                    <span>
+                      {zh
+                        ? "复制发给 Antigravity / Claude Code / Codex 客户端对话框，让 AI 自动拉取配置"
+                        : "Paste into Antigravity / Claude Code / Codex chat for automatic setup"}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className={`client-install-copy-btn${copiedKey === "client-install" ? " is-copied" : ""}`}
+                    data-testid="copy-client-install"
+                    onClick={() => {
+                      trackEvent("copy_client_auto_install", { repo: item?.repo });
+                      handleCopy(
+                        "client-install",
+                        clientAutoInstallPrompt,
+                        zh
+                          ? "已复制客户端安装口令，直接粘贴到 AI 客户端对话框发送即可"
+                          : "Client setup prompt copied—paste into your AI client chat",
+                      );
+                    }}
+                  >
+                    {copiedKey === "client-install"
+                      ? zh
+                        ? "✓ 已复制口令"
+                        : "✓ Copied"
+                      : zh
+                        ? "复制客户端口令"
+                        : "Copy client prompt"}
+                  </button>
+                </div>
+              )}
+              {!installation.command && (
+                <p className="install-doc-concise">
+                  {location.hint}
+                </p>
+              )}
+              <InstallationActions
+                item={item}
+                lang={lang}
+                t={t}
+                details
+                hideExtras
+              />
+            </>
           )}
         </div>
       </div>
@@ -363,12 +475,12 @@ export function SkillUsageGuide({
                     </>
                   ) : example.isCurated ? (
                     zh
-                      ? "✨ 本项目实战示例"
-                      : "✨ Tailored example"
+                      ? "本项目实战示例"
+                      : "Tailored example"
                   ) : zh ? (
-                    "📝 科研场景示范模板"
+                    "科研场景示范模板"
                   ) : (
-                    "📝 Research prompt template"
+                    "Research prompt template"
                   )}
                 </span>
                 <Button
@@ -416,7 +528,7 @@ export function SkillUsageGuide({
               {editableSlots.length > 0 && (
                 <div className="usage-prompt-slots" data-testid="usage-prompt-slots">
                   <span className="usage-prompt-slots-label">
-                    {zh ? "✏️ 填入自动替换：" : "✏️ Fill to replace:"}
+                    {zh ? "填入自动替换：" : "Fill to replace:"}
                   </span>
                   {editableSlots.map((slot) => (
                     <input
@@ -457,7 +569,6 @@ export function SkillUsageGuide({
             </div>
             {supportHints.isPaperWritingFlow && (
               <div className="usage-zhi1ke-tip" data-testid="drawer-zhi1ke-tip">
-                <span aria-hidden="true">✨</span>
                 <span>
                   {zh
                     ? "赶时间不想自己折腾环境？可用合作工作台 "

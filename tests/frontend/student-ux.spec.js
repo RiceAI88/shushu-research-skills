@@ -7,45 +7,29 @@ test("stage quick-picks, shared toolkit pack banner, and zero-CLI Web AI guide w
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("./");
 
-  // 1. 论文阶段急救包对齐与筛选
-  const stageBar = page.getByTestId("stage-quick-bar");
+  // 1. 论文阶段组合已收进「筛选」面板
+  await expect(page.getByTestId("stage-quick-bar")).toHaveCount(0);
+  await page.getByRole("button", { name: /^筛选/ }).click();
+  const stageBar = page.getByRole("dialog", { name: "筛选条件" }).getByTestId("stage-quick-bar");
   await expect(stageBar).toBeVisible();
-  const stageAlignment = await page.evaluate(() => {
-    const discLabel = document
-      .querySelector(".discipline-row-label")
-      .getBoundingClientRect();
-    const stageLabel = document
-      .querySelector(".stage-quick-label")
-      .getBoundingClientRect();
-    const firstPill = document
-      .querySelector(".stage-pill")
-      .getBoundingClientRect();
-    return {
-      leftDelta: Math.abs(discLabel.left - stageLabel.left),
-      centerYDelta: Math.abs(
-        stageLabel.top +
-          stageLabel.height / 2 -
-          (firstPill.top + firstPill.height / 2),
-      ),
-    };
-  });
-  expect(stageAlignment.leftDelta).toBeLessThan(1);
-  expect(stageAlignment.centerYDelta).toBeLessThan(1);
   await stageBar.locator('[data-stage="slides"]').click();
   await expect(page).toHaveURL(/#.*stage=slides/);
-  await expect(page.getByTestId("stage-quick-hint")).toBeVisible();
+  await expect(stageBar.locator('[data-stage="slides"]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("repo-card").first()).toContainText(
     /codex-ppt-skill|Paper2Poster/,
   );
 
-  // 退出场景并收藏两个项目，验证“分享清单”入口出现
-  await page.getByTestId("stage-quick-hint").getByRole("button").click();
+  // 退出场景并收藏两个项目，验证「更多」菜单中的分享清单入口可用
+  await stageBar.locator('[data-stage="slides"]').click();
   await expect(page).not.toHaveURL(/stage=slides/);
+  await page.keyboard.press("Escape");
+  await page.getByTestId("repo-card").nth(0).hover();
   await page.locator('[data-testid^="favorite-"]').nth(0).click();
+  await page.getByTestId("repo-card").nth(1).hover();
   await page.locator('[data-testid^="favorite-"]').nth(1).click();
-  await expect(page.getByTestId("share-favorites-pack")).toContainText(
-    "分享清单 (2)",
-  );
+  await expect(page.getByTestId("quick-favorites-toggle")).toContainText("2");
+  await page.getByTestId("curated-packs-menu").locator("summary").click();
+  await expect(page.getByRole("button", { name: "复制收藏清单文案" })).toBeEnabled();
 
   // 2. 打开专属 #pack 链接，验证工具包横幅与一键收藏
   await page.goto(
@@ -328,9 +312,10 @@ test("lazy history loading, deep subskill search handoff, and zero-login recomme
     await page.keyboard.press("Escape");
   }
 
-  // 验证外置「我的收藏」快捷胶囊与搜索框「最近浏览」续接
-  await page.locator("#searchInput").fill("");
-  await page.locator("#searchInput").focus();
+  // 验证外置「我的收藏」快捷胶囊与当前可见搜索框（首屏或吸顶搜索框）的「最近浏览」续接
+  const activeSearch = page.getByRole("searchbox");
+  await activeSearch.fill("");
+  await activeSearch.focus();
   await expect(page.getByTestId("search-recent-repos")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("quick-favorites-toggle")).toBeVisible();

@@ -45,6 +45,7 @@ test("favorites persist, drawer copies commands and links restore detail", async
   );
   await page.locator(".ant-table-row").filter({ hasText: firstRepo }).locator("td").first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("dialog").getByTestId("install-tab-cli").click();
   await page
     .getByRole("dialog")
     .getByRole("button", { name: "复制安装命令", exact: true })

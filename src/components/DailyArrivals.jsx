@@ -28,9 +28,15 @@ export function DailyArrivals({ items, state, update, t }) {
       todayOnly: s.todayOnly === kind ? "" : kind,
     }));
 
+  const recentSkills = scoped
+    .filter((item) => item.repository_kind === "skill" && item.first_seen_at && !item.first_seen_is_baseline)
+    .sort((a, b) => String(b.first_seen_at).localeCompare(String(a.first_seen_at)) || (b.star_delta_7d || 0) - (a.star_delta_7d || 0));
+  const fallbackSkills = weeklySkills.length > 0 ? weeklySkills : recentSkills;
+  const isWeeklyWindow = weeklySkills.length > 0;
+
   const zh = state.lang === "zh";
   const showWeeklyFallback =
-    !skills.length && !related.length && !state.todayOnly && weeklySkills.length > 0;
+    !skills.length && !related.length && !state.todayOnly && fallbackSkills.length > 0;
 
   if (showWeeklyFallback) {
     return (
@@ -43,8 +49,14 @@ export function DailyArrivals({ items, state, update, t }) {
         <div className="daily-arrivals-heading">
           <div className="daily-arrivals-title">
             <h2 id="daily-arrivals-title">
-              {zh ? "本周新上榜 Skills" : "New This Week"}{" "}
-              <strong>{weeklySkills.length}</strong>
+              {isWeeklyWindow
+                ? zh
+                  ? "本周新上榜 Skills"
+                  : "New This Week"
+                : zh
+                  ? "近期新收录 Skills"
+                  : "Recently Added"}{" "}
+              <strong>{isWeeklyWindow ? weeklySkills.length : Math.min(12, fallbackSkills.length)}</strong>
               <span className="sr-only" data-testid="daily-skill-count">
                 0
               </span>
@@ -52,11 +64,19 @@ export function DailyArrivals({ items, state, update, t }) {
             <span>
               {state.discipline && state.discipline !== "all"
                 ? zh
-                  ? "当前专业 · 近 7 日新收录精选"
-                  : "Selected discipline · Added in the last 7 days"
+                  ? isWeeklyWindow
+                    ? "当前专业 · 近 7 日新收录精选"
+                    : "当前专业 · 最新核验入榜项目"
+                  : isWeeklyWindow
+                    ? "Selected discipline · Added in the last 7 days"
+                    : "Selected discipline · Latest verified additions"
                 : zh
-                  ? "全站 · 近 7 日新收录热门项目"
-                  : "All disciplines · Popular new additions this week"}
+                  ? isWeeklyWindow
+                    ? "全站 · 近 7 日新收录热门项目"
+                    : "全站 · 最新核验入榜项目"
+                  : isWeeklyWindow
+                    ? "All disciplines · Popular new additions this week"
+                    : "All disciplines · Latest verified additions"}
             </span>
           </div>
           <div className="daily-arrivals-actions">
@@ -65,29 +85,45 @@ export function DailyArrivals({ items, state, update, t }) {
               size="small"
               className="daily-arrivals-link"
               data-testid="weekly-skills-fallback"
-              aria-pressed={Boolean(state.newOnly)}
+              aria-pressed={Boolean(isWeeklyWindow ? state.newOnly : state.sort === "newest")}
               onClick={() =>
-                update((s) => ({
-                  ...s,
-                  todayOnly: "",
-                  newOnly: !s.newOnly,
-                }))
+                update((s) =>
+                  isWeeklyWindow
+                    ? {
+                        ...s,
+                        todayOnly: "",
+                        newOnly: !s.newOnly,
+                      }
+                    : {
+                        ...s,
+                        todayOnly: "",
+                        sort: s.sort === "newest" ? "rank" : "newest",
+                      },
+                )
               }
             >
-              {state.newOnly && <span aria-hidden="true">←</span>}
+              {(isWeeklyWindow ? state.newOnly : state.sort === "newest") && (
+                <span aria-hidden="true">←</span>
+              )}
               <span>
-                {state.newOnly
+                {(isWeeklyWindow ? state.newOnly : state.sort === "newest")
                   ? t("dailyShowAll")
-                  : zh
-                    ? `查看全部 ${weeklySkills.length}`
-                    : `View all ${weeklySkills.length}`}
+                  : isWeeklyWindow
+                    ? zh
+                      ? `查看全部 ${weeklySkills.length}`
+                      : `View all ${weeklySkills.length}`
+                    : zh
+                      ? "按最新收录排序"
+                      : "Sort by newest"}
               </span>
-              {!state.newOnly && <span aria-hidden="true">→</span>}
+              {!(isWeeklyWindow ? state.newOnly : state.sort === "newest") && (
+                <span aria-hidden="true">→</span>
+              )}
             </Button>
           </div>
         </div>
         <div className="daily-arrivals-list">
-          {weeklySkills.slice(0, 3).map((item) => (
+          {fallbackSkills.slice(0, 3).map((item) => (
             <button
               type="button"
               key={item.repo}

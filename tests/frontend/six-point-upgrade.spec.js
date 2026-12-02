@@ -9,9 +9,11 @@ test('explicit Stars ordering agrees with the table header inside a discipline',
 });
 test('one scope entry retains independent common and related options',async({page})=>{
  await page.goto('./#discipline=science');
- const scope=page.getByRole('button',{name:/^收录范围/});
+ // 收录范围并入「筛选」面板，仍是单一入口
+ await expect(page.getByRole('button',{name:/^收录范围/})).toHaveCount(0);
+ const scope=page.getByRole('button',{name:/^筛选/});
  await scope.click();
- const panel=page.getByRole('dialog',{name:'收录范围',exact:true});
+ const panel=page.getByRole('dialog',{name:'筛选条件',exact:true});
  await panel.getByRole('switch',{name:'包含通用科研 Skills',exact:true}).click();
  await panel.getByRole('switch',{name:'含科研相关项目',exact:true}).click();
  await expect(page).toHaveURL(/common=0/);await expect(page).toHaveURL(/related=1/);

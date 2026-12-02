@@ -22,7 +22,7 @@ async function fixtureCard(page) {
   );
 }
 
-test("reference palette, right-hand search and default cards give a compact first screen", async ({
+test("neutral palette, centered search, weekly spotlight and cards follow the five-layer structure", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 1160 });
@@ -32,20 +32,26 @@ test("reference palette, right-hand search and default cards give a compact firs
   );
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(251, 250, 247)",
+    "rgb(250, 250, 250)",
   );
+  await expect(page.locator(".top-notice-bar")).toHaveCount(0);
   await expect(page.getByTestId("hero-live-pill")).toBeVisible();
   const title = await page.locator("h1").boundingBox();
   const search = await page.locator("#searchInput").boundingBox();
   expect(search.y).toBeGreaterThan(title.y + title.height);
+  // 层级顺序：搜索 → 本周精选 → 学科 → 任务栏 → 卡片
+  const spotlight = await page.getByTestId("featured-spotlight").boundingBox();
+  const disciplines = await page.getByTestId("discipline-selector").boundingBox();
+  const filters = await page.locator(".filters").boundingBox();
   const first = await page.getByTestId("repo-card").first().boundingBox();
-  const dualAdHeight = (await page.getByTestId("hero-poster-ad").boundingBox()).height + 20;
-  const noticeHeight = (await page.locator(".top-notice-bar").boundingBox()).height + 16;
-  expect(first.y).toBeLessThan(560 + dualAdHeight + noticeHeight + (await page.getByTestId("discipline-selector").boundingBox()).height + 24 + (await page.getByTestId("hero-live-pill").boundingBox()).height + 12);
-  expect(first.y + first.height).toBeLessThan(900 + dualAdHeight + noticeHeight + (await page.getByTestId("discipline-selector").boundingBox()).height + 24 + (await page.getByTestId("hero-live-pill").boundingBox()).height + 12);
+  expect(spotlight.y).toBeGreaterThan(search.y + search.height);
+  expect(disciplines.y).toBeGreaterThan(spotlight.y + spotlight.height);
+  expect(filters.y).toBeGreaterThan(disciplines.y);
+  expect(first.y).toBeGreaterThan(filters.y + filters.height);
+  expect(first.y).toBeLessThan(filters.y + filters.height + 120);
   await expect(page.locator(".task-selection-indicator")).toHaveCSS(
     "background-color",
-    "rgb(13, 159, 110)",
+    "rgb(10, 10, 10)",
   );
   await expect(page.locator(".task-list [aria-pressed=true]")).toHaveCSS(
     "border-top-width",
@@ -61,9 +67,10 @@ test("cards separate owner and project and put compact metadata on one aligned f
   const card = page.getByTestId("repo-card").first();
   await expect(card.locator(".repository-owner")).toHaveText("example");
   await expect(card.locator(".repo-title")).toHaveText("paper-skill");
-  await expect(card.locator(".card-info-footer")).toContainText("90 天未更新");
-  await expect(card.locator(".card-platforms")).toContainText("+");
-  await expect(card.locator(".card-platforms .ant-tag")).toHaveCount(0);
+  // 头像锚点（测试中头像请求被拦截，回退为首字母）+ 底栏更新时间
+  await expect(card.locator(".repo-avatar")).toHaveText("E");
+  await expect(card.getByTestId("card-updated")).toContainText("更新");
+  await expect(card.locator(".card-info-footer")).toHaveCount(0);
   await card.hover();
   await expect(card.locator("[data-compare]")).toBeVisible();
   await card.locator("[data-compare]").click();
@@ -73,35 +80,6 @@ test("cards separate owner and project and put compact metadata on one aligned f
     "true",
   );
 });
-
-for (const width of [1280, 390])
-  test(`one distinct advertisement precedes the first row at ${width}px`, async ({
-    page,
-  }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.setViewportSize({ width, height: 1160 });
-    await page.goto("./#related=1&view=card");
-    const ad = page.getByTestId("hero-poster-ad");
-    const firstCardTop = await page
-      .getByTestId("repo-card")
-      .first()
-      .evaluate((e) => e.getBoundingClientRect().top);
-    const box = await ad.boundingBox();
-    expect(box.y + box.height).toBeLessThanOrEqual(firstCardTop + 1);
-    await expect(ad.getByTestId("poster-slide-recharge")).toHaveAttribute(
-      "href",
-      "https://catfk.com/shop/1991",
-    );
-    await expect(ad.getByTestId("poster-slide-zhi1ke")).toHaveAttribute(
-      "href",
-      "https://zhi1ke.com?pic=6PEB",
-    );
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-  });
 
 test("filtered results without editorial picks do not offer an empty beginner path", async ({
   page,
@@ -113,4 +91,24 @@ test("filtered results without editorial picks do not offer an empty beginner pa
   await expect(
     page.getByRole("link", { name: "新手路径", exact: true }),
   ).toHaveCount(0);
+});
+
+test("weekly spotlight opens quick-start drawer, copies client prompt and steps aside during search", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("./");
+  const spotlight = page.getByTestId("featured-spotlight");
+  await expect(spotlight).toBeVisible();
+  await spotlight.getByTestId("featured-copy").click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain("https://github.com/");
+  await spotlight.getByTestId("featured-open").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await page.getByRole("searchbox").fill("Zotero");
+  await expect(spotlight).toHaveCount(0);
 });

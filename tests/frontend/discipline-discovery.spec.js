@@ -11,6 +11,7 @@ test('profession filters use real counts, specialists first, and share via URL',
  await expect(page.locator('[data-major="bioinformatics"]')).toHaveAttribute('aria-pressed','true');
  await openScope(page);
  await expect(page.getByRole('switch',{name:'包含通用科研 Skills'})).toHaveAttribute('aria-checked','false');
+ await page.keyboard.press('Escape');
  await page.getByTestId('repo-card').first().click();
  const drawer=page.getByRole('dialog');
  await expect(drawer).toContainText('专业适用依据');

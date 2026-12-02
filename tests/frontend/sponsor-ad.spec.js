@@ -1,100 +1,74 @@
 import { test, expect } from "./fixtures.js";
 
-for (const [width, view] of [
-  [1440, "table"],
-  [390, "card"],
-]) {
-  test(`hero dual partner cards stay separate from ranked entries and show both services simultaneously at ${width}px`, async ({
+// 原生推广卡：只保留一个自营推广位，插在第 6 张结果卡之后，带「推广」标
+for (const width of [1440, 390]) {
+  test(`native sponsor card sits at list position 7 with compliant labeling at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto(`./#view=${view}`);
-    const ad = page.getByTestId("hero-poster-ad");
+    await page.goto("./#view=card");
+    await expect(page.getByTestId("hero-poster-ad")).toHaveCount(0);
+    await expect(page.locator(".top-notice-bar")).toHaveCount(0);
+    const ad = page.getByTestId("sponsor-card");
     await expect(ad).toHaveCount(1);
+    await expect(ad).toContainText("推广");
     await expect(ad).not.toContainText("广告");
-
-    // 左卡：自营 AI 订阅代充（含 ChatGPT / Claude / Gemini / Codex，不展示 catfk.com）
-    const rechargeLink = ad.getByTestId("poster-slide-recharge");
-    await expect(rechargeLink).toBeVisible();
-    await expect(rechargeLink).toContainText("专业 AI 订阅正规代充");
     await expect(ad).not.toContainText("catfk.com");
-    await expect(rechargeLink).toContainText("ChatGPT");
-    await expect(rechargeLink).toContainText("Claude");
-    await expect(rechargeLink).toContainText("Gemini");
-    await expect(rechargeLink).toContainText("Codex");
-    await expect(rechargeLink).toHaveAttribute("href", "https://catfk.com/shop/1991");
-    await expect(rechargeLink).toHaveAttribute("target", "_blank");
-    await expect(rechargeLink).toHaveAttribute("rel", /sponsored/);
-    await expect(rechargeLink).toHaveAttribute("rel", /noopener/);
-
-    // 右卡：智一刻 AI 同屏并排可见（无需手动点击或等待轮播）
-    const zhiLink = ad.getByTestId("poster-slide-zhi1ke");
-    await expect(zhiLink).toBeVisible();
-    await expect(zhiLink).toContainText("从一个题目，到一篇论文初稿。");
-    await expect(zhiLink).toContainText("免费无限改稿");
-    await expect(zhiLink).toContainText("重复率AI率不达标直接退");
-    await expect(zhiLink).toHaveAttribute("href", "https://zhi1ke.com?pic=6PEB");
-    await expect(zhiLink).toHaveAttribute("rel", /sponsored/);
-    await expect(ad.locator("img")).toHaveJSProperty("complete", true);
-
-    const entries = page.locator(
-      view === "table" ? ".ant-table-row" : '[data-testid="repo-card"]',
-    );
-    await expect(entries).toHaveCount(30);
-    const positions = await page.evaluate(() => ({
-      searchBottom: document
-        .querySelector("#searchInput")
-        .getBoundingClientRect().bottom,
-      searchWidth: document
-        .querySelector(".hero-search-stage")
-        .getBoundingClientRect().width,
-      adTop: document
-        .querySelector('[data-testid="hero-poster-ad"]')
-        .getBoundingClientRect().top,
-      adBottom: document
-        .querySelector('[data-testid="hero-poster-ad"]')
-        .getBoundingClientRect().bottom,
-      first: document
-        .querySelector('.ant-table-row, [data-testid="repo-card"]')
-        .getBoundingClientRect().top,
-    }));
-    expect(positions.adTop).toBeGreaterThanOrEqual(positions.searchBottom - 2);
-    expect(positions.adBottom).toBeLessThan(positions.first);
-    if (width >= 1280) {
-      expect(positions.searchWidth).toBeGreaterThan(740);
+    await expect(ad).toContainText("专业 AI 订阅正规代充");
+    for (const name of ["ChatGPT", "Claude", "Gemini", "Codex"]) {
+      await expect(ad).toContainText(name);
     }
+    await expect(ad).toHaveAttribute("href", "https://catfk.com/shop/1991");
+    await expect(ad).toHaveAttribute("target", "_blank");
+    await expect(ad).toHaveAttribute("rel", /sponsored.*noopener/);
 
-    await page
-      .getByRole("searchbox")
-      .fill("K-Dense-AI/scientific-agent-skills");
-    await expect(entries).toHaveCount(1);
+    // 位于第 6 张与第 7 张结果卡之间，不在首屏主路径上
+    const order = await page.evaluate(() => {
+      const grid = document.querySelector(".repository-grid");
+      const kids = [...grid.children];
+      const adIndex = kids.findIndex((el) => el.matches('[data-testid="sponsor-card"]'));
+      return {
+        adIndex,
+        before: kids.slice(0, adIndex).filter((el) => el.matches('[data-testid="repo-card"]')).length,
+      };
+    });
+    expect(order.before).toBe(6);
+    expect(order.adIndex).toBe(6);
+
+    await page.getByTestId("load-more").click();
+    await expect(page.getByTestId("repo-card")).toHaveCount(60);
     await expect(ad).toHaveCount(1);
     expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     ).toBe(true);
   });
 }
 
-test("mobile English dark dual partner strip stays readable and does not repeat when loading more", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("./#view=card&lang=en&theme=dark");
-  const ad = page.getByTestId("hero-poster-ad");
-  await expect(ad).not.toContainText("Advertisement");
-  await expect(ad).toContainText("Gemini");
-  await expect(
-    ad.getByRole("link", { name: /Generate a free outline/ }),
-  ).toBeVisible();
-  await page.getByTestId("load-more").click();
-  await expect(page.getByTestId("repo-card")).toHaveCount(60);
+test("table view keeps a single sponsor row outside the ranked table", async ({ page }) => {
+  await page.goto("./#view=table&lang=en&theme=dark");
+  await expect(page.locator(".ant-table-row")).toHaveCount(30);
+  const ad = page.getByTestId("sponsor-card");
   await expect(ad).toHaveCount(1);
+  await expect(ad).toContainText("Sponsored");
+  await expect(ad).not.toContainText("Advertisement");
+  expect(await ad.evaluate((e) => e.closest(".ant-table") === null)).toBe(true);
+  await expect(ad).toHaveAttribute("href", "https://catfk.com/shop/1991");
+});
+
+test("sponsor card fits a narrow dark English mobile screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("./#view=card&lang=en&theme=dark");
+  const ad = page.getByTestId("sponsor-card");
+  await ad.scrollIntoViewIfNeeded();
+  await expect(ad).toBeVisible();
   expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBe(true);
+});
+
+test("sponsor card is hidden when there are fewer than seven results", async ({ page }) => {
+  await page.goto("./#view=card");
+  await page.getByRole("searchbox").first().fill("K-Dense-AI/scientific-agent-skills");
+  await expect(page.getByTestId("repo-card")).toHaveCount(1);
+  await expect(page.getByTestId("sponsor-card")).toHaveCount(0);
 });

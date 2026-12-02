@@ -15,6 +15,8 @@ test("installation expectations and original command source are visible in list 
   await row.locator("td").first().click();
   const drawer = page.getByRole("dialog");
   await expect(drawer.getByTestId("installation-mode")).toHaveText("命令安装");
+  // 第 2 步默认展示「客户端自动装」，原始命令在「终端命令行」页签
+  await drawer.getByTestId("install-tab-cli").click();
   await expect(drawer.locator(".install-command")).toHaveText(
     "npx skills add K-Dense-AI/scientific-agent-skills",
   );

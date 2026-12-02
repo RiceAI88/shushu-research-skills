@@ -148,9 +148,9 @@ test("arrivals use one short purple new badge with tooltip, zero growth is a das
   await expect(recent.locator(".card-maintenance")).toHaveCount(0);
   await expect
     .poll(async () => {
-      const top = (await card.locator(".card-info-footer").boundingBox()).y;
+      const top = (await card.locator(".card-foot").boundingBox()).y;
       return Math.abs(
-        (await recent.locator(".card-info-footer").boundingBox()).y - top,
+        (await recent.locator(".card-foot").boundingBox()).y - top,
       );
     })
     .toBeLessThan(2);

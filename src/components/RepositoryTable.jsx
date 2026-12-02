@@ -164,13 +164,13 @@ export default function RepositoryTable({
     {
       title: t("drAgent"),
       key: "platforms",
-      width: 156,
+      width: 144,
       render: (_, item) => <PlatformTags item={item} t={t} compact />,
     },
     {
       title: t("installation"),
       key: "installation",
-      width: 132,
+      width: 148,
       render: (_, item) => (
         <InstallationActions item={item} lang={state.lang} t={t} compact />
       ),
@@ -178,7 +178,7 @@ export default function RepositoryTable({
     {
       title: t("sceneHeading"),
       key: "scene",
-      width: 124,
+      width: 120,
       render: (_, item) => (
         <SceneTags item={item} t={t} activeTask={state.task} />
       ),

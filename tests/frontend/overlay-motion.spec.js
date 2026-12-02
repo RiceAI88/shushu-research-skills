@@ -61,7 +61,8 @@ for(const width of [1440,390])test(`filter loads with a skeleton and transitions
 });
 
 test('scope action popover transitions smoothly on open and close',async({page})=>{
- await page.goto('./');
+ // 数据洞察页保留独立「收录范围」ActionPopover，用于验证原生 popover 过渡动画
+ await page.goto('./#section=insights');
  const trigger=page.getByRole('button',{name:/^收录范围/});
  await trigger.click();
  const panel=page.getByRole('dialog',{name:'收录范围',exact:true});

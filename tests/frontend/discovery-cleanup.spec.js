@@ -37,7 +37,10 @@ test('clear visitor copy and recommendation link',async({page})=>{
  await expect(page.getByRole('button',{name:/加入各专业科研交流群/})).toBeVisible();
  await expect(page.getByTestId('gpt-recharge-ad')).toHaveCount(0);
  await expect(page.locator('.top-notice-partner')).toHaveCount(0);
- await expect(page.getByTestId('hero-poster-ad')).toBeVisible();
+ await expect(page.locator('.top-notice-bar')).toHaveCount(0);
+ await expect(page.getByTestId('sponsor-card')).toHaveCount(1);
+ // 分类说明随学科上下文出现：选中学科后在标题行提供
+ await page.locator('[data-discipline="science"]').click();
  await expect(page.getByRole('dialog',{name:'分类说明'})).not.toBeVisible();
  await page.getByRole('button',{name:'分类说明',exact:true}).click();
  await expect(page.getByRole('dialog',{name:'分类说明'})).toContainText('尚未核验专业归属');

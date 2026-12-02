@@ -203,8 +203,8 @@ export function RepositoryDrawer({
           <div className="drawer-alternatives-head">
             <h4>
               {state.lang === "zh"
-                ? "🧭 同场景高分替代推荐"
-                : "🧭 Similar Verified Skills"}
+                ? "同场景高分替代推荐"
+                : "Similar Verified Skills"}
             </h4>
             <span>
               {state.lang === "zh"

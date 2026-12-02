@@ -1,4 +1,5 @@
 import {test,expect} from './fixtures.js';
+// 今日新增区块已移出首屏主路径，只在「最新收录」排序或今日筛选下出现
 import {readFileSync} from 'node:fs';
 const data=JSON.parse(readFileSync(new URL('../../data/rankings.json',import.meta.url),'utf8'));
 async function fixture(page, count=4){
@@ -8,7 +9,7 @@ async function fixture(page, count=4){
  await page.route('**/data/rankings.js*',route=>route.fulfill({contentType:'application/javascript',body:`window.ACADEMIC_SKILLS_RANKINGS=${JSON.stringify({metadata:{...data.metadata,generated_at:'2026-10-27T05:00:00Z'},items})};`}));
 }
 test('today entry highlights real new skills, opens details and filters independently of related projects',async({page})=>{
- await fixture(page);await page.goto('./');
+ await fixture(page);await page.goto('./#sort=newest');
  const section=page.getByTestId('daily-arrivals');
  await expect(section).toContainText('今日新增 Skills');
  await expect(section.getByTestId('daily-skill-count')).toHaveText('1');
@@ -28,7 +29,7 @@ test('today entry highlights real new skills, opens details and filters independ
  await expect(page.getByTestId('repo-card')).toContainText('research-guide');
 });
 test('empty today state is truthful and compact on mobile in both languages',async({page})=>{
- await fixture(page,0);await page.setViewportSize({width:390,height:844});await page.goto('./');
+ await fixture(page,0);await page.setViewportSize({width:390,height:844});await page.goto('./#sort=newest');
  const section=page.getByTestId('daily-arrivals');
  await expect(section).toContainText('今日暂无新增 Skills');
  await expect(section.getByTestId('today-skills-filter')).toBeDisabled();
@@ -37,7 +38,7 @@ test('empty today state is truthful and compact on mobile in both languages',asy
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 test('an open page drops yesterday arrivals at Beijing midnight',async({page})=>{
- await fixture(page);await page.goto('./');
+ await fixture(page);await page.goto('./#sort=newest');
  await expect(page.getByTestId('daily-skill-count')).toHaveText('1');
  await page.clock.setFixedTime(new Date('2026-10-27T16:01:00Z'));
  await page.waitForTimeout(1100);
@@ -56,7 +57,7 @@ test('an empty shared today filter can return directly to the full ranking',asyn
 });
 
 test('pointer focus cannot shift an arrival entry away before its click completes',async({page})=>{
- await fixture(page);await page.goto('./');
+ await fixture(page);await page.goto('./#sort=newest');
  const section=page.getByTestId('daily-arrivals');
  await expect(section).toHaveCSS('transform','none');
  await section.evaluate(el=>el.style.transform='translateY(14px)');

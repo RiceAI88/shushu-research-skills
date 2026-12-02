@@ -80,7 +80,8 @@ export function Reveal({ as: Element = "div", kind = "section", order = 0, child
       if (entered.current) return;
       entered.current = true;
       observer.current?.disconnect();
-      const offset = kind === "quiet" ? 0 : kind === "hero" ? 16 : 10;
+      // 卡片采用轻量 6px 入场位移，避免刚滚入视口时悬停小徽标发生超出半高的位移跳变
+      const offset = kind === "quiet" ? 0 : kind === "hero" ? 16 : kind === "card" ? 6 : 10;
       play({ opacity: [kind === "quiet" ? 0.75 : 0, 1], transform: [`translateY(${offset}px)`, "none"] },
         { duration: 0.45, delay: Math.max(0, Math.min(3, order)) * 0.045, ease },
         () => finish());

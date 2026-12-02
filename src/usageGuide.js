@@ -299,40 +299,40 @@ export function deriveSetupThresholds(
       id: "web-friendly",
       tone: "easy",
       label: zh
-        ? "🟢 纯规则文档 · 网页版 AI 也可直用"
-        : "🟢 Prompt rules · Works in Web AI chat",
+        ? "纯规则文档 · 网页版 AI 也可直用"
+        : "Prompt rules · Works in Web AI chat",
     });
   } else if (needsGpu) {
     badges.push({
       id: "gpu",
       tone: "heavy",
-      label: zh ? "🖥️ 需本地或云端 GPU" : "🖥️ Requires GPU environment",
+      label: zh ? "需本地或云端 GPU" : "Requires GPU environment",
     });
   } else if (needsPython) {
     badges.push({
       id: "python",
       tone: "medium",
-      label: zh ? "🐍 需本地 Python 环境" : "🐍 Local Python environment",
+      label: zh ? "需本地 Python 环境" : "Local Python environment",
     });
   } else if (needsR) {
     badges.push({
       id: "stats-env",
       tone: "medium",
-      label: zh ? "📊 需 R / Stata 统计环境" : "📊 R / Stata environment",
+      label: zh ? "需 R / Stata 统计环境" : "R / Stata environment",
     });
   } else if (needsNodeCli) {
     badges.push({
       id: "node-cli",
       tone: "easy",
-      label: zh ? "📦 支持 npx / 终端快速安装" : "📦 Quick npx / CLI install",
+      label: zh ? "支持 npx / 终端快速安装" : "Quick npx / CLI install",
     });
   } else if (item?.repository_kind === "skill") {
     badges.push({
       id: "skill-md",
       tone: "easy",
       label: zh
-        ? "📄 含 SKILL.md · 支持网页版 AI 借鉴"
-        : "📄 Has SKILL.md · Reusable in Web AI",
+        ? "含 SKILL.md · 支持网页版 AI 借鉴"
+        : "Has SKILL.md · Reusable in Web AI",
     });
   }
 
@@ -344,7 +344,7 @@ export function deriveSetupThresholds(
     badges.push({
       id: "api-key",
       tone: "warn",
-      label: zh ? "🔑 按需自备外部 API Key" : "🔑 External API key optional/needed",
+      label: zh ? "按需自备外部 API Key" : "External API key optional/needed",
     });
   }
 

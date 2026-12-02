@@ -11,6 +11,7 @@ export function InstallationActions({
   details = false,
   compact = false,
   hideExtras = false,
+  hideMode = false,
 }) {
   const installation = installationFor(item);
   const inlineNoCmd = details && hideExtras && !installation.command;
@@ -36,7 +37,7 @@ export function InstallationActions({
           <div className="install-command-heading">
             <span className="install-command-title">
               <span>{t("installCommandHeading")}</span>
-              <InstallationMode item={item} t={t} short={compact} />
+              {!hideMode && <InstallationMode item={item} t={t} short={compact} />}
             </span>
             <CopyInstallButton item={item} t={t} primary />
           </div>

@@ -205,16 +205,10 @@ export default function AgentGuides({
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [current?.slug]);
 
-  const groups = useMemo(() => {
-    const map = new Map();
-    for (const g of ALL_GUIDES) {
-      const grp = g.group || "装机与实战教程";
-      if (!map.has(grp)) map.set(grp, []);
-      map.get(grp).push(g);
-    }
-    return [...map.entries()];
-  }, []);
-
+  const extraGuides = useMemo(
+    () => ALL_GUIDES.filter((g) => !g.card_title),
+    [],
+  );
   const topAgentCards = useMemo(
     () => ALL_GUIDES.filter((g) => g.card_title).slice(0, 4),
     [],
@@ -245,7 +239,7 @@ export default function AgentGuides({
           <div>
             <h2 id="agent-guides-heading">
               {zh
-                ? "科研 AI Agent 客户端零基础装机与实战专栏"
+                ? "科研 AI Agent 客户端装机与实战指南"
                 : "Research AI Agent Client Setup & Tutorials"}
             </h2>
             <p>
@@ -287,33 +281,32 @@ export default function AgentGuides({
             );
           })}
         </div>
+        {extraGuides.length > 0 && (
+          <div className="agent-guides-extra-row" aria-label={zh ? "选型对比指南" : "Comparison guide"}>
+            <span className="agent-guides-extra-label">
+              {zh ? "选型参考：" : "Overview:"}
+            </span>
+            {extraGuides.map((g) => {
+              const active = g.slug === current.slug;
+              const cleanNavTitle = String(g.title || "").replace(/^[^\w\u4e00-\u9fa5]+\s*/, "");
+              return (
+                <button
+                  key={g.slug}
+                  type="button"
+                  className={`agent-guides-extra-pill${active ? " is-active" : ""}`}
+                  data-guide-card={g.slug}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => onSelectSlug(g.slug)}
+                >
+                  {cleanNavTitle} ›
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div className="agent-guides-layout">
-        <aside className="agent-guides-sidebar" aria-label={zh ? "教程文章列表" : "Tutorial list"}>
-          {groups.map(([groupName, list]) => (
-            <div key={groupName} className="agent-guides-nav-group">
-              <div className="agent-guides-group-title">{groupName}</div>
-              {list.map((g) => {
-                const active = g.slug === current.slug;
-                const cleanNavTitle = String(g.card_title || g.title || "").replace(/^[^\w\u4e00-\u9fa5]+\s*/, "");
-                return (
-                  <button
-                    key={g.slug}
-                    type="button"
-                    className={`agent-guides-nav-item${active ? " is-active" : ""}`}
-                    data-guide-nav={g.slug}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => onSelectSlug(g.slug)}
-                  >
-                    <span>{cleanNavTitle}</span>
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </aside>
-
         <article className="agent-guides-article" key={current.slug}>
           <header className="agent-article-header">
             <div className="agent-article-meta">

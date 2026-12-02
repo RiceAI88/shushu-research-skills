@@ -7,7 +7,7 @@ async function fixture(page){
  await page.route('**/data/rankings.js*',route=>route.fulfill({contentType:'application/javascript',body:`window.ACADEMIC_SKILLS_RANKINGS=${JSON.stringify({metadata:{...dataset.metadata,generated_at:now},items})};`}));
 }
 for(const lang of ['zh','en'])test(`daily title, projects and lightweight action share a vertical center in ${lang}`,async({page})=>{
- await fixture(page);await page.goto(`./#lang=${lang}`);const section=page.getByTestId('daily-arrivals');
+ await fixture(page);await page.goto(`./#lang=${lang}&sort=newest`);const section=page.getByTestId('daily-arrivals');
  await expect.poll(()=>section.evaluate(el=>{
   const nodes=[el.querySelector('.daily-arrivals-title h2'),el.querySelector('.daily-arrivals-title > span'),...el.querySelectorAll('.daily-arrival-entry strong'),el.querySelector('[data-testid="today-skills-filter"]')];
   const centers=nodes.map(node=>{const b=node.getBoundingClientRect();return b.y+b.height/2});return Math.max(...centers)-Math.min(...centers);
@@ -19,7 +19,7 @@ for(const lang of ['zh','en'])test(`daily title, projects and lightweight action
  await action.click();await expect(page).not.toHaveURL(/today=/);
 });
 for(const width of [320,390])test(`daily projects and action remain usable at ${width}px`,async({page})=>{
- await fixture(page);await page.setViewportSize({width,height:844});await page.goto('./');
+ await fixture(page);await page.setViewportSize({width,height:844});await page.goto('./#sort=newest');
  const section=page.getByTestId('daily-arrivals');await expect(section.getByTestId('today-skills-filter')).toBeVisible();
  await expect.poll(()=>section.evaluate(el=>{
   const title=el.querySelector('.daily-arrivals-title').getBoundingClientRect(),action=el.querySelector('[data-testid="today-skills-filter"]').getBoundingClientRect();

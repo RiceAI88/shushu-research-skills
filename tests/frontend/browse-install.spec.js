@@ -69,7 +69,7 @@ test("dense table bounds scenes, omits empty tags and supports header sorting", 
   await expect(page.getByTestId("nav-agent-guides")).toBeVisible();
 });
 
-test("cards expose install mode and copy, keep actions visible and maintenance inside footer", async ({
+test("cards expose install mode and copy, reveal actions on hover and show maintenance in the footer", async ({
   page,
 }) => {
   await page.goto("./#view=card");
@@ -79,11 +79,15 @@ test("cards expose install mode and copy, keep actions visible and maintenance i
     .first();
   await expect(card.getByTestId("card-updated")).toBeVisible();
   await expect(card).not.toContainText("查看项目说明");
+  // 桌面端操作按钮默认隐藏，悬停或键盘聚焦时浮现
+  await page.mouse.move(0, 0);
   expect(
-    await card
-      .locator(".card-actions")
-      .evaluate((el) => getComputedStyle(el).opacity),
-  ).toBe("1");
+    await card.locator(".card-actions").evaluate((el) => getComputedStyle(el).opacity),
+  ).toBe("0");
+  await card.hover();
+  await expect
+    .poll(() => card.locator(".card-actions").evaluate((el) => getComputedStyle(el).opacity))
+    .toBe("1");
   await card.getByRole("button", { name: "复制安装命令", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   expect(await page.evaluate(() => window.__copied.at(-1))).toContain(
@@ -97,20 +101,9 @@ test("cards expose install mode and copy, keep actions visible and maintenance i
         90 * 86400000,
   );
   await page.getByRole("searchbox").fill(stale.repo);
-  const footer = page.getByTestId("repo-card").locator(".card-info-footer");
-  await expect(footer.locator(".card-maintenance")).toContainText(
+  await expect(page.getByTestId("repo-card").locator(".card-foot .card-maintenance")).toContainText(
     "90 天未更新",
   );
-  await expect(footer.locator(".card-project-type")).toHaveCount(0);
-  const single = data.items.find(
-    (item) =>
-      item.repository_kind === "skill" &&
-      item.skills_count === 1 &&
-      Date.parse(data.metadata.generated_at) - Date.parse(item.last_push_date) <
-        90 * 86400000,
-  );
-  await page.getByRole("searchbox").fill(single.repo);
-  await expect(page.locator(".card-project-type")).toHaveText("1 skill");
 });
 
 test("drawer prioritizes installation with adjacent copy and a single primary action", async ({
@@ -168,7 +161,9 @@ test("scope and sorting remain clear without duplicate single-filter chips", asy
 }) => {
   await page.goto("./#task=find");
   await expect(page.getByTestId("active-filters")).toHaveCount(0);
-  await expect(page.getByTestId("daily-arrivals")).toContainText(/全站|今日暂无新增/);
+  // 有筛选时不再插入本周精选与今日新增，结果紧跟筛选栏
+  await expect(page.getByTestId("daily-arrivals")).toHaveCount(0);
+  await expect(page.getByTestId("featured-spotlight")).toHaveCount(0);
   expect(
     await page
       .locator(".ranking-header h2")
@@ -190,36 +185,6 @@ test("scope and sorting remain clear without duplicate single-filter chips", asy
   await page.reload();
   await expect(page).toHaveURL(/sort=newest/);
 });
-
-for (const view of ["card", "table"])
-  test(`${view} sponsorship precedes ranked entries and support is labelled`, async ({
-    page,
-  }) => {
-    await page.goto(`./#view=${view}`);
-    await expect(page.getByTestId("gpt-recharge-ad")).toHaveCount(0);
-    await expect(page.locator(".top-notice-partner")).toHaveCount(0);
-    const ad = page.getByTestId("hero-poster-ad");
-    await expect(ad).toHaveCount(1);
-    const entrySelector =
-      view === "card" ? '[data-testid="repo-card"]' : ".ant-table-row";
-    await expect(page.locator(entrySelector).first()).toBeVisible();
-    const result = await page.evaluate((selector) => {
-      const ad = document
-        .querySelector('[data-testid="hero-poster-ad"]')
-        .getBoundingClientRect();
-      const first = document.querySelector(selector).getBoundingClientRect();
-      return {
-        beforeAd: [...document.querySelectorAll(selector)].filter(
-          (el) => el.getBoundingClientRect().bottom <= ad.top,
-        ).length,
-        adAboveFirst: ad.bottom <= first.top + 1,
-      };
-    }, entrySelector);
-    expect(result.beforeAd).toBe(0);
-    expect(result.adAboveFirst).toBe(true);
-    await page.getByTestId("load-more").click();
-    await expect(ad).toHaveCount(1);
-  });
 
 for (const lang of ["zh", "en"])
   test(`mobile ${lang} drawer and controls stay usable in dark mode`, async ({

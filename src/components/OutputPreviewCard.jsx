@@ -19,9 +19,6 @@ export function OutputPreviewCard({ item, lang = "zh" }) {
     >
       <div className="output-preview-header">
         <span className="output-preview-title">
-          <span aria-hidden="true">
-            {preview.mode === "before_after" ? "✍️" : "🎯"}
-          </span>
           <strong>{label}</strong>
         </span>
         <span className="output-preview-badge">
@@ -54,7 +51,7 @@ export function OutputPreviewCard({ item, lang = "zh" }) {
         <div className="output-preview-pipeline">
           <div className="preview-io-row">
             <span className="preview-io-label">
-              {zh ? "📥 输入材料" : "📥 Input"}
+              {zh ? "输入材料" : "Input"}
             </span>
             <span className="preview-io-value">
               {preview[`input_${lang}`] || preview.input_zh}
@@ -72,7 +69,7 @@ export function OutputPreviewCard({ item, lang = "zh" }) {
           </ol>
           <div className="preview-io-row preview-artifacts-row">
             <span className="preview-io-label">
-              {zh ? "📦 典型产出" : "📦 Outputs"}
+              {zh ? "典型产出" : "Outputs"}
             </span>
             <div className="preview-artifact-list">
               {(preview.artifacts || []).map((file) => (

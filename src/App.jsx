@@ -7,7 +7,7 @@ import { DisciplineSelector } from "./components/DisciplineSelector";
 import { SlidingTaskList } from "./components/SlidingTaskList";
 import { Reveal, useSiteReducedMotion } from "./components/SiteMotion";
 import { DailyArrivals } from "./components/DailyArrivals";
-import { HeroPosterAd } from "./components/HeroPosterAd";
+import { FeaturedSpotlight } from "./components/FeaturedSpotlight";
 import { loadSubskillsCatalog } from "./subskillsLoader";
 import { BackToTop } from "./components/BackToTop";
 import { trackEvent } from "./analytics";
@@ -34,7 +34,6 @@ import {
   AppstoreOutlined,
   BarsOutlined,
   BulbOutlined,
-  CalendarOutlined,
   CloseOutlined,
   GithubOutlined,
   StarFilled,
@@ -54,7 +53,6 @@ import {
   FONT_FAMILY,
   persistState,
   REPOSITORY_URL,
-  RESEARCH_STAGES,
   RESEARCH_TASKS,
   restoreState,
   serializeState,
@@ -166,15 +164,6 @@ const taskLabels = {
   figures: "taskFigures",
   reproduce: "taskReproduce",
   review: "taskReview",
-};
-// 急救场景单色线性图标路径，替代跨系统画风不一的彩色 Emoji
-const STAGE_ICON_PATHS = {
-  undergrad: "M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5",
-  proposal: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z",
-  figures: "M3 3v18h18M7 16l4-5 4 3 5-7",
-  empirical: "M18 20V10M12 20V4M6 20v-6",
-  slides: "M2 3h20v14H2zM8 21h8M12 17v4",
-  rebuttal: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z",
 };
 const localFile = (name) => base + name;
 const enEntryPath = base + "en/";
@@ -690,7 +679,20 @@ function Dashboard({ state, update, switchLang }) {
       message.error(t("copyFailed"));
     }
   }
-  const activeStageObj = RESEARCH_STAGES.find((s) => s.id === state.stage);
+  // 本周精选只在「无任何筛选」的默认浏览态出现，避免筛选后把结果推到首屏以下
+  // 列表视图面向高密度浏览，不插入精选区
+  const showSpotlight =
+    state.section === "ranking" &&
+    state.view === "card" &&
+    !state.query &&
+    state.discipline === "all" &&
+    state.task === "all" &&
+    !state.stage &&
+    !state.pack?.length &&
+    !state.favOnly &&
+    !state.recentOnly &&
+    !state.newOnly &&
+    !state.todayOnly;
   const recentCount = recentlyUpdatedCount(
     scopeItems,
     dataset.metadata?.generated_at,
@@ -713,37 +715,6 @@ function Dashboard({ state, update, switchLang }) {
         {t("skipToContent")}
       </a>
       <header className="site-header">
-        <div
-          className="top-notice-bar"
-          role="region"
-          aria-label={state.lang === "zh" ? "站点公告与快捷入口" : "Site announcements"}
-        >
-          <div className="top-notice-inner container">
-            <span className="top-notice-item">
-              <i className="notice-badge-dot" aria-hidden="true" />
-              {state.lang === "zh"
-                ? "开源收录：每日自动追踪 GitHub 科研 Skills"
-                : "Open directory: daily GitHub research Skills updates"}
-            </span>
-            <span className="top-notice-item top-notice-muted">
-              {state.lang === "zh"
-                ? "性质说明：保留作者原始简介与可核验安装指引"
-                : "Preserves original descriptions & verified install commands"}
-            </span>
-            <button
-              type="button"
-              className="top-notice-action"
-              onPointerEnter={preloadCommunityQr}
-              onFocus={preloadCommunityQr}
-              onTouchStart={preloadCommunityQr}
-              onClick={() => openCommunity("top_notice")}
-            >
-              {state.lang === "zh"
-                ? "加入各专业科研交流群 ›"
-                : "Join research community ›"}
-            </button>
-          </div>
-        </div>
         <Reveal
           as="nav"
           kind="quiet"
@@ -827,15 +798,16 @@ function Dashboard({ state, update, switchLang }) {
                   {state.lang === "zh" ? "新手必看" : "Starter"}
                 </em>
               </Button>
-              <Tooltip title={t("reportsLink")}>
-                <Button
-                  aria-label={t("reportsLink")}
-                  icon={<CalendarOutlined aria-hidden="true" />}
-                  href={localFile("reports/")}
-                >
-                  {t("reportsLink")}
-                </Button>
-              </Tooltip>
+              <Button
+                className="nav-community-entry"
+                aria-label={state.lang === "zh" ? "加入各专业科研交流群" : "Join research community"}
+                onPointerEnter={preloadCommunityQr}
+                onFocus={preloadCommunityQr}
+                onTouchStart={preloadCommunityQr}
+                onClick={() => openCommunity("nav")}
+              >
+                {state.lang === "zh" ? "交流群" : "Community"}
+              </Button>
               <Button
                 href={`${REPOSITORY_URL}/issues/new?template=recommend-repo.yml`}
                 target="_blank"
@@ -872,18 +844,15 @@ function Dashboard({ state, update, switchLang }) {
                       theme: s.theme === "light" ? "dark" : "light",
                     }))
                   }
-                >
-                  {t("themeLabel")}
-                </Button>
+                />
               </Tooltip>
               <Button
                 icon={<GithubOutlined aria-hidden="true" />}
+                aria-label="GitHub"
                 href={REPOSITORY_URL}
                 target="_blank"
                 rel="noreferrer"
-              >
-                GitHub
-              </Button>
+              />
             </div>
           </div>
         </Reveal>
@@ -961,33 +930,37 @@ function Dashboard({ state, update, switchLang }) {
                 )}
               </span>
             </button>
-            <span className="hero-pill-sep" aria-hidden="true">·</span>
-            <button
-              type="button"
-              className={`hero-stat-chip${state.newOnly ? " is-active" : ""}`}
-              aria-pressed={state.newOnly}
-              title={state.lang === "zh" ? "筛选本周新收录项目" : "Filter Skills added this week"}
-              onClick={() =>
-                update((s) => ({
-                  ...s,
-                  section: "ranking",
-                  todayOnly: "",
-                  newOnly: !s.newOnly,
-                }))
-              }
-            >
-              <span>
-                {state.lang === "zh" ? (
-                  <>
-                    本周新增 <strong className="is-warm">+{fmt(newcomers)}</strong>
-                  </>
-                ) : (
-                  <>
-                    New <strong className="is-warm">+{fmt(newcomers)}</strong>
-                  </>
-                )}
-              </span>
-            </button>
+            {newcomers > 0 && (
+              <>
+                <span className="hero-pill-sep" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  className={`hero-stat-chip${state.newOnly ? " is-active" : ""}`}
+                  aria-pressed={state.newOnly}
+                  title={state.lang === "zh" ? "筛选本周新收录项目" : "Filter Skills added this week"}
+                  onClick={() =>
+                    update((s) => ({
+                      ...s,
+                      section: "ranking",
+                      todayOnly: "",
+                      newOnly: !s.newOnly,
+                    }))
+                  }
+                >
+                  <span>
+                    {state.lang === "zh" ? (
+                      <>
+                        本周新增 <strong className="is-warm">+{fmt(newcomers)}</strong>
+                      </>
+                    ) : (
+                      <>
+                        New <strong className="is-warm">+{fmt(newcomers)}</strong>
+                      </>
+                    )}
+                  </span>
+                </button>
+              </>
+            )}
             </div>
           )}
 
@@ -1088,73 +1061,10 @@ function Dashboard({ state, update, switchLang }) {
       >
         {state.section !== "guides" && (
           <>
-            <DisciplineSelector items={disciplineItems} visible={visible} state={state} update={update} />
-            {state.section === "ranking" && (
-              <section
-                className="stage-quick-bar"
-                data-testid="stage-quick-bar"
-                aria-label={state.lang === "zh" ? "论文阶段急救包" : "Research stage quick-picks"}
-              >
-          <div className="stage-quick-row">
-            <span className="stage-quick-label">
-              {state.lang === "zh" ? "阶段组合" : "Stage kits"}
-            </span>
-            <div className="stage-pill-list">
-              {RESEARCH_STAGES.map((stage) => {
-                const active = state.stage === stage.id;
-                const [icon, ...labelParts] = stage[state.lang].split(" ");
-                return (
-                  <button
-                    key={stage.id}
-                    type="button"
-                    className={`stage-pill${active ? " is-active" : ""}`}
-                    data-stage={stage.id}
-                    aria-pressed={active}
-                    title={stage[`hint_${state.lang}`]}
-                    onClick={() =>
-                      update((s) => ({
-                        ...s,
-                        section: "ranking",
-                        stage: active ? "" : stage.id,
-                      }))
-                    }
-                  >
-                    <span className="stage-pill-icon" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="14"
-                        height="14"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.45"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d={STAGE_ICON_PATHS[stage.id] || ""} />
-                      </svg>
-                    </span>
-                    <span className="stage-pill-text">
-                      {labelParts.join(" ")}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          {activeStageObj && (
-            <p className="stage-quick-hint" data-testid="stage-quick-hint">
-              <span>{activeStageObj[`hint_${state.lang}`]}</span>
-              <button
-                type="button"
-                className="stage-clear-inline"
-                onClick={() => update((s) => ({ ...s, stage: "" }))}
-              >
-                {state.lang === "zh" ? "退出场景" : "Clear stage"}
-              </button>
-            </p>
-          )}
-              </section>
+            {showSpotlight && (
+              <FeaturedSpotlight items={items} state={state} update={update} t={t} fmt={fmt} />
             )}
+            <DisciplineSelector items={disciplineItems} visible={visible} state={state} update={update} />
         <section
           ref={filterRef}
           className="filters"
@@ -1228,8 +1138,8 @@ function Dashboard({ state, update, switchLang }) {
             <p className="task-count-note sr-only">{t("taskCountNote")}</p>
           </section>
           <div className="filter-fields">
-            <ActionPopover label={state.lang === "zh" ? "筛选" : "Filters"} filter lang={state.lang} count={Number(state.agent !== "all") + Number(!["rank","stars"].includes(state.sort)) + Number(state.favOnly) + Number(Boolean(state.recentOnly)) + Number(Boolean(state.activeOnly))}>
-            {() => <DeferredFeature t={t} loadingFallback={<OverlaySkeleton kind="filters" lang={state.lang}/>}><FilterControls {...{state,update,t,platformIds}} /></DeferredFeature>}
+            <ActionPopover label={state.lang === "zh" ? "筛选" : "Filters"} filter lang={state.lang} count={Number(state.agent !== "all") + Number(!["rank","stars","fit"].includes(state.sort)) + Number(state.favOnly) + Number(Boolean(state.recentOnly)) + Number(Boolean(state.activeOnly)) + Number(Boolean(state.stage)) + Number(Boolean(state.includeRelated))}>
+            {() => <DeferredFeature t={t} loadingFallback={<OverlaySkeleton kind="filters" lang={state.lang}/>}><FilterControls {...{state,update,t,platformIds,relatedCount}} /></DeferredFeature>}
             </ActionPopover>
             {state.section === "ranking" && (
               <div className="view-controls">
@@ -1374,80 +1284,7 @@ function Dashboard({ state, update, switchLang }) {
                       </span>
                     </>
                   ) : null}
-                  <span className="ranking-status-sep" aria-hidden="true">·</span>
-                  <UpdateStatus
-                    generatedAt={dataset.metadata?.generated_at}
-                    collection={dataset.metadata?.collection}
-                    lang={state.lang}
-                    t={t}
-                    compact
-                  />
-                  <Button
-                    type="link"
-                    className="overview-toggle-btn"
-                    onClick={() => setOverviewOpen((value) => !value)}
-                    aria-expanded={overviewOpen}
-                    aria-controls="data-overview"
-                  >
-                    <span>{t("dataOverview")}</span>
-                    <svg
-                      className={`dropdown-caret${overviewOpen ? " is-open" : ""}`}
-                      width="11"
-                      height="11"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M2.5 4.5L6 8l3.5-3.5" />
-                    </svg>
-                  </Button>
                 </div>
-                <section
-                  id="data-overview"
-                  hidden={!overviewOpen}
-                  className="statistics compact-statistics"
-                  aria-label="Aggregate statistics"
-                >
-                  <span>
-                    {t("repos")} <strong>{fmt(scopeItems.length)}</strong>
-                  </span>
-                  <Tooltip title={t("newWeekHelp")}>
-                    <button
-                      type="button"
-                      data-testid="new-this-week"
-                      aria-pressed={state.newOnly}
-                      onClick={() =>
-                        update((s) => ({ ...s, newOnly: !s.newOnly }))
-                      }
-                    >
-                      {t("statNewWeek")} <strong>{fmt(newcomers)}</strong>
-                    </button>
-                  </Tooltip>
-                  <span title={state.lang==="zh" ? "仅统计具有完整7日对比记录的项目，短期数值不计入。" : "Only projects with complete 7-day history; short-term values excluded."}>
-                    {t("statNet7d")}{" "}
-                    <strong>
-                      {net7 > 0 ? "+" : ""}
-                      {fmt(net7)}
-                    </strong>
-                  </span>
-                  <span>
-                    {t("statRecentPush")}{" "}
-                    <strong>
-                      {fmt(recentCount)} / {fmt(scopeItems.length)}
-                    </strong>
-                  </span>
-                  <a
-                    href={localFile("docs/methodology.md")}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {t("methodTitle")}
-                  </a>
-                </section>
               </div>
               <Space wrap size={8}>
                 <button
@@ -1480,19 +1317,6 @@ function Dashboard({ state, update, switchLang }) {
                     <b className="quick-fav-count">{state.favorites.length}</b>
                   )}
                 </button>
-                {state.favorites.length > 0 && (
-                  <Button
-                    size="small"
-                    className="share-pack-trigger"
-                    data-testid="share-favorites-pack"
-                    onClick={() => shareFavoritesPack(false)}
-                  >
-                    {state.lang === "zh"
-                      ? `📦 分享清单 (${state.favorites.length})`
-                      : `📦 Share pack (${state.favorites.length})`}
-                  </Button>
-                )}
-                <ScopeControl {...{state,update,relatedCount}} />
                 <details className="export-menu more-menu" data-testid="curated-packs-menu">
                   <summary>
                     <span>{state.lang === "zh" ? "更多" : "More"}</span>
@@ -1662,11 +1486,7 @@ function Dashboard({ state, update, switchLang }) {
                 </div>
               </div>
             )}
-            <HeroPosterAd
-              lang={state.lang}
-              hidden={Boolean(state.query && visible.length === 0)}
-            />
-            {(visible.length > 0 || !items.length || state.todayOnly) && (
+            {(state.todayOnly || (state.sort === "newest" && (visible.length > 0 || !items.length))) && (
               <DailyArrivals {...{ items, state, update, t }} />
             )}
             <RepositoryViews
@@ -1691,6 +1511,81 @@ function Dashboard({ state, update, switchLang }) {
               }}
             />
           </Panel>
+          {/* 数据更新状态与数据概览：从列表顶部移到列表末尾，首屏只保留核心浏览路径 */}
+          <div className="ranking-data-line" data-testid="ranking-data-line">
+                  <UpdateStatus
+                    generatedAt={dataset.metadata?.generated_at}
+                    collection={dataset.metadata?.collection}
+                    lang={state.lang}
+                    t={t}
+                    compact
+                  />
+                  <Button
+                    type="link"
+                    className="overview-toggle-btn"
+                    onClick={() => setOverviewOpen((value) => !value)}
+                    aria-expanded={overviewOpen}
+                    aria-controls="data-overview"
+                  >
+                    <span>{t("dataOverview")}</span>
+                    <svg
+                      className={`dropdown-caret${overviewOpen ? " is-open" : ""}`}
+                      width="11"
+                      height="11"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 4.5L6 8l3.5-3.5" />
+                    </svg>
+                  </Button>
+                <section
+                  id="data-overview"
+                  hidden={!overviewOpen}
+                  className="statistics compact-statistics"
+                  aria-label="Aggregate statistics"
+                >
+                  <span>
+                    {t("repos")} <strong>{fmt(scopeItems.length)}</strong>
+                  </span>
+                  <Tooltip title={t("newWeekHelp")}>
+                    <button
+                      type="button"
+                      data-testid="new-this-week"
+                      aria-pressed={state.newOnly}
+                      onClick={() =>
+                        update((s) => ({ ...s, newOnly: !s.newOnly }))
+                      }
+                    >
+                      {t("statNewWeek")} <strong>{fmt(newcomers)}</strong>
+                    </button>
+                  </Tooltip>
+                  <span title={state.lang==="zh" ? "仅统计具有完整7日对比记录的项目，短期数值不计入。" : "Only projects with complete 7-day history; short-term values excluded."}>
+                    {t("statNet7d")}{" "}
+                    <strong>
+                      {net7 > 0 ? "+" : ""}
+                      {fmt(net7)}
+                    </strong>
+                  </span>
+                  <span>
+                    {t("statRecentPush")}{" "}
+                    <strong>
+                      {fmt(recentCount)} / {fmt(scopeItems.length)}
+                    </strong>
+                  </span>
+                  <a
+                    href={localFile("docs/methodology.md")}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {t("methodTitle")}
+                  </a>
+                </section>
+          </div>
           <div id="beginner-paths">
             {editorialPicks(visible).length > 0 && (
               <ViewportEditorialPicks
@@ -1737,6 +1632,7 @@ function Dashboard({ state, update, switchLang }) {
             kael-odin
           </a>
         </span>
+        <a href={localFile("reports/")}>{t("reportsLink")}</a>
         <a href={localFile("feed.xml")}>{t("subscribeTitle")}</a>
         <span className="keyboard-hint">{t("shortcuts")}</span>
       </Reveal>

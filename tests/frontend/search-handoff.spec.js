@@ -1,8 +1,8 @@
 import { test, expect } from "./fixtures.js";
 
 for (const [theme, color] of [
-  ["light", "rgb(120, 116, 108)"],
-  ["dark", "rgb(155, 150, 140)"],
+  ["light", "rgb(113, 113, 122)"],
+  ["dark", "rgb(161, 161, 170)"],
 ]) {
   test(`search icon uses the softer theme color in ${theme} mode`, async ({
     page,

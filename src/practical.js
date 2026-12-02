@@ -251,3 +251,10 @@ export function reviewedInstallSnapshot(item, details={}) {
   if(explicit) return explicit;
   return /^[a-f0-9]{40}$/.test(details.source_commit||'') ? installationFor(item).source_url.replace(/\/blob\/[^/]+\//, `/blob/${details.source_commit}/`) : null;
 }
+
+// 客户端一句话安装口令：粘贴到 Antigravity / Claude Code / Codex 对话框即可自动装配
+export function clientInstallPrompt(repo, lang = "zh") {
+  return lang === "zh"
+    ? `请帮我把这个科研 Skill 仓库下载并配置到当前工作区的 skills 目录中，装好后确认已生效并告诉我第一步怎么用：https://github.com/${repo}`
+    : `Please download and configure this research Skill into my current workspace's skills directory, verify it is active, and show me how to start: https://github.com/${repo}`;
+}

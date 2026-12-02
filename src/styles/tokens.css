@@ -1,39 +1,39 @@
-/* 统一设计令牌（Notion / Arc 式暖白学术纸感 + 翡翠绿品牌色，与 src/tokens.js 保持单一来源一致）
+/* 统一设计令牌（中性冷灰 + 翡翠绿品牌色，与 src/tokens.js 保持单一来源一致）
  * 用色原则：
- * - 画布采用暖白米色调（#fbfaf7），面板纯白配暖棕灰细线与轻柔漫射阴影；
- * - 绿色（--prs-primary）聚焦于品牌重点、选中态、任务指示条与增长指标；
- * - 琥珀暖棕（--prs-warm）仅做克制点缀（状态圆点、排名序号、提示占位符）。
+ * - 画布 #fafafa，面板纯白配 8% 黑细线，几乎不用阴影；
+ * - 正文用墨黑 / 锌灰三阶，主要按钮与选中态用墨黑实心；
+ * - 绿色（--prs-primary）只用于品牌字、增长指标与少量强调。
  */
 :root {
   --prs-primary: #0d9f6e;
   --prs-primary-rgb: 13 159 110;
   --prs-primary-strong: #059669;
-  --prs-primary-hover: #0b7a55;
+  --prs-primary-hover: #047857;
   --prs-on-primary-dark: #06281e;
   --prs-emerald: #10b981;
   --prs-secondary: #059669;
   --prs-deep: #0284c7;
-  --prs-bg: #fbfaf7;
-  --prs-tint: #e6f3ec;
+  --prs-bg: #fafafa;
+  --prs-tint: #ecfdf5;
   --prs-panel: #ffffff;
-  --prs-text: #2f2d28;
-  --prs-body: #4a4740;
-  --prs-muted: #78746c;
-  --prs-faint: #a6a197;
-  --prs-border: rgba(55, 53, 47, 0.085);
-  --prs-border-strong: rgba(55, 53, 47, 0.16);
-  --prs-pill-dark: #2f2d28;
-  --prs-tag-bg: #f2efe8;
-  --prs-tag-text: #4a4740;
+  --prs-text: #0a0a0a;
+  --prs-body: #3f3f46;
+  --prs-muted: #71717a;
+  --prs-faint: #a1a1aa;
+  --prs-border: rgba(0, 0, 0, 0.08);
+  --prs-border-strong: rgba(0, 0, 0, 0.14);
+  --prs-pill-dark: #0a0a0a;
+  --prs-tag-bg: #f4f4f5;
+  --prs-tag-text: #3f3f46;
   --prs-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
   /* 温润琥珀暖棕点缀 */
-  --prs-warm: #d97736;
-  --prs-warm-rgb: 217 119 54;
-  --prs-warm-strong: #c26324;
-  --prs-warm-tint: #fbf3eb;
+  --prs-warm: #ea580c;
+  --prs-warm-rgb: 234 88 12;
+  --prs-warm-strong: #c2410c;
+  --prs-warm-tint: #fff7ed;
   --prs-shadow: none;
-  --prs-shadow-sm: 0 1px 2px rgba(55, 53, 47, 0.035), 0 6px 20px -4px rgba(55, 53, 47, 0.045);
-  --prs-shadow-md: 0 4px 12px -2px rgba(55, 53, 47, 0.06), 0 16px 32px -8px rgba(55, 53, 47, 0.075);
+  --prs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --prs-shadow-md: 0 8px 24px -10px rgba(0, 0, 0, 0.14);
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue",
@@ -50,18 +50,18 @@
   --prs-emerald: #10b981;
   --prs-secondary: #6ee7b7;
   --prs-deep: #38bdf8;
-  --prs-bg: #191816;
+  --prs-bg: #0b0b0c;
   --prs-tint: rgba(52, 211, 153, 0.14);
-  --prs-panel: #21201d;
-  --prs-text: #f0ede6;
-  --prs-body: #ccc8be;
-  --prs-muted: #9b968c;
-  --prs-faint: #736f66;
-  --prs-border: rgba(240, 237, 230, 0.09);
-  --prs-border-strong: rgba(240, 237, 230, 0.18);
-  --prs-pill-dark: #34d399;
-  --prs-tag-bg: #2b2925;
-  --prs-tag-text: #ccc8be;
+  --prs-panel: #141416;
+  --prs-text: #fafafa;
+  --prs-body: #d4d4d8;
+  --prs-muted: #a1a1aa;
+  --prs-faint: #71717a;
+  --prs-border: rgba(255, 255, 255, 0.08);
+  --prs-border-strong: rgba(255, 255, 255, 0.16);
+  --prs-pill-dark: #fafafa;
+  --prs-tag-bg: #1f1f23;
+  --prs-tag-text: #d4d4d8;
   --prs-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
   --prs-warm: #e58e49;
   --prs-warm-rgb: 229 142 73;

@@ -82,7 +82,11 @@ export function dedupePlatformLabels(rawLabels) {
     });
   });
 }
-export function PlatformTags({ item, t, compact = false }) {
+export function PlatformTags({ item, t, compact = false, maxVisible = 0 }) {
+  const [expanded, setExpanded] = React.useState(false);
+  React.useEffect(() => {
+    setExpanded(false);
+  }, [item?.repo]);
   const agents = detectAgents(item);
   const labels = dedupePlatformLabels([
     ...agents.map(
@@ -105,6 +109,9 @@ export function PlatformTags({ item, t, compact = false }) {
     );
   }
   const verified = Boolean(EDITORIAL_CONTENT.platforms[item.repo]);
+  const shouldFold = maxVisible > 0 && !expanded && labels.length > maxVisible;
+  const visibleLabels = shouldFold ? labels.slice(0, maxVisible) : labels;
+  const hiddenCount = labels.length - visibleLabels.length;
   return (
     <Tooltip
       title={t(
@@ -116,12 +123,23 @@ export function PlatformTags({ item, t, compact = false }) {
       )}
     >
       <Space size={[4, 4]} wrap className="platform-tags">
-        {labels.length ? (
-          labels.map((label) => (
-            <Tag key={label}>
-              {label}
-            </Tag>
-          ))
+        {visibleLabels.length ? (
+          <>
+            {visibleLabels.map((label) => (
+              <Tag key={label}>
+                {label}
+              </Tag>
+            ))}
+            {hiddenCount > 0 && (
+              <button
+                type="button"
+                className="platform-tags-more"
+                onClick={() => setExpanded(true)}
+              >
+                +{hiddenCount}
+              </button>
+            )}
+          </>
         ) : (
           <Tag>{t("agentGeneral")}</Tag>
         )}
