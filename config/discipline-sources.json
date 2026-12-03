@@ -4696,5 +4696,50 @@
     "source_sha": "382b3d49ffdc7ce7f958e22ea1c56105bdd322df",
     "reviewed_at": "2026-12-01",
     "review_kind": "documentation_only"
+  },
+  "firecrawl/firecrawl": {
+    "use_zh": "面向人工智能与深度学习的科研辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "<img src=\"https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/firecrawl_logo.png\" height=\"200\"",
+    "source_url": "https://github.com/firecrawl/firecrawl/blob/main/README.md",
+    "source_sha": "fbf0dbe521fa0fb14fe36277224f146efd33f5b6",
+    "reviewed_at": "2026-12-03",
+    "review_kind": "documentation_only"
+  },
+  "papersgpt/papersgpt-for-zotero": {
+    "use_zh": "人工智能与深度学习：Zotero 与参考文献管理、系统性文献综述技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "AI Research Agent for Zotero — Deep Research, Whole-Library Search, Literature Radar & Multi-PDF Chat",
+    "source_url": "https://github.com/papersgpt/papersgpt-for-zotero/blob/main/README.md",
+    "source_sha": "31dbfa26114c0626cb7bc709163695df0dbe9245",
+    "reviewed_at": "2026-12-03",
+    "review_kind": "documentation_only"
+  },
+  "scverse/pertpy": {
+    "use_zh": "面向单细胞转录组的科研辅助技能",
+    "use_en": "Bioinformatics and omics analysis; Pharmacy and drug discovery",
+    "source_quote": "Pertpy is a scverse ecosystem framework for analyzing large-scale single-cell perturbation experiments. It provides tools for harmonizing perturbation datasets, automating metadata annotation, calculating pert…",
+    "source_url": "https://github.com/scverse/pertpy/blob/main/README.md",
+    "source_sha": "26bdc3c2757cb017d08879a7f103c86919ee4042",
+    "reviewed_at": "2026-12-03",
+    "review_kind": "documentation_only"
+  },
+  "orrrge/cos-topconf-skill": {
+    "use_zh": "人工智能与深度学习：Zotero 与参考文献管理、学术润色与降 AI 痕迹技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "`cos顶会skill` 是一个**元 Skill（Domain Research Skill Factory）**。给它任意具体研究方向的论文或技术资料（支持 Zotero 本地库、本地文件夹、BibTeX/CSV、arXiv/URL 或混合多源），它会按标准化七阶段流水线完成语料去重、逐篇精读建卡、机械原文回查、跨文献统计与综合、洁净室三项验收，最终输出一个**独立、可安装、可增量更新的领域科研与顶会写作 Sk…",
+    "source_url": "https://github.com/OrrrGE/cos-topconf-skill/blob/main/README.md",
+    "source_sha": "744a98ce55fb6aa2a28dc270a150585215af121b",
+    "reviewed_at": "2026-12-03",
+    "review_kind": "documentation_only"
+  },
+  "abdelaalimouid/qgis-agent": {
+    "use_zh": "面向遥感与地球科学的科研辅助技能",
+    "use_en": "Earth sciences and remote sensing",
+    "source_quote": "An agent skill for **Claude Code** and **Codex** that teaches the agent a reliable way to work in QGIS: scope the request, get a plan approved, run each step as a numbered PyQGIS script, check the results, the…",
+    "source_url": "https://github.com/abdelaalimouid/qgis-agent/blob/main/README.md",
+    "source_sha": "c3656493ae29d204fc309929b1a0b0f863354e33",
+    "reviewed_at": "2026-12-03",
+    "review_kind": "documentation_only"
   }
 }

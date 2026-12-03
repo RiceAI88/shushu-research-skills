@@ -101,6 +101,11 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "abdelaalimouid/qgis-agent": {
+      "first_seen_date": "2026-12-03",
+      "first_seen_at": "2026-12-03T00:53:55Z",
+      "first_seen_is_baseline": false
+    },
     "abnerla/ai_paper": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
@@ -1248,6 +1253,11 @@
     "fighting41love/funnlp": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "firecrawl/firecrawl": {
+      "first_seen_date": "2026-12-03",
+      "first_seen_at": "2026-12-03T00:53:55Z",
       "first_seen_is_baseline": false
     },
     "flonat/flonat-research": {
@@ -2744,6 +2754,11 @@
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
     },
+    "orrrge/cos-topconf-skill": {
+      "first_seen_date": "2026-12-03",
+      "first_seen_at": "2026-12-03T00:53:55Z",
+      "first_seen_is_baseline": false
+    },
     "osu-nlp-group/gui-agents-paper-list": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
@@ -2786,6 +2801,11 @@
     "paperseek/paperseek": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "papersgpt/papersgpt-for-zotero": {
+      "first_seen_date": "2026-12-03",
+      "first_seen_at": "2026-12-03T00:53:55Z",
       "first_seen_is_baseline": false
     },
     "patsnap/skills": {
@@ -3173,6 +3193,11 @@
     "scverse/liana": {
       "first_seen_date": "2026-11-14",
       "first_seen_at": "2026-11-14T06:02:17Z",
+      "first_seen_is_baseline": false
+    },
+    "scverse/pertpy": {
+      "first_seen_date": "2026-12-03",
+      "first_seen_at": "2026-12-03T00:53:55Z",
       "first_seen_is_baseline": false
     },
     "scverse/rapids-singlecell": {

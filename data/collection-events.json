@@ -4802,5 +4802,35 @@
     "at": "2026-12-01T19:03:30Z",
     "repo": "daydayup-xq/cns-paper-figure-gallery",
     "action": "added"
+  },
+  {
+    "at": "2026-12-03T00:16:39Z",
+    "repo": "lawrenceriver/figfox-gen-skill",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-03T00:16:39Z",
+    "repo": "papersgpt/papersgpt-for-zotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-03T00:16:39Z",
+    "repo": "orrrge/cos-topconf-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-03T00:16:39Z",
+    "repo": "abdelaalimouid/qgis-agent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-03T00:16:39Z",
+    "repo": "scverse/pertpy",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-03T00:16:39Z",
+    "repo": "firecrawl/firecrawl",
+    "action": "added"
   }
 ]

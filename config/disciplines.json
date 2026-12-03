@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-01",
+  "reviewed_at": "2026-12-03",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -4940,6 +4940,52 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-01",
+      "evidence": true
+    },
+    "firecrawl/firecrawl": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-03",
+      "evidence": true
+    },
+    "papersgpt/papersgpt-for-zotero": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-03",
+      "evidence": true
+    },
+    "scverse/pertpy": {
+      "disciplines": [
+        "medicine",
+        "science"
+      ],
+      "majors": [
+        "bioinformatics",
+        "pharmacy",
+        "biology"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-03",
+      "evidence": true
+    },
+    "orrrge/cos-topconf-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-03",
+      "evidence": true
+    },
+    "abdelaalimouid/qgis-agent": {
+      "disciplines": [
+        "science"
+      ],
+      "majors": [
+        "geoscience"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-03",
       "evidence": true
     }
   }
