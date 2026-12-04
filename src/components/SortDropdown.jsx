@@ -5,16 +5,31 @@ import { Popover } from "antd";
 export function SortDropdown({ state, update, t }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
+  const menuRef = useRef(null);
   const zh = state.lang === "zh";
   const hasDiscipline = state.discipline !== "all";
   const defaultSort = hasDiscipline ? "fit" : "rank";
 
+  // 关闭排序浮层时同步隐藏离开动画中的 tooltip 容器，避免与卡片 Tooltip 发生无障碍树冲突
+  const syncA11y = (nextOpen) => {
+    const container = menuRef.current?.closest('[role="tooltip"]');
+    if (!container) return;
+    if (nextOpen) container.removeAttribute("aria-hidden");
+    else container.setAttribute("aria-hidden", "true");
+  };
+
+  const setOpenSafe = (nextOpen) => {
+    syncA11y(nextOpen);
+    setOpen(nextOpen);
+  };
+
   useEffect(() => {
+    syncA11y(open);
     if (!open) return undefined;
     const onKey = (event) => {
       if (event.key !== "Escape") return;
       event.stopPropagation();
-      setOpen(false);
+      setOpenSafe(false);
       triggerRef.current?.focus();
     };
     document.addEventListener("keydown", onKey);
@@ -71,7 +86,7 @@ export function SortDropdown({ state, update, t }) {
             : sort;
       return { ...s, sort: nextSort };
     });
-    setOpen(false);
+    setOpenSafe(false);
   };
 
   return (
@@ -80,11 +95,12 @@ export function SortDropdown({ state, update, t }) {
       placement="bottomRight"
       arrow={false}
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={setOpenSafe}
       classNames={{ root: "sort-dropdown-overlay" }}
       styles={{ container: { padding: 6 } }}
       content={
         <div
+          ref={menuRef}
           className="ranking-sort-shortcuts sort-dropdown-menu"
           role="group"
           aria-label={t("sortLabel")}

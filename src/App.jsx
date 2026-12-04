@@ -12,6 +12,7 @@ import { SlidingTaskList } from "./components/SlidingTaskList";
 import { Reveal, useSiteReducedMotion } from "./components/SiteMotion";
 import { DailyArrivals } from "./components/DailyArrivals";
 import { FeaturedSpotlight } from "./components/FeaturedSpotlight";
+import { SponsorSection } from "./components/SponsorCard";
 import { AmbientParticles } from "./components/AmbientParticles";
 import { loadSubskillsCatalog } from "./subskillsLoader";
 import { BackToTop } from "./components/BackToTop";
@@ -1060,7 +1061,10 @@ function Dashboard({ state, update, switchLang }) {
         {state.section !== "guides" && (
           <>
             {showSpotlight && (
-              <FeaturedSpotlight items={items} state={state} update={update} t={t} fmt={fmt} />
+              <>
+                <FeaturedSpotlight items={items} state={state} update={update} t={t} fmt={fmt} />
+                <SponsorSection lang={state.lang} />
+              </>
             )}
             <section
               ref={filterRef}

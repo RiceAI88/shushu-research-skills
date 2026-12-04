@@ -18,9 +18,6 @@ import {
 import { useFeedback } from "./FeedbackProvider";
 import { DeferredFeature } from "./DeferredFeature";
 import { RepoAvatar } from "./RepoAvatar";
-import { SponsorCard } from "./SponsorCard";
-// 原生推广卡插在第 6 张结果卡之后（列表第 7 位）
-const SPONSOR_SLOT = 5;
 const RepositoryTable = lazy(() => import("./RepositoryTable"));
 const EmptyResults = lazy(() =>
   import("./EmptyResults").then((m) => ({ default: m.EmptyResults })),
@@ -431,7 +428,6 @@ export function RepositoryViews({
                 </time>
                 </div>
               </Panel>
-              {index === SPONSOR_SLOT && <SponsorCard lang={state.lang} />}
             </React.Fragment>
           ))}
         </div>
@@ -469,7 +465,6 @@ export function RepositoryViews({
           })}
         />
       </DeferredFeature>
-      <SponsorCard lang={state.lang} variant="row" />
       {more}
     </>
   );

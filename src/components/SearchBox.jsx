@@ -1,10 +1,31 @@
 import React, { lazy, useEffect, useRef, useState } from "react";
 import { Reveal } from "./SiteMotion";
 import { Input } from "antd";
-import { SearchOutlined } from "@ant-design/icons";
 import { suggestedTaskIds } from "../search";
 import { DeferredFeature } from "./DeferredFeature";
 const SearchSuggestions = lazy(() => import("./SearchSuggestions"));
+
+function SearchMagnifierIcon({ compact = false }) {
+  const size = compact ? 15 : 17;
+  return (
+    <span className="anticon hero-search-icon-wrap" aria-hidden="true">
+      <svg
+        className="hero-search-icon"
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="11" cy="11" r="7.25" />
+        <path d="m20 20-3.8-3.8" />
+      </svg>
+    </span>
+  );
+}
 export function SearchBox({
   inputRef,
   state,
@@ -46,7 +67,7 @@ export function SearchBox({
         size={compact ? "middle" : "large"}
         allowClear
         autoComplete="off"
-        prefix={<SearchOutlined aria-hidden="true" />}
+        prefix={<SearchMagnifierIcon compact={compact} />}
         placeholder={t("searchPlaceholder")}
         value={draft}
         onFocus={() => {
