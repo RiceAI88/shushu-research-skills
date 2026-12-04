@@ -4832,5 +4832,85 @@
     "at": "2026-12-03T00:16:39Z",
     "repo": "firecrawl/firecrawl",
     "action": "added"
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "aryan-pardeshi/citeproof-ai-mcp",
+    "action": "pending",
+    "reason": "http_404"
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "opengithubs/weekly",
+    "action": "removed",
+    "reasons": [
+      "投稿",
+      "missing_skill_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "vergilshawn/awesome-humanoid-robot-learning",
+    "action": "removed",
+    "reasons": [
+      "paper",
+      "papers",
+      "arxiv",
+      "missing_skill_signal",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_project_purpose"
+    ]
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "wenyuchiou/zotero-skills",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "missing_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "azhi-ss/academic-figure-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "ahey1/ester-studio",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "nanogenomic/nerfaudit",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "phy041/claude-skill-academic-ppt",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "lvvup/academic-writing-assistant",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "taoyunudt/literature-review-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "wovenarchbridge/ly-academic-paper-editor",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-04T03:04:19Z",
+    "repo": "daoshangui/paperagent",
+    "action": "added"
   }
 ]

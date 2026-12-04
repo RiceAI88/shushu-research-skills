@@ -4741,5 +4741,41 @@
     "source_sha": "c3656493ae29d204fc309929b1a0b0f863354e33",
     "reviewed_at": "2026-12-03",
     "review_kind": "documentation_only"
+  },
+  "azhi-ss/academic-figure-skills": {
+    "use_zh": "人工智能与机器学习研究",
+    "use_en": "AI and machine learning research",
+    "source_quote": "Academic paper figure skills for Claude Code, Cursor, Codex & Gemini CLI.** AI 驱动的学术论文配图技能包：看材料 → 第一次出图前选定风格 → 设计并生图 → 对照原图检查。图交出去之后，会问你要不要把这张示意图做成可编辑 PPT。你同意之后，`fig-pptx` 才做：干净背景、一张完整的透明框架，文字是真文本框。不把图切成格子再拼回去。",
+    "source_url": "https://github.com/Azhi-ss/academic-figure-skills/blob/main/README.md",
+    "source_sha": "3adc7d28e9a577fb0a4aba03842ea1a9e01fc1e5",
+    "reviewed_at": "2026-12-04",
+    "review_kind": "documentation_only"
+  },
+  "phy041/claude-skill-academic-ppt": {
+    "use_zh": "支持学术汇报 PPT 制作、科研配图与数据可视化、论文排版与格式处理的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "/academic-ppt — Academic Deck Engine",
+    "source_url": "https://github.com/PHY041/claude-skill-academic-ppt/blob/main/README.md",
+    "source_sha": "e35d5b24e1d97fc4d57a2422e7e1616e7a326920",
+    "reviewed_at": "2026-12-04",
+    "review_kind": "documentation_only"
+  },
+  "lvvup/academic-writing-assistant": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Academic Writing Assistant",
+    "source_url": "https://github.com/LvvUP/academic-writing-assistant/blob/main/README.md",
+    "source_sha": "78354554d9f08b77939c759718855b12f9409f21",
+    "reviewed_at": "2026-12-04",
+    "review_kind": "documentation_only"
+  },
+  "taoyunudt/literature-review-skill": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Literature Review Skill / 文献综述写作技能",
+    "source_url": "https://github.com/taoyunudt/literature-review-skill/blob/main/README.md",
+    "source_sha": "4b5ca9fa84ed7850b1267e0fb42f500644b58bc3",
+    "reviewed_at": "2026-12-04",
+    "review_kind": "documentation_only"
   }
 }

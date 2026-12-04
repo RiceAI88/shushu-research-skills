@@ -5,47 +5,39 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:53:55 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 03:35:34 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>firecrawl/firecrawl (215,405★, +0/7d)</title>
+      <title>firecrawl/firecrawl (216,338★, +933/7d)</title>
       <link>https://github.com/firecrawl/firecrawl</link>
       <guid isPermaLink="false">https://riceai985.cc/#firecrawl/firecrawl</guid>
       <description>Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.</description>
       <category>Discipline Specific</category>
-      <pubDate>Thu, 03 Dec 2026 00:53:55 +0000</pubDate>
+      <pubDate>Fri, 04 Dec 2026 03:35:34 +0000</pubDate>
     </item>
     <item>
-      <title>EvoScientist/EvoScientist (5,149★, +3/7d)</title>
+      <title>EvoScientist/EvoScientist (5,155★, +6/7d)</title>
       <link>https://github.com/EvoScientist/EvoScientist</link>
       <guid isPermaLink="false">https://riceai985.cc/#EvoScientist/EvoScientist</guid>
       <description>🔬 Harness Vibe Research with Self-evolving AI Scientists</description>
       <category>General Research</category>
-      <pubDate>Thu, 03 Dec 2026 00:53:55 +0000</pubDate>
+      <pubDate>Fri, 04 Dec 2026 03:35:34 +0000</pubDate>
     </item>
     <item>
-      <title>papersgpt/papersgpt-for-zotero (2,724★, +0/7d)</title>
+      <title>papersgpt/papersgpt-for-zotero (2,726★, +2/7d)</title>
       <link>https://github.com/papersgpt/papersgpt-for-zotero</link>
       <guid isPermaLink="false">https://riceai985.cc/#papersgpt/papersgpt-for-zotero</guid>
       <description>AI research agent for Zotero — Deep Research, chat with PDFs, whole-library search, literature review, AutoPilot. 30+ LLMs or fully local. MCP server built in.</description>
       <category>Deep Research</category>
-      <pubDate>Thu, 03 Dec 2026 00:53:55 +0000</pubDate>
+      <pubDate>Fri, 04 Dec 2026 03:35:34 +0000</pubDate>
     </item>
     <item>
-      <title>OpenGithubs/weekly (1,903★, +0/7d)</title>
-      <link>https://github.com/OpenGithubs/weekly</link>
-      <guid isPermaLink="false">https://riceai985.cc/#OpenGithubs/weekly</guid>
-      <description>Github精选开源项目周刊,每周一更新 , 欢迎投稿,平台会定期分享!</description>
-      <category>Deep Research</category>
-      <pubDate>Thu, 03 Dec 2026 00:53:55 +0000</pubDate>
-    </item>
-    <item>
-      <title>Topdu/OpenOCR (1,504★, +2/7d)</title>
+      <title>Topdu/OpenOCR (1,503★, +0/7d)</title>
       <link>https://github.com/Topdu/OpenOCR</link>
       <guid isPermaLink="false">https://riceai985.cc/#Topdu/OpenOCR</guid>
       <description>OpenOCR: An Open-Source Toolkit for General-OCR Research and Applications, integrates a unified training and evaluation benchmark, commercial-grade OCR and Document Parsing systems, and faithful repr…</description>
       <category>Experiments</category>
-      <pubDate>Thu, 03 Dec 2026 00:53:55 +0000</pubDate>
+      <pubDate>Fri, 04 Dec 2026 03:35:34 +0000</pubDate>
     </item>
     <item>
       <title>scverse/pertpy (362★, +0/7d)</title>
@@ -53,7 +45,7 @@
       <guid isPermaLink="false">https://riceai985.cc/#scverse/pertpy</guid>
       <description>Single-cell perturbation analysis</description>
       <category>Discipline Specific</category>
-      <pubDate>Thu, 03 Dec 2026 00:53:55 +0000</pubDate>
+      <pubDate>Fri, 04 Dec 2026 03:35:34 +0000</pubDate>
     </item>
     <item>
       <title>pmichaillat/latex-presentation (301★, +0/7d)</title>
@@ -61,15 +53,23 @@
       <guid isPermaLink="false">https://riceai985.cc/#pmichaillat/latex-presentation</guid>
       <description>Minimalist LaTeX template for academic presentations</description>
       <category>Paper Writing</category>
-      <pubDate>Thu, 03 Dec 2026 00:53:55 +0000</pubDate>
+      <pubDate>Fri, 04 Dec 2026 03:35:34 +0000</pubDate>
     </item>
     <item>
-      <title>Tencent-Hunyuan/Hyra-results (274★, +5/7d)</title>
+      <title>Tencent-Hunyuan/Hyra-results (276★, +2/7d)</title>
       <link>https://github.com/Tencent-Hunyuan/Hyra-results</link>
       <guid isPermaLink="false">https://riceai985.cc/#Tencent-Hunyuan/Hyra-results</guid>
       <description>Research artifacts from Hyra (/ˈhaɪ.rɑː/)</description>
       <category>General Research</category>
-      <pubDate>Thu, 03 Dec 2026 00:53:55 +0000</pubDate>
+      <pubDate>Fri, 04 Dec 2026 03:35:34 +0000</pubDate>
+    </item>
+    <item>
+      <title>xuec699-sudo/math-modeling-skills (249★, +0/7d)</title>
+      <link>https://github.com/xuec699-sudo/math-modeling-skills</link>
+      <guid isPermaLink="false">https://riceai985.cc/#xuec699-sudo/math-modeling-skills</guid>
+      <description>工业级数学建模竞赛 Agent · 支持国赛/五一赛/美赛 · 双模式（全自动 + 人工把关）· 6 维问题分流 · 5 人评审团 · 模型依赖 DAG · 一站式论文产出</description>
+      <category>Discipline Specific</category>
+      <pubDate>Fri, 04 Dec 2026 03:35:34 +0000</pubDate>
     </item>
   </channel>
 </rss>

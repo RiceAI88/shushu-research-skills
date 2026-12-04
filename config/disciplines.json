@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-03",
+  "reviewed_at": "2026-12-04",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -4986,6 +4986,38 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-03",
+      "evidence": true
+    },
+    "azhi-ss/academic-figure-skills": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-04",
+      "evidence": true
+    },
+    "phy041/claude-skill-academic-ppt": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-04",
+      "evidence": true
+    },
+    "lvvup/academic-writing-assistant": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-04",
+      "evidence": true
+    },
+    "taoyunudt/literature-review-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-04",
       "evidence": true
     }
   }
