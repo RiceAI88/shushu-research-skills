@@ -2900,7 +2900,7 @@ a:focus-visible,
   align-items: center;
   justify-content: center;
   width: min(320px, calc(100vw - 64px));
-  aspect-ratio: 660 / 1024;
+  aspect-ratio: 360 / 547;
   max-height: calc(100dvh - 165px);
   margin: 8px auto;
   border-radius: 12px;

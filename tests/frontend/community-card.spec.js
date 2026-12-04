@@ -8,7 +8,8 @@ test("community QR hides external card and opens accessible full image from top 
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "各专业科研 Skills 交流群" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator("img")).toHaveJSProperty("naturalWidth", 660);
+  await expect(dialog.locator("img")).toHaveJSProperty("naturalWidth", 360);
+  await expect(dialog).toContainText("微信扫码加入，手机端可长按保存图片。");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
@@ -50,7 +51,7 @@ test("slow QR image opens community dialog immediately with skeleton and reveals
   const gate = new Promise((resolve) => {
     release = resolve;
   });
-  await page.route("**/research-community-*.jpg", async (route) => {
+  await page.route("**/research-community-*", async (route) => {
     await gate;
     await route.continue();
   });
@@ -62,7 +63,7 @@ test("slow QR image opens community dialog immediately with skeleton and reveals
     await expect(dialog.locator('.community-qr-skeleton[aria-busy="true"]')).toBeVisible();
     release();
     await expect(dialog.locator(".community-qr-skeleton")).toHaveCount(0);
-    await expect(dialog.locator("img")).toHaveJSProperty("naturalWidth", 660);
+    await expect(dialog.locator("img")).toHaveJSProperty("naturalWidth", 360);
   } finally {
     release();
   }
