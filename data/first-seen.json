@@ -131,6 +131,11 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "achuan-2/prism-plot": {
+      "first_seen_date": "2026-12-05",
+      "first_seen_at": "2026-12-05T11:00:24Z",
+      "first_seen_is_baseline": false
+    },
     "achuan-2/slidesci": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T08:55:06Z",
@@ -430,6 +435,11 @@
     "awslabs/hcls-agent-skills": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
+      "first_seen_is_baseline": false
+    },
+    "ayanbiswas0022-sudo/endnote-21": {
+      "first_seen_date": "2026-12-05",
+      "first_seen_at": "2026-12-05T11:00:24Z",
       "first_seen_is_baseline": false
     },
     "azhi-ss/academic-figure-skills": {
@@ -1800,6 +1810,11 @@
       "first_seen_at": "2026-11-20T10:32:13Z",
       "first_seen_is_baseline": false
     },
+    "internscience/sageagent": {
+      "first_seen_date": "2026-11-20",
+      "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
     "internscience/scievalkit": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -1919,6 +1934,11 @@
     "jmiao24/paper2agent": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "johnson7788/meta-analysis-assistant": {
+      "first_seen_date": "2026-12-05",
+      "first_seen_at": "2026-12-05T11:00:24Z",
       "first_seen_is_baseline": false
     },
     "jonasweinert/econagentskills": {
@@ -3105,6 +3125,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "robsontigre/everyday-causal-skills": {
+      "first_seen_date": "2026-12-05",
+      "first_seen_at": "2026-12-05T11:00:24Z",
+      "first_seen_is_baseline": false
+    },
     "rootkiller6788/mathmodel-skill": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -3395,6 +3420,11 @@
     "sodalone/paper-reading-skill": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
+      "first_seen_is_baseline": false
+    },
+    "sojibshouravm-coder/readcube-papers": {
+      "first_seen_date": "2026-12-05",
+      "first_seen_at": "2026-12-05T11:00:24Z",
       "first_seen_is_baseline": false
     },
     "songhahaha66/paperagent": {
@@ -4212,6 +4242,11 @@
     "zhangyehao/zotero-fulltext-assistant": {
       "first_seen_date": "2026-11-18",
       "first_seen_at": "2026-11-18T10:37:33Z",
+      "first_seen_is_baseline": false
+    },
+    "zhao62/deep-residual-shrinkage-networks": {
+      "first_seen_date": "2026-12-05",
+      "first_seen_at": "2026-12-05T11:00:24Z",
       "first_seen_is_baseline": false
     },
     "zhaoyang97/paper-notes": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-04",
+  "reviewed_at": "2026-12-05",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5018,6 +5018,31 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-04",
+      "evidence": true
+    },
+    "robsontigre/everyday-causal-skills": {
+      "disciplines": [
+        "economics"
+      ],
+      "majors": [
+        "economics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-05",
+      "evidence": true
+    },
+    "achuan-2/prism-plot": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-05",
+      "evidence": true
+    },
+    "johnson7788/meta-analysis-assistant": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-05",
       "evidence": true
     }
   }

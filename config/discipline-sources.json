@@ -4777,5 +4777,32 @@
     "source_sha": "4b5ca9fa84ed7850b1267e0fb42f500644b58bc3",
     "reviewed_at": "2026-12-04",
     "review_kind": "documentation_only"
+  },
+  "robsontigre/everyday-causal-skills": {
+    "use_zh": "计量经济与因果推断：实验设计与复现评测、统计检验与数据分析技能",
+    "use_en": "Economics and econometric analysis",
+    "source_quote": "It's a causal inference plugin for AI agents, built as a companion to Everyday Causal Inference.",
+    "source_url": "https://github.com/RobsonTigre/everyday-causal-skills/blob/main/README.md",
+    "source_sha": "1cb78adaa5e378bad24e92e28b6e4a0de1289838",
+    "reviewed_at": "2026-12-05",
+    "review_kind": "documentation_only"
+  },
+  "achuan-2/prism-plot": {
+    "use_zh": "支持科研配图与数据可视化、统计检验与数据分析的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "Native GraphPad Prism Automation Skill for Scientific Plotting, Dynamic Statistical Recalculation, and Publication-Quality Figure Export.",
+    "source_url": "https://github.com/Achuan-2/prism-plot/blob/main/README.md",
+    "source_sha": "4ef1b0b6c52ad115f9090cb77c161019b28fa477",
+    "reviewed_at": "2026-12-05",
+    "review_kind": "documentation_only"
+  },
+  "johnson7788/meta-analysis-assistant": {
+    "use_zh": "跨学科通用科研辅助工作流",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Claude Code 插件，通过 6 个专业 Agent 协作，帮助医学研究者完成 Meta 分析全流程——从研究方案制定到论文撰写。",
+    "source_url": "https://github.com/johnson7788/meta-analysis-assistant/blob/main/README.md",
+    "source_sha": "61e0673b305be003b29bae03c8cb04c765438f40",
+    "reviewed_at": "2026-12-05",
+    "review_kind": "documentation_only"
   }
 }

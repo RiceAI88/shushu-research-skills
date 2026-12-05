@@ -4912,5 +4912,51 @@
     "at": "2026-12-04T03:04:19Z",
     "repo": "daoshangui/paperagent",
     "action": "added"
+  },
+  {
+    "at": "2026-12-05T10:30:03Z",
+    "repo": "internscience/internagent",
+    "action": "renamed",
+    "to": "internscience/sageagent"
+  },
+  {
+    "at": "2026-12-05T10:30:03Z",
+    "repo": "internscience/sageagent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-05T10:30:03Z",
+    "repo": "vergilshawn/awesome-humanoid-robot-learning",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-05T10:30:03Z",
+    "repo": "robsontigre/everyday-causal-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-05T10:30:03Z",
+    "repo": "achuan-2/prism-plot",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-05T10:30:03Z",
+    "repo": "johnson7788/meta-analysis-assistant",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-05T10:30:03Z",
+    "repo": "zhao62/deep-residual-shrinkage-networks",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-05T10:30:03Z",
+    "repo": "ayanbiswas0022-sudo/endnote-21",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-05T10:30:03Z",
+    "repo": "sojibshouravm-coder/readcube-papers",
+    "action": "added"
   }
 ]
