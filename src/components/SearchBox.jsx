@@ -6,7 +6,7 @@ import { DeferredFeature } from "./DeferredFeature";
 const SearchSuggestions = lazy(() => import("./SearchSuggestions"));
 
 function SearchMagnifierIcon({ compact = false }) {
-  const size = compact ? 15 : 17;
+  const size = compact ? 14 : 15;
   return (
     <span className="anticon hero-search-icon-wrap" aria-hidden="true">
       <svg
@@ -16,7 +16,7 @@ function SearchMagnifierIcon({ compact = false }) {
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.65"
         strokeLinecap="round"
         strokeLinejoin="round"
       >

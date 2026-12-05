@@ -20,12 +20,6 @@ export function SponsorSection({ lang = "zh" }) {
       data-testid="sponsor-section"
       aria-label={zh ? "科研服务与合作推荐" : "Research services & partners"}
     >
-      <div className="sponsor-section-head">
-        <span className="sponsor-section-label">
-          {zh ? "科研工具与服务推荐" : "Research tools & partners"}
-        </span>
-        <span className="sponsor-section-rule" aria-hidden="true" />
-      </div>
       <div className="sponsor-section-grid">
         <a
           className="sponsor-banner-card is-recharge"
@@ -62,7 +56,7 @@ export function SponsorSection({ lang = "zh" }) {
             </span>
             <span className="sponsor-banner-desc">
               {zh
-                ? "ChatGPT · Claude · Gemini · Codex 官方渠道自动发货，正规账单可查，支持科研报销开票。"
+                ? "ChatGPT · Claude · Gemini · Codex 官方直充，正规账单可开科研发票。"
                 : "ChatGPT · Claude · Gemini · Codex via official channels, with invoices for research reimbursement."}
             </span>
           </span>

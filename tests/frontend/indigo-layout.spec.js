@@ -63,8 +63,8 @@ test("neutral palette, centered search, weekly spotlight and cards follow the fi
     "rgb(24, 24, 27)",
   );
   await expect(page.locator(".task-selection-indicator")).toHaveCSS(
-    "background-image",
-    /linear-gradient/,
+    "border-radius",
+    "999px",
   );
   await expect(page.locator(".task-list [aria-pressed=true]")).toHaveCSS(
     "border-top-width",
