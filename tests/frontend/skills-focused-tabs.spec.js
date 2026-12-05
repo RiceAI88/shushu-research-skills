@@ -18,10 +18,13 @@ test("fresh scope, medals, original descriptions and related switch rerank toget
   );
   await expect(page.locator("#categoryFilter")).toHaveCount(0);
   const cards = page.getByTestId("repo-card");
-  await expect(cards.first().locator(".card-rank")).toHaveText("01");
+  await expect(cards.first().locator(".card-rank")).toHaveText("TOP 1");
   await expect(cards.first().locator(".card-rank")).toHaveClass(/medal-1/);
+  await expect(cards.nth(1).locator(".card-rank")).toHaveText("TOP 2");
   await expect(cards.nth(1).locator(".card-rank")).toHaveClass(/medal-2/);
+  await expect(cards.nth(2).locator(".card-rank")).toHaveText("TOP 3");
   await expect(cards.nth(2).locator(".card-rank")).toHaveClass(/medal-3/);
+  await expect(cards.nth(3).locator(".card-rank")).toHaveCount(0);
   await expect(cards.first().locator(".repo-title")).toContainText(
     skills[0].repo.split("/")[1],
   );

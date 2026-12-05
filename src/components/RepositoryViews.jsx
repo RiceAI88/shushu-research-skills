@@ -320,12 +320,24 @@ export function RepositoryViews({
                   </div>
                   <div className="card-top">
                     <div className="card-rank-group">
-                      <span
-                        className={`card-rank${item.rank <= 3 ? ` medal-rank medal-${item.rank}` : ""}`}
-                        aria-label={`${state.lang === "zh" ? "排名" : "Rank"} ${item.rank}`}
-                      >
-                        {String(item.rank).padStart(2, "0")}
-                      </span>
+                      {item.rank <= 3 && (
+                        <span
+                          className={`card-rank medal-rank medal-${item.rank}`}
+                          aria-label={`${state.lang === "zh" ? "排名第" : "Top"} ${item.rank}${state.lang === "zh" ? "名" : ""}`}
+                        >
+                          <svg
+                            className="card-rank-crown"
+                            width="11"
+                            height="11"
+                            viewBox="0 0 16 16"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <path d="M2.2 12.2h11.6l.9-6.6-3.4 2.4L8 3.2 4.7 8 1.3 5.6l.9 6.6Z" />
+                          </svg>
+                          <span>{`TOP ${item.rank}`}</span>
+                        </span>
+                      )}
                       {item.new_today && (
                         <Tooltip title={t("dailyBadge")} trigger={["hover", "focus"]}>
                           <span

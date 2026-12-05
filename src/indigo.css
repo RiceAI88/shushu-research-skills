@@ -10071,3 +10071,61 @@ html[data-theme="dark"] .sponsor-banner-card:hover .sponsor-banner-cta {
     font-size: 11.5px;
   }
 }
+
+/* 卡片仅保留前三名微胶囊标识（去除 01/02/03/04 序号） */
+html body .repository-card .card-rank::before {
+  content: none;
+}
+html body .repository-card .card-rank.medal-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+html body .repository-card .card-rank-crown {
+  flex: none;
+  opacity: 0.88;
+}
+html body .repository-card .card-rank.medal-1 {
+  border-color: rgba(217, 119, 6, 0.22);
+  background: rgba(254, 243, 199, 0.72) !important;
+  color: #b45309 !important;
+}
+html body .repository-card .card-rank.medal-2 {
+  border-color: rgba(113, 113, 122, 0.2);
+  background: rgba(244, 244, 245, 0.9) !important;
+  color: #52525b !important;
+}
+html body .repository-card .card-rank.medal-3 {
+  border-color: rgba(194, 65, 12, 0.18);
+  background: rgba(255, 237, 213, 0.72) !important;
+  color: #9a3412 !important;
+}
+html[data-theme="dark"] body .repository-card .card-rank.medal-1 {
+  border-color: rgba(251, 191, 36, 0.28);
+  background: rgba(251, 191, 36, 0.12) !important;
+  color: #fbbf24 !important;
+}
+html[data-theme="dark"] body .repository-card .card-rank.medal-2 {
+  border-color: rgba(212, 212, 216, 0.22);
+  background: rgba(212, 212, 216, 0.1) !important;
+  color: #d4d4d8 !important;
+}
+html[data-theme="dark"] body .repository-card .card-rank.medal-3 {
+  border-color: rgba(251, 146, 60, 0.26);
+  background: rgba(251, 146, 60, 0.12) !important;
+  color: #fb923c !important;
+}
+@media (min-resolution: 1.5dppx) {
+  html body .repository-card .card-rank.medal-rank {
+    border-width: 0.5px !important;
+  }
+}
