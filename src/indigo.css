@@ -10219,3 +10219,52 @@ html[data-theme="dark"] body .filters.single-filter-bar .export-menu > .export-o
     width: 22px !important;
   }
 }
+
+/* 自营代充图片横幅卡：紧裁留白后无缝平铺，与右侧智一刻卡片等高对齐 */
+.sponsor-banner-card.is-image-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  background: #ffffff;
+  overflow: hidden;
+}
+.sponsor-banner-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 76px;
+  object-fit: contain;
+}
+.sponsor-banner-tag.is-corner {
+  position: absolute;
+  top: 2px;
+  right: 7px;
+  height: 14px;
+  padding: 0;
+  border: 0 !important;
+  background: transparent;
+  color: rgba(113, 113, 122, 0.72);
+  font-size: 9.5px;
+  line-height: 14px;
+  pointer-events: none;
+}
+html[data-theme="dark"] .sponsor-banner-card.is-image-banner {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+html[data-theme="dark"] .sponsor-banner-card.is-image-banner .sponsor-banner-art {
+  filter: none;
+}
+html[data-theme="dark"] .sponsor-banner-card.is-image-banner .sponsor-banner-tag.is-corner {
+  color: rgba(113, 113, 122, 0.72);
+}
+@media (max-width: 560px) {
+  .sponsor-banner-card.is-image-banner {
+    display: flex;
+    padding: 12px 10px 8px;
+  }
+  .sponsor-banner-art {
+    max-height: 64px;
+  }
+}

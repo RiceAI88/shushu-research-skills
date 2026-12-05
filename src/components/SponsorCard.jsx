@@ -1,5 +1,6 @@
 import React from "react";
 import { trackEvent } from "../analytics";
+import rechargeBanner from "../assets/recharge-banner.webp";
 import zhi1keLogo from "../assets/zhi1ke-logo.png";
 
 const RECHARGE_URL = "https://catfk.com/shop/1991";
@@ -22,48 +23,31 @@ export function SponsorSection({ lang = "zh" }) {
     >
       <div className="sponsor-section-grid">
         <a
-          className="sponsor-banner-card is-recharge"
+          className="sponsor-banner-card is-recharge is-image-banner"
           href={RECHARGE_URL}
           target="_blank"
           rel="sponsored noopener noreferrer"
           data-testid="sponsor-card"
-          aria-label={zh ? "推广：专业 AI 订阅正规代充" : "Sponsored: official AI subscription top-up"}
+          aria-label={
+            zh
+              ? "推广：Gemini 3个月直充 42元，自助充值，GPT 代充、Gemini 代充"
+              : "Sponsored: Gemini & GPT official self-service top-up"
+          }
           onClick={() => trackEvent("click_recharge", { slot: "partner_section" })}
         >
-          <span className="sponsor-banner-icon is-recharge" aria-hidden="true">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 3c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8Z" />
-            </svg>
-          </span>
-          <span className="sponsor-banner-body">
-            <span className="sponsor-banner-top">
-              <strong className="sponsor-banner-title">
-                {zh ? "专业 AI 订阅正规代充" : "Official AI Subscription Top-up"}
-              </strong>
-              <span className="sponsor-banner-pill is-warm">
-                {zh ? "本站自营" : "Self-operated"}
-              </span>
-              <span className="sponsor-banner-tag">{zh ? "推广" : "Sponsored"}</span>
-            </span>
-            <span className="sponsor-banner-desc">
-              {zh
-                ? "ChatGPT · Claude · Gemini · Codex 官方直充，正规账单可开科研发票。"
-                : "ChatGPT · Claude · Gemini · Codex via official channels, with invoices for research reimbursement."}
-            </span>
-          </span>
-          <span className="sponsor-banner-cta">
-            <span>{zh ? "立即选购" : "Top up"}</span>
-            <span className="sponsor-banner-arrow" aria-hidden="true">→</span>
-          </span>
+          <img
+            className="sponsor-banner-art"
+            src={rechargeBanner}
+            alt={
+              zh
+                ? "Gemini 3个月直充 42元，自助充值，GPT 代充、Gemini 代充、稳定便捷，立即选购"
+                : "Gemini 3-month direct top-up, GPT & Gemini self-service recharge"
+            }
+            width={1024}
+            height={124}
+            decoding="async"
+          />
+          <span className="sponsor-banner-tag is-corner">{zh ? "推广" : "Sponsored"}</span>
         </a>
 
         <a

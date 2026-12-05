@@ -26,10 +26,9 @@ for (const width of [1440, 390]) {
       await expect(card).toHaveAttribute("rel", /sponsored.*noopener/);
     }
 
-    await expect(recharge).toContainText("专业 AI 订阅正规代充");
-    for (const name of ["ChatGPT", "Claude", "Gemini", "Codex"]) {
-      await expect(recharge).toContainText(name);
-    }
+    await expect(recharge.locator("img")).toBeVisible();
+    await expect(recharge.locator("img")).toHaveJSProperty("naturalWidth", 1024);
+    await expect(recharge.locator("img")).toHaveAttribute("alt", /Gemini.*GPT|GPT.*Gemini/);
     await expect(recharge).toHaveAttribute("href", "https://catfk.com/shop/1991");
 
     await expect(zhi1ke).toContainText("智一刻 AI");
