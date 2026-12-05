@@ -9725,7 +9725,7 @@ html[data-theme="dark"] body .filters.single-filter-bar .task-selection-indicato
 html body .filters.single-filter-bar .task-list .ant-btn {
   height: 30px !important;
   min-height: 30px !important;
-  padding: 0 12px !important;
+  padding: 0 9.5px !important;
   border-radius: 999px !important;
   font-size: 13px;
   font-weight: 450;
@@ -10127,5 +10127,95 @@ html[data-theme="dark"] body .repository-card .card-rank.medal-3 {
 @media (min-resolution: 1.5dppx) {
   html body .repository-card .card-rank.medal-rank {
     border-width: 0.5px !important;
+  }
+}
+
+/* 导出下拉提至吸顶筛选栏右侧：平滑 30px 全胶囊 + 右对齐弹层 + 320px 零溢出 */
+html body .filters.single-filter-bar .export-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+html body .filters.single-filter-bar .export-menu > summary.export-menu-trigger {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+html body .filters.single-filter-bar .export-menu > summary::-webkit-details-marker {
+  display: none;
+}
+html body .filters.single-filter-bar .export-menu[open] > summary.export-menu-trigger {
+  border-color: rgba(15, 23, 42, 0.2) !important;
+  color: var(--prs-text);
+}
+html[data-theme="dark"] body .filters.single-filter-bar .export-menu[open] > summary.export-menu-trigger {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+html body .filters.single-filter-bar .export-menu > .export-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  z-index: 70;
+  min-width: 224px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  background: var(--prs-panel);
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.16);
+}
+html[data-theme="dark"] body .filters.single-filter-bar .export-menu > .export-options {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.55);
+}
+@media (min-resolution: 1.5dppx) {
+  html body .filters.single-filter-bar .export-menu > .export-options {
+    border-width: 0.5px;
+  }
+}
+@media (max-width: 1400px) {
+  html body .filters.single-filter-bar .toolbar-result-count {
+    display: none;
+  }
+}
+@media (max-width: 1120px) {
+  html body .filters.single-filter-bar .export-menu-text {
+    display: none;
+  }
+  html body .filters.single-filter-bar .export-menu > summary.export-menu-trigger {
+    gap: 2px;
+    padding: 0 8px !important;
+  }
+}
+@media (max-width: 560px) {
+  html body .filters.single-filter-bar .export-menu > summary.export-menu-trigger {
+    width: 30px;
+    padding: 0 !important;
+  }
+  html body .filters.single-filter-bar .export-menu > summary.export-menu-trigger .dropdown-caret {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  html body .filters.single-filter-bar .filter-bar-right {
+    gap: 4px !important;
+  }
+  html body .filters.single-filter-bar .discipline-trigger,
+  html body .filters.single-filter-bar .toolbar-btn,
+  html body .filters.single-filter-bar .popover-trigger {
+    padding: 0 7px !important;
+    font-size: 12px !important;
+  }
+  html body .filters.single-filter-bar .discipline-trigger-label {
+    max-width: 64px;
+  }
+  html body .filters.single-filter-bar .sort-dropdown-trigger > span {
+    max-width: 56px;
+  }
+  html body .filters.single-filter-bar .view-mode-switch .ant-btn {
+    width: 22px !important;
   }
 }

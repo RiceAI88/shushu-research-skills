@@ -610,6 +610,13 @@ function Dashboard({ state, update, switchLang }) {
         update((s) => ({ ...s, view: s.view === "table" ? "card" : "table" }));
       if (e.key === "f") update((s) => ({ ...s, favOnly: !s.favOnly }));
     };
+    const closeAllOpenMenus = () => {
+      document
+        .querySelectorAll("details.curated-packs-menu[open], details.export-menu[open]")
+        .forEach((d) => {
+          d.open = false;
+        });
+    };
     const closeOpenMenusOnOutside = (e) => {
       document
         .querySelectorAll("details.curated-packs-menu[open], details.export-menu[open]")
@@ -619,9 +626,11 @@ function Dashboard({ state, update, switchLang }) {
     };
     document.addEventListener("keydown", handler);
     document.addEventListener("pointerdown", closeOpenMenusOnOutside);
+    window.addEventListener("hashchange", closeAllOpenMenus);
     return () => {
       document.removeEventListener("keydown", handler);
       document.removeEventListener("pointerdown", closeOpenMenusOnOutside);
+      window.removeEventListener("hashchange", closeAllOpenMenus);
     };
   }, [compareOpen, state.section, state.repo, state.lang, switchLang, update, stickySearchVisible]);
   function exportFavorites() {
@@ -1217,6 +1226,129 @@ function Dashboard({ state, update, switchLang }) {
                   )}
                 </ActionPopover>
                 {state.section === "ranking" && (
+                  <details
+                    className="export-menu more-menu"
+                    data-testid="curated-packs-menu"
+                  >
+                    <summary
+                      className="toolbar-btn export-menu-trigger"
+                      aria-label={
+                        state.lang === "zh"
+                          ? "导出数据与课题组工具包"
+                          : "Export data & curated packs"
+                      }
+                      title={
+                        state.lang === "zh"
+                          ? "导出数据、收藏清单与课题组工具包"
+                          : "Export data, saved list & curated packs"
+                      }
+                    >
+                      <svg
+                        className="export-menu-icon"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.65"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 2.25v7.5" />
+                        <path d="M5.25 7.25 8 10l2.75-2.75" />
+                        <path d="M2.5 11.25v1.5A1.25 1.25 0 0 0 3.75 14h8.5a1.25 1.25 0 0 0 1.25-1.25v-1.5" />
+                      </svg>
+                      <span className="export-menu-text">
+                        {state.lang === "zh" ? "导出" : "Export"}
+                      </span>
+                      <svg
+                        className="dropdown-caret"
+                        width="11"
+                        height="11"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M2.5 4.5L6 8l3.5-3.5" />
+                      </svg>
+                    </summary>
+                    <div
+                      className="export-options more-menu-options"
+                      role="group"
+                      aria-label={t("exportMenu")}
+                      onClick={(e) => {
+                        if (e.target.closest("button:not(:disabled), a")) {
+                          const detailsEl = e.currentTarget.closest("details");
+                          if (detailsEl) detailsEl.open = false;
+                        }
+                      }}
+                    >
+                      <span className="more-menu-heading">{t("exportMenu")}</span>
+                      <div className="more-menu-downloads">
+                        <span>{state.lang === "zh" ? "下载数据" : "Download"}</span>
+                        <a download="rankings.json" href={localFile("data/rankings.json")}>
+                          JSON
+                        </a>
+                        <a download="rankings.csv" href={localFile("data/rankings.csv")}>
+                          CSV
+                        </a>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={!state.favorites.length}
+                        onClick={() => shareFavoritesPack(false)}
+                      >
+                        {state.lang === "zh" ? "复制收藏清单文案" : "Copy toolkit card"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!state.favorites.length}
+                        onClick={() => shareFavoritesPack(true)}
+                      >
+                        {state.lang === "zh" ? "复制收藏清单链接" : "Copy toolkit link"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!state.favorites.length}
+                        onClick={exportFavorites}
+                      >
+                        {t("exportFav")}
+                      </button>
+                      <span className="more-menu-heading">{t("curatedPacks")}</span>
+                      {CURATED_PACKS.map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          className="curated-pack-option"
+                          data-testid={`curated-pack-${p.id}`}
+                          title={p[`desc_${state.lang}`]}
+                          onClick={() => {
+                            trackEvent("apply_curated_pack", { id: p.id });
+                            update((s) => ({
+                              ...s,
+                              section: "ranking",
+                              pack: p.repos,
+                              packTitle: p[s.lang].replace(/^[^\p{L}\p{N}]+\s*/u, ""),
+                              query: "",
+                              task: "all",
+                              discipline: "all",
+                              major: "all",
+                              stage: "",
+                            }));
+                          }}
+                        >
+                          <strong>{p[state.lang]}</strong>
+                        </button>
+                      ))}
+                    </div>
+                  </details>
+                )}
+                {state.section === "ranking" && (
                   <div className="view-controls">
                     <Segmented
                       aria-label="View"
@@ -1437,94 +1569,6 @@ function Dashboard({ state, update, switchLang }) {
                 <path d="M2.5 4.5L6 8l3.5-3.5" />
               </svg>
             </Button>
-            <details className="export-menu more-menu" data-testid="curated-packs-menu">
-              <summary>
-                <span>{state.lang === "zh" ? "更多" : "More"}</span>
-                <svg
-                  className="dropdown-caret"
-                  width="11"
-                  height="11"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M2.5 4.5L6 8l3.5-3.5" />
-                </svg>
-              </summary>
-              <div
-                className="export-options more-menu-options"
-                role="group"
-                aria-label={t("exportMenu")}
-                onClick={(e) => {
-                  if (e.target.closest("button:not(:disabled), a")) {
-                    const detailsEl = e.currentTarget.closest("details");
-                    if (detailsEl) detailsEl.open = false;
-                  }
-                }}
-              >
-                <span className="more-menu-heading">{t("curatedPacks")}</span>
-                {CURATED_PACKS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className="curated-pack-option"
-                    data-testid={`curated-pack-${p.id}`}
-                    title={p[`desc_${state.lang}`]}
-                    onClick={() => {
-                      trackEvent("apply_curated_pack", { id: p.id });
-                      update((s) => ({
-                        ...s,
-                        section: "ranking",
-                        pack: p.repos,
-                        packTitle: p[s.lang].replace(/^[^\p{L}\p{N}]+\s*/u, ""),
-                        query: "",
-                        task: "all",
-                        discipline: "all",
-                        major: "all",
-                        stage: "",
-                      }));
-                    }}
-                  >
-                    <strong>{p[state.lang]}</strong>
-                  </button>
-                ))}
-                <span className="more-menu-heading">{t("exportMenu")}</span>
-                <button
-                  type="button"
-                  disabled={!state.favorites.length}
-                  onClick={() => shareFavoritesPack(false)}
-                >
-                  {state.lang === "zh" ? "复制收藏清单文案" : "Copy toolkit card"}
-                </button>
-                <button
-                  type="button"
-                  disabled={!state.favorites.length}
-                  onClick={() => shareFavoritesPack(true)}
-                >
-                  {state.lang === "zh" ? "复制收藏清单链接" : "Copy toolkit link"}
-                </button>
-                <button
-                  type="button"
-                  disabled={!state.favorites.length}
-                  onClick={exportFavorites}
-                >
-                  {t("exportFav")}
-                </button>
-                <div className="more-menu-downloads">
-                  <span>{state.lang === "zh" ? "下载数据" : "Download"}</span>
-                  <a download="rankings.json" href={localFile("data/rankings.json")}>
-                    JSON
-                  </a>
-                  <a download="rankings.csv" href={localFile("data/rankings.csv")}>
-                    CSV
-                  </a>
-                </div>
-              </div>
-            </details>
                 <section
                   id="data-overview"
                   hidden={!overviewOpen}
