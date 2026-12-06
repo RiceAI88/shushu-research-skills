@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-05",
+  "reviewed_at": "2026-12-06",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5043,6 +5043,31 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-05",
+      "evidence": true
+    },
+    "glebis/genome-toolkit": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-06",
+      "evidence": true
+    },
+    "xinhui-luo/research-lets-go": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-06",
+      "evidence": true
+    },
+    "hytam-tech/orca-scribe": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-06",
       "evidence": true
     }
   }

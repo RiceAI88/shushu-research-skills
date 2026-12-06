@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T11:02:03.256616Z",
+  "checked_at": "2026-12-06T10:43:22.255292Z",
   "repos": {
     "openags/paper-search-mcp": {
       "status": "current",
@@ -76,10 +76,10 @@
           "path": "README.md",
           "status": "changed",
           "reviewed_blob_sha": "62f97382b481541e1e57c1bce7141cd5c1c25c1c",
-          "current_blob_sha": "a7b607d2fef5919f7c61bb335ac0d4e494a3aeb5",
+          "current_blob_sha": "af0af6433355de33853eb38d5768e7c6b1ab6166",
           "reviewed_url": "https://github.com/Yuan1z0825/nature-skills/blob/9bd1d0823f564752f0dcc701f9bd3a0001fffdc5/README.md",
-          "current_url": "https://github.com/Yuan1z0825/nature-skills/blob/6a259d65ec230815560d67dec4f56154a4cfbd49/README.md",
-          "diff_url": "https://github.com/Yuan1z0825/nature-skills/compare/9bd1d0823f564752f0dcc701f9bd3a0001fffdc5...6a259d65ec230815560d67dec4f56154a4cfbd49"
+          "current_url": "https://github.com/Yuan1z0825/nature-skills/blob/91f6da071e3b45b633cc75aaac52e19d3660d468/README.md",
+          "diff_url": "https://github.com/Yuan1z0825/nature-skills/compare/9bd1d0823f564752f0dcc701f9bd3a0001fffdc5...91f6da071e3b45b633cc75aaac52e19d3660d468"
         }
       ]
     }

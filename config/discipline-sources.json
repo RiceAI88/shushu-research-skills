@@ -4804,5 +4804,32 @@
     "source_sha": "61e0673b305be003b29bae03c8cb04c765438f40",
     "reviewed_at": "2026-12-05",
     "review_kind": "documentation_only"
+  },
+  "glebis/genome-toolkit": {
+    "use_zh": "生物信息与组学：论文精读与研究笔记技能",
+    "use_en": "Bioinformatics and omics analysis",
+    "source_quote": "**v0.4.0** — Full-stack web app with 7 views (SNP Browser, Mental Health, PGx, Addiction, Risk Landscape, in-browser Import, and Life-Map), AI chat with collapsible sidebar, multi-provider TTS (Groq Orpheus/El…",
+    "source_url": "https://github.com/glebis/genome-toolkit/blob/main/README.md",
+    "source_sha": "5c7add604d57d3521dae077f5984615d222e491a",
+    "reviewed_at": "2026-12-06",
+    "review_kind": "documentation_only"
+  },
+  "xinhui-luo/research-lets-go": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "一套「AI 深度读论文 × Obsidian 本地知识库」共同管理方法与开源 Agent Skill 不止于单篇论文解读，也不止于静态笔记模板——让每一次文献检索、归因精读、术语破壁与组会复盘，实时生长为你本地 Obsidian 库中结构严谨、双链互通的个人学术资产。",
+    "source_url": "https://github.com/Xinhui-Luo/research-lets-go/blob/main/README.md",
+    "source_sha": "a6870a604b5054a3a71a0e957726ae86b568b248",
+    "reviewed_at": "2026-12-06",
+    "review_kind": "documentation_only"
+  },
+  "hytam-tech/orca-scribe": {
+    "use_zh": "支持系统性文献综述、学术论文起草与写作、前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Skills provide workflows and writing guidance. The AI model and available tools come from the agent you run. You remain responsible for the sources, methods, results, and final manuscript.",
+    "source_url": "https://github.com/Hytam-Tech/orca-scribe/blob/main/README.md",
+    "source_sha": "f8ebd17daec12c3ec1be6af62b095fee2c54ce0c",
+    "reviewed_at": "2026-12-06",
+    "review_kind": "documentation_only"
   }
 }
