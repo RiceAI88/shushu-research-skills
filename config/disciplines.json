@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-06",
+  "reviewed_at": "2026-12-07",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5068,6 +5068,24 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-06",
+      "evidence": true
+    },
+    "liwg1995/yudubid": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-07",
+      "evidence": true
+    },
+    "hannesill/m4": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "clinical"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-07",
       "evidence": true
     }
   }

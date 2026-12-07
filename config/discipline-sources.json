@@ -4831,5 +4831,23 @@
     "source_sha": "f8ebd17daec12c3ec1be6af62b095fee2c54ce0c",
     "reviewed_at": "2026-12-06",
     "review_kind": "documentation_only"
+  },
+  "liwg1995/yudubid": {
+    "use_zh": "跨学科通用科研辅助工作流",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "🚀 禹都AI解决方案助手是一款面向售前支持、招投标、公文写作、论文辅导、课题申报、项目管理、软件开发、软件著作和国家专利场景的本地 AI 工作台。它把售前机会管理、资料导入、内容解析、方案生成、公文起草、论文诊断、课题申报书撰写、项目推进、交底书编写、查重检查、润色修订、版本留档和 Word 导出整合到同一套桌面流程中，帮助团队把分散的文档、代码、方案和经验沉淀成可复用、可交付的成果。",
+    "source_url": "https://github.com/liwg1995/YuduBid/blob/main/README.md",
+    "source_sha": "ca8f5f937b52f1a5f963856645a037807ff91327",
+    "reviewed_at": "2026-12-07",
+    "review_kind": "documentation_only"
+  },
+  "hannesill/m4": {
+    "use_zh": "面向临床与生物医学的科研辅助技能",
+    "use_en": "Clinical medical research",
+    "source_quote": "M4: Infrastructure for AI-Assisted Clinical Research",
+    "source_url": "https://github.com/hannesill/m4/blob/main/README.md",
+    "source_sha": "c11c6194b7f12d5f9fbf2a85285944c8ee4ae7db",
+    "reviewed_at": "2026-12-07",
+    "review_kind": "documentation_only"
   }
 }

@@ -4978,5 +4978,40 @@
     "at": "2026-12-06T10:12:30Z",
     "repo": "hytam-tech/orca-scribe",
     "action": "added"
+  },
+  {
+    "at": "2026-12-07T11:20:38Z",
+    "repo": "crunz-ailab/nativepdf-structurer",
+    "action": "removed",
+    "reasons": [
+      "missing_skill_signal",
+      "missing_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-07T11:20:38Z",
+    "repo": "foshmily/ai-paper-system",
+    "action": "pending",
+    "reason": "http_404"
+  },
+  {
+    "at": "2026-12-07T11:20:38Z",
+    "repo": "francis1998/scholar-rag-agent",
+    "action": "removed",
+    "reasons": [
+      "research",
+      "paper",
+      "literature",
+      "review",
+      "missing_skill_signal",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-07T11:20:38Z",
+    "repo": "hannesill/m4",
+    "action": "added"
   }
 ]
