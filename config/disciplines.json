@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-07",
+  "reviewed_at": "2026-12-08",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5086,6 +5086,24 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-07",
+      "evidence": true
+    },
+    "minglink/dsh-jailbreak-workflow": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-08",
+      "evidence": true
+    },
+    "o0000-code/meta-analysis-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-08",
       "evidence": true
     }
   }

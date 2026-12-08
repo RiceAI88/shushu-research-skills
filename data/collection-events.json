@@ -5013,5 +5013,49 @@
     "at": "2026-12-07T11:20:38Z",
     "repo": "hannesill/m4",
     "action": "added"
+  },
+  {
+    "at": "2026-12-08T13:03:59Z",
+    "repo": "andreafisher39/ibm-spss-win",
+    "action": "pending",
+    "reason": "http_404"
+  },
+  {
+    "at": "2026-12-08T13:03:59Z",
+    "repo": "p1kaj1uu/chattyplay-agent",
+    "action": "removed",
+    "reasons": [
+      "mcp",
+      "latex",
+      "论文",
+      "missing_strong_skill_signal",
+      "nonresearch_primary_purpose"
+    ]
+  },
+  {
+    "at": "2026-12-08T13:03:59Z",
+    "repo": "quacat748-droid/graduation-thesis-ai",
+    "action": "pending",
+    "reason": "http_404"
+  },
+  {
+    "at": "2026-12-08T13:03:59Z",
+    "repo": "minglink/dsh-jailbreak-workflow",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-08T13:03:59Z",
+    "repo": "chengqing198-lang/paper-ai-detector",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-08T13:03:59Z",
+    "repo": "o0000-code/meta-analysis-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-08T13:03:59Z",
+    "repo": "lstudlo/scholarmcp",
+    "action": "added"
   }
 ]

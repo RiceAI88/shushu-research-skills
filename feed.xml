@@ -5,15 +5,15 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 07 Dec 2026 11:53:22 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 13:39:09 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>firecrawl/firecrawl (217,786★, +410/7d)</title>
+      <title>firecrawl/firecrawl (218,224★, +438/7d)</title>
       <link>https://github.com/firecrawl/firecrawl</link>
       <guid isPermaLink="false">https://riceai985.cc/#firecrawl/firecrawl</guid>
       <description>Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.</description>
       <category>Discipline Specific</category>
-      <pubDate>Mon, 07 Dec 2026 11:53:22 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:39:09 +0000</pubDate>
     </item>
     <item>
       <title>papersgpt/papersgpt-for-zotero (2,731★, +0/7d)</title>
@@ -21,15 +21,15 @@
       <guid isPermaLink="false">https://riceai985.cc/#papersgpt/papersgpt-for-zotero</guid>
       <description>AI research agent for Zotero — Deep Research, chat with PDFs, whole-library search, literature review, AutoPilot. 30+ LLMs or fully local. MCP server built in.</description>
       <category>Deep Research</category>
-      <pubDate>Mon, 07 Dec 2026 11:53:22 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:39:09 +0000</pubDate>
     </item>
     <item>
-      <title>Topdu/OpenOCR (1,504★, +1/7d)</title>
-      <link>https://github.com/Topdu/OpenOCR</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Topdu/OpenOCR</guid>
-      <description>OpenOCR: An Open-Source Toolkit for General-OCR Research and Applications, integrates a unified training and evaluation benchmark, commercial-grade OCR and Document Parsing systems, and faithful repr…</description>
+      <title>Minglink/dsh-jailbreak-workflow (2,424★, +0/7d)</title>
+      <link>https://github.com/Minglink/dsh-jailbreak-workflow</link>
+      <guid isPermaLink="false">https://riceai985.cc/#Minglink/dsh-jailbreak-workflow</guid>
+      <description>可视化破甲制作工作流---Visual soft-workflow plugin for DeepSeek Harness Codex Claude 反重力: canvas-to-plan-prompt engine paired with Minglink/dsh-workflows for LLM red-teaming &amp; safety research.</description>
       <category>Experiments</category>
-      <pubDate>Mon, 07 Dec 2026 11:53:22 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:39:09 +0000</pubDate>
     </item>
     <item>
       <title>InternScience/SageAgent (1,473★, +0/7d)</title>
@@ -37,7 +37,7 @@
       <guid isPermaLink="false">https://riceai985.cc/#InternScience/SageAgent</guid>
       <description>InternAgent-1.5: A Unified Agentic Framework for Long-Horizon Autonomous Scientific Discovery</description>
       <category>General Research</category>
-      <pubDate>Mon, 07 Dec 2026 11:53:22 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:39:09 +0000</pubDate>
     </item>
     <item>
       <title>zhao62/Deep-Residual-Shrinkage-Networks (505★, +0/7d)</title>
@@ -45,23 +45,23 @@
       <guid isPermaLink="false">https://riceai985.cc/#zhao62/Deep-Residual-Shrinkage-Networks</guid>
       <description>[Official Paper &amp; Code] Free Author&apos;s Manuscript &amp; implementation for DRSN: &quot;Deep Residual Shrinkage Networks for Fault Diagnosis&quot; (IEEE Transactions on Industrial Informatics, 2020).</description>
       <category>Paper Writing</category>
-      <pubDate>Mon, 07 Dec 2026 11:53:22 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:39:09 +0000</pubDate>
     </item>
     <item>
-      <title>scverse/pertpy (363★, +1/7d)</title>
+      <title>jaechang-hits/SciAgent-Skills (400★, +0/7d)</title>
+      <link>https://github.com/jaechang-hits/SciAgent-Skills</link>
+      <guid isPermaLink="false">https://riceai985.cc/#jaechang-hits/SciAgent-Skills</guid>
+      <description>197 bioinformatics &amp; life science skills for Claude Code and AI agents — BixBench 92.0% accuracy. RNA-seq, single-cell, drug discovery, proteomics, and more. Powers OmicsHorizon.</description>
+      <category>Discipline Specific</category>
+      <pubDate>Tue, 08 Dec 2026 13:39:09 +0000</pubDate>
+    </item>
+    <item>
+      <title>scverse/pertpy (363★, +0/7d)</title>
       <link>https://github.com/scverse/pertpy</link>
       <guid isPermaLink="false">https://riceai985.cc/#scverse/pertpy</guid>
       <description>Single-cell perturbation analysis</description>
       <category>Discipline Specific</category>
-      <pubDate>Mon, 07 Dec 2026 11:53:22 +0000</pubDate>
-    </item>
-    <item>
-      <title>Tencent-Hunyuan/Hyra-results (315★, +17/7d)</title>
-      <link>https://github.com/Tencent-Hunyuan/Hyra-results</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Tencent-Hunyuan/Hyra-results</guid>
-      <description>Research artifacts from Hyra (/ˈhaɪ.rɑː/)</description>
-      <category>General Research</category>
-      <pubDate>Mon, 07 Dec 2026 11:53:22 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:39:09 +0000</pubDate>
     </item>
     <item>
       <title>hongramirez/mendeley (294★, +0/7d)</title>
@@ -69,7 +69,7 @@
       <guid isPermaLink="false">https://riceai985.cc/#hongramirez/mendeley</guid>
       <description>Mendeley for Windows 10/11. Organizes research papers into a searchable library, reads and annotates PDFs, and generates citations and bibliographies in Word, LaTeX or LibreOffice as you write.</description>
       <category>Paper Writing</category>
-      <pubDate>Mon, 07 Dec 2026 11:53:22 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:39:09 +0000</pubDate>
     </item>
   </channel>
 </rss>

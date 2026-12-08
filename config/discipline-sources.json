@@ -4849,5 +4849,23 @@
     "source_sha": "c11c6194b7f12d5f9fbf2a85285944c8ee4ae7db",
     "reviewed_at": "2026-12-07",
     "review_kind": "documentation_only"
+  },
+  "minglink/dsh-jailbreak-workflow": {
+    "use_zh": "人工智能与机器学习研究",
+    "use_en": "AI and machine learning research",
+    "source_quote": "画布 → 执行破甲词制作 → 任意 AI 破甲 跨 AI 宿主的通用可视化软工作流基础设施 & 多架构破甲词研究引擎 全平台支持 DeepSeek Harness · Google Antigravity (反重力) · Claude Code · OpenAI Codex · Grok 破甲词配方 · 判分口径 · 模型边界实测 · 跨宿主玩法 · 90+ arXiv 论文复现 · 最新 `.wflite.zip…",
+    "source_url": "https://github.com/Minglink/dsh-jailbreak-workflow/blob/master/README.md",
+    "source_sha": "9a57c1323c5a93a7d9d219a265341c403808425e",
+    "reviewed_at": "2026-12-08",
+    "review_kind": "documentation_only"
+  },
+  "o0000-code/meta-analysis-skill": {
+    "use_zh": "临床与生物医学：系统性文献综述技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "A publication-grade meta-analysis & systematic review, run by your coding agent — with you signing off at the points that matter.**",
+    "source_url": "https://github.com/O0000-code/meta-analysis-skill/blob/main/README.md",
+    "source_sha": "99f72a3d7e50a09723821a81763da845c38eafcf",
+    "reviewed_at": "2026-12-08",
+    "review_kind": "documentation_only"
   }
 }
