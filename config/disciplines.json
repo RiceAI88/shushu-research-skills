@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-08",
+  "reviewed_at": "2026-12-09",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5104,6 +5104,58 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-08",
+      "evidence": true
+    },
+    "yuanyuanma03/academic-research-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-09",
+      "evidence": true
+    },
+    "plutolei/paperbanana-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-09",
+      "evidence": true
+    },
+    "gaoz34472-oss/reference-book-library-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-09",
+      "evidence": true
+    },
+    "biociao/dsh-science": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-09",
+      "evidence": true
+    },
+    "openmoss/scienceevolve-server": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-09",
+      "evidence": true
+    },
+    "sfetni/deep-matter-chem-skills": {
+      "disciplines": [
+        "science",
+        "engineering"
+      ],
+      "majors": [
+        "chemistry",
+        "materials"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-09",
       "evidence": true
     }
   }

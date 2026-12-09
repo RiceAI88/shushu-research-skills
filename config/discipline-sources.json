@@ -4867,5 +4867,59 @@
     "source_sha": "99f72a3d7e50a09723821a81763da845c38eafcf",
     "reviewed_at": "2026-12-08",
     "review_kind": "documentation_only"
+  },
+  "yuanyuanma03/academic-research-skills": {
+    "use_zh": "支持多源文献检索与追踪、学术论文起草与写作、前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Claude Code / Codex plugin marketplace for academic research workflows — from literature search all the way to manuscript.",
+    "source_url": "https://github.com/YuanyuanMa03/academic-research-skills/blob/main/README.md",
+    "source_sha": "77cc6affff74bdd70dc8336b71edaecca321a3b0",
+    "reviewed_at": "2026-12-09",
+    "review_kind": "documentation_only"
+  },
+  "plutolei/paperbanana-skill": {
+    "use_zh": "支持学术汇报 PPT 制作、科研配图与数据可视化、学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Academic figures and editable slide decks, from your agent.**",
+    "source_url": "https://github.com/PlutoLei/paperbanana-skill/blob/master/README.md",
+    "source_sha": "d1a7a9faaa377907c26d2dd6e84c4ceb4238ff07",
+    "reviewed_at": "2026-12-09",
+    "review_kind": "documentation_only"
+  },
+  "gaoz34472-oss/reference-book-library-skill": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "一个用于 Codex 的本地 PDF 文献检索 Skill。它把书目筛选、关键词定位、证据页读取和引用核对接到一起。书籍支持目录导航和 SQLite FTS5 检索，论文支持逐层筛选、中英文检索词映射和 BM25 页排序。",
+    "source_url": "https://github.com/gaoz34472-oss/reference-book-library-skill/blob/main/README.md",
+    "source_sha": "782c50ada3a88ee7e6042e299871b9b17448b22d",
+    "reviewed_at": "2026-12-09",
+    "review_kind": "documentation_only"
+  },
+  "biociao/dsh-science": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Bioinformatics and omics analysis",
+    "source_quote": "A Claude Science–style research workbench for DeepSeek Harness — for genomics / pathogens / human health / bioinformatics projects.**",
+    "source_url": "https://github.com/biociao/dsh-science/blob/main/README.md",
+    "source_sha": "355d21b9e93974382947f01ec0d39efd626772f6",
+    "reviewed_at": "2026-12-09",
+    "review_kind": "documentation_only"
+  },
+  "openmoss/scienceevolve-server": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Build, run, and improve your own science research workflow, and evolve it.",
+    "source_url": "https://github.com/OpenMOSS/ScienceEvolve-server/blob/main/README.md",
+    "source_sha": "4480841758c106f89f0ccc35fe4bfffead962762",
+    "reviewed_at": "2026-12-09",
+    "review_kind": "documentation_only"
+  },
+  "sfetni/deep-matter-chem-skills": {
+    "use_zh": "分子建模与药物发现：科学计算与数学建模技能",
+    "use_en": "Chemistry and molecular simulation; Materials science computation",
+    "source_quote": "A production-oriented library of domain-grounded skills for AI coding agents working across computational chemistry, materials science, atomistic simulation, scientific machine learning, continuum modeling, an…",
+    "source_url": "https://github.com/SFETNI/Deep-Matter-Chem-Skills/blob/main/README.md",
+    "source_sha": "3cab681c1ef671069294879c7e2b3ba115d461c7",
+    "reviewed_at": "2026-12-09",
+    "review_kind": "documentation_only"
   }
 }

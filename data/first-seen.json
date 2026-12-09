@@ -512,6 +512,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "biociao/dsh-science": {
+      "first_seen_date": "2026-12-09",
+      "first_seen_at": "2026-12-09T15:13:59Z",
+      "first_seen_is_baseline": false
+    },
     "biotender-max/awesome-bio-agent-skills": {
       "first_seen_date": "2026-11-14",
       "first_seen_at": "2026-11-14T06:02:17Z",
@@ -1391,6 +1396,11 @@
     "gaoyuan-0423/biomedical-paper-reader": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:17:18Z",
+      "first_seen_is_baseline": false
+    },
+    "gaoz34472-oss/reference-book-library-skill": {
+      "first_seen_date": "2026-12-09",
+      "first_seen_at": "2026-12-09T15:13:59Z",
       "first_seen_is_baseline": false
     },
     "gems-uff/noworkflow": {
@@ -2811,6 +2821,11 @@
       "first_seen_at": "2026-11-25T11:44:10Z",
       "first_seen_is_baseline": false
     },
+    "openmoss/scienceevolve-server": {
+      "first_seen_date": "2026-12-09",
+      "first_seen_at": "2026-12-09T15:13:59Z",
+      "first_seen_is_baseline": false
+    },
     "opennswm-lab/faros": {
       "first_seen_date": "2026-08-30",
       "first_seen_is_baseline": false
@@ -2964,6 +2979,11 @@
     "pku-dair/autosci": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "plutolei/paperbanana-skill": {
+      "first_seen_date": "2026-12-09",
+      "first_seen_at": "2026-12-09T15:13:59Z",
       "first_seen_is_baseline": false
     },
     "pmichaillat/latex-presentation": {
@@ -3318,6 +3338,11 @@
     "seregonwar/memdbg": {
       "first_seen_date": "2026-11-27",
       "first_seen_at": "2026-11-27T06:39:35Z",
+      "first_seen_is_baseline": false
+    },
+    "sfetni/deep-matter-chem-skills": {
+      "first_seen_date": "2026-12-09",
+      "first_seen_at": "2026-12-09T15:13:59Z",
       "first_seen_is_baseline": false
     },
     "sgloria/research-paper-pipeline": {
@@ -4188,6 +4213,11 @@
     "yuanchen-home/cumcm-step-review": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
+      "first_seen_is_baseline": false
+    },
+    "yuanyuanma03/academic-research-skills": {
+      "first_seen_date": "2026-12-09",
+      "first_seen_at": "2026-12-09T15:13:59Z",
       "first_seen_is_baseline": false
     },
     "yuanzhao321/scientific-writing-zh": {
