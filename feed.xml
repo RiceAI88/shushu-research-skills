@@ -5,39 +5,23 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 09 Dec 2026 15:13:59 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 17:22:25 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>firecrawl/firecrawl (218,573★, +349/7d)</title>
-      <link>https://github.com/firecrawl/firecrawl</link>
-      <guid isPermaLink="false">https://riceai985.cc/#firecrawl/firecrawl</guid>
-      <description>Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.</description>
-      <category>Discipline Specific</category>
-      <pubDate>Wed, 09 Dec 2026 15:13:59 +0000</pubDate>
-    </item>
-    <item>
-      <title>papersgpt/papersgpt-for-zotero (2,731★, +0/7d)</title>
-      <link>https://github.com/papersgpt/papersgpt-for-zotero</link>
-      <guid isPermaLink="false">https://riceai985.cc/#papersgpt/papersgpt-for-zotero</guid>
-      <description>AI research agent for Zotero — Deep Research, chat with PDFs, whole-library search, literature review, AutoPilot. 30+ LLMs or fully local. MCP server built in.</description>
-      <category>Deep Research</category>
-      <pubDate>Wed, 09 Dec 2026 15:13:59 +0000</pubDate>
-    </item>
-    <item>
-      <title>Minglink/dsh-jailbreak-workflow (2,572★, +148/7d)</title>
+      <title>Minglink/dsh-jailbreak-workflow (2,646★, +74/7d)</title>
       <link>https://github.com/Minglink/dsh-jailbreak-workflow</link>
       <guid isPermaLink="false">https://riceai985.cc/#Minglink/dsh-jailbreak-workflow</guid>
       <description>可视化破甲制作工作流---Visual soft-workflow plugin for DeepSeek Harness Codex Claude 反重力: canvas-to-plan-prompt engine paired with Minglink/dsh-workflows for LLM red-teaming &amp; safety research.</description>
       <category>Experiments</category>
-      <pubDate>Wed, 09 Dec 2026 15:13:59 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 17:22:25 +0000</pubDate>
     </item>
     <item>
-      <title>InternScience/SageAgent (1,474★, +1/7d)</title>
+      <title>InternScience/SageAgent (1,474★, +0/7d)</title>
       <link>https://github.com/InternScience/SageAgent</link>
       <guid isPermaLink="false">https://riceai985.cc/#InternScience/SageAgent</guid>
       <description>InternAgent-1.5: A Unified Agentic Framework for Long-Horizon Autonomous Scientific Discovery</description>
       <category>General Research</category>
-      <pubDate>Wed, 09 Dec 2026 15:13:59 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 17:22:25 +0000</pubDate>
     </item>
     <item>
       <title>zhao62/Deep-Residual-Shrinkage-Networks (505★, +0/7d)</title>
@@ -45,7 +29,7 @@
       <guid isPermaLink="false">https://riceai985.cc/#zhao62/Deep-Residual-Shrinkage-Networks</guid>
       <description>[Official Paper &amp; Code] Free Author&apos;s Manuscript &amp; implementation for DRSN: &quot;Deep Residual Shrinkage Networks for Fault Diagnosis&quot; (IEEE Transactions on Industrial Informatics, 2020).</description>
       <category>Paper Writing</category>
-      <pubDate>Wed, 09 Dec 2026 15:13:59 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 17:22:25 +0000</pubDate>
     </item>
     <item>
       <title>jaechang-hits/SciAgent-Skills (400★, +0/7d)</title>
@@ -53,15 +37,7 @@
       <guid isPermaLink="false">https://riceai985.cc/#jaechang-hits/SciAgent-Skills</guid>
       <description>197 bioinformatics &amp; life science skills for Claude Code and AI agents — BixBench 92.0% accuracy. RNA-seq, single-cell, drug discovery, proteomics, and more. Powers OmicsHorizon.</description>
       <category>Discipline Specific</category>
-      <pubDate>Wed, 09 Dec 2026 15:13:59 +0000</pubDate>
-    </item>
-    <item>
-      <title>scverse/pertpy (362★, +0/7d)</title>
-      <link>https://github.com/scverse/pertpy</link>
-      <guid isPermaLink="false">https://riceai985.cc/#scverse/pertpy</guid>
-      <description>Single-cell perturbation analysis</description>
-      <category>Discipline Specific</category>
-      <pubDate>Wed, 09 Dec 2026 15:13:59 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 17:22:25 +0000</pubDate>
     </item>
     <item>
       <title>hongramirez/mendeley (294★, +0/7d)</title>
@@ -69,7 +45,31 @@
       <guid isPermaLink="false">https://riceai985.cc/#hongramirez/mendeley</guid>
       <description>Mendeley for Windows 10/11. Organizes research papers into a searchable library, reads and annotates PDFs, and generates citations and bibliographies in Word, LaTeX or LibreOffice as you write.</description>
       <category>Paper Writing</category>
-      <pubDate>Wed, 09 Dec 2026 15:13:59 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 17:22:25 +0000</pubDate>
+    </item>
+    <item>
+      <title>chengqing198-lang/paper-ai-detector (276★, +3/7d)</title>
+      <link>https://github.com/chengqing198-lang/paper-ai-detector</link>
+      <guid isPermaLink="false">https://riceai985.cc/#chengqing198-lang/paper-ai-detector</guid>
+      <description>HoloCadence-1D · Paper AI Detector (v2.2.0): Offline CPU content-lexicon-blind English, Chinese &amp; bilingual scientific AI-risk detector, paragraph-adaptive Haar localizer &amp; 15-ch IG</description>
+      <category>General Research</category>
+      <pubDate>Thu, 10 Dec 2026 17:22:25 +0000</pubDate>
+    </item>
+    <item>
+      <title>SNL-UCSB/paper-writing-skill (257★, +0/7d)</title>
+      <link>https://github.com/SNL-UCSB/paper-writing-skill</link>
+      <guid isPermaLink="false">https://riceai985.cc/#SNL-UCSB/paper-writing-skill</guid>
+      <description>A Claude Code skill that encodes battle-tested editorial principles, section-specific rhetorical moves, and a structured writing pipeline for research papers. Brainstorm → Draft 0 → Evaluate → Write…</description>
+      <category>General Research</category>
+      <pubDate>Thu, 10 Dec 2026 17:22:25 +0000</pubDate>
+    </item>
+    <item>
+      <title>GuoZheng-de-BaBa/nursing-research-skills (231★, +0/7d)</title>
+      <link>https://github.com/GuoZheng-de-BaBa/nursing-research-skills</link>
+      <guid isPermaLink="false">https://riceai985.cc/#GuoZheng-de-BaBa/nursing-research-skills</guid>
+      <description>护研搭子｜18个开源护理科研AI技能，覆盖检索、设计、数据、统计、写作与图表；新增队列研究和RCT流程、模板及合成示例。</description>
+      <category>General Research</category>
+      <pubDate>Thu, 10 Dec 2026 17:22:25 +0000</pubDate>
     </item>
   </channel>
 </rss>

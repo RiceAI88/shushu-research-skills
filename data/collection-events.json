@@ -5087,5 +5087,15 @@
     "at": "2026-12-09T14:39:33Z",
     "repo": "sfetni/deep-matter-chem-skills",
     "action": "added"
+  },
+  {
+    "at": "2026-12-10T16:44:29Z",
+    "repo": "agi4sci/sciforge",
+    "action": "removed",
+    "reasons": [
+      "科研",
+      "missing_skill_signal",
+      "missing_readme_academic_scope"
+    ]
   }
 ]
