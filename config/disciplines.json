@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-09",
+  "reviewed_at": "2026-12-11",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5156,6 +5156,31 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-09",
+      "evidence": true
+    },
+    "haoxilin/cumcm-live-workflow-skill": {
+      "disciplines": [
+        "science"
+      ],
+      "majors": [
+        "mathematics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-11",
+      "evidence": true
+    },
+    "scholay-academic/skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-11",
+      "evidence": true
+    },
+    "siril9/presentation-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-11",
       "evidence": true
     }
   }

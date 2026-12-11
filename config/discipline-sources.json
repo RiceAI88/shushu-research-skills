@@ -4921,5 +4921,32 @@
     "source_sha": "3cab681c1ef671069294879c7e2b3ba115d461c7",
     "reviewed_at": "2026-12-09",
     "review_kind": "documentation_only"
+  },
+  "haoxilin/cumcm-live-workflow-skill": {
+    "use_zh": "数学与数学建模",
+    "use_en": "Mathematics and mathematical modeling",
+    "source_quote": "cumcm-live-workflow-skill",
+    "source_url": "https://github.com/haoxilin/cumcm-live-workflow-skill/blob/main/README.md",
+    "source_sha": "83e00ceeaa5e94c9ffa12919805f960359918dea",
+    "reviewed_at": "2026-12-11",
+    "review_kind": "documentation_only"
+  },
+  "scholay-academic/skills": {
+    "use_zh": "模拟同行审稿与返修回复",
+    "use_en": "Mock peer review and rebuttal preparation",
+    "source_quote": "**只放链接，不放代码。** 每一条都指向原项目，安装、许可证、更新都以原项目为准。 **注明来源。** 每条写明原仓库和许可证；许可证一栏写「未声明」的项目，按默认保留所有权利对待，使用前请看原项目说明。 **按任务分类。** 分类和 Scholay Workbench 助手的任务一一对应：检索、写作、图表、分析、审稿、幻灯片、专利；每条还标出它能用在哪几项任务上。 **长期更新。** 每周自动检查一次链接，仓库…",
+    "source_url": "https://github.com/scholay-academic/skills/blob/main/README.md",
+    "source_sha": "9cb60c4c4217acb321bc208a0102784c64e053f5",
+    "reviewed_at": "2026-12-11",
+    "review_kind": "documentation_only"
+  },
+  "siril9/presentation-skill": {
+    "use_zh": "支持学术汇报 PPT 制作、科研配图与数据可视化的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "A skill for coding agents that produces editable PowerPoint decks from structured source files. The idea is to treat a deck like code: `outline.json` is the source, scripts build the `.pptx`, and a validation…",
+    "source_url": "https://github.com/siril9/presentation-skill/blob/main/README.md",
+    "source_sha": "1971a805e8dc545bcc616af1940f9537e296be32",
+    "reviewed_at": "2026-12-11",
+    "review_kind": "documentation_only"
   }
 }

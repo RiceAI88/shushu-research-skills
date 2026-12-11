@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T17:24:28.998905Z",
+  "checked_at": "2026-12-11T18:32:58.312685Z",
   "repos": {
     "openags/paper-search-mcp": {
       "status": "current",
@@ -51,8 +51,8 @@
           "reviewed_blob_sha": "f69d6797419171d323bb7689716fdf08231c0188",
           "current_blob_sha": "c9b7b106563890f48425f8990493decf8d7e44b6",
           "reviewed_url": "https://github.com/Imbad0202/academic-research-skills/blob/23807f987024f2e038d12fd9e4e5d2a7cc228674/README.md",
-          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/c9b13b7bc5b7e303f98bd9f9e308435b513876a9/README.md",
-          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...c9b13b7bc5b7e303f98bd9f9e308435b513876a9"
+          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/8eb86695f62632743b369bca8857c5b69bf86ace/README.md",
+          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...8eb86695f62632743b369bca8857c5b69bf86ace"
         },
         {
           "path": "docs/SETUP.md",
@@ -60,8 +60,8 @@
           "reviewed_blob_sha": "3b32de8c6c35362ccaa626aa9ae327eccf16aea1",
           "current_blob_sha": "6e30af2f4f80e5d181ed8e79ca3d4540d9d0cc05",
           "reviewed_url": "https://github.com/Imbad0202/academic-research-skills/blob/23807f987024f2e038d12fd9e4e5d2a7cc228674/docs/SETUP.md",
-          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/c9b13b7bc5b7e303f98bd9f9e308435b513876a9/docs/SETUP.md",
-          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...c9b13b7bc5b7e303f98bd9f9e308435b513876a9"
+          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/8eb86695f62632743b369bca8857c5b69bf86ace/docs/SETUP.md",
+          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...8eb86695f62632743b369bca8857c5b69bf86ace"
         }
       ]
     },
@@ -78,8 +78,8 @@
           "reviewed_blob_sha": "62f97382b481541e1e57c1bce7141cd5c1c25c1c",
           "current_blob_sha": "9ffb2bc0c4a04ea99ba2c809674e6367aac35a45",
           "reviewed_url": "https://github.com/Yuan1z0825/nature-skills/blob/9bd1d0823f564752f0dcc701f9bd3a0001fffdc5/README.md",
-          "current_url": "https://github.com/Yuan1z0825/nature-skills/blob/c6c803f9eb1174d82d4935e8134016d464048991/README.md",
-          "diff_url": "https://github.com/Yuan1z0825/nature-skills/compare/9bd1d0823f564752f0dcc701f9bd3a0001fffdc5...c6c803f9eb1174d82d4935e8134016d464048991"
+          "current_url": "https://github.com/Yuan1z0825/nature-skills/blob/16c929d45e0f173009e6dc56c79e15058ce98060/README.md",
+          "diff_url": "https://github.com/Yuan1z0825/nature-skills/compare/9bd1d0823f564752f0dcc701f9bd3a0001fffdc5...16c929d45e0f173009e6dc56c79e15058ce98060"
         }
       ]
     }

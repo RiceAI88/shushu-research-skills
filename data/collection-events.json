@@ -5097,5 +5097,36 @@
       "missing_skill_signal",
       "missing_readme_academic_scope"
     ]
+  },
+  {
+    "at": "2026-12-11T17:58:01Z",
+    "repo": "1195343015/nwputhesis",
+    "action": "renamed",
+    "to": "jiayiyan2001/nwputhesis"
+  },
+  {
+    "at": "2026-12-11T17:58:01Z",
+    "repo": "jiayiyan2001/nwputhesis",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-11T17:58:01Z",
+    "repo": "haoxilin/cumcm-live-workflow-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-11T17:58:01Z",
+    "repo": "scholay-academic/skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-11T17:58:01Z",
+    "repo": "siril9/presentation-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-11T17:58:01Z",
+    "repo": "scholay-academic/wiki",
+    "action": "added"
   }
 ]

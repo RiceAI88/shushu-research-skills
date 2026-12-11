@@ -1599,6 +1599,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "haoxilin/cumcm-live-workflow-skill": {
+      "first_seen_date": "2026-12-11",
+      "first_seen_at": "2026-12-11T18:31:19Z",
+      "first_seen_is_baseline": false
+    },
     "harbor-framework/terminal-bench-science": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
@@ -1927,6 +1932,11 @@
     "jiassia/manuweave": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T04:33:21Z",
+      "first_seen_is_baseline": false
+    },
+    "jiayiyan2001/nwputhesis": {
+      "first_seen_date": "2026-10-27",
+      "first_seen_at": "2026-10-27T16:17:18Z",
       "first_seen_is_baseline": false
     },
     "jihe520/mathmodelagent": {
@@ -3270,6 +3280,16 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "scholay-academic/skills": {
+      "first_seen_date": "2026-12-11",
+      "first_seen_at": "2026-12-11T18:31:19Z",
+      "first_seen_is_baseline": false
+    },
+    "scholay-academic/wiki": {
+      "first_seen_date": "2026-12-11",
+      "first_seen_at": "2026-12-11T18:31:19Z",
+      "first_seen_is_baseline": false
+    },
     "scitex-ai/scitex-python": {
       "first_seen_date": "2026-11-21",
       "first_seen_at": "2026-11-21T07:00:33Z",
@@ -3397,6 +3417,11 @@
     "sibyl-research-team/autoresearch-sibylsystem": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
+      "first_seen_is_baseline": false
+    },
+    "siril9/presentation-skill": {
+      "first_seen_date": "2026-12-11",
+      "first_seen_at": "2026-12-11T18:31:19Z",
       "first_seen_is_baseline": false
     },
     "siriusfzh/novaforge": {
