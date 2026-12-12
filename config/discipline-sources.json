@@ -4948,5 +4948,23 @@
     "source_sha": "1971a805e8dc545bcc616af1940f9537e296be32",
     "reviewed_at": "2026-12-11",
     "review_kind": "documentation_only"
+  },
+  "shzhao27208/aut_sci_ppt": {
+    "use_zh": "支持学术汇报 PPT 制作、前沿论文合集与研读清单的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "📄 **PDF Extraction**: Intelligent parsing of academic papers using PyMuPDF. 📐 **Smart Layout**: Automatic typography engine that prevents overflow and maintains white space. ➗ **LaTeX Support**: Renders comple…",
+    "source_url": "https://github.com/ShZhao27208/Aut_Sci_ppt/blob/main/README.md",
+    "source_sha": "dd3e09c9ba2d6daf79a6afb61fbea68941e7b96e",
+    "reviewed_at": "2026-12-12",
+    "review_kind": "documentation_only"
+  },
+  "xiaoguai23/cad-operations-skill": {
+    "use_zh": "土木与城乡规划研究",
+    "use_en": "Civil engineering and urban research",
+    "source_quote": "Compile `.doc` / `.docx` / `.pdf` / `.md` specifications (including OMML math & embedded schematics) into collision-free **GB/T &amp; ISO blueprints**, deliver complete **22-sheet A3 highway bridge constructio…",
+    "source_url": "https://github.com/XiaoGuai23/cad-operations-skill/blob/main/README.md",
+    "source_sha": "acbc9001375418e9f8489cfb1fcd32c0b9670c0f",
+    "reviewed_at": "2026-12-12",
+    "review_kind": "documentation_only"
   }
 }

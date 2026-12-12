@@ -994,6 +994,11 @@
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
     },
+    "dengzhe-hou/research-writing-prompts": {
+      "first_seen_date": "2026-12-12",
+      "first_seen_at": "2026-12-12T17:18:53Z",
+      "first_seen_is_baseline": false
+    },
     "dennybritz/deeplearning-papernotes": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
@@ -3410,6 +3415,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "shzhao27208/aut_sci_ppt": {
+      "first_seen_date": "2026-12-12",
+      "first_seen_at": "2026-12-12T17:18:53Z",
+      "first_seen_is_baseline": false
+    },
     "shzhao27208/aut_sci_write": {
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
@@ -4028,6 +4038,11 @@
     },
     "xiaofenggan01/aigc-reduce": {
       "first_seen_date": "2026-09-27",
+      "first_seen_is_baseline": false
+    },
+    "xiaoguai23/cad-operations-skill": {
+      "first_seen_date": "2026-12-12",
+      "first_seen_at": "2026-12-12T17:18:53Z",
       "first_seen_is_baseline": false
     },
     "xiaomacoltai/math-modeling-skill": {

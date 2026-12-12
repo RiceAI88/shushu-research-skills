@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-11",
+  "reviewed_at": "2026-12-12",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5181,6 +5181,24 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-11",
+      "evidence": true
+    },
+    "shzhao27208/aut_sci_ppt": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-12",
+      "evidence": true
+    },
+    "xiaoguai23/cad-operations-skill": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "civil"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-12",
       "evidence": true
     }
   }
