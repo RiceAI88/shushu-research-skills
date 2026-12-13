@@ -18,12 +18,40 @@ test("the two projections morph, allow pausing, and open the existing insights t
   await expect(page.locator(".atlas-play")).toHaveAccessibleName("暂停切换图谱");
   await page.getByTestId("theme-toggle").click();
   await expect(modes.first()).toHaveAttribute("aria-pressed", "true");
-  await page.locator(".atlas-link").click();
+  await page.getByRole("tab", { name: "数据洞察" }).click();
   await expect(page.getByRole("tab", { name: "数据洞察" })).toHaveAttribute(
     "aria-selected",
     "true",
   );
   await expect(page.locator(".atlas-art")).toHaveCount(0);
+  await expect(page.getByTestId("ambient-particles")).toBeVisible();
+});
+
+test("the full-screen particle layer stays painted after a reduced-motion resize", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const particles = page.getByTestId("ambient-particles");
+  await expect(page.getByTestId("growth-surface")).toBeVisible();
+  await expect(particles).toHaveCSS("position", "fixed");
+  await expect(particles).toHaveCSS("pointer-events", "none");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect
+    .poll(() =>
+      particles.evaluate((canvas) => {
+        const { width, height } = canvas;
+        const scale = Math.min(window.devicePixelRatio, 2);
+        if (
+          width !== Math.round(innerWidth * scale) ||
+          height !== Math.round(innerHeight * scale)
+        ) {
+          return false;
+        }
+        return canvas.getContext("2d").getImageData(0, 0, width, height).data.some(Boolean);
+      }),
+    )
+    .toBe(true);
 });
 
 test("narrow screens show both projected peaks and respect reduced motion", async ({ page }) => {
@@ -37,7 +65,10 @@ test("narrow screens show both projected peaks and respect reduced motion", asyn
     await expect(mode).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".atlas-marker > div")).toBeInViewport({ ratio: 0.99 });
   }
-  await expect(page.locator(".featured-side")).toBeVisible();
+  await page.getByRole("tab", { name: "本周上升榜" }).click();
+  await expect(page.locator(".week-track")).toHaveCSS("transition-duration", "0s");
+  await expect(page.getByRole("tabpanel", { name: "本周上升榜" })).toBeInViewport({ ratio: 0.98 });
+  await expect(page.locator(".atlas-marker > div")).toBeInViewport({ ratio: 0.99 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
@@ -45,8 +76,7 @@ test("rounded panels draw a single half-pixel outline without shadows", async ({
   await page.goto("./");
   for (const selector of [
     ".hero-search .ant-input-affix-wrapper",
-    ".featured-main",
-    ".featured-side",
+    ".week-head .project-icon",
     ".repository-card",
   ]) {
     const style = await page
@@ -62,4 +92,42 @@ test("rounded panels draw a single half-pixel outline without shadows", async ({
       });
     expect(style).toEqual(["0px", "none", 0.5]);
   }
+});
+
+test("weekly tabs slide both ways and update the graph without moving sponsors", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./");
+  const tabs = page.locator(".week-tabs").getByRole("tab");
+  const panel = page.locator(".week-track");
+  const sponsor = page.getByTestId("sponsor-section");
+  await expect(sponsor).toBeVisible();
+  const y = (await sponsor.boundingBox()).y;
+  const position = () =>
+    panel.evaluate((el) => -new DOMMatrix(getComputedStyle(el).transform).m41 / el.clientWidth);
+  await panel.evaluate((el) => {
+    window.weekSlides = [];
+    el.addEventListener("transitionrun", (event) => {
+      if (event.target === el && event.propertyName === "transform")
+        window.weekSlides.push(event.propertyName);
+    });
+  });
+  await tabs.first().press("ArrowRight");
+  await expect(tabs.last()).toBeFocused();
+  await expect.poll(position).toBeCloseTo(1, 2);
+  await expect(page.locator("#week-pane-0")).toHaveAttribute("inert", "");
+  expect((await sponsor.boundingBox()).y).toBeCloseTo(y, 1);
+  const entries = page.locator(".week-list button");
+  await expect(entries).toHaveCount(6);
+  await entries.nth(1).hover();
+  await expect(page.locator(".atlas-marker")).toContainText(
+    await entries.nth(1).locator("strong").innerText(),
+  );
+  await expect(page.locator(".atlas-summary")).toContainText("7 天");
+  await tabs.last().press("ArrowLeft");
+  await expect.poll(position).toBeCloseTo(0, 2);
+  await expect(page.locator("#week-pane-1")).toHaveAttribute("inert", "");
+  expect(await page.evaluate(() => window.weekSlides.length)).toBe(2);
+  expect((await sponsor.boundingBox()).y).toBeCloseTo(y, 1);
 });

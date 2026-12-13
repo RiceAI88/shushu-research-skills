@@ -125,3 +125,27 @@ export function Reveal({ as: Element = "div", kind = "section", order = 0, child
     }}
   >{children}</Element>;
 }
+
+// Animate the incoming content, not the navigation, fixed particles or sticky geometry.
+export function useSectionMotion(pageRef, section) {
+  const reduced = useSiteReducedMotion();
+  const previous = useRef(section);
+  useLayoutEffect(() => {
+    const from = previous.current;
+    previous.current = section;
+    if (from === section || reduced || !Element.prototype.animate) return;
+    const order = ["ranking", "insights", "guides"];
+    const distance = Math.min(20, Math.floor(window.innerWidth * 0.025));
+    const offset = order.indexOf(section) > order.indexOf(from) ? distance : -distance;
+    const nodes = pageRef.current.querySelectorAll(
+      ".site-header > :is(.hero:not([hidden]), .atlas-art, .atlas-controls), #main",
+    );
+    const animations = Array.from(nodes, (node) =>
+      node.animate(
+        { opacity: [0.12, 1], translate: [offset + "px 0", "0 0"] },
+        { duration: 320, easing: "cubic-bezier(.22,.8,.25,1)" },
+      ),
+    );
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [section, reduced, pageRef]);
+}

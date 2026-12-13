@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { growthData } from "../../scripts/growth-data.mjs";
-import { createSurface } from "../../src/growthSurface.js";
+import { createSurface, focusSurface } from "../../src/growthSurface.js";
 
 const items = ["one", "two", "gap", "other"].map((repo) => ({
   repo,
@@ -42,4 +42,24 @@ test("the atlas uses consecutive days and signed growth, excluding incomplete se
 test("no invented surface when history is empty or too short", () => {
   assert.equal(growthData({}, items, "2026-11-10").atlas, null);
   assert.equal(growthData({ one: points([1, 2, 3]) }, items, "2026-11-10").atlas, null);
+});
+
+test("weekly focus uses the selected project's own peak without recomputing the surface", () => {
+  const rows = [
+    { repo: "a", values: [1, 8, 3, 0, 1, 2, 5] },
+    { repo: "b", values: [1, 2, 3, 4, 7, 0, 1] },
+  ];
+  const atlas = createSurface({
+    rows,
+    dates: points(rows[0].values).map((p) => p.date),
+    weekly: true,
+  });
+  const next = focusSurface(atlas, "b");
+  assert.equal(next.lines, atlas.lines);
+  assert.equal(next.focus.repo, "b");
+  assert.equal(next.day, 4);
+  assert.equal(next.peak, 7);
+  assert.notEqual(next.ridge, atlas.ridge);
+  assert.ok(next.point.every(Number.isFinite));
+  assert.equal(focusSurface(next, "absent"), next);
 });

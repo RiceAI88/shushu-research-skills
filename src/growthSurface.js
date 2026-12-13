@@ -16,20 +16,20 @@ function smooth(values, index) {
   return b + t * 0.5 * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
 }
 
-function project(u, v, h, peakTime) {
+function project(u, v, h, peakTime, weekly) {
   const angle = (u - peakTime) * TAU * 0.936;
   const radius = 483 - v * 11.3;
   const dx = radius * Math.cos(angle);
   const dy = radius * Math.sin(angle) * 0.398 + dx * 0.085;
   return [
-    1194 - u * 1137 + (v - 11) * 22 + peakTime * 760,
-    520 + v * 10.4 - u * 40 - 452 * h,
+    weekly ? 1420 - u * 640 + (v - 12) * 9 : 1194 - u * 1137 + (v - 11) * 22 + peakTime * 760,
+    520 + v * 10.4 - u * 40 - (weekly ? 388 : 452) * h,
     1100 + dx * 0.7,
-    396 + dy * 0.92 - 218 * h,
+    396 + dy * 0.92 - (weekly ? 160 : 218) * h,
   ];
 }
 
-export function createSurface({ rows, dates }) {
+export function createSurface({ rows, dates, weekly = false }) {
   const peak = Math.max(...rows.flatMap((row) => row.values));
   const focus = rows.find((row) => row.values.includes(peak));
   const day = focus.values.indexOf(peak);
@@ -38,16 +38,27 @@ export function createSurface({ rows, dates }) {
   const order = rows.filter((row) => row !== focus);
   const left = order.filter((_, i) => i % 3 === 0).reverse();
   const layers = [...left, focus, ...order.filter((_, i) => i % 3 !== 0)];
+  // Keep the six weekly ridges separated. Short histories may have fewer projects.
+  if (weekly) {
+    const front = rows.slice(0, 6);
+    const rest = rows.slice(front.length);
+    const order = [4, 2, 0, 1, 3, 5].filter((index) => index < front.length);
+    order.forEach((index, i) => {
+      const at = Math.round(((i + 1) * rest.length) / (order.length + 1));
+      rest.splice(at, 0, front[index]);
+    });
+    layers.splice(0, layers.length, ...rest);
+  }
   const samples = layers.map((row) => {
     const heights = row.values.map((value) => Math.pow(Math.max(0, value) / peak, 0.465));
     return Array.from({ length: STEPS + 1 }, (_, i) =>
       smooth(heights, (i / STEPS) * (dates.length - 1)),
     );
   });
-  const lines = Array.from(
-    { length: LAYERS + 1 },
-    () => new Float32Array((SHOULDER + STEPS + 1) * 4),
-  );
+  const angleOrigin = weekly
+    ? rows[0].values.indexOf(Math.max(...rows[0].values)) / (dates.length - 1)
+    : peakTime;
+  const lines = Array.from({ length: LAYERS + 1 }, () => new Float32Array((SHOULDER + STEPS + 1) * 4));
   for (let i = -SHOULDER; i <= STEPS; i++) {
     const column = samples.map((points) => points[Math.max(0, i)]);
     // Taper the front cut of the terrain to its base. In orbit view these
@@ -56,23 +67,34 @@ export function createSurface({ rows, dates }) {
     for (let j = 0; j <= LAYERS; j++) {
       const v = (j / LAYERS) * (layers.length - 1);
       const h = Math.max(0, Math.min(1, smooth(column, v)));
-      const point = project(Math.max(0, i) / STEPS, (v * 31) / (layers.length - 1), h, peakTime);
+      const point = project(
+        Math.max(0, i) / STEPS,
+        (v * 31) / (layers.length - 1),
+        h,
+        angleOrigin,
+        weekly,
+      );
       if (i < 0) {
         point[0] += (1 - t) * 82;
-        point[1] += 452 * h * (1 - t * t * (3 - 2 * t));
+        point[1] += (weekly ? 388 : 452) * h * (1 - t * t * (3 - 2 * t));
       }
       lines[j].set(point, (i + SHOULDER) * 4);
     }
   }
-  const ridge = left.length / (layers.length - 1);
-  return {
-    lines,
-    peak,
-    day,
-    focus,
-    ridge: Math.round(ridge * LAYERS),
-    point: project(peakTime, ridge * 31, 1, peakTime),
-  };
+  return focusSurface({ lines, layers, weekly }, focus.repo);
+}
+
+// Selection changes only the highlighted path and marker, never the geometry.
+export function focusSurface(surface, repo) {
+  const { layers, lines } = surface;
+  const index = layers.findIndex((row) => row.repo === repo);
+  if (index < 0 || surface.focus?.repo === repo) return surface;
+  const focus = layers[index];
+  const peak = Math.max(...focus.values);
+  const day = focus.values.indexOf(peak);
+  const ridge = Math.round((index * LAYERS) / (layers.length - 1));
+  const offset = (SHOULDER + Math.round((day * STEPS) / (focus.values.length - 1))) * 4;
+  return { ...surface, focus, peak, day, ridge, point: lines[ridge].slice(offset, offset + 4) };
 }
 
 function circle(ctx, x, y, r, fill) {
@@ -166,14 +188,14 @@ export function paintSurface(ctx, surface, dark, ring) {
   }
   ctx.globalAlpha = 1;
   const accent = dark ? "#ffac70" : "#e94b21";
-  if (!dark || ring > 0) {
+  if (surface.weekly || !dark || ring > 0) {
     ctx.beginPath();
     const row = lines[ridge];
     for (let i = 0; i < row.length; i += 4)
       ctx.lineTo(mix(row[i], row[i + 2], ring), mix(row[i + 1], row[i + 3], ring));
     ctx.strokeStyle = accent;
     ctx.lineWidth = 1.7;
-    ctx.globalAlpha = dark ? ring : 1;
+    ctx.globalAlpha = dark && !surface.weekly ? ring : 1;
     ctx.stroke();
     ctx.globalAlpha = 1;
   }

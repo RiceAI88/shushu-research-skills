@@ -164,7 +164,7 @@ test("sticky search returns to hero after losing focus at the top and mobile hid
   await page.getByTestId("repo-card").nth(10).scrollIntoViewIfNeeded();
   await page.locator("#stickySearchInput").focus();
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-  await page.locator("h1").click();
+  await page.locator(".hero-hotbar-label").click();
   await expect(page.locator("#searchInput")).toBeVisible();
   await expect(page.locator("#stickySearchInput")).toBeHidden();
   await expect(page.getByRole("searchbox")).toHaveCount(1);

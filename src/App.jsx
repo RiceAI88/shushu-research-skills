@@ -9,12 +9,11 @@ import {
 } from "./components/DisciplineSelector";
 import { SortDropdown } from "./components/SortDropdown";
 import { SlidingTaskList } from "./components/SlidingTaskList";
-import { Reveal, useSiteReducedMotion } from "./components/SiteMotion";
+import { Reveal, useSectionMotion, useSiteReducedMotion } from "./components/SiteMotion";
 import { DailyArrivals } from "./components/DailyArrivals";
-import { FeaturedSpotlight } from "./components/FeaturedSpotlight";
+import { DiscoveryHero } from "./components/FeaturedSpotlight";
 import { SponsorSection } from "./components/SponsorCard";
 import { AmbientParticles } from "./components/AmbientParticles";
-import { GrowthAtlas } from "./components/GrowthAtlas";
 import { loadSubskillsCatalog } from "./subskillsLoader";
 import { BackToTop } from "./components/BackToTop";
 import { trackEvent } from "./analytics";
@@ -456,6 +455,8 @@ function Dashboard({ state, update, switchLang }) {
   useEffect(() => {
     if (compareOpen) setComparisonRequested(true);
   }, [compareOpen]);
+  const pageRef = useRef(null);
+  useSectionMotion(pageRef, state.section);
   const filterRef = useRef(null);
   const [filterHeight, setFilterHeight] = useState(0);
   useEffect(() => {
@@ -715,9 +716,10 @@ function Dashboard({ state, update, switchLang }) {
   const showAtlas = state.section === "ranking" && currentGrowth;
   return (
     <div
+      ref={pageRef}
       className={`prs-page${showAtlas ? " atlas-page" : ""}${stickySearchVisible ? " sticky-search-active" : ""}`}
     >
-      {!showAtlas && <AmbientParticles theme={state.theme} />}
+      <AmbientParticles theme={state.theme} />
       <a
         className="skip-link"
         href="#main"
@@ -869,7 +871,10 @@ function Dashboard({ state, update, switchLang }) {
             </div>
           </div>
         </Reveal>
-        <section
+        <DiscoveryHero
+          {...{ items, state, update, t, fmt, showSpotlight }}
+          atlas={showAtlas ? growth.atlas : null}
+          generatedAt={dataset.metadata?.generated_at}
           className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}${returningVisitor ? " is-returning" : ""}`}
           hidden={state.section === "guides"}
         >
@@ -1062,10 +1067,7 @@ function Dashboard({ state, update, switchLang }) {
                 })}
               </div>
           )}
-        </section>
-        {showAtlas && (
-          <GrowthAtlas key={state.theme} data={growth.atlas} theme={state.theme} lang={state.lang} update={update} />
-        )}
+        </DiscoveryHero>
       </header>
       <main
         id="main"
@@ -1077,12 +1079,7 @@ function Dashboard({ state, update, switchLang }) {
       >
         {state.section !== "guides" && (
           <>
-            {showSpotlight && (
-              <>
-                <FeaturedSpotlight items={items} state={state} update={update} t={t} fmt={fmt} />
-                <SponsorSection lang={state.lang} />
-              </>
-            )}
+            {showSpotlight && <SponsorSection lang={state.lang} />}
             <section
               ref={filterRef}
               className="filters single-filter-bar"

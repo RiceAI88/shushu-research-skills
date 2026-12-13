@@ -34,3 +34,24 @@ test('reduced motion switches directly without sliding',async({page})=>{
  const tabs=page.locator('.page-tabs');await tabs.getByRole('tab').nth(1).click();
  expect(await tabs.evaluate(el=>getComputedStyle(el,'::before').transitionDuration)).toBe('0s');
 });
+
+test('mobile content slides in both directions without moving the navigation or overflowing',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('./');
+ const tabs=page.locator('.page-tabs');
+ const switchTo=index=>tabs.evaluate(async (el,index)=>{
+   const nav=el.closest('nav');
+   const main=document.querySelector('#main');
+   const height=nav.offsetHeight;
+   el.querySelectorAll('[role=tab]')[index].click();
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   const motion=main.getAnimations().find(a=>a.effect.getKeyframes()[0].translate);
+   const offset=parseFloat(motion?.effect.getKeyframes()[0].translate);
+   const overflow=document.documentElement.scrollWidth-innerWidth;
+   await motion?.finished;
+   return {direction:Math.sign(offset),shift:nav.offsetHeight-height,overflow};
+ },index);
+ expect(await switchTo(1)).toEqual({direction:1,shift:0,overflow:0});
+ expect(await switchTo(0)).toEqual({direction:-1,shift:0,overflow:0});
+});

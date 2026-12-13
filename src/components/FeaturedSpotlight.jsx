@@ -1,11 +1,12 @@
-import React from "react";
-import { Button } from "antd";
-import { ProjectIcon, RepoAvatar } from "./RepoAvatar";
-import { ProjectFacts } from "./ProjectFacts";
-import { useFeedback } from "./FeedbackProvider";
-import { copyText } from "../clipboard";
-import { clientInstallPrompt } from "../practical";
+import React, { useMemo, useState } from "react";
+import { GrowthAtlas } from "./GrowthAtlas";
 import { trackEvent } from "../analytics";
+import { fitLabels } from "../projectFacts";
+import { ArrowUpOutlined, CopyOutlined, StarOutlined } from "@ant-design/icons";
+import { ProjectIcon } from "./RepoAvatar";
+import { useFeedback } from "./FeedbackProvider";
+import { clientInstallPrompt } from "../practical";
+import { copyText } from "../clipboard";
 
 // 本周精选与上升榜排除名单（不出现在首屏推荐区，仍保留在常规客观榜单中）
 const SPOTLIGHT_EXCLUDED = new Set(["yuan1z0825/nature-skills"]);
@@ -29,128 +30,177 @@ export function weeklyRising(items, limit = 6) {
     .slice(0, limit);
 }
 
-/**
- * 本周精选主角区：
- * - 左侧大卡：近 7 日高增精选仓库，给首页一个明确的视觉主角
- * - 右侧上升榜：第 2–6 名，一行一个，点击直接打开详情
- */
-export function FeaturedSpotlight({ items, state, update, t, fmt }) {
+// Keep pointer updates inside the hero instead of rendering the whole repository grid.
+export function DiscoveryHero({
+  items,
+  state,
+  update,
+  t,
+  fmt,
+  atlas,
+  generatedAt,
+  showSpotlight,
+  children,
+  ...props
+}) {
+  const [selected, select] = useState(null);
+  const rising = useMemo(() => weeklyRising(items, 32), [items]);
+  const week = useMemo(() => {
+    const rows = rising
+      .filter((item) => item.weekTrend)
+      .map((item) => ({ repo: item.repo, values: item.weekTrend, sum: item.star_delta_7d }));
+    if (rows.length < 2) return null;
+    const dates = Array.from({ length: 7 }, (_, i) =>
+      new Date(Date.parse(generatedAt) - (6 - i) * 86400000).toISOString().slice(0, 10),
+    );
+    return { rows, dates, total: rows.reduce((sum, row) => sum + row.sum, 0), weekly: true };
+  }, [rising, generatedAt]);
+  const focused = showSpotlight && selected && week?.rows.some((row) => row.repo === selected);
+  return (
+    <>
+      <section {...props}>
+        {children}
+        {showSpotlight && rising.length >= 2 && (
+          <WeekPanel top={rising.slice(0, 6)} {...{ state, update, t, fmt, selected, select }} />
+        )}
+      </section>
+      {atlas && (
+        <GrowthAtlas
+          key={state.theme}
+          data={focused ? week : atlas}
+          focusRepo={focused ? selected : null}
+          theme={state.theme}
+          lang={state.lang}
+        />
+      )}
+    </>
+  );
+}
+
+function WeekPanel({ top, state, update, fmt, t, selected, select }) {
   const message = useFeedback();
   const zh = state.lang === "zh";
-  const rising = weeklyRising(items);
-  if (rising.length < 2) return null;
-  const [hero, ...rest] = rising;
-  const [owner, ...nameParts] = hero.repo.split("/");
-  const name = nameParts.join("/");
-  const use = (item) => (zh && item.curated_use_zh) || item.description || "";
+  const labels = zh ? ["本周精选", "本周上升榜"] : ["Weekly pick", "Rising this week"];
+  const [hero] = top;
+  const rising = !!selected;
+  const fit = fitLabels(hero, { lang: state.lang, discipline: "all", major: "all" });
+  const range = fit?.kind === "common" ? (zh ? "跨专业通用" : "General") : fit?.labels[0];
   const open = (repo, from) => {
     trackEvent("open_featured", { repo, from });
     update((s) => ({ ...s, repo }));
   };
-
+  async function copy() {
+    try {
+      await copyText(clientInstallPrompt(hero.repo, state.lang));
+      trackEvent("copy_client_auto_install", { repo: hero.repo, slot: "featured" });
+      message.success(zh ? "已复制安装口令，粘贴到 AI 客户端即可" : "Client setup prompt copied");
+    } catch {
+      message.error(t("copyFailed"));
+    }
+  }
   return (
-    <section
-      className="featured-spotlight"
-      data-testid="featured-spotlight"
-      aria-label={zh ? "本周精选" : "Featured this week"}
-    >
-      <article className="featured-main">
-        <span className="featured-eyebrow">
-          {zh ? "本周精选 · 近期飙升" : "Featured · Surging this week"}
-        </span>
-        <div className="featured-head">
-          <ProjectIcon repo={hero.repo} />
-          <div className="featured-title">
-            <h2>
-              <button
-                type="button"
-                className="featured-name"
-                title={hero.repo}
-                onClick={() => open(hero.repo, "title")}
-              >
-                {name}
-              </button>
-            </h2>
-            <span>{owner}</span>
-          </div>
-          <ProjectFacts
-            item={hero}
-            state={{ lang: state.lang, discipline: "all", major: "all", task: "all" }}
-            t={t}
-          />
-        </div>
-        <p className="featured-desc">{use(hero)}</p>
-        <div className="featured-metrics">
-          <span>
-            ★ <b>{fmt(hero.stars)}</b>
-          </span>
-          <span className="is-up">
-            ▲ +{fmt(hero.star_delta_7d)} {zh ? "本周" : "this week"}
-          </span>
-          {hero.skills_count > 0 && (
-            <span>
-              <b>{hero.skills_count}</b> {zh ? "个 skills" : "skills"}
-            </span>
-          )}
-        </div>
-        <div className="featured-actions">
-          <Button
-            className="featured-btn is-primary"
-            data-testid="featured-open"
-            onClick={() => open(hero.repo, "button")}
+    <div className="week-panel" data-testid="featured-spotlight" data-rising={rising}>
+      <div className="week-tabs" role="tablist" aria-label={zh ? "本周推荐" : "Weekly highlights"}>
+        {labels.map((label, index) => {
+          const active = index === Number(rising);
+          return (
+            <button
+              type="button"
+              key={index}
+              role="tab"
+              id={"week-" + index}
+              aria-selected={active}
+              aria-controls={"week-pane-" + index}
+              tabIndex={active ? 0 : -1}
+              onClick={() => select(index ? hero.repo : null)}
+              onKeyDown={(e) => {
+                if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+                e.preventDefault();
+                const next = e.key === "Home" ? 0 : e.key === "End" ? 1 : 1 - index;
+                select(next ? hero.repo : null);
+                document.getElementById("week-" + next).focus();
+              }}
+            >
+              {label}
+            </button>
+          );
+        })}
+        <small aria-hidden={!rising}>{zh ? "近 7 天新增 Stars" : "7-day star gain"}</small>
+      </div>
+      <div className="week-window">
+        <div className="week-track">
+          <div
+            id="week-pane-0"
+            role="tabpanel"
+            aria-labelledby="week-0"
+            inert={rising}
+            aria-hidden={rising}
           >
-            {zh ? "查看上手指南" : "Open quick start"}
-          </Button>
-          <Button
-            className="featured-btn"
-            data-testid="featured-copy"
-            onClick={async () => {
-              try {
-                await copyText(clientInstallPrompt(hero.repo, state.lang));
-                trackEvent("copy_client_auto_install", { repo: hero.repo, slot: "featured" });
-                message.success(
-                  zh
-                    ? "已复制客户端安装口令，粘贴到 AI 客户端对话框发送即可"
-                    : "Client setup prompt copied",
-                );
-              } catch {
-                message.error(t("copyFailed"));
-              }
-            }}
-          >
-            {zh ? "复制客户端口令" : "Copy client prompt"}
-          </Button>
-        </div>
-      </article>
-      <aside className="featured-side" aria-label={zh ? "本周上升榜" : "Rising this week"}>
-        <div className="featured-side-title">
-          <strong>{zh ? "本周上升榜" : "Rising this week"}</strong>
-          <span>{zh ? "近 7 日" : "7 days"}</span>
-        </div>
-        <ol className="featured-list">
-          {rest.map((item, index) => {
-            const [o, ...n] = item.repo.split("/");
-            return (
-              <li key={item.repo}>
+            <article className="week-pick">
+              <div className="week-head">
+                <button type="button" onClick={() => open(hero.repo, "title")}>
+                  <ProjectIcon repo={hero.repo} />
+                  <span>{hero.repo.split("/").at(-1)}</span>
+                </button>
+                <b>
+                  <ArrowUpOutlined rotate={45} /> +{fmt(hero.star_delta_7d)} {zh ? "本周" : "this week"}
+                </b>
+              </div>
+              <p>{(zh && hero.curated_use_zh) || hero.description}</p>
+              <div className="week-meta">
+                <span>
+                  <StarOutlined /> {fmt(hero.stars)}
+                </span>
+                {hero.skills_count > 0 && (
+                  <span>
+                    {hero.skills_count} {zh ? "个 skills" : "skills"}
+                  </span>
+                )}
+                {range && <span>{range}</span>}
+              </div>
+              <div className="week-actions">
                 <button
                   type="button"
-                  className="featured-row"
-                  title={item.repo}
-                  onClick={() => open(item.repo, "rising")}
+                  data-testid="featured-open"
+                  onClick={() => open(hero.repo, "button")}
                 >
-                  <span className="featured-idx">{index + 2}</span>
-                  <RepoAvatar owner={o} size={32} />
-                  <span className="featured-row-name">
-                    <b>{n.join("/")}</b>
-                    <small>{use(item)}</small>
-                  </span>
-                  <span className="featured-row-up">+{fmt(item.star_delta_7d)}</span>
+                  {zh ? "查看上手指南" : "Quick start"} <ArrowUpOutlined rotate={45} />
                 </button>
-              </li>
-            );
-          })}
-        </ol>
-      </aside>
-    </section>
+                <button type="button" data-testid="featured-copy" onClick={copy}>
+                  <CopyOutlined /> {zh ? "复制客户端口令" : "Copy client prompt"}
+                </button>
+              </div>
+            </article>
+          </div>
+          <div
+            id="week-pane-1"
+            role="tabpanel"
+            aria-labelledby="week-1"
+            inert={!rising}
+            aria-hidden={!rising}
+          >
+            <ol className="week-list">
+              {top.map((item, i) => (
+                <li key={item.repo}>
+                  <button
+                    type="button"
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") select(item.repo);
+                    }}
+                    onFocus={() => select(item.repo)}
+                    onClick={() => open(item.repo, "rising")}
+                    data-current={item.repo === selected}
+                  >
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                    <strong>{item.repo.split("/").at(-1)}</strong>
+                    <b>+{fmt(item.star_delta_7d)}</b>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -3,7 +3,7 @@ import { useSiteReducedMotion } from "./SiteMotion";
 
 /**
  * 全站底层轻量科技微粒流场背景：
- * - 保持素净画布底色不变，仅绘制微米级呼吸星尘（冷石板灰 + 翡翠绿点缀）与克制的近距细丝
+ * - 浅色灰蓝微粒、深色微亮星尘与克制的近距细丝
  * - 支持桌面端鼠标轻柔引力微澜、明暗主题实时切换、切走标签页自动休眠及减弱动态效果无障碍降级
  */
 export function AmbientParticles({ theme = "light" }) {
@@ -22,25 +22,28 @@ export function AmbientParticles({ theme = "light" }) {
     let rafId = 0;
     let particles = [];
     const pointer = { x: -9999, y: -9999, active: false };
+    const isDark = theme === "dark";
+    const neutralRgb = isDark ? "186, 211, 243" : "80, 111, 151";
+    const accentRgb = isDark ? "139, 198, 255" : "91, 139, 190";
 
     const createParticles = (w, h) => {
-      const targetCount = w < 760 ? 28 : Math.min(64, Math.max(44, Math.round((w * h) / 26000)));
+      const targetCount = w < 760 ? 20 : Math.min(48, Math.max(32, Math.round((w * h) / 34000)));
       const next = [];
       for (let i = 0; i < targetCount; i += 1) {
-        const isEmerald = i % 4 === 0;
+        const isAccent = i % 4 === 0;
         const isFocal = i % 9 === 0;
         const angle = ((i * 137.5) % 360) * (Math.PI / 180);
         const speed = 0.12 + ((i * 29) % 100) * 0.002;
         next.push({
-          x: ((i * 97 + 43) % 1000) * 0.001 * w,
-          y: ((i * 173 + 89) % 1000) * 0.001 * h,
+          x: ((i * 97 + 43) % 1000) * 0.001 * w + Math.sin(i * 7) * 32,
+          y: ((i * 173 + 89) % 1000) * 0.001 * h + Math.cos(i * 5) * 32,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           r: isFocal ? 2.1 : 1.15 + ((i * 17) % 10) * 0.06,
-          baseAlpha: isFocal ? 0.34 : isEmerald ? 0.28 : 0.2,
+          baseAlpha: isFocal ? 0.36 : isAccent ? 0.28 : 0.22,
           phase: (i * 0.73) % (Math.PI * 2),
           pulseSpeed: 0.012 + (i % 5) * 0.003,
-          isEmerald,
+          isAccent,
           isFocal,
         });
       }
@@ -54,22 +57,13 @@ export function AmbientParticles({ theme = "light" }) {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!particles.length) {
-        particles = createParticles(width, height);
-      } else {
-        for (const p of particles) {
-          if (p.x > width) p.x = width * Math.random();
-          if (p.y > height) p.y = height * Math.random();
-        }
-      }
+      particles = createParticles(width, height);
+      drawFrame(false);
     };
 
     const drawFrame = (advance) => {
       ctx.clearRect(0, 0, width, height);
-      const isDark = theme === "dark";
-      const neutralRgb = isDark ? "190, 190, 202" : "82, 82, 91";
-      const emeraldRgb = isDark ? "52, 211, 153" : "13, 159, 110";
-      const linkDist = width < 760 ? 92 : 118;
+      const linkDist = width < 760 ? 92 : 142;
       const linkDistSq = linkDist * linkDist;
       const cursorDist = 156;
       const cursorDistSq = cursorDist * cursorDist;
@@ -99,7 +93,7 @@ export function AmbientParticles({ theme = "light" }) {
       }
 
       // 1. 克制的近距微细连线（每个节点最多连接 3 条，杜绝廉价蜘蛛网）
-      ctx.lineWidth = 0.65;
+      ctx.lineWidth = 0.5;
       for (let i = 0; i < particles.length; i += 1) {
         const a = particles[i];
         let links = 0;
@@ -111,9 +105,9 @@ export function AmbientParticles({ theme = "light" }) {
           if (dSq < linkDistSq) {
             links += 1;
             const ratio = 1 - Math.sqrt(dSq) / linkDist;
-            const lineAlpha = ratio * (isDark ? 0.095 : 0.075);
-            const useEmerald = a.isEmerald || b.isEmerald;
-            ctx.strokeStyle = `rgba(${useEmerald ? emeraldRgb : neutralRgb}, ${lineAlpha.toFixed(3)})`;
+            const lineAlpha = ratio * (isDark ? 0.2 : 0.16);
+            const rgb = a.isAccent || b.isAccent ? accentRgb : neutralRgb;
+            ctx.strokeStyle = `rgba(${rgb}, ${lineAlpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -121,7 +115,7 @@ export function AmbientParticles({ theme = "light" }) {
           }
         }
 
-        // 鼠标周边的轻柔翡翠脉冲细丝
+        // 鼠标周边的轻柔蓝色细丝
         if (pointer.active) {
           const cdx = pointer.x - a.x;
           const cdy = pointer.y - a.y;
@@ -129,7 +123,7 @@ export function AmbientParticles({ theme = "light" }) {
           if (cdSq < cursorDistSq) {
             const cRatio = 1 - Math.sqrt(cdSq) / cursorDist;
             const cAlpha = cRatio * (isDark ? 0.18 : 0.14);
-            ctx.strokeStyle = `rgba(${emeraldRgb}, ${cAlpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${accentRgb}, ${cAlpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -141,8 +135,8 @@ export function AmbientParticles({ theme = "light" }) {
       // 2. 绘制带呼吸明暗与微光晕的粒子节点
       for (const p of particles) {
         const twinkle = 0.72 + 0.28 * Math.sin(p.phase);
-        const alpha = p.baseAlpha * twinkle * (isDark ? 1.15 : 1);
-        const rgb = p.isEmerald ? emeraldRgb : neutralRgb;
+        const alpha = p.baseAlpha * twinkle * (isDark ? 1.35 : 1);
+        const rgb = p.isAccent ? accentRgb : neutralRgb;
 
         if (p.isFocal) {
           const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4.2);
@@ -164,7 +158,6 @@ export function AmbientParticles({ theme = "light" }) {
     resize();
 
     if (reducedMotion) {
-      drawFrame(false);
       window.addEventListener("resize", resize);
       return () => window.removeEventListener("resize", resize);
     }

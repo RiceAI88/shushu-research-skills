@@ -8,6 +8,7 @@ import "./styles/tokens.css";
 import "./styles.css";
 import "./indigo.css";
 import "./styles/atlas.css";
+import "./styles/weekly.css";
 class ErrorBoundary extends React.Component {
   state = { failed: false };
   static getDerivedStateFromError() {
