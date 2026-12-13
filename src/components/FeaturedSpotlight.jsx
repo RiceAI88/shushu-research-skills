@@ -1,6 +1,6 @@
 import React from "react";
 import { Button } from "antd";
-import { RepoAvatar } from "./RepoAvatar";
+import { ProjectIcon, RepoAvatar } from "./RepoAvatar";
 import { ProjectFacts } from "./ProjectFacts";
 import { useFeedback } from "./FeedbackProvider";
 import { copyText } from "../clipboard";
@@ -59,7 +59,7 @@ export function FeaturedSpotlight({ items, state, update, t, fmt }) {
           {zh ? "本周精选 · 近期飙升" : "Featured · Surging this week"}
         </span>
         <div className="featured-head">
-          <RepoAvatar owner={owner} size={56} />
+          <ProjectIcon repo={hero.repo} />
           <div className="featured-title">
             <h2>
               <button
@@ -73,6 +73,11 @@ export function FeaturedSpotlight({ items, state, update, t, fmt }) {
             </h2>
             <span>{owner}</span>
           </div>
+          <ProjectFacts
+            item={hero}
+            state={{ lang: state.lang, discipline: "all", major: "all", task: "all" }}
+            t={t}
+          />
         </div>
         <p className="featured-desc">{use(hero)}</p>
         <div className="featured-metrics">
@@ -88,11 +93,6 @@ export function FeaturedSpotlight({ items, state, update, t, fmt }) {
             </span>
           )}
         </div>
-        <ProjectFacts
-          item={hero}
-          state={{ lang: state.lang, discipline: "all", major: "all", task: "all" }}
-          t={t}
-        />
         <div className="featured-actions">
           <Button
             className="featured-btn is-primary"

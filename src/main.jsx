@@ -7,6 +7,7 @@ import "antd/dist/reset.css";
 import "./styles/tokens.css";
 import "./styles.css";
 import "./indigo.css";
+import "./styles/atlas.css";
 class ErrorBoundary extends React.Component {
   state = { failed: false };
   static getDerivedStateFromError() {

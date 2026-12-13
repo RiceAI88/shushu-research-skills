@@ -3,6 +3,28 @@ import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 
 import { readFileSync } from "node:fs";
+import { growthData } from "./scripts/growth-data.mjs";
+
+function homepageGrowth() {
+  return {
+    name: "homepage-growth",
+    transformIndexHtml() {
+      const { items, metadata } = JSON.parse(readFileSync("data/rankings.json", "utf8"));
+      const history = readFileSync("data/history.js", "utf8");
+      const { series } = JSON.parse(history.slice(history.indexOf("{"), history.lastIndexOf("}") + 1));
+      const { atlas, trends } = growthData(series, items, metadata.generated_at);
+      // The versioned rankings already carry the repo names in this order.
+      const weeks = items.map(item => trends[item.repo] || null);
+      const data = JSON.stringify({ atlas, weeks, generatedAt: metadata.generated_at });
+      return [{
+        tag: "script",
+        attrs: { id: "growth-data", type: "application/json" },
+        children: data.replaceAll("<", "\\u003c"),
+        injectTo: "body",
+      }];
+    },
+  };
+}
 
 function stripAuditHashesForClient() {
   return {
@@ -67,7 +89,7 @@ function stripAuditHashesForClient() {
 
 export default defineConfig({
   base: "/",
-  plugins: [stripAuditHashesForClient(), react()],
+  plugins: [homepageGrowth(), stripAuditHashesForClient(), react()],
   build: {
     rolldownOptions: {
       input: { main: resolve("index.html"), en: resolve("en/index.html") },

@@ -4,7 +4,7 @@ const data = JSON.parse(
   readFileSync(new URL("../../data/rankings.json", import.meta.url), "utf8"),
 );
 const skills = data.items.filter((i) => i.repository_kind === "skill");
-test("fresh scope, medals, original descriptions and related switch rerank together", async ({
+test("fresh scope, compact ranks, original descriptions and related switch rerank together", async ({
   page,
 }) => {
   await page.goto("./");
@@ -18,13 +18,9 @@ test("fresh scope, medals, original descriptions and related switch rerank toget
   );
   await expect(page.locator("#categoryFilter")).toHaveCount(0);
   const cards = page.getByTestId("repo-card");
-  await expect(cards.first().locator(".card-rank")).toHaveText("TOP 1");
-  await expect(cards.first().locator(".card-rank")).toHaveClass(/medal-1/);
-  await expect(cards.nth(1).locator(".card-rank")).toHaveText("TOP 2");
-  await expect(cards.nth(1).locator(".card-rank")).toHaveClass(/medal-2/);
-  await expect(cards.nth(2).locator(".card-rank")).toHaveText("TOP 3");
-  await expect(cards.nth(2).locator(".card-rank")).toHaveClass(/medal-3/);
-  await expect(cards.nth(3).locator(".card-rank")).toHaveCount(0);
+  for (const [index, rank] of ["#01", "#02", "#03", "#04"].entries()) {
+    await expect(cards.nth(index).locator(".card-rank")).toHaveText(rank);
+  }
   await expect(cards.first().locator(".repo-title")).toContainText(
     skills[0].repo.split("/")[1],
   );
@@ -106,7 +102,7 @@ test("overview is collapsed and scenes remain clickable alongside sticky search"
   await page.getByRole("button", { name: "数据概览", exact: false }).click();
   await expect(page.locator("#data-overview")).toBeVisible();
   await page.getByRole("button", { name: "数据概览", exact: false }).click();
-  await page.evaluate(() => scrollTo(0, 850));
+  await page.locator(".filters").evaluate(el => scrollTo(0, el.getBoundingClientRect().top + scrollY + 10));
   await expect(page.locator("#stickySearchInput")).toBeVisible();
   await expect(page.locator(".task-list")).toBeVisible();
   await page.locator('[data-task="write"]').click();

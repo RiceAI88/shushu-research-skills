@@ -27,7 +27,9 @@ for (const width of [1440, 390]) {
     }
 
     await expect(recharge.locator("img")).toBeVisible();
+    await expect(recharge.locator("img")).toHaveAttribute("src", /\.svg(?:\?|$)/);
     await expect(recharge.locator("img")).toHaveJSProperty("naturalWidth", 1024);
+    await expect(recharge.locator("img")).toHaveJSProperty("naturalHeight", 124);
     await expect(recharge.locator("img")).toHaveAttribute("alt", /Gemini.*GPT|GPT.*Gemini/);
     await expect(recharge).toHaveAttribute("href", "https://catfk.com/shop/1991");
 

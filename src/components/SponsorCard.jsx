@@ -1,6 +1,6 @@
 import React from "react";
 import { trackEvent } from "../analytics";
-import rechargeBanner from "../assets/recharge-banner.webp";
+import rechargeBanner from "../assets/recharge-banner.svg?no-inline";
 import zhi1keLogo from "../assets/zhi1ke-logo.png";
 
 const RECHARGE_URL = "https://catfk.com/shop/1991";

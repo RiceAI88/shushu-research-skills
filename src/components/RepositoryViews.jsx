@@ -17,13 +17,31 @@ import {
 } from "./PracticalInfo";
 import { useFeedback } from "./FeedbackProvider";
 import { DeferredFeature } from "./DeferredFeature";
-import { RepoAvatar } from "./RepoAvatar";
+import { ProjectIcon } from "./RepoAvatar";
 const RepositoryTable = lazy(() => import("./RepositoryTable"));
 const EmptyResults = lazy(() =>
   import("./EmptyResults").then((m) => ({ default: m.EmptyResults })),
 );
 import { safeExternalUrl } from "../domain";
 import { installMetricFor } from "../practical";
+function WeekTrend({ values }) {
+  const min = Math.min(...values);
+  const range = Math.max(...values) - min;
+  if (!range) return null;
+  const y = values.map(value => 19 - 14 * (value - min) / range);
+  const path = y.slice(1).reduce((d, height, i) => {
+    const mid = 7 + i * 12;
+    return d + ` C${mid} ${y[i]} ${mid} ${height} ${mid + 6} ${height}`;
+  }, `M1 ${y[0]}`);
+  return (
+    <svg className="week-trend" viewBox="0 0 76 24" width="72" height="23" fill="none" aria-hidden="true">
+      <path fill="currentColor" fillOpacity=".08" d={path + " L73 23 H1 Z"} />
+      <path stroke="currentColor" strokeWidth="1.4" d={path} />
+      <circle cx="73" cy={y.at(-1)} r="1.75" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function QualityBadges({
   item,
   t,
@@ -297,7 +315,7 @@ export function RepositoryViews({
                 }}
               >
                 <div className="card-head">
-                  <RepoAvatar owner={item.repo.split("/")[0]} size={40} />
+                  <ProjectIcon repo={item.repo} />
                   <div className="card-title-row">
                     <button
                       type="button"
@@ -320,24 +338,12 @@ export function RepositoryViews({
                   </div>
                   <div className="card-top">
                     <div className="card-rank-group">
-                      {item.rank <= 3 && (
-                        <span
-                          className={`card-rank medal-rank medal-${item.rank}`}
-                          aria-label={`${state.lang === "zh" ? "排名第" : "Top"} ${item.rank}${state.lang === "zh" ? "名" : ""}`}
-                        >
-                          <svg
-                            className="card-rank-crown"
-                            width="11"
-                            height="11"
-                            viewBox="0 0 16 16"
-                            fill="currentColor"
-                            aria-hidden="true"
-                          >
-                            <path d="M2.2 12.2h11.6l.9-6.6-3.4 2.4L8 3.2 4.7 8 1.3 5.6l.9 6.6Z" />
-                          </svg>
-                          <span>{`TOP ${item.rank}`}</span>
-                        </span>
-                      )}
+                      <span
+                        className="card-rank"
+                        aria-label={`${state.lang === "zh" ? "排名第" : "Rank"} ${item.rank}${state.lang === "zh" ? "名" : ""}`}
+                      >
+                        #{String(item.rank).padStart(2, "0")}
+                      </span>
                       {item.new_today && (
                         <Tooltip title={t("dailyBadge")} trigger={["hover", "focus"]}>
                           <span
@@ -425,7 +431,8 @@ export function RepositoryViews({
                     })()}
                   </div>
                   <div className={`card-growth${item.star_delta_7d ? "" : " no-growth"}`}>
-                    <GrowthValue {...{item,history,generatedAt,fmt}} lang={state.lang} />
+                    {item.weekTrend && <WeekTrend values={item.weekTrend} />}
+                    <GrowthValue {...{item,history,generatedAt,fmt}} lang={state.lang} withPeriod />
                   </div>
                 </div>
                 <div className="card-foot">

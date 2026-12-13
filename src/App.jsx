@@ -14,6 +14,7 @@ import { DailyArrivals } from "./components/DailyArrivals";
 import { FeaturedSpotlight } from "./components/FeaturedSpotlight";
 import { SponsorSection } from "./components/SponsorCard";
 import { AmbientParticles } from "./components/AmbientParticles";
+import { GrowthAtlas } from "./components/GrowthAtlas";
 import { loadSubskillsCatalog } from "./subskillsLoader";
 import { BackToTop } from "./components/BackToTop";
 import { trackEvent } from "./analytics";
@@ -138,6 +139,9 @@ const ViewportInsights = lazy(() =>
 const AgentGuides = lazy(() => import("./components/AgentGuides"));
 
 const dataset = window.ACADEMIC_SKILLS_RANKINGS || {};
+const growth = JSON.parse(document.getElementById("growth-data")?.textContent || "{}");
+const currentGrowth = growth.generatedAt === dataset.metadata?.generated_at &&
+  growth.weeks?.length === dataset.items?.length && Boolean(growth.atlas);
 const sourceItems = Array.isArray(dataset.items)
   ? dataset.items.map((item) => ({
       ...enrichItem(item),
@@ -378,11 +382,14 @@ function Dashboard({ state, update, switchLang }) {
   }, [state.query, subskillsMap]);
   const items = useMemo(
     () =>
-      sourceItems.map((item) => {
+      sourceItems.map((item, index) => {
+        const week = currentGrowth && growth.weeks[index];
+        const complete = week && week.reduce((sum, value) => sum + value, 0) === item.star_delta_7d;
         const subEntry = subskillsMap?.[String(item.repo || "").toLowerCase()];
         const subList = subEntry?.items || null;
         return {
           ...item,
+          ...(complete && { weekTrend: week, has_7d_baseline: true }),
           new_today: isNewToday(item, today),
           subskills_list: subList,
           subskills_blob: subList
@@ -705,11 +712,12 @@ function Dashboard({ state, update, switchLang }) {
     dataset.metadata?.generated_at,
   );
   const newcomers = scopeItems.filter((item) => item.new_this_week).length;
+  const showAtlas = state.section === "ranking" && currentGrowth;
   return (
     <div
-      className={`prs-page${stickySearchVisible ? " sticky-search-active" : ""}`}
+      className={`prs-page${showAtlas ? " atlas-page" : ""}${stickySearchVisible ? " sticky-search-active" : ""}`}
     >
-      <AmbientParticles theme={state.theme} />
+      {!showAtlas && <AmbientParticles theme={state.theme} />}
       <a
         className="skip-link"
         href="#main"
@@ -738,7 +746,7 @@ function Dashboard({ state, update, switchLang }) {
                 height="36"
               />
             </span>
-            <span>{state.lang === "zh" ? "科研鼠鼠 · Skills 导航站" : "Research Hamster · Skills Directory"}</span>
+            <span>{state.lang === "zh" ? "科研鼠鼠" : "Research Hamster"}<i> · </i><small>{state.lang === "zh" ? "Skills 导航站" : "Skills Directory"}</small></span>
           </a>
           <div className="nav-actions">
             <div className="nav-primary-group">
@@ -802,9 +810,6 @@ function Dashboard({ state, update, switchLang }) {
                 <span>
                   {state.lang === "zh" ? "Agent 装机教程" : "Agent Setup"}
                 </span>
-                <em className="nav-guides-badge">
-                  {state.lang === "zh" ? "新手必看" : "Starter"}
-                </em>
               </Button>
               <Button
                 className="nav-community-entry"
@@ -1058,6 +1063,9 @@ function Dashboard({ state, update, switchLang }) {
               </div>
           )}
         </section>
+        {showAtlas && (
+          <GrowthAtlas key={state.theme} data={growth.atlas} theme={state.theme} lang={state.lang} update={update} />
+        )}
       </header>
       <main
         id="main"
