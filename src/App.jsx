@@ -66,6 +66,7 @@ import {
 import { copyText } from "./clipboard";
 import { translations } from "./i18n";
 import { THEME_TOKENS } from "./tokens";
+import { ThemeContext } from "./ThemeContext";
 import { enrichItem, editorialPicks } from "./practical";
 import { ViewportEditorialPicks } from "./components/ViewportEditorialPicks";
 import { UpdateStatus } from "./components/UpdateStatus";
@@ -178,6 +179,10 @@ const localFile = (name) => base + name;
 const enEntryPath = base + "en/";
 const CANONICAL_ROOT = "https://riceai985.cc/";
 const landingHash = window.__ARS_INITIAL_HASH || "";
+const PalettePreview = import.meta.env.DEV && new URLSearchParams(location.search).get("palette") === "1"
+  ? lazy(() => import("./components/PalettePreview"))
+  : null;
+
 export default function App() {
   const reducedMotion=useSiteReducedMotion();
   const items = sourceItems;
@@ -196,7 +201,6 @@ export default function App() {
   }, []);
   useEffect(() => {
     persistState(storage, state);
-    document.documentElement.dataset.theme = state.theme;
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     const matchesLanding = Boolean(
       landingActiveRef.current &&
@@ -279,7 +283,12 @@ export default function App() {
     addEventListener("hashchange", change);
     return () => removeEventListener("hashchange", change);
   }, []);
-  const tokens = THEME_TOKENS[state.theme] || THEME_TOKENS.light;
+  const [themes, setThemes] = useState(THEME_TOKENS);
+  const tokens = themes[state.theme] || themes.light;
+  React.useLayoutEffect(() => {
+    document.documentElement.dataset.theme = state.theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", tokens.primary);
+  }, [state.theme, tokens]);
   return (
     <ConfigProvider
       locale={state.lang === "zh" ? zhCN : enUS}
@@ -305,9 +314,16 @@ export default function App() {
         },
       }}
     >
-      <FeedbackProvider>
-        <Dashboard {...{ state, update, switchLang }} />
-      </FeedbackProvider>
+      <ThemeContext.Provider value={tokens}>
+        <FeedbackProvider>
+          <Dashboard {...{ state, update, switchLang }} />
+        </FeedbackProvider>
+        {PalettePreview && (
+          <React.Suspense fallback={null}>
+            <PalettePreview themes={themes} onChange={setThemes} />
+          </React.Suspense>
+        )}
+      </ThemeContext.Provider>
     </ConfigProvider>
   );
 }
@@ -1862,7 +1878,6 @@ function Dashboard({ state, update, switchLang }) {
             repos={state.compare}
             items={items}
             lang={state.lang}
-            theme={state.theme}
             history={historyData || { series: {} }}
             t={t}
           />

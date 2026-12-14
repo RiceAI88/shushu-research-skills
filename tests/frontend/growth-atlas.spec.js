@@ -1,4 +1,5 @@
-import { test, expect } from "./fixtures.js";
+import { test, expect, cssRgb } from "./fixtures.js";
+import { THEME_TOKENS } from "../../src/tokens.js";
 
 test("the two projections morph, allow pausing, and open the existing insights tab", async ({
   page,
@@ -133,7 +134,7 @@ test("ranking and insights share the compact search outline and shortcut", async
     await expect.poll(() => field.evaluate((el) => {
       const line = getComputedStyle(el, "::after");
       return [line.borderTopColor, line.transitionDuration];
-    })).toEqual(["rgb(33, 90, 181)", "0.18s"]);
+    })).toEqual([cssRgb(THEME_TOKENS.light.primary), "0.18s"]);
     await page.keyboard.press("Escape");
   }
 });

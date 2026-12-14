@@ -1,4 +1,4 @@
-/* 主题变量已统一迁至 src/styles/tokens.css */
+/* 配色入口见 src/palette.js。 */
 * {
   box-sizing: border-box;
 }
@@ -1908,7 +1908,7 @@ body:has(.back-to-top) .shushu-mascot-dock.above-comparison { bottom: calc(206px
 .shushu-mascot-fab.is-roaming-away .shushu-mascot-stage { max-height: 0; opacity: 0; transform: translateY(12px) scale(0.65); pointer-events: none; }
 .shushu-mascot-plate { position: relative; z-index: 1; margin-top: -8px; padding: 3px 12px; border-radius: 999px; background: var(--prs-primary); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 4px 14px rgb(var(--prs-primary-rgb) / 0.24); font-size: 12px; font-weight: 500; line-height: 1.45; white-space: nowrap; letter-spacing: 0.01em; transition: margin-top 0.32s cubic-bezier(0.22, 1, 0.36, 1), padding 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease; }
 .shushu-mascot-fab.is-roaming-away .shushu-mascot-plate { margin-top: 0; padding: 5px 13px; }
-[data-theme="dark"] .shushu-mascot-plate { background: #10b981; color: #052e16; border-color: #0f172a; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
+[data-theme="dark"] .shushu-mascot-plate { background: var(--prs-primary); color: var(--prs-on-primary-dark); border-color: #0f172a; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
 .shushu-roam-toggle { height: 26px; max-width: 68px; margin-left: 6px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--prs-border); background: var(--prs-panel); color: var(--prs-muted); box-shadow: var(--prs-shadow-sm); font: inherit; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; box-sizing: border-box; cursor: pointer; opacity: 1; visibility: visible; transform: translateX(0) scale(1); transform-origin: right center; transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-width 0.24s ease, opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, color 0.15s ease, visibility 0s; }
 .shushu-roam-toggle:hover { border-color: var(--prs-primary); color: var(--prs-primary); }
 .shushu-roam-toggle.is-hidden { max-width: 0; margin-left: 0; padding-inline: 0; border-width: 0; opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(6px) scale(0.85); transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-width 0.24s ease, opacity 0.18s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.3s; }
@@ -2024,7 +2024,7 @@ body:has(.back-to-top) .shushu-bot-panel { bottom: calc(156px + env(safe-area-in
 .shushu-msg-bubble p + p { margin-top: 6px; }
 .shushu-msg-bubble code { padding: 1px 5px; border-radius: 4px; background: rgb(var(--prs-primary-rgb) / 0.1); color: var(--prs-primary); font-size: 12px; }
 .shushu-msg-user .shushu-msg-bubble { background: var(--prs-primary); color: #ffffff; border-bottom-right-radius: 4px; }
-[data-theme="dark"] .shushu-msg-user .shushu-msg-bubble { background: #10b981; color: #052e16; font-weight: 500; }
+[data-theme="dark"] .shushu-msg-user .shushu-msg-bubble { background: var(--prs-primary); color: var(--prs-on-primary-dark); font-weight: 500; }
 .shushu-msg-assistant .shushu-msg-bubble { background: var(--prs-bg); border: 1px solid var(--prs-border); color: var(--prs-text); border-bottom-left-radius: 4px; }
 .shushu-msg-loading { display: inline-flex; align-items: center; gap: 8px; color: var(--prs-muted); }
 
@@ -2089,7 +2089,7 @@ body:has(.back-to-top) .shushu-bot-panel { bottom: calc(156px + env(safe-area-in
 .shushu-bot-input-row input { flex: 1 1 auto; min-width: 0; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--prs-border); background: var(--prs-bg); color: var(--prs-text); font: inherit; font-size: 13px; outline: none; }
 .shushu-bot-input-row input:focus { border-color: var(--prs-primary); }
 .shushu-bot-input-row button { flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--prs-primary); color: #ffffff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-[data-theme="dark"] .shushu-bot-input-row button { color: #052e16; }
+[data-theme="dark"] .shushu-bot-input-row button { color: var(--prs-on-primary-dark); }
 .shushu-bot-input-row button:disabled { opacity: 0.45; cursor: not-allowed; }
 @media (max-width: 560px) {
   .shushu-mascot-dock { right: 8px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: scale(0.78); transform-origin: right bottom; }

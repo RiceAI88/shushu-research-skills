@@ -1,8 +1,9 @@
-import { test, expect } from "./fixtures.js";
+import { test, expect, cssRgb } from "./fixtures.js";
+import { THEME_TOKENS } from "../../src/tokens.js";
 
 for (const [theme, color] of [
-  ["light", "rgb(113, 113, 122)"],
-  ["dark", "rgb(161, 161, 170)"],
+  ["light", cssRgb(THEME_TOKENS.light.textSecondary)],
+  ["dark", cssRgb(THEME_TOKENS.dark.textSecondary)],
 ]) {
   test(`search icon uses the softer theme color in ${theme} mode`, async ({
     page,
@@ -51,3 +52,23 @@ for (const width of [1280, 390])
     await page.keyboard.press("/");
     await expect(original).toBeFocused();
   });
+
+for (const width of [390, 1440]) {
+  test(`typing keeps search anchored and suggestions above filters at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("./#view=card");
+    await expect(page.locator(".week-panel")).toBeVisible();
+    const input = page.locator("#searchInput");
+    const before = await input.boundingBox();
+    await input.fill("Zotero");
+    const options = page.locator(".hero-toolbar [role=option]");
+    await expect(options.nth(4)).toBeVisible();
+    expect((await input.boundingBox()).y).toBeCloseTo(before.y, 0);
+    for (const item of await options.all()) {
+      await item.click({ trial: true, timeout: 3000 });
+    }
+    await options.last().click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+  });
+}

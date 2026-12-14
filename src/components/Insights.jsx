@@ -1,8 +1,8 @@
 import { DisciplineCounts, DisciplineCoverage } from "./DisciplineInsights";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Empty, Select, Tooltip } from "antd";
 import { buildInsightData, createColorMaps } from "../insights";
-import { THEME_TOKENS } from "../tokens";
+import { useThemeTokens } from "../ThemeContext";
 import {
   AGENT_PLATFORMS,
   FONT_FAMILY,
@@ -91,11 +91,25 @@ function NoData({ text }) {
   );
 }
 
-// 响应式轻量水平柱状图（替代 @ant-design/plots Bar，零重型运行时依赖）
+// Keep one SVG unit per CSS pixel, including when a split panel resizes.
+function usePlotWidth() {
+  const ref = useRef(null);
+  const [width, setWidth] = useState(640);
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width) setWidth(Math.round(entry.contentRect.width));
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, width];
+}
+
 function HorizontalBarSvg({
   rows,
-  height,
-  padLeft,
+  height: preferredHeight,
+  labelsAbove = false,
+  padLeft: labelWidth = 0,
   padRight = 64,
   maxValue,
   entering = false,
@@ -107,17 +121,22 @@ function HorizontalBarSvg({
   getTitle,
   onSelect,
 }) {
-  const W = 640;
-  const padTop = 14;
-  const padBottom = 14;
-  const innerW = Math.max(80, W - padLeft - padRight);
+  const [ref, W] = usePlotWidth();
+  const stacked = labelsAbove || W < 520;
+  const padLeft = stacked ? 0 : labelWidth;
+  const height = stacked ? rows.length * (W < 520 ? 44 : 58) + 8 : preferredHeight;
+  const padTop = stacked ? 4 : 14;
+  const padBottom = padTop;
+  const innerW = Math.max(80, W - padLeft - (stacked ? 0 : padRight));
   const innerH = Math.max(40, height - padTop - padBottom);
   const step = rows.length ? innerH / rows.length : innerH;
-  const barH = Math.min(16, Math.max(10, step * 0.52));
+  const barH = stacked ? 9 : Math.min(14, step * 0.52);
+  const labelLimit = Math.floor((stacked ? W - 74 : padLeft - 12) / 7.5);
   const safeMax = Math.max(1, maxValue);
 
   return (
     <svg
+      ref={ref}
       className={`insight-svg${entering ? " is-entering" : ""}`}
       viewBox={`0 0 ${W} ${height}`}
       width="100%"
@@ -128,18 +147,22 @@ function HorizontalBarSvg({
         const val = Math.max(0, Number(getValue(row)) || 0);
         const bw = val > 0 ? Math.max(4, (val / safeMax) * innerW) : 2;
         const cy = padTop + step * (idx + 0.5);
-        const by = cy - barH / 2;
+        const by = stacked ? cy + 4 : cy - barH / 2;
+        const labelY = stacked ? cy - 9 : cy;
+        const name = getLabel(row);
         return (
-          <g key={row.id || row.repo || idx}>
+          <g key={row.id || row.repo || idx} className="insight-bar" onClick={() => onSelect?.(row)}>
+            <title>{getTitle(row)}</title>
+            <rect x="0" y={cy - step / 2} width={W} height={step} fill="transparent" />
             <text
-              x={padLeft - 10}
-              y={cy}
+              x={stacked ? 0 : padLeft - 10}
+              y={labelY}
               dy="0.35em"
-              textAnchor="end"
-              fill={muted}
+              textAnchor={stacked ? "start" : "end"}
+              fill="var(--prs-body)"
               fontSize="12"
             >
-              {getLabel(row)}
+              {name.length > labelLimit ? name.slice(0, labelLimit - 1) + "…" : name}
             </text>
             <rect
               className="element"
@@ -149,21 +172,15 @@ function HorizontalBarSvg({
               height={barH}
               rx={4}
               fill={getFill(row, idx)}
-              style={{
-                cursor: "pointer",
-                transformOrigin: `${padLeft}px ${cy}px`,
-              }}
-              onClick={() => onSelect?.(row)}
-            >
-              <title>{getTitle(row)}</title>
-            </rect>
+              style={{ transformOrigin: `${padLeft}px ${cy}px` }}
+            />
             <text
-              x={padLeft + bw + 7}
-              y={cy}
+              x={stacked ? W - 1 : padLeft + bw + 7}
+              y={labelY}
               dy="0.35em"
-              textAnchor="start"
+              textAnchor={stacked ? "end" : "start"}
               fill={muted}
-              fontSize="11.5"
+              fontSize="12"
             >
               {getRightText(row)}
             </text>
@@ -172,6 +189,10 @@ function HorizontalBarSvg({
       })}
     </svg>
   );
+}
+
+function shortChartName(name) {
+  return name.length > 18 ? name.slice(0, 17) + "…" : name;
 }
 
 // 响应式多序列相对增长折线图（原生矢量渲染，自带终点标签防重叠）
@@ -187,10 +208,10 @@ function TrendLineSvg({
   baselineLabel,
   onOpenRepo,
 }) {
-  const W = 680;
+  const [ref, W] = usePlotWidth();
   const H = 280;
   const padL = 54;
-  const padR = 132;
+  const padR = W < 480 ? 22 : 146;
   const padT = 16;
   const padB = 34;
   const plotW = W - padL - padR;
@@ -255,6 +276,7 @@ function TrendLineSvg({
 
   return (
     <svg
+      ref={ref}
       className="insight-svg"
       viewBox={`0 0 ${W} ${H}`}
       width="100%"
@@ -279,7 +301,7 @@ function TrendLineSvg({
               dy="0.35em"
               textAnchor="end"
               fill={muted}
-              fontSize="11.5"
+              fontSize="12"
             >
               {`${Math.round(yv * 10) / 10}%`}
             </text>
@@ -295,7 +317,7 @@ function TrendLineSvg({
             y={H - 10}
             textAnchor="middle"
             fill={muted}
-            fontSize="11.5"
+            fontSize="12"
           >
             {new Date(tv).toISOString().slice(5, 10)}
           </text>
@@ -332,18 +354,19 @@ function TrendLineSvg({
               {`${s.repo} (${s.last.date}): ${percent(s.last.growthPercent)} · ${fmt(s.last.stars)} Stars | ${baselineLabel}: ${s.last.baselineDate} (${fmt(s.last.baselineStars)} Stars)`}
             </title>
           </circle>
-          <text
-            x={s.lastX + 7}
-            y={s.labelY}
-            dy="0.35em"
-            textAnchor="start"
-            fill={muted}
-            fontSize="10.5"
-            style={{ cursor: "pointer" }}
-            onClick={() => onOpenRepo?.(s.repo)}
-          >
-            {s.shortName}
-          </text>
+          {W >= 480 && (
+            <text
+              x={s.lastX + 7}
+              y={s.labelY}
+              dy="0.35em"
+              fill={muted}
+              fontSize="12"
+              style={{ cursor: "pointer" }}
+              onClick={() => onOpenRepo?.(s.repo)}
+            >
+              {shortChartName(s.shortName)}
+            </text>
+          )}
         </g>
       ))}
     </svg>
@@ -356,7 +379,6 @@ function LogScatterSvg({
   scatterDomain,
   scatterTicks,
   growthTicks,
-  dark,
   muted,
   grid,
   fmt,
@@ -365,7 +387,7 @@ function LogScatterSvg({
   growthLabel,
   onOpenRepo,
 }) {
-  const W = 680;
+  const [ref, W] = usePlotWidth();
   const H = 300;
   const padL = 54;
   const padR = 24;
@@ -393,13 +415,13 @@ function LogScatterSvg({
     ((Math.log10(Math.max(1, stars || 1)) - logMinX) / spanX) * plotW;
   const toY = (gLog) => padT + (1 - (gLog - minY) / (maxY - minY)) * plotH;
 
-  const dotColor = dark ? "#34D399" : "#0D9F6E";
+  const dotColor = "var(--prs-primary)";
   const highlightLabels = scatterData
     .filter((d) => d.highlight)
     .map((datum) => {
       const cx = toX(datum.stars);
       const cy = toY(datum.growthLog);
-      const alignEnd = cx > W - 140;
+      const alignEnd = cx > W / 2;
       return {
         repo: datum.repo,
         shortName: datum.repo.split("/").pop(),
@@ -420,6 +442,7 @@ function LogScatterSvg({
 
   return (
     <svg
+      ref={ref}
       className="insight-svg"
       viewBox={`0 0 ${W} ${H}`}
       width="100%"
@@ -445,14 +468,15 @@ function LogScatterSvg({
               dy="0.35em"
               textAnchor="end"
               fill={muted}
-              fontSize="11.5"
+              fontSize="12"
             >
               {compactFmt.format(rawVal)}
             </text>
           </g>
         );
       })}
-      {scatterTicks.map((sx) => {
+      {scatterTicks.map((sx, index) => {
+        if (W < 420 && index % 2 && index < scatterTicks.length - 1) return null;
         const x = toX(sx);
         return (
           <text
@@ -461,7 +485,7 @@ function LogScatterSvg({
             y={H - 18}
             textAnchor="middle"
             fill={muted}
-            fontSize="11.5"
+            fontSize="12"
           >
             {compactFmt.format(sx)}
           </text>
@@ -506,10 +530,10 @@ function LogScatterSvg({
           y={lbl.y}
           textAnchor={lbl.alignEnd ? "end" : "start"}
           fill={muted}
-          fontSize="10"
+          fontSize="12"
           pointerEvents="none"
         >
-          {lbl.shortName}
+          {shortChartName(lbl.shortName)}
         </text>
       ))}
     </svg>
@@ -571,9 +595,9 @@ export default function Insights({
     () => buildInsightData(items, history, generatedAt, days, selectedTrends),
     [items, history, generatedAt, days, selectedTrends],
   );
-  const colors = useMemo(() => createColorMaps(allItems), [allItems]);
+  const themeTokens = useThemeTokens();
+  const colors = useMemo(() => createColorMaps(allItems, themeTokens.categories), [allItems, themeTokens]);
   const dark = state.theme === "dark";
-  const themeTokens = THEME_TOKENS[state.theme] || THEME_TOKENS.light;
   const muted = themeTokens.textSecondary;
   const grid = themeTokens.border;
 
@@ -733,23 +757,14 @@ export default function Insights({
               >
                 <HorizontalBarSvg
                   rows={data.growth}
-                  height={300}
-                  padLeft={isMobile ? 128 : 190}
-                  padRight={72}
+                  labelsAbove
                   maxValue={growthBarMax}
                   entering={entering && !reducedMotion}
                   muted={muted}
-                  getLabel={(d) => short(String(d.repo).split("/").pop())}
+                  getLabel={(d) => d.repo.split("/").pop()}
                   getValue={(d) => d.growth}
                   getRightText={(d) => signed(d.growth)}
-                  getFill={(d, idx) =>
-                    // 增长语义统一用鲜橙：第一名实心；其余亮色用半透明橙，暗色用石板灰（避免橙色叠深底发褐）
-                    idx === 0
-                      ? themeTokens.warm
-                      : dark
-                        ? "#475569"
-                        : `${themeTokens.warm}73`
-                  }
+                  getFill={(_, idx) => idx === 0 ? themeTokens.warm : themeTokens.primary}
                   getTitle={(d) =>
                     `${d.repo} · ${t("insightGrowth")}: ${signed(d.growth)}`
                   }
@@ -856,9 +871,7 @@ export default function Insights({
                         getRightText={(c) => String(c.count)}
                         getFill={(c) =>
                           state.task === c.id
-                            ? dark
-                              ? "#34D399"
-                              : "#0D9F6E"
+                            ? themeTokens.primary
                             : dark
                               ? "#475569"
                               : "#CBD5E1"
@@ -876,7 +889,7 @@ export default function Insights({
                           aria-pressed={state.task === c.id}
                         >
                           <i
-                            style={{ background: dark ? "#34D399" : "#0D9F6E" }}
+                            style={{ background: themeTokens.primary }}
                           />
                           <span>{c.label}</span>
                           <b>{c.count}</b>
@@ -1044,7 +1057,6 @@ export default function Insights({
                         scatterDomain={scatterDomain}
                         scatterTicks={scatterTicks}
                         growthTicks={growthTicks}
-                        dark={dark}
                         muted={muted}
                         grid={grid}
                         fmt={fmt}
@@ -1057,7 +1069,7 @@ export default function Insights({
                     <div className="scatter-legend">
                       <span>
                         <i
-                          style={{ background: dark ? "#34D399" : "#0D9F6E" }}
+                          style={{ background: themeTokens.primary }}
                         />
                         {state.lang === "zh"
                           ? "深色：近 7 日增长前 3 · 浅色：其他项目"

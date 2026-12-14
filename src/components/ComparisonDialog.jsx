@@ -34,7 +34,6 @@ export default function ComparisonDialog({
   repos,
   items = [],
   lang = "zh",
-  theme = "light",
   history,
   t,
 }) {
@@ -326,7 +325,7 @@ export default function ComparisonDialog({
       </div>
       <h3>{t("compareGrowth")}</h3>
       <p className="muted">{t("compareHint")}</p>
-      <ComparisonChart repos={repos} history={history} theme={theme} t={t} />
+      <ComparisonChart repos={repos} history={history} t={t} />
     </Modal>
   );
 }

@@ -1,12 +1,14 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CaretRightFilled, PauseOutlined } from "@ant-design/icons";
 import { createSurface, focusSurface, paintSurface } from "../growthSurface";
+import { useThemeTokens } from "../ThemeContext";
 import { useSiteReducedMotion } from "./SiteMotion";
 
 export function GrowthAtlas({ data, theme, lang, focusRepo }) {
   const dark = theme === "dark",
     zh = lang === "zh";
   const reduced = useSiteReducedMotion();
+  const colors = useThemeTokens().surface;
   const geometry = useMemo(() => createSurface(data), [data]);
   const surface = useMemo(() => focusSurface(geometry, focusRepo), [geometry, focusRepo]);
   const [mode, setMode] = useState(dark ? 0 : 1);
@@ -54,8 +56,8 @@ export function GrowthAtlas({ data, theme, lang, focusRepo }) {
     let leftLimit, topLimit, plane;
     function draw(t) {
       position.current = t;
-      paintSurface(ctx, surface, dark, t);
-      if (focusRepo) {
+      paintSurface(ctx, surface, dark, t, colors);
+      if (plane) {
         const px = plane.x + (plane.width * (x + (rx - x) * t)) / 1600;
         const py = plane.y + (plane.height * (y + (ry - y) * t)) / 760;
         label.style.right = Math.min(innerWidth < 901 ? 13 : 21, px - leftLimit) + "px";
@@ -71,7 +73,7 @@ export function GrowthAtlas({ data, theme, lang, focusRepo }) {
       if (entries && node.width === width && node.height === height) return;
       if (node.width !== width) node.width = width;
       if (node.height !== height) node.height = height;
-      if (focusRepo) {
+      if (focusRepo || innerWidth < 901) {
         plane = node.getBoundingClientRect();
         leftLimit =
           (innerWidth < 901
@@ -85,6 +87,7 @@ export function GrowthAtlas({ data, theme, lang, focusRepo }) {
           label.offsetHeight +
           (innerWidth < 901 ? 5 : 88);
       } else {
+        plane = null;
         label.style.removeProperty("right");
         label.style.removeProperty("bottom");
       }
@@ -110,7 +113,7 @@ export function GrowthAtlas({ data, theme, lang, focusRepo }) {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [dark, mode, reduced, visible, surface, focusRepo]);
+  }, [dark, mode, reduced, visible, surface, focusRepo, colors]);
 
   const date = (value) => value.slice(5).replace("-", ".");
   const format = (value) => value.toLocaleString("en-US");
@@ -169,8 +172,8 @@ export function GrowthAtlas({ data, theme, lang, focusRepo }) {
           }
         >
           {zh
-            ? `${rows.length} 个项目　·　${dates.length} 天净增 `
-            : `${rows.length} projects · ${dates.length} days `}
+            ? `${rows.length} 个项目合计 · ${dates.length} 天净增 `
+            : `${rows.length} projects combined · ${dates.length} days `}
           <strong>+{format(total)}</strong> Stars
         </span>
 

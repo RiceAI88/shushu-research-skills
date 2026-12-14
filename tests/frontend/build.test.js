@@ -1,3 +1,4 @@
+import { THEME_TOKENS } from "../../src/tokens.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
@@ -155,4 +156,19 @@ test("rankings script uses defer and manifest icons match real PNG dimensions", 
     assert.equal(`${width}x${height}`, icon.sizes, `${icon.src} PNG dimensions must match declared sizes`);
   }
   assert.ok(purposes.has("any") && purposes.has("maskable"));
+});
+
+test("both locales, monthly reports, 404 and the install manifest share the site palette", async () => {
+  const { light, dark } = THEME_TOKENS;
+  for (const path of ["index.html", "en/index.html", "404.html", "assets/styles.css"]) {
+    const source = await readFile("dist/" + path, "utf8");
+    assert.ok(source.includes("--prs-primary:" + light.primary + ";"), path);
+    assert.ok(source.includes("--prs-primary:" + dark.primary + ";"), path);
+    if (path.endsWith(".html")) {
+      assert.deepEqual([...source.matchAll(/name="theme-color" content="([^"]+)"/g)].map(m => m[1]), [light.primary]);
+    }
+  }
+  const manifest = JSON.parse(await readFile("dist/manifest.webmanifest", "utf8"));
+  assert.equal(manifest.theme_color, light.primary);
+  assert.equal(manifest.background_color, light.bgLayout);
 });

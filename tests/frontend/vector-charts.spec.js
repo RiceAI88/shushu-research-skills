@@ -121,3 +121,19 @@ for (const [name, series] of [
       );
   });
 }
+
+test("growth labels keep their size and desktop coverage fits without scrolling", async ({ page }) => {
+  await page.goto("./#section=insights");
+  const matrix = page.locator(".discipline-matrix-scroll");
+  await expect(matrix).toBeVisible();
+  expect(await matrix.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+  const chart = page.getByTestId("insight-growth").locator(".plot-host svg");
+  for (const width of [390, 320, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(() => chart.evaluate(el =>
+      Math.min(...Array.from(el.querySelectorAll("text"), node =>
+        parseFloat(getComputedStyle(node).fontSize) * node.getScreenCTM().a,
+      )),
+    )).toBeGreaterThanOrEqual(11.9);
+  }
+});

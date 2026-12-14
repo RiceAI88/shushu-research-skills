@@ -104,10 +104,10 @@ function circle(ctx, x, y, r, fill) {
   ctx.fill();
 }
 
-function guides(ctx, dark, ring) {
+function guides(ctx, colors, ring) {
   ctx.save();
   ctx.globalAlpha = ring;
-  ctx.strokeStyle = dark ? "#8abaff60" : "#8793a561";
+  ctx.strokeStyle = colors.guide;
   ctx.lineWidth = 0.8;
   for (let r = 570; r > 50; r -= 83) {
     ctx.beginPath();
@@ -127,7 +127,7 @@ function guides(ctx, dark, ring) {
   ctx.restore();
 }
 
-export function paintSurface(ctx, surface, dark, ring) {
+export function paintSurface(ctx, surface, dark, ring, colors) {
   const { lines, point, ridge } = surface;
   const { width, height } = ctx.canvas;
   ctx.setTransform(width / 1600, 0, 0, height / 760, 0, 0);
@@ -135,23 +135,22 @@ export function paintSurface(ctx, surface, dark, ring) {
   const settled = ring === 0 || ring === 1;
   let seed = 10423;
   const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  ctx.fillStyle = colors.dots;
   if (dark) {
-    ctx.fillStyle = "#b8daff80";
     for (let i = 0; i < 1450; i++) {
       const size = random() ** 4 * 1.6 + 0.3;
       ctx.fillRect(random() * 1600, random() * 650, size, size);
     }
   } else {
-    ctx.fillStyle = "#9da6b461";
     for (let x = 600; x < 1510; x += 12)
       for (let y = 100; y < 630; y += 15) ctx.fillRect(x, y, 0.9, 1.2);
   }
-  if (ring) guides(ctx, dark, ring);
+  if (ring) guides(ctx, colors, ring);
   const gradient = ctx.createLinearGradient(0, 120, 0, 720);
-  gradient.addColorStop(0, "#efffff");
-  gradient.addColorStop(0.35, "#83ccff");
-  gradient.addColorStop(0.72, "#4789f1");
-  gradient.addColorStop(1, "#243e67");
+  gradient.addColorStop(0, colors.gradient[0]);
+  gradient.addColorStop(0.35, colors.gradient[1]);
+  gradient.addColorStop(0.72, colors.gradient[2]);
+  gradient.addColorStop(1, colors.gradient[3]);
   const step = settled ? 1 : 4;
   for (let j = 0; j <= LAYERS; j += step) {
     const row = lines[j],
@@ -160,7 +159,7 @@ export function paintSurface(ctx, surface, dark, ring) {
     for (let i = 0; i < row.length; i += step * 4) {
       path.lineTo(mix(row[i], row[i + 2], ring), mix(row[i + 1], row[i + 3], ring));
     }
-    ctx.strokeStyle = dark ? gradient : "#17263e";
+    ctx.strokeStyle = dark ? gradient : colors.stroke;
     ctx.globalAlpha = dark ? (major ? 0.84 : 0.36) : major ? 0.72 : 0.25;
     ctx.lineWidth = major ? 1.1 : 0.65;
     ctx.stroke(path);
@@ -168,12 +167,12 @@ export function paintSurface(ctx, surface, dark, ring) {
       path.lineTo(mix(row.at(-4), row.at(-2), ring), 850);
       path.lineTo(mix(row[0], row[2], ring), 850);
       ctx.globalAlpha = (1 - ring) ** 3 * (major ? 0.58 : 0.22);
-      ctx.fillStyle = dark ? "#041329" : "#f6f7f9";
+      ctx.fillStyle = colors.fill;
       ctx.fill(path);
     }
     if (dark && settled) {
       ctx.globalAlpha = ring ? 0.35 : 0.84;
-      ctx.fillStyle = "#a4d9ff";
+      ctx.fillStyle = colors.spark;
       for (let i = ring * SHOULDER * 4; i < row.length; i += 4) {
         const size = 0.4 + random() ** 3 * 1.8;
         const spread = random() ** 6 * 23 + 2;
@@ -187,7 +186,7 @@ export function paintSurface(ctx, surface, dark, ring) {
     }
   }
   ctx.globalAlpha = 1;
-  const accent = dark ? "#ffac70" : "#e94b21";
+  const accent = colors.ridge;
   if (surface.weekly || !dark || ring > 0) {
     ctx.beginPath();
     const row = lines[ridge];
@@ -201,7 +200,7 @@ export function paintSurface(ctx, surface, dark, ring) {
   }
   const x = mix(point[0], point[2], ring),
     y = mix(point[1], point[3], ring);
-  ctx.strokeStyle = dark ? "#c2d9f0" : "#69798c";
+  ctx.strokeStyle = colors.leader;
   ctx.lineWidth = 0.9;
   ctx.setLineDash([2, 4]);
   ctx.beginPath();

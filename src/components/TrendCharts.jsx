@@ -1,6 +1,6 @@
 import React from "react";
 import { Empty } from "antd";
-import { THEME_TOKENS } from "../tokens";
+import { useThemeTokens } from "../ThemeContext";
 export function Sparkline({ repo, history, width = 100, height = 28, label }) {
   const pad = 3;
   const points = (history?.series?.[repo] || [])
@@ -87,9 +87,8 @@ export function Sparkline({ repo, history, width = 100, height = 28, label }) {
   );
 }
 
-export function ComparisonChart({ repos, history, theme = "light", t }) {
-  // 复用统一设计令牌中的高区分度对比三色组（翠绿 / 天蓝 / 琥珀）
-  const colors = (THEME_TOKENS[theme] || THEME_TOKENS.light).chartSeries;
+export function ComparisonChart({ repos, history, t }) {
+  const colors = useThemeTokens().chartSeries;
   const dashes = [undefined, "7 4", "2 4"];
   const series = repos.map((repo) => {
     const points = (history?.series?.[repo] || [])

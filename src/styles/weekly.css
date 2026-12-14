@@ -245,13 +245,15 @@ html[lang="en"] .week-tabs button {
 .atlas-controls[data-mode="1"] .atlas-mode:first-child::after {
   transform: translateX(calc(100% + var(--switch-gap)));
 }
-@media (max-width: 760px) {
-  .week-list button {
-    height: 30px;
-  }
-  .week-track {
-    min-height: 193px;
-  }
+@media (max-width: 580px) {
+  .week-panel {margin-top: 7px}
+  .week-tabs {height: 34px}
+  .week-pick {padding-top: 9px; gap: 6px}
+  .week-actions {margin-top: 0}
+  .week-actions button {min-height: 28px}
+  .week-list {padding-top: 4px}
+  .week-list button {height: 25px}
+  .week-track {min-height: 0}
 }
 @media (max-width: 900px) {
   .week-tabs {

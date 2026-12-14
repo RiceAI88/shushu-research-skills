@@ -1,5 +1,6 @@
 import { cp, mkdir, copyFile, readdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { THEME_TOKENS, staticThemeCss } from "../src/tokens.js";
 
 const PUBLIC_DATA_FILES = new Set([
   "rankings.json",
@@ -18,8 +19,8 @@ await mkdir("dist/docs", { recursive: true });
 for (const file of await readdir("docs"))
   if (file.endsWith(".md")) await copyFile(`docs/${file}`, `dist/docs/${file}`);
 await mkdir("dist/assets", { recursive: true });
+await writeFile("dist/assets/styles.css", staticThemeCss() + "\n" + await readFile("assets/styles.css", "utf8"));
 for (const file of [
-  "styles.css",
   "og-cover.svg",
   "og-cover.png",
   "og-cover-en.svg",
@@ -660,8 +661,8 @@ const webManifest = {
   start_url: "/",
   scope: "/",
   display: "standalone",
-  background_color: "#f8fafc",
-  theme_color: "#0d9f6e",
+  background_color: THEME_TOKENS.light.bgLayout,
+  theme_color: THEME_TOKENS.light.primary,
   icons: [
     {
       src: "/assets/favicon.png",
@@ -711,7 +712,7 @@ const notFoundHtml = `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0d9f6e" />
+    <meta name="theme-color" content="${THEME_TOKENS.light.primary}" />
     <title>页面未找到 · 科研鼠鼠 Skills 导航站</title>
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <script>
@@ -737,23 +738,21 @@ const notFoundHtml = `<!doctype html>
       })();
     </script>
     <style>
-      :root { color-scheme: light dark; --bg: #f8fafc; --panel: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --primary: #0d9f6e; --tint: #ecfdf5; }
-      @media (prefers-color-scheme: dark) {
-        :root { --bg: #0b1120; --panel: #111827; --text: #f1f5f9; --muted: #94a3b8; --border: #1e293b; --primary: #10b981; --tint: rgba(16,185,129,0.14); }
-      }
+      ${staticThemeCss()}
+      :root { color-scheme: light dark; }
       * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
-      main { max-width: 560px; width: 100%; padding: 32px 28px; border-radius: 20px; background: var(--panel); border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08); text-align: center; }
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--prs-bg); color: var(--prs-text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      main { max-width: 560px; width: 100%; padding: 32px 28px; border-radius: 20px; background: var(--prs-panel); border: 1px solid var(--prs-border); box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08); text-align: center; }
       img { display: block; margin: 0 auto 12px; }
       h1 { margin: 0 0 8px; font-size: 20px; }
-      p { margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+      p { margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: var(--prs-muted); }
       form { display: flex; gap: 8px; margin-bottom: 18px; }
-      input { flex: 1; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 13.5px; outline: none; }
-      input:focus { border-color: var(--primary); }
-      button, .home-btn { height: 38px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--primary); color: #fff; font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+      input { flex: 1; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--prs-border); background: var(--prs-bg); color: var(--prs-text); font: inherit; font-size: 13.5px; outline: none; }
+      input:focus { border-color: var(--prs-primary); }
+      button, .home-btn { height: 38px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--prs-primary); color: var(--prs-on-primary); font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
       .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; }
-      .pill { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); text-decoration: none; font-size: 12.5px; }
-      .pill:hover { border-color: var(--primary); color: var(--primary); background: var(--tint); }
+      .pill { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--prs-border); color: var(--prs-muted); text-decoration: none; font-size: 12.5px; }
+      .pill:hover { border-color: var(--prs-primary); color: var(--prs-primary); background: var(--prs-tint); }
     </style>
   </head>
   <body>

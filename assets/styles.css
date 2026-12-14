@@ -1,37 +1,11 @@
-/* 科研鼠鼠 · Skills 导航站 — 静态月度报告样式表（翡翠绿主色 + 鲜橙点缀，支持系统明暗自适应） */
+/* 月报色板由 Vite 和静态构建从 src/palette.js 注入。 */
 :root {
   color-scheme: light dark;
-  --prs-primary: #0d9f6e;
-  --prs-primary-hover: #047857;
-  --prs-tint: #eef7f3;
-  --prs-warm: #f26a1b;
-  --prs-warm-strong: #ea580c;
-  --prs-warm-tint: #fff1e8;
-  --prs-bg: #f4f7fa;
-  --prs-panel: #ffffff;
-  --prs-surface: #f8fafc;
-  --prs-text: #0f172a;
-  --prs-body: #334155;
-  --prs-muted: #64748b;
-  --prs-border: #e2e8f0;
   --prs-shadow: 0 8px 28px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --prs-primary: #34d399;
-    --prs-primary-hover: #6ee7b7;
-    --prs-tint: #12241f;
-    --prs-warm: #ff7a1a;
-    --prs-warm-strong: #ff8a3d;
-    --prs-warm-tint: rgba(255, 122, 26, 0.16);
-    --prs-bg: #0b111e;
-    --prs-panel: #111a2c;
-    --prs-surface: #162032;
-    --prs-text: #f1f5f9;
-    --prs-body: #cbd5e1;
-    --prs-muted: #94a3b8;
-    --prs-border: #1e293b;
     --prs-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
   }
 }
@@ -231,7 +205,7 @@ main {
 .report-promo-cta:hover {
   border-color: var(--prs-primary);
   background: var(--prs-primary);
-  color: #ffffff;
+  color: var(--prs-on-primary);
   text-decoration: none;
 }
 
@@ -346,14 +320,8 @@ nav a:hover {
 
 nav b {
   background: var(--prs-primary);
-  color: #ffffff;
+  color: var(--prs-on-primary);
   font-weight: 650;
-}
-
-@media (prefers-color-scheme: dark) {
-  nav b {
-    color: #06281e;
-  }
 }
 
 h2 {

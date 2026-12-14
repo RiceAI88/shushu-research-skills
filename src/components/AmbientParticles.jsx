@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { useThemeTokens } from "../ThemeContext";
 import { useSiteReducedMotion } from "./SiteMotion";
 
 /**
@@ -8,6 +9,7 @@ import { useSiteReducedMotion } from "./SiteMotion";
  */
 export function AmbientParticles({ theme = "light" }) {
   const canvasRef = useRef(null);
+  const [neutralRgb, accentRgb] = useThemeTokens().particles;
   const reducedMotion = useSiteReducedMotion();
 
   useEffect(() => {
@@ -23,8 +25,6 @@ export function AmbientParticles({ theme = "light" }) {
     let particles = [];
     const pointer = { x: -9999, y: -9999, active: false };
     const isDark = theme === "dark";
-    const neutralRgb = isDark ? "186, 211, 243" : "80, 111, 151";
-    const accentRgb = isDark ? "139, 198, 255" : "91, 139, 190";
 
     const createParticles = (w, h) => {
       const targetCount = w < 760 ? 20 : Math.min(48, Math.max(32, Math.round((w * h) / 34000)));
@@ -189,7 +189,7 @@ export function AmbientParticles({ theme = "light" }) {
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("mouseleave", onPointerLeave);
     };
-  }, [theme, reducedMotion]);
+  }, [theme, reducedMotion, neutralRgb, accentRgb]);
 
   return (
     <canvas

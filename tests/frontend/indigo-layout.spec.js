@@ -1,4 +1,5 @@
-import { test, expect } from "./fixtures.js";
+import { test, expect, cssRgb } from "./fixtures.js";
+import { THEME_TOKENS } from "../../src/tokens.js";
 import { readFileSync } from "node:fs";
 const data = JSON.parse(
   readFileSync(new URL("../../data/rankings.json", import.meta.url), "utf8"),
@@ -32,7 +33,7 @@ test("neutral palette, centered search, weekly spotlight and cards follow the fi
   );
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(250, 250, 250)",
+    cssRgb(THEME_TOKENS.light.bgLayout),
   );
   await expect(page.locator(".top-notice-bar")).toHaveCount(0);
   await expect(page.getByTestId("hero-live-pill")).toBeVisible();
@@ -60,7 +61,7 @@ test("neutral palette, centered search, weekly spotlight and cards follow the fi
   expect(first.y).toBeLessThan(filters.y + filters.height + 60);
   await expect(page.locator(".task-selection-indicator")).toHaveCSS(
     "background-color",
-    "rgb(24, 24, 27)",
+    cssRgb(THEME_TOKENS.light.variables.selected),
   );
   await expect(page.locator(".task-selection-indicator")).toHaveCSS(
     "border-radius",
@@ -135,4 +136,29 @@ test("weekly spotlight opens quick-start drawer, copies client prompt and steps 
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await page.getByRole("searchbox").fill("Zotero");
   await expect(spotlight).toHaveCount(0);
+});
+
+test("phone advisor clears the content and dark copy actions are readable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.goto("./#view=card&theme=dark");
+  const dock = page.locator(".shushu-mascot-dock");
+  const header = await page.locator(".site-nav").boundingBox();
+  const advisor = await dock.boundingBox();
+  expect(advisor.y + advisor.height).toBeLessThanOrEqual(header.height);
+  const first = page.getByTestId("repo-card").first();
+  expect((await first.boundingBox()).y).toBeLessThan(900);
+  await first.scrollIntoViewIfNeeded();
+  await expect(dock).not.toBeInViewport();
+  await first.locator(".repo-title").click();
+  const copy = page.locator(".usage-copy-prompt-btn").first();
+  await expect(copy).toHaveCSS("color", cssRgb(THEME_TOKENS.dark.primary));
+});
+
+test("narrow English toolbar keeps discipline and sort buttons separate", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 880 });
+  await page.goto("./#view=card&lang=en");
+  const discipline = await page.getByTestId("discipline-trigger").boundingBox();
+  const sort = await page.getByTestId("sort-dropdown-trigger").boundingBox();
+  expect(discipline.x + discipline.width).toBeLessThan(sort.x);
 });

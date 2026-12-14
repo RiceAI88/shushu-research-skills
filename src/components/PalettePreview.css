@@ -1,0 +1,49 @@
+/* 面板独立于被调色的页面，极端配色下也能操作还原。 */
+.palette-preview {
+  position: fixed;
+  z-index: 10000;
+  bottom: 14px;
+  left: 14px;
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  color: #182133;
+  background: white;
+  border: 1px solid #dfe3ea;
+  border-radius: 14px;
+  box-shadow: 0 8px 40px #1018301f;
+  font: 13px/1.5 system-ui, sans-serif;
+}
+.palette-preview details {padding: 12px}
+.palette-preview details[open] {width: min(306px, 100vw - 28px)}
+.palette-preview summary {font-weight: 600; cursor: pointer}
+.palette-preview small {color: #636f82; font-size: 11px; font-weight: 400}
+.palette-preview summary small {margin-left: 6px}
+.palette-preview button {
+  background: #f4f6f9;
+  color: inherit;
+  font: inherit;
+  padding: 6px 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.palette-preview button:is(:hover, [aria-pressed=true]) {border-color: #8190a8}
+.palette-presets, .palette-fields, .palette-actions {display: grid; gap: 6px; margin-top: 12px}
+.palette-presets {grid-template-columns: repeat(2, 1fr)}
+.palette-presets i {display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px}
+.palette-fields {grid-template-columns: 1fr 1fr; gap: 10px}
+.palette-fields label {display: flex; align-items: center; gap: 8px; cursor: pointer}
+.palette-fields input {
+  background: white;
+  border: 1px solid #dfe3ea;
+  padding: 1px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.palette-fields input::-webkit-color-swatch-wrapper {padding: 0}
+.palette-fields input::-webkit-color-swatch {border: 0; border-radius: 7px}
+.palette-fields code {display: block; color: #526078; font-size: 11px}
+.palette-actions {grid-template-columns: 1fr 2fr; margin-bottom: 6px}
+.palette-actions button:last-child {background: #182133; color: white}

@@ -38,18 +38,19 @@ export function DisciplineCoverage({ items, state, update, t }) {
         <table className="discipline-matrix"><thead><tr><th>{zh ? '专业' : 'Discipline'}</th>{tasks.map(task=><th key={task.id}>{t(TASK_LABEL_KEYS[task.id])}</th>)}</tr></thead>
           <tbody>{rows.map(d=><tr key={d.id}><th scope="row">{d[state.lang]}</th>{tasks.map(task=>{
             const count=cells.find(c=>c.discipline===d.id&&c.task===task.id).count;
-            return <td key={task.id}><button className={!count?'matrix-zero':''} style={{'--cell-strength':count ? .12+.75*count/max : 0, color: count/max > .55 ? (state.theme === 'dark' ? '#06281e' : '#fff') : 'var(--prs-text)'}} aria-label={`${d[state.lang]} · ${t(TASK_LABEL_KEYS[task.id])} · ${count}`} onClick={()=>choose(d.id,task.id)}>{count}</button></td>;
+            return <td key={task.id}><button className={!count?'matrix-zero':''} style={{'--cell-strength':count ? .12+.75*count/max : 0, color: count/max > (state.theme === 'dark' ? .48 : .75) ? (state.theme === 'dark' ? 'var(--prs-on-primary-dark)' : '#fff') : 'var(--prs-text)'}} aria-label={`${d[state.lang]} · ${t(TASK_LABEL_KEYS[task.id])} · ${count}`} onClick={()=>choose(d.id,task.id)}>{count}</button></td>;
           })}</tr>)}</tbody>
         </table>
       </div>
-      <p className="discipline-chart-note">{zh ? '颜色越深，收录越多；每个数字可点击，同仓库可属于多个任务。' : 'Darker means more repositories. Click any count; tasks can overlap.'}</p>
+      <p className="discipline-chart-note">{zh ? '颜色越浓，收录越多。点击数字查看项目，同一仓库可属于多个任务。' : 'Stronger color means more repositories. Click any count; tasks can overlap.'}</p>
     </article>
-    <article className="insight-panel" data-testid="discipline-gaps">
-      <h3>{zh ? '本站收录较少的方向' : 'Underrepresented in this site'}</h3>
-      <p className="discipline-chart-note">{zh ? '基于搜索、平台等筛选和已核对标签，不代表 GitHub 上没有相关 Skills。' : 'Based on this selection and reviewed tags, not the absence of Skills on GitHub.'}</p>
-      {gaps.length ? <ul className="discipline-gap-list">{gaps.map(d=><li key={d.id}><button onClick={()=>choose(d.id)}>{d[state.lang]}<span>{d.items.length} {zh?'个仓库':'repositories'}</span></button></li>)}</ul> : <p>{zh?'当前各专业均已收录至少 5 个适用仓库。':'Every discipline in this selection has at least 5 repositories.'}</p>}
+    <article className="insight-panel coverage-note" data-testid="discipline-gaps">
+      <h3>{gaps.length
+        ? (zh ? '收录较少的方向' : 'Underrepresented disciplines')
+        : (zh ? '各专业均已收录至少 5 个适用仓库' : 'Every discipline has at least 5 repositories')}</h3>
+      <p className="discipline-chart-note">{zh ? '仅统计当前筛选下已核对的专业项目，不计通用工具；收录较少不代表 GitHub 上没有相关 Skills。' : 'Only reviewed specialist projects in this selection count. Low coverage does not indicate an absence of Skills on GitHub.'}</p>
+      {gaps.length > 0 && <ul className="discipline-gap-list">{gaps.map(d=><li key={d.id}><button onClick={()=>choose(d.id)}>{d[state.lang]}<span>{d.items.length} {zh?'个仓库':'repositories'}</span></button></li>)}</ul>}
       <a className="discipline-recommend-link" href={`${REPOSITORY_URL}/issues/new?template=recommend-repo.yml`} target="_blank" rel="noopener noreferrer">{zh?'推荐我在用的科研 Skill →':'Recommend a research Skill →'}</a>
-      <p className="discipline-chart-note">{zh ? '通用科研工具不重复计入专业数量，未核对项目不用于填补空白。' : 'General and unreviewed tools do not inflate specialist coverage.'}</p>
     </article>
   </div>;
 }

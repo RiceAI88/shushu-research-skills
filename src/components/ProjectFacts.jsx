@@ -37,14 +37,7 @@ export function ProjectFacts({ item, state, t }) {
       : null;
 
   const maxTaskItems = range && range.length > (zh ? 9 : 14) ? 1 : 2;
-  const taskSummary = tasks.length
-    ? compactLabels(tasks, maxTaskItems, zh ? 8 : 18, " · ")
-    : zh
-      ? "未分类"
-      : "Unclassified";
-  const taskTooltip = tasks.length
-    ? `${zh ? "适用场景：" : "Tasks: "}${tasks.join(" · ")}`
-    : taskSummary;
+  const taskSummary = compactLabels(tasks, maxTaskItems, zh ? 8 : 18, " · ");
 
   return (
     <div className="project-facts">
@@ -61,11 +54,13 @@ export function ProjectFacts({ item, state, t }) {
               {range}
             </span>
           ))}
-        <Tooltip title={taskTooltip}>
-          <span data-testid="card-tasks" className="card-tasks">
-            {taskSummary}
-          </span>
-        </Tooltip>
+        {taskSummary && (
+          <Tooltip title={`${zh ? "适用场景：" : "Tasks: "}${tasks.join(" · ")}`}>
+            <span data-testid="card-tasks" className="card-tasks">
+              {taskSummary}
+            </span>
+          </Tooltip>
+        )}
         {level && !range && (
           <Tooltip
             trigger={["hover", "focus", "click"]}

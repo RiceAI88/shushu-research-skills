@@ -27,6 +27,10 @@ export const test = base.extend({
 });
 export { expect };
 
+export function cssRgb(hex) {
+  return "rgb(" + hex.slice(1).match(/../g).map(pair => parseInt(pair, 16)).join(", ") + ")";
+}
+
 // 榜单页的收录范围已并入「筛选」面板；数据洞察页仍为独立「收录范围」弹层
 export async function openScope(page) {
  const scope=page.getByRole('button',{name:/^(收录范围|Scope)/}).first();

@@ -1,13 +1,6 @@
-// 图表分类色：翠绿主色 + 鲜橙点缀，避免相邻两种绿色难以区分
-export const WARM_PALETTE = [
-  "#0D9F6E",
-  "#F26A1B",
-  "#0284C7",
-  "#0F766E",
-  "#64748B",
-  "#94A3B8",
-];
-export function createColorMaps(items) {
+import { THEME_TOKENS } from "./tokens.js";
+
+export function createColorMaps(items, palette = THEME_TOKENS.light.categories) {
   const ordered = [...items].sort(
     (a, b) => (b.stars || 0) - (a.stars || 0) || a.repo.localeCompare(b.repo),
   );
@@ -31,13 +24,13 @@ export function createColorMaps(items) {
     repos: Object.fromEntries(
       ordered.map((item, index) => [
         item.repo,
-        WARM_PALETTE[index % WARM_PALETTE.length],
+        palette[index % palette.length],
       ]),
     ),
     categories: Object.fromEntries(
       categories.map((id, index) => [
         id,
-        WARM_PALETTE[index % WARM_PALETTE.length],
+        palette[index % palette.length],
       ]),
     ),
   };

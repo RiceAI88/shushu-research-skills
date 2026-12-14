@@ -1,9 +1,23 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { THEME_TOKENS, themeCss, staticThemeCss } from "./src/tokens.js";
 import { resolve } from "node:path";
 
 import { readFileSync } from "node:fs";
 import { growthData } from "./scripts/growth-data.mjs";
+
+function siteTheme() {
+  return {
+    name: "site-theme",
+    transformIndexHtml(_, ctx) {
+      const css = ctx.path.startsWith("/reports/") ? staticThemeCss() : themeCss(THEME_TOKENS);
+      return [
+        { tag: "style", attrs: { id: "site-colors" }, children: css, injectTo: "head" },
+        { tag: "meta", attrs: { name: "theme-color", content: THEME_TOKENS.light.primary }, injectTo: "head" },
+      ];
+    },
+  };
+}
 
 function homepageGrowth() {
   return {
@@ -89,7 +103,7 @@ function stripAuditHashesForClient() {
 
 export default defineConfig({
   base: "/",
-  plugins: [homepageGrowth(), stripAuditHashesForClient(), react()],
+  plugins: [siteTheme(), homepageGrowth(), stripAuditHashesForClient(), react()],
   build: {
     rolldownOptions: {
       input: { main: resolve("index.html"), en: resolve("en/index.html") },

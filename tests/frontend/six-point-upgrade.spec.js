@@ -32,7 +32,8 @@ for(const width of [1280,390,320])test(`brand, useful card and agent guides entr
  await guide.getByTestId('guides-back-to-ranking').click();
  const card=page.getByTestId('repo-card').first();
  await expect(card.locator('[data-testid="card-updated"]')).toBeVisible();
- await expect(card.locator('[data-testid="card-tasks"]')).toBeVisible();
+ await expect(card.locator('.project-fit-line')).not.toContainText('未分类');
+ await expect(page.getByTestId('card-tasks').first()).toBeVisible();
  await expect(card).not.toContainText('近 7 日 —');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

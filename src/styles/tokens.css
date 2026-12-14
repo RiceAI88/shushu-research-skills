@@ -1,73 +1,23 @@
-/* 统一设计令牌（中性冷灰 + 翡翠绿品牌色，与 src/tokens.js 保持单一来源一致）
- * 用色原则：
- * - 画布 #fafafa，面板纯白配 8% 黑细线，几乎不用阴影；
- * - 正文用墨黑 / 锌灰三阶，主要按钮与选中态用墨黑实心；
- * - 绿色（--prs-primary）只用于品牌字、增长指标与少量强调。
- */
+/* 色板变量由 src/tokens.js 生成；这里只保留公共别名、边线和字体。 */
 :root {
-  --prs-primary: #0d9f6e;
-  --prs-primary-rgb: 13 159 110;
-  --prs-primary-strong: #059669;
-  --prs-primary-hover: #047857;
-  --prs-on-primary-dark: #06281e;
   --prs-emerald: #10b981;
-  --prs-secondary: #059669;
-  --prs-deep: #0284c7;
-  --prs-bg: #fafafa;
-  --prs-tint: #ecfdf5;
-  --prs-panel: #ffffff;
-  --prs-text: #0a0a0a;
-  --prs-body: #3f3f46;
-  --prs-muted: #71717a;
-  --prs-faint: #a1a1aa;
+  --prs-pill-dark: var(--prs-text);
+  --prs-tag-text: var(--prs-body);
   --prs-border: rgba(0, 0, 0, 0.08);
   --prs-border-strong: rgba(0, 0, 0, 0.14);
-  --prs-pill-dark: #0a0a0a;
-  --prs-tag-bg: #f4f4f5;
-  --prs-tag-text: #3f3f46;
   --prs-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-  /* 温润琥珀暖棕点缀 */
-  --prs-warm: #ea580c;
-  --prs-warm-rgb: 234 88 12;
-  --prs-warm-strong: #c2410c;
-  --prs-warm-tint: #fff7ed;
   --prs-shadow: none;
   --prs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
   --prs-shadow-md: 0 8px 24px -10px rgba(0, 0, 0, 0.14);
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue",
     Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
 }
-
 [data-theme="dark"] {
-  --prs-primary: #34d399;
-  --prs-primary-rgb: 52 211 153;
-  --prs-primary-strong: #34d399;
-  --prs-primary-hover: #6ee7b7;
-  --prs-on-primary-dark: #06281e;
-  --prs-emerald: #10b981;
-  --prs-secondary: #6ee7b7;
-  --prs-deep: #38bdf8;
-  --prs-bg: #0b0b0c;
-  --prs-tint: rgba(52, 211, 153, 0.14);
-  --prs-panel: #141416;
-  --prs-text: #fafafa;
-  --prs-body: #d4d4d8;
-  --prs-muted: #a1a1aa;
-  --prs-faint: #71717a;
   --prs-border: rgba(255, 255, 255, 0.08);
   --prs-border-strong: rgba(255, 255, 255, 0.16);
-  --prs-pill-dark: #fafafa;
-  --prs-tag-bg: #1f1f23;
-  --prs-tag-text: #d4d4d8;
-  --prs-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-  --prs-warm: #e58e49;
-  --prs-warm-rgb: 229 142 73;
-  --prs-warm-strong: #f0a060;
-  --prs-warm-tint: rgba(229, 142, 73, 0.15);
-  --prs-shadow: none;
   --prs-shadow-sm: 0 3px 14px rgba(0, 0, 0, 0.28);
   --prs-shadow-md: 0 8px 26px rgba(0, 0, 0, 0.38);
 }
