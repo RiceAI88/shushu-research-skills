@@ -1,31 +1,35 @@
 /* Ranking page: the site navigation, sponsored banners and filter controls keep
    their native behavior. Graph colors do not change the palette in overlays. */
+.atlas-page, .hero-toolbar {
+  --secondary: #5d6879;
+  --field: white;
+  --growth: #215ab5;
+  --control: rgb(23 38 60 / 13%);
+}
+[data-theme=dark] :is(.atlas-page, .hero-toolbar) {
+  --secondary: #a1afc4;
+  --field: #101a29;
+  --growth: #8cc9ff;
+  --control: rgb(192 213 255 / 13%);
+}
 .atlas-page {
   --ink: #111822;
   --copy: #303a48;
-  --secondary: #5d6879;
   --surface: white;
-  --field: white;
   --hint: #eef1f5;
   --accent: #cb451c;
-  --growth: #215ab5;
   --line: rgb(23 38 60 / 9%);
   --rule: rgb(23 38 60 / 7%);
-  --control: rgb(23 38 60 / 13%);
   background: #fcfcfd;
 }
 [data-theme=dark] .atlas-page {
   --ink: #f4f7ff;
   --copy: #cdd6e4;
-  --secondary: #a1afc4;
   --surface: #0d1420;
-  --field: #101a29;
   --hint: #192233;
   --accent: #8cc9ff;
-  --growth: #8cc9ff;
   --line: rgb(192 213 255 / 9%);
   --rule: rgb(192 213 255 / 7%);
-  --control: rgb(192 213 255 / 13%);
   background: #080d16;
 }
 .atlas-page :is(.site-header, .repository-grid) {
@@ -86,23 +90,19 @@ html body .atlas-page .hero.hero-centered h1 {
   overflow: hidden;
   margin: 0;
 }
-html body .atlas-page .hero-toolbar > .hero-search .ant-input-affix-wrapper {
-  border-radius: 10px;
+html body .prs-page .hero-toolbar > .hero-search .ant-input-affix-wrapper {
+  --prs-primary: var(--growth);
+  --radius: 10px;
+  --line: var(--control);
   background: var(--field);
-  border-color: var(--control);
-  box-shadow: none;
 }
-html body .atlas-page .hero-toolbar > .hero-search .ant-input-affix-wrapper:focus-within {
-  border-color: var(--growth);
+html body .prs-page .hero-toolbar > .hero-search .ant-input-affix-wrapper:hover {
+  --line: color-mix(in srgb, var(--growth) 42%, var(--control));
 }
-html body .atlas-page .hero-search-kbd {
-  width: 25px; height: 25px;
-  right: 14px;
-  border-color: var(--rule);
-  border-radius: 5px;
-  background: var(--hint);
-  color: var(--secondary);
+html body .prs-page .hero-toolbar > .hero-search .ant-input-affix-wrapper:focus-within {
+  --line: var(--growth);
 }
+html body .hero-toolbar .hero-search .ant-input::placeholder,
 html body .atlas-page .hero-search .ant-input::placeholder {color: var(--secondary)}
 html body .atlas-page .hero-hotbar-link {color: var(--copy)}
 html body .atlas-page .hero-hotbar-label {color: var(--secondary)}
@@ -121,7 +121,7 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
   right: max(-1vw, (100% - 1468px) / 2);
   bottom: -68px;
   width: min(94.45vw, 1360px);
-  height: 480px;
+  height: 464px;
 }
 .atlas-plane canvas {
   display: block;
@@ -197,36 +197,55 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
 .atlas-mode[aria-pressed=true] {font-weight: 600}
 .atlas-summary {padding-left: 18px}
 .atlas-summary strong {font-weight: 550; color: var(--copy)}
+@media (min-width: 761px) and (max-width: 1079px) {
+  .site-nav {flex-wrap: wrap; gap: 4px 12px; padding: 6px 0 2px}
+  .site-nav .nav-actions {display: contents}
+  .site-nav .nav-primary-group {display: flex; align-items: center; gap: 6px; margin-left: auto}
+  .site-nav .nav-utility-group {display: flex; align-items: center; gap: 4px}
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .site-nav .nav-primary-group {order: 1; flex-basis: 100%; gap: 12px}
+}
+@media (min-width: 901px) and (max-width: 1079px) {
+  .site-nav {padding-block: 0}
+  .site-nav .nav-primary-group > .ant-btn {padding-inline: 7px}
+}
+@media (min-width: 901px) and (max-width: 999px) {
+  html[lang=en] .site-nav {padding: 6px 0 2px}
+  html[lang=en] .site-nav .nav-primary-group {order: 1; flex-basis: 100%}
+}
+@media (min-width: 1080px) {
+  html body .site-nav .page-tabs {overflow: visible}
+  html body .site-nav .page-tabs::before {bottom: -8px}
+}
 @media (min-width: 1210px) {
-  html body .site-nav.container {height: 72px}
   html body .site-nav .brand {font-size: 19px; letter-spacing: -.6px}
   .site-nav .brand i {display: none}
   .site-nav .brand small {font-size: 15px; font-weight: 450; letter-spacing: 0; padding-left: 12px; margin-left: 12px}
   html body .site-nav .nav-actions .ant-btn {font-size: 14px}
   .site-nav .brand small::before {content: ""}
   html body .site-nav .nav-primary-group {gap: 14px}
-  html body .site-nav .page-tabs {overflow: visible}
-  html body .site-nav .page-tabs::before {bottom: -20px}
 }
 @media (min-width: 901px) and (max-width: 1240px) {
   html[lang=en] .site-nav .brand :is(i, small) {display: none}
   html[lang=en] .site-nav .nav-utility-group {flex-shrink: 0}
 }
 @media (min-width: 901px) {
+  html body .site-nav.container {min-height: 48px}
+  .site-nav .brand-mark {width: 32px; height: 32px}
   html body .atlas-page .hero.hero-centered {
     display: flex;
     align-items: flex-start;
     text-align: left;
-    padding: 36px 0 22px;
-    min-height: 422px;
+    padding: 24px 0 22px;
+    min-height: 410px;
     justify-content: center;
     gap: 0;
   }
   html body .atlas-page .hero-live-pill {margin: 0 0 14px -2px; gap: 9px}
   html body .atlas-page .hero-stat-chip {font-size: 13px; color: var(--secondary)}
   html body .atlas-page .hero-toolbar.hero-search-stage {width: min(480px, 42vw); margin: 0}
-  html body .atlas-page .hero-toolbar > .hero-search .ant-input-affix-wrapper {height: 56px}
-  html body .atlas-page .hero-search .ant-input {font-size: 15px}
+  html body .hero-toolbar .hero-search .ant-input {font-size: 15px}
   html body .atlas-page .hero-search-hotbar {margin: 12px 0 0; gap: 3px clamp(5px, .9vw, 13px); justify-content: start; width: min(48vw, 590px)}
   html body .atlas-page :is(.hero-hotbar-link,.hero-hotbar-label) {font-size: 13px; padding: 0 2px}
 }
@@ -245,7 +264,7 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
   .atlas-marker div {font-size: 11px; bottom: 1.55em; right: 1.4em; max-width: 51vw}
   .atlas-marker strong {font-size: 10px; margin-top: 1px}
   html body .atlas-page .hero.hero-centered {padding: 16px 0 6px}
-  html body .atlas-page .hero-search-hotbar {max-width: 100%; overflow-x: auto; justify-content: flex-start}
+  html body .atlas-page .hero-search-hotbar {width: min(560px, 100%); overflow-x: auto; justify-content: flex-start}
   .atlas-summary {font-size: 11px; padding-left: 12px}
   .atlas-controls {height: 40px; --switch-gap: 18px; justify-content: center}
 }
@@ -324,29 +343,25 @@ html body .atlas-page .repository-card .card-updated-line:not(.card-maintenance)
 
 /* True hairlines on rounded panels even in browsers rounding .5px up to 1px.
    Only the decorative outline is scaled; content and focus rings stay native. */
-html body .atlas-page :is(
-  .repository-card.panel, .editorial-card.panel,
-  .data-transparency, .hero-toolbar .ant-input-affix-wrapper
-) {
+html body .atlas-page :is(.repository-card.panel, .editorial-card.panel, .data-transparency),
+html body .prs-page .hero-toolbar .ant-input-affix-wrapper {
   position: relative;
   border: none !important;
   box-shadow: none !important;
   border-radius: var(--radius, 13px);
 }
-.atlas-page .hero-toolbar .ant-input-affix-wrapper {--radius: 10px; --line: var(--control)}
-.atlas-page .hero-toolbar .ant-input-affix-wrapper:focus-within {--line: var(--growth)}
 .atlas-page :is(.repository-card, .editorial-card):hover {--line: var(--control)}
 .atlas-page :where(.project-icon, .toolbar-btn, .popover-trigger, .lite-segmented, .ranking-load-more .ant-btn) {
   position: relative;
   --radius: 999px;
 }
 .atlas-page .project-icon {--radius: 11px; --line: color-mix(in srgb, currentColor 8%, transparent)}
-.atlas-page .hero-search-kbd {--radius: 5px}
 .atlas-page .lite-segmented {--radius: 8px}
+.hero-toolbar .ant-input-affix-wrapper::after,
 .atlas-page :is(
   .repository-card.panel, .editorial-card.panel,
-  .data-transparency, .hero-toolbar .ant-input-affix-wrapper,
-  .hero-search-kbd, .project-icon, .toolbar-btn,
+  .data-transparency,
+  .project-icon, .toolbar-btn,
   .popover-trigger, .lite-segmented, .ranking-load-more .ant-btn
 )::after {
   content: "";
@@ -361,7 +376,7 @@ html body .atlas-page :is(
   pointer-events: none;
 }
 html body .atlas-page .filters.single-filter-bar .popover-trigger,
-html body .atlas-page :is(.hero-search-kbd, .repo-avatar, .toolbar-btn, .lite-segmented, .ranking-load-more .ant-btn) {
+html body .atlas-page :is(.repo-avatar, .toolbar-btn, .lite-segmented, .ranking-load-more .ant-btn) {
   border-width: 0 !important;
   box-shadow: none;
 }
@@ -415,6 +430,8 @@ html body .atlas-page :is(.card-installs-stat, .ranking-load-more, .editorial-se
   html body .atlas-page .atlas-controls {--switch-gap: 15px; font-size: 11px}
   html body .atlas-page .hero-search-hotbar {width: 43vw; gap: 6px}
   html body .atlas-page :is(.hero-hotbar-label,.hero-hotbar-link) {font-size: 12px}
+  html[lang=en] body .atlas-page .hero-hotbar-label {display: none}
+  html[lang=en] body .atlas-page .hero-hotbar-link {padding-inline: 0}
 }
 @media (max-width: 360px) {
   html body .atlas-page .hero.hero-centered .hero-stat-chip {font-size: 10px}
@@ -443,6 +460,7 @@ html body .atlas-page :is(.card-installs-stat, .ranking-load-more, .editorial-se
 .lite-segmented .ant-segmented-item-selected {background: transparent; box-shadow: none}
 @media (prefers-reduced-motion: no-preference) {
   .prs-page {--switch-motion: 320ms cubic-bezier(.22,.8,.25,1)}
+  .hero-toolbar .ant-input-affix-wrapper::after {transition: border-color 180ms ease}
   html body .site-nav .page-tabs::before,
   .week-track, .week-tabs button:first-child::after, .atlas-mode:first-child::after,
   .lite-segmented .ant-segmented-group::before {

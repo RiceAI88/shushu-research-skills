@@ -163,6 +163,8 @@
   min-height: 26px;
   height: 26px;
   padding-inline: 12px;
+}
+.site-nav .nav-page-tabs .ant-btn {
   font-size: 12.5px;
 }
 
@@ -418,7 +420,7 @@
 .hero-toolbar > .hero-search .ant-input-affix-wrapper {
   min-height: 48px;
   border-radius: 14px;
-  padding-inline: 18px 44px;
+  padding-inline: 18px;
   background: var(--prs-panel);
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02), 0 10px 28px -8px rgba(15, 23, 42, 0.05);
@@ -439,31 +441,6 @@
 }
 .hero-search .ant-input {
   font-size: 14.5px;
-}
-.hero-search-kbd {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 6px;
-  border: 1px solid var(--prs-border);
-  background: var(--prs-tag-bg);
-  color: var(--prs-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-  line-height: 1;
-  pointer-events: none;
-  transition: opacity 140ms ease;
-}
-.hero-search-stage:focus-within .hero-search-kbd,
-.sticky-search-active .hero-search-kbd {
-  opacity: 0;
 }
 .hero .search-suggestions {
   z-index: 50;
@@ -1334,9 +1311,6 @@
     min-height: 42px;
     padding-inline: 14px;
     border-radius: 12px;
-  }
-  .hero-search-kbd {
-    display: none;
   }
   .site-nav .nav-page-tabs .ant-btn,
   .site-nav .nav-page-tabs .ant-btn:not(:disabled):hover,
@@ -6942,7 +6916,6 @@ body {
 .site-nav .page-tabs .ant-btn[aria-selected="true"]:not(:disabled):hover,
 .site-nav .page-tabs .ant-btn[aria-selected="true"]:not(:disabled):active {
   color: var(--prs-text);
-  font-weight: 500;
 }
 .site-nav .lite-segmented {
   background: transparent;
@@ -6994,11 +6967,6 @@ body {
 .hero-toolbar > .hero-search .ant-input-affix-wrapper-focused {
   border-color: rgb(var(--prs-primary-rgb) / 0.48);
   box-shadow: 0 0 0 3px rgb(var(--prs-primary-rgb) / 0.1);
-}
-.hero-search-kbd {
-  background: var(--prs-tag-bg);
-  border-color: var(--prs-border);
-  box-shadow: none;
 }
 .hero-search-hotbar {
   margin-bottom: 0;
@@ -9225,7 +9193,7 @@ html body .hero-toolbar.hero-search-stage {
 }
 html body .hero-toolbar > .hero-search .ant-input-affix-wrapper {
   min-height: 44px;
-  padding: 2px 42px 2px 17px;
+  padding: 2px 17px;
   border: 1px solid rgba(15, 23, 42, 0.085);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.96);
@@ -9275,23 +9243,6 @@ html body .hero-search .ant-input-prefix {
 }
 html body .hero-search .ant-input {
   font-size: 14px;
-}
-html body .hero-search-kbd {
-  right: 13px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.03);
-  box-shadow: none;
-  color: var(--prs-faint);
-  font-size: 11px;
-  font-weight: 500;
-}
-html[data-theme="dark"] body .hero-search-kbd {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
 }
 /* 吸顶紧凑搜索框同步为窄圆润胶囊 */
 html body .sticky-search-slot .hero-search {
@@ -9728,7 +9679,6 @@ html[data-theme="dark"] .sponsor-banner-card:hover .sponsor-banner-cta {
     border-width: 0.5px;
     border-color: rgba(255, 255, 255, 0.14);
   }
-  html body .hero-search-kbd,
   html body .sticky-search-slot .hero-search .ant-input-affix-wrapper,
   html body .repository-card,
   .sponsor-banner-card,

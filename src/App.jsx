@@ -1009,11 +1009,6 @@ function Dashboard({ state, update, switchLang }) {
               taskOptions={taskOptions}
               t={t}
             />
-            {!state.query && (
-              <kbd className="hero-search-kbd" aria-hidden="true">
-                /
-              </kbd>
-            )}
           </div>
 
           {state.section !== "insights" && (

@@ -94,6 +94,50 @@ test("rounded panels draw a single half-pixel outline without shadows", async ({
   }
 });
 
+test("tablet navigation keeps utilities together and aligns discovery content", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const lang of ["zh", "en"]) {
+    await page.goto(`./#lang=${lang}`);
+    await expect(page.locator(".week-panel")).toBeVisible();
+    for (const width of [768, 900, 901, 1024]) {
+      await page.setViewportSize({ width, height: 940 });
+      const nav = page.locator(".site-nav");
+      const centers = await nav.locator(".nav-utility-group > *").evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          return box.y + box.height / 2;
+        }),
+      );
+      expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(2);
+      expect((await nav.boundingBox()).height).toBeLessThanOrEqual(84);
+      const search = await page.locator(".hero-toolbar").boundingBox();
+      for (const selector of [".hero-search-hotbar", ".week-panel"]) {
+        expect((await page.locator(selector).boundingBox()).x).toBeCloseTo(search.x, 0);
+      }
+    }
+  }
+});
+
+test("ranking and insights share the compact search outline and shortcut", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
+  await page.goto("./");
+  const field = page.locator(".hero-toolbar .ant-input-affix-wrapper");
+  for (const section of ["ranking", "insights"]) {
+    if (section === "insights") await page.locator("#tab-insights").click();
+    await expect(field).toHaveCSS("height", "44px");
+    await expect(field).toHaveCSS("border-radius", "10px");
+    await expect(field).toHaveCSS("box-shadow", "none");
+    await expect(page.locator(".hero-toolbar kbd")).toHaveCount(0);
+    await page.keyboard.press("/");
+    await expect(page.locator("#searchInput")).toBeFocused();
+    await expect.poll(() => field.evaluate((el) => {
+      const line = getComputedStyle(el, "::after");
+      return [line.borderTopColor, line.transitionDuration];
+    })).toEqual(["rgb(33, 90, 181)", "0.18s"]);
+    await page.keyboard.press("Escape");
+  }
+});
+
 test("weekly tabs slide both ways and update the graph without moving sponsors", async ({
   page,
 }) => {

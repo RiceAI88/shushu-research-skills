@@ -4,7 +4,15 @@ test('tab selection slides one shared background and hover stays quiet',async({p
  const tabs=page.locator('.page-tabs');const buttons=tabs.getByRole('tab');
  await expect(tabs).toHaveAttribute('data-section','ranking');
  const before=await tabs.evaluate(el=>getComputedStyle(el,'::before').transform);
- await buttons.nth(1).hover();
+ const typography=()=>buttons.evaluateAll(nodes=>nodes.map(node=>{
+   const style=getComputedStyle(node);
+   return [style.fontSize,style.fontWeight,node.getBoundingClientRect().width];
+ }));
+ const resting=await typography();
+ for(const button of await buttons.all()){
+   await button.hover();
+   expect(await typography()).toEqual(resting);
+ }
  await expect(buttons.nth(1)).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
  await expect(buttons.nth(1)).toHaveCSS('border-top-width','0px');
  await tabs.evaluate(el => {

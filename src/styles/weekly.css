@@ -163,7 +163,6 @@ html body .week-head .project-icon {
     font-size: 13px;
   }
   .week-list button {
-    height: 30px;
     grid-template-columns: 26px minmax(0, 1fr) auto;
     font-size: 13px;
   }
@@ -246,10 +245,15 @@ html[lang="en"] .week-tabs button {
 .atlas-controls[data-mode="1"] .atlas-mode:first-child::after {
   transform: translateX(calc(100% + var(--switch-gap)));
 }
-@media (max-width: 900px) {
+@media (max-width: 760px) {
+  .week-list button {
+    height: 30px;
+  }
   .week-track {
     min-height: 193px;
   }
+}
+@media (max-width: 900px) {
   .week-tabs {
     --switch-gap: 12px;
   }
