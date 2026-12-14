@@ -1198,6 +1198,11 @@
       "first_seen_at": "2026-11-12T03:33:40Z",
       "first_seen_is_baseline": false
     },
+    "everynight31/nature-scivis-studio": {
+      "first_seen_date": "2026-12-14",
+      "first_seen_at": "2026-12-14T17:48:17Z",
+      "first_seen_is_baseline": false
+    },
     "evomap/autoresearch": {
       "first_seen_date": "2026-11-01",
       "first_seen_at": "2026-11-01T09:32:53Z",
@@ -1612,6 +1617,11 @@
     "harbor-framework/terminal-bench-science": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "heartwise-ai/ai-writing-skills": {
+      "first_seen_date": "2026-12-14",
+      "first_seen_at": "2026-12-14T17:48:17Z",
       "first_seen_is_baseline": false
     },
     "heise3/academic-deai": {
@@ -2699,6 +2709,11 @@
       "first_seen_at": "2026-11-20T04:33:21Z",
       "first_seen_is_baseline": false
     },
+    "neverbiasu/awesome-research-skills": {
+      "first_seen_date": "2026-12-14",
+      "first_seen_at": "2026-12-14T17:48:17Z",
+      "first_seen_is_baseline": false
+    },
     "ningyou1994-design/humanities-writing-zh": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -2707,6 +2722,10 @@
     "ningzimu/codex-ppt-skill": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "njuagent/research-starter-kit": {
+      "first_seen_date": "2026-10-27",
       "first_seen_is_baseline": false
     },
     "norman-bury/research-writing-skill": {
@@ -4054,6 +4073,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "xiaoyu7879/legal-writing-style": {
+      "first_seen_date": "2026-12-14",
+      "first_seen_at": "2026-12-14T17:48:17Z",
+      "first_seen_is_baseline": false
+    },
     "xiejhhhhhh/draftpaper_loop": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
@@ -4234,6 +4258,11 @@
     },
     "yrui-cmd/cell": {
       "first_seen_date": "2026-10-08",
+      "first_seen_is_baseline": false
+    },
+    "yrzsh/paper-workbench": {
+      "first_seen_date": "2026-12-14",
+      "first_seen_at": "2026-12-14T17:48:17Z",
       "first_seen_is_baseline": false
     },
     "ysyecust/lecture-to-notes": {

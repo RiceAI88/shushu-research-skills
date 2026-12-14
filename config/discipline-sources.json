@@ -4966,5 +4966,41 @@
     "source_sha": "acbc9001375418e9f8489cfb1fcd32c0b9670c0f",
     "reviewed_at": "2026-12-12",
     "review_kind": "documentation_only"
+  },
+  "yrzsh/paper-workbench": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "| 机制 | 做什么 | |---|---| | **三级证据凭据** | 检查点勾选附凭据并分档：机验（验证器通过 + 结果哈希）> 人判（作者署名确认）> 快照（产物哈希）。`doctor` 输出凭据构成，系统不假装\"勾了=对了\" | | **机验绑定表** | `checklists/checkers.json` 声明关键检查点的验证器；勾选必须先过 checker，`--force` 越权则凭据诚实记录失败…",
+    "source_url": "https://github.com/Yrzsh/paper-workbench/blob/main/README.md",
+    "source_sha": "00392152f3ddff4fa8b91286163029210afaedf6",
+    "reviewed_at": "2026-12-14",
+    "review_kind": "documentation_only"
+  },
+  "everynight31/nature-scivis-studio": {
+    "use_zh": "支持科研配图与数据可视化的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "Nature SciVis Studio — 科研绘图技能包（跨 AI 通用可移植版）",
+    "source_url": "https://github.com/everynight31/nature-scivis-studio/blob/main/README.md",
+    "source_sha": "26bdac0668831e8a55185a444912d5ccf0258fab",
+    "reviewed_at": "2026-12-14",
+    "review_kind": "documentation_only"
+  },
+  "heartwise-ai/ai-writing-skills": {
+    "use_zh": "临床与生物医学：学术论文起草与写作技能",
+    "use_en": "Clinical medical research",
+    "source_quote": "1. Protocol Writing (`protocol-writing/`) Comprehensive guide for writing clinical research protocols for AI-based diagnostic studies, validation trials, and retrospective analyses.",
+    "source_url": "https://github.com/HeartWise-AI/ai-writing-skills/blob/main/README.md",
+    "source_sha": "fd67e31a256722e217ed88d8dd698c98b3a77f69",
+    "reviewed_at": "2026-12-14",
+    "review_kind": "documentation_only"
+  },
+  "xiaoyu7879/legal-writing-style": {
+    "use_zh": "法学检索与判例分析",
+    "use_en": "Legal research and case analysis",
+    "source_quote": "| 论文 | 作者 | 年份 | 刊物 | |-----|-----|-----|-----| | 《基本权利的双重性质》 | 张翔 | 2005 | 法学研究 | | 《法律与科技问题的法理学重构》 | 苏力 | 1999 | 中国社会科学 | | 《法律程序价值观》 | 陈端洪 | 1997 | 中外法学 | | 《中国宪法中的不成文宪法》 | 强世功 | 2009 | 开放时代 | | 《行政法上不确定法律概…",
+    "source_url": "https://github.com/XIaoyu7879/legal-writing-style/blob/main/README.md",
+    "source_sha": "7244298da4e282ab21f41e005b4a60bfcf1ae541",
+    "reviewed_at": "2026-12-14",
+    "review_kind": "documentation_only"
   }
 }

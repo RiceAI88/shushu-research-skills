@@ -5143,5 +5143,68 @@
     "at": "2026-12-12T16:47:39Z",
     "repo": "xiaoguai23/cad-operations-skill",
     "action": "added"
+  },
+  {
+    "at": "2026-12-14T17:13:06Z",
+    "repo": "lamda-nesy/research-starter-kit",
+    "action": "renamed",
+    "to": "njuagent/research-starter-kit"
+  },
+  {
+    "at": "2026-12-14T17:13:06Z",
+    "repo": "njuagent/research-starter-kit",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-14T17:13:06Z",
+    "repo": "shahidazam2020-oss/a-systematic-literature-review-of-retrieval-augmented-generation-rag-models",
+    "action": "removed",
+    "reasons": [
+      "research",
+      "literature",
+      "review",
+      "retrieval",
+      "missing_skill_signal",
+      "missing_readme_project_purpose"
+    ]
+  },
+  {
+    "at": "2026-12-14T17:13:06Z",
+    "repo": "ziatdinovmax/scilink",
+    "action": "removed",
+    "reasons": [
+      "archived",
+      "workflow",
+      "research",
+      "scientific",
+      "science",
+      "experiment",
+      "missing_high_confidence_academic_signal"
+    ]
+  },
+  {
+    "at": "2026-12-14T17:13:06Z",
+    "repo": "yrzsh/paper-workbench",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-14T17:13:06Z",
+    "repo": "everynight31/nature-scivis-studio",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-14T17:13:06Z",
+    "repo": "heartwise-ai/ai-writing-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-14T17:13:06Z",
+    "repo": "neverbiasu/awesome-research-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-14T17:13:06Z",
+    "repo": "xiaoyu7879/legal-writing-style",
+    "action": "added"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-12",
+  "reviewed_at": "2026-12-14",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5199,6 +5199,42 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-12",
+      "evidence": true
+    },
+    "yrzsh/paper-workbench": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-14",
+      "evidence": true
+    },
+    "everynight31/nature-scivis-studio": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-14",
+      "evidence": true
+    },
+    "heartwise-ai/ai-writing-skills": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "clinical"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-14",
+      "evidence": true
+    },
+    "xiaoyu7879/legal-writing-style": {
+      "disciplines": [
+        "law"
+      ],
+      "majors": [
+        "law"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-14",
       "evidence": true
     }
   }
