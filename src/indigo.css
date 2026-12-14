@@ -7219,21 +7219,6 @@ body {
   border-top: 1px solid var(--prs-border);
 }
 
-/* 排名去掉彩色底块，改为温润琥珀暖棕纯数字；右上角操作钮默认浅灰降噪（保持 opacity:1 可点可测） */
-.repository-card .card-rank,
-.repository-card .card-rank.medal-rank {
-  min-width: 0;
-  height: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--prs-warm);
-  font-size: 12px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
 .repository-card .card-top-updated {
   color: var(--prs-faint);
   font-size: 12px;
@@ -8049,27 +8034,13 @@ html body .repository-card .card-top {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  min-width: 34px;
+  min-width: 0;
   height: 22px;
   margin: 0;
 }
-html body .repository-card .card-rank,
-html body .repository-card .card-rank.medal-rank {
-  min-width: 0;
-  height: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent !important;
-  box-shadow: none;
-  color: var(--prs-faint) !important;
-  font-size: 12.5px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-html body .repository-card .card-rank::before {
-  content: none;
-}
+.card-medal[data-rank="1"] {color: #d99b26}
+.card-medal[data-rank="2"] {color: #93a1b5}
+.card-medal[data-rank="3"] {color: #c48256}
 /* 操作按钮：桌面端悬停 / 键盘聚焦时浮现在排名位置，已收藏或已加入对比时常显 */
 html body .repository-card .card-actions {
   position: absolute;
@@ -8285,8 +8256,14 @@ html body .shushu-mascot-dock .shushu-roam-toggle.is-hidden {
   opacity: 0;
 }
 
-/* 触屏设备没有悬停：卡片操作常显，排名让位 */
+/* 触屏设备操作常显，奖牌贴在项目图标右下角 */
 @media (hover: none) {
+  html body .repository-card .card-head {
+    position: relative;
+  }
+  html body .repository-card .card-top {
+    position: static;
+  }
   html body .repository-card .card-actions {
     position: static;
     transform: none;
@@ -8295,8 +8272,21 @@ html body .shushu-mascot-dock .shushu-roam-toggle.is-hidden {
     padding: 0;
     background: transparent;
   }
-  html body .repository-card .card-rank-group {
+  html body .repository-card .card-rank-group .daily-new-badge {
     display: none;
+  }
+  html body .repository-card .card-rank-group {
+    position: absolute;
+    bottom: -3px;
+    left: 28px;
+    min-height: 0;
+  }
+  .card-medal {
+    width: 18px;
+    height: 18px;
+    padding: 1px;
+    border-radius: 50%;
+    background: var(--prs-panel);
   }
   html body .shushu-mascot-dock .shushu-roam-toggle {
     opacity: 1;
@@ -9169,7 +9159,7 @@ html body .repository-card .practical-description:not(.has-curated-use) .descrip
   }
 }
 
-/* 卡片悬停或聚焦浮现操作钮时，同步隐去右上角排名数字，避免暗色/半透明下透字重叠 */
+/* 操作按钮浮现时，隐藏右上角标识，避免重叠 */
 @media (hover: hover) {
   html body .repository-card:hover .card-rank-group,
   html body .repository-card:focus-within .card-rank-group,

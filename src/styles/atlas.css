@@ -306,7 +306,6 @@ html body .atlas-page main.container {padding-top: 0}
 html body .atlas-page .repository-card .panel-body {display: flex; flex-direction: column; gap: 0; padding: clamp(15px, 5.6cqi, 22px)}
 html body .atlas-page .repository-card .card-head {margin-bottom: 16px}
 html body .atlas-page .repository-card .repo-title {font-size: clamp(15px, 4.4cqi, 17px); letter-spacing: -.3px}
-html body .atlas-page .repository-card .card-rank {color: var(--secondary) !important; font: 14px/1 Menlo, monospace}
 html body .atlas-page .repository-card .card-foot {margin: auto 0 16px}
 html body .atlas-page .repository-card .card-key-metrics {
   position: relative;

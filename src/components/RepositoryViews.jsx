@@ -338,12 +338,21 @@ export function RepositoryViews({
                   </div>
                   <div className="card-top">
                     <div className="card-rank-group">
-                      <span
-                        className="card-rank"
-                        aria-label={`${state.lang === "zh" ? "排名第" : "Rank"} ${item.rank}${state.lang === "zh" ? "名" : ""}`}
-                      >
-                        #{String(item.rank).padStart(2, "0")}
-                      </span>
+                      {item.rank <= 3 && (
+                        <svg
+                          className="card-medal"
+                          data-rank={item.rank}
+                          role="img"
+                          aria-label={state.lang === "zh" ? `第${item.rank}名` : `Rank ${item.rank}`}
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                        >
+                          <path d="M6 15.7 4 23l3.8-1.8 2.5 2.3 1.1-5.4A9 9 0 0 1 6 15.7Zm12 0L20 23l-3.8-1.8-2.5 2.3-1.1-5.4a9 9 0 0 0 5.4-2.4Z" />
+                          <path fillRule="evenodd" d="M12 1a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 3.4 1.4 2.9 3.2.5-2.3 2.2.5 3.2-2.8-1.5-2.8 1.5.5-3.2-2.3-2.2 3.2-.5Z" />
+                        </svg>
+                      )}
                       {item.new_today && (
                         <Tooltip title={t("dailyBadge")} trigger={["hover", "focus"]}>
                           <span

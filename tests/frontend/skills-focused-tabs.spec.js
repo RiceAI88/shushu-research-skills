@@ -4,7 +4,7 @@ const data = JSON.parse(
   readFileSync(new URL("../../data/rankings.json", import.meta.url), "utf8"),
 );
 const skills = data.items.filter((i) => i.repository_kind === "skill");
-test("fresh scope, compact ranks, original descriptions and related switch rerank together", async ({
+test("only the first three cards have medals and the related switch reranks them", async ({
   page,
 }) => {
   await page.goto("./");
@@ -18,8 +18,10 @@ test("fresh scope, compact ranks, original descriptions and related switch reran
   );
   await expect(page.locator("#categoryFilter")).toHaveCount(0);
   const cards = page.getByTestId("repo-card");
-  for (const [index, rank] of ["#01", "#02", "#03", "#04"].entries()) {
-    await expect(cards.nth(index).locator(".card-rank")).toHaveText(rank);
+  await expect(cards.locator(".card-rank")).toHaveCount(0);
+  await expect(cards.locator(".card-medal")).toHaveCount(3);
+  for (const rank of [1, 2, 3]) {
+    await expect(cards.nth(rank - 1).getByRole("img", { name: `第${rank}名` })).toHaveAttribute("data-rank", String(rank));
   }
   await expect(cards.first().locator(".repo-title")).toContainText(
     skills[0].repo.split("/")[1],
@@ -35,6 +37,7 @@ test("fresh scope, compact ranks, original descriptions and related switch reran
   await expect(cards.first().locator(".repo-title")).toContainText(
     data.items[0].repo.split("/")[1],
   );
+  await expect(cards.locator(".card-medal")).toHaveCount(3);
   await page.reload();
   await openScope(page);
   await expect(page.getByTestId("include-related")).toHaveAttribute(
