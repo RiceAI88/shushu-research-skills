@@ -5002,5 +5002,41 @@
     "source_sha": "7244298da4e282ab21f41e005b4a60bfcf1ae541",
     "reviewed_at": "2026-12-14",
     "review_kind": "documentation_only"
+  },
+  "wapsyed/aesthetic-science": {
+    "use_zh": "支持学术汇报 PPT 制作、科研配图与数据可视化的科研技能",
+    "use_en": "Pharmacy and drug discovery",
+    "source_quote": "| Code | Workflow | Output & Key Guarantees | | :--- | :--- | :--- | | **`W1`** | **Organic Scientific Illustrations & Graphical Abstracts** *(Default)* | Matte airbrush biological art, delicate darker ink out…",
+    "source_url": "https://github.com/wapsyed/aesthetic-science/blob/main/README.md",
+    "source_sha": "ee923822b611f232390a022a36a9d37531f69fbe",
+    "reviewed_at": "2026-12-15",
+    "review_kind": "documentation_only"
+  },
+  "kamal20122012/paper-explainer": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "Most \"paper to video\" tools produce narrated slides, or animation code that runs but doesn't teach. This plugin is built around two beliefs:",
+    "source_url": "https://github.com/kamal20122012/paper-explainer/blob/main/README.md",
+    "source_sha": "316ec11ce5ae13f7734b96c9eb2f66edbde9402b",
+    "reviewed_at": "2026-12-15",
+    "review_kind": "documentation_only"
+  },
+  "firefly-hefeng/scientific-figures": {
+    "use_zh": "支持科研配图与数据可视化的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "美观科学配色方案， 高质量图表呈现方案， 复杂组图和复合图表拼接控制 Agent Skill · V4 · SVG / PDF / PNG",
+    "source_url": "https://github.com/firefly-hefeng/scientific-figures/blob/main/README.md",
+    "source_sha": "07d101ff30791b6f70236f599708b741df76f859",
+    "reviewed_at": "2026-12-15",
+    "review_kind": "documentation_only"
+  },
+  "syntaxsmith/humanize-paper": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "`humanize-paper` assesses and revises English and Chinese academic writing. It works on a paragraph, a section, or a complete manuscript. Asking whether a passage needs revision does not authorize an edit. The…",
+    "source_url": "https://github.com/SyntaxSmith/humanize-paper/blob/main/README.md",
+    "source_sha": "61608c65806e27bdc009c803d16d5aa92290451f",
+    "reviewed_at": "2026-12-15",
+    "review_kind": "documentation_only"
   }
 }

@@ -5206,5 +5206,36 @@
     "at": "2026-12-14T17:13:06Z",
     "repo": "xiaoyu7879/legal-writing-style",
     "action": "added"
+  },
+  {
+    "at": "2026-12-15T21:32:05Z",
+    "repo": "flozxwer/freecite",
+    "action": "removed",
+    "reasons": [
+      "below_min_stars",
+      "citation",
+      "missing_skill_signal",
+      "missing_high_confidence_academic_signal"
+    ]
+  },
+  {
+    "at": "2026-12-15T21:32:05Z",
+    "repo": "wapsyed/aesthetic-science",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-15T21:32:05Z",
+    "repo": "kamal20122012/paper-explainer",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-15T21:32:05Z",
+    "repo": "firefly-hefeng/scientific-figures",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-15T21:32:05Z",
+    "repo": "syntaxsmith/humanize-paper",
+    "action": "added"
   }
 ]

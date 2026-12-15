@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-14",
+  "reviewed_at": "2026-12-15",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5235,6 +5235,38 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-14",
+      "evidence": true
+    },
+    "wapsyed/aesthetic-science": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "pharmacy"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-15",
+      "evidence": true
+    },
+    "kamal20122012/paper-explainer": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-15",
+      "evidence": true
+    },
+    "firefly-hefeng/scientific-figures": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-15",
+      "evidence": true
+    },
+    "syntaxsmith/humanize-paper": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-15",
       "evidence": true
     }
   }

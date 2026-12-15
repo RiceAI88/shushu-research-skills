@@ -5,23 +5,15 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 17:48:17 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 22:06:03 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>NJUAgent/Research-Starter-Kit (11,016★, +0/7d)</title>
+      <title>NJUAgent/Research-Starter-Kit (11,050★, +34/7d)</title>
       <link>https://github.com/NJUAgent/Research-Starter-Kit</link>
       <guid isPermaLink="false">https://riceai985.cc/#NJUAgent/Research-Starter-Kit</guid>
       <description>从0开始，掌握做科研、写论文的基本流程。</description>
       <category>Discipline Specific</category>
-      <pubDate>Mon, 14 Dec 2026 17:48:17 +0000</pubDate>
-    </item>
-    <item>
-      <title>Minglink/dsh-jailbreak-workflow (2,826★, +110/7d)</title>
-      <link>https://github.com/Minglink/dsh-jailbreak-workflow</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Minglink/dsh-jailbreak-workflow</guid>
-      <description>可视化破甲制作工作流---Visual soft-workflow plugin for DeepSeek Harness Codex Claude 反重力: canvas-to-plan-prompt engine paired with Minglink/dsh-workflows for LLM red-teaming &amp; safety research.</description>
-      <category>Experiments</category>
-      <pubDate>Mon, 14 Dec 2026 17:48:17 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 22:06:03 +0000</pubDate>
     </item>
     <item>
       <title>FoShmily/ai-paper-system (546★, +0/7d)</title>
@@ -29,7 +21,15 @@
       <guid isPermaLink="false">https://riceai985.cc/#FoShmily/ai-paper-system</guid>
       <description>AI论文系统 · AI论文生成、AI论文写作，一键论文生成，降AIGC、降重、答辩PPT · OEM白标招商加盟</description>
       <category>Deep Research</category>
-      <pubDate>Mon, 14 Dec 2026 17:48:17 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 22:06:03 +0000</pubDate>
+    </item>
+    <item>
+      <title>quacat748-droid/graduation-thesis-ai (512★, +0/7d)</title>
+      <link>https://github.com/quacat748-droid/graduation-thesis-ai</link>
+      <guid isPermaLink="false">https://riceai985.cc/#quacat748-droid/graduation-thesis-ai</guid>
+      <description>🔥🔥🔥毕业论文AI助手，AI毕业论文，毕业论文写作，开题报告，文献综述，AI论文生成，降AIGC率，降重查重，格式排版，答辩PPT，论文润色，任务书，课程论文，专科论文，本硕论文</description>
+      <category>Paper Writing</category>
+      <pubDate>Tue, 15 Dec 2026 22:06:03 +0000</pubDate>
     </item>
     <item>
       <title>jaechang-hits/SciAgent-Skills (400★, +0/7d)</title>
@@ -37,15 +37,15 @@
       <guid isPermaLink="false">https://riceai985.cc/#jaechang-hits/SciAgent-Skills</guid>
       <description>197 bioinformatics &amp; life science skills for Claude Code and AI agents — BixBench 92.0% accuracy. RNA-seq, single-cell, drug discovery, proteomics, and more. Powers OmicsHorizon.</description>
       <category>Discipline Specific</category>
-      <pubDate>Mon, 14 Dec 2026 17:48:17 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 22:06:03 +0000</pubDate>
     </item>
     <item>
-      <title>JiayiYan2001/nwputhesis (336★, +1/7d)</title>
+      <title>JiayiYan2001/nwputhesis (338★, +2/7d)</title>
       <link>https://github.com/JiayiYan2001/nwputhesis</link>
       <guid isPermaLink="false">https://riceai985.cc/#JiayiYan2001/nwputhesis</guid>
       <description>西北工业大学本科毕业设计/硕士博士学位论文 LaTeX 模板 （2026）</description>
       <category>Paper Writing</category>
-      <pubDate>Mon, 14 Dec 2026 17:48:17 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 22:06:03 +0000</pubDate>
     </item>
     <item>
       <title>hongramirez/mendeley (294★, +0/7d)</title>
@@ -53,15 +53,7 @@
       <guid isPermaLink="false">https://riceai985.cc/#hongramirez/mendeley</guid>
       <description>Mendeley for Windows 10/11. Organizes research papers into a searchable library, reads and annotates PDFs, and generates citations and bibliographies in Word, LaTeX or LibreOffice as you write.</description>
       <category>Paper Writing</category>
-      <pubDate>Mon, 14 Dec 2026 17:48:17 +0000</pubDate>
-    </item>
-    <item>
-      <title>chengqing198-lang/paper-ai-detector (283★, +1/7d)</title>
-      <link>https://github.com/chengqing198-lang/paper-ai-detector</link>
-      <guid isPermaLink="false">https://riceai985.cc/#chengqing198-lang/paper-ai-detector</guid>
-      <description>HoloCadence-1D · Paper AI Detector (v2.2.0): Offline CPU content-lexicon-blind English, Chinese &amp; bilingual scientific AI-risk detector, paragraph-adaptive Haar localizer &amp; 15-ch IG</description>
-      <category>General Research</category>
-      <pubDate>Mon, 14 Dec 2026 17:48:17 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 22:06:03 +0000</pubDate>
     </item>
     <item>
       <title>SNL-UCSB/paper-writing-skill (257★, +0/7d)</title>
@@ -69,7 +61,15 @@
       <guid isPermaLink="false">https://riceai985.cc/#SNL-UCSB/paper-writing-skill</guid>
       <description>A Claude Code skill that encodes battle-tested editorial principles, section-specific rhetorical moves, and a structured writing pipeline for research papers. Brainstorm → Draft 0 → Evaluate → Write…</description>
       <category>General Research</category>
-      <pubDate>Mon, 14 Dec 2026 17:48:17 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 22:06:03 +0000</pubDate>
+    </item>
+    <item>
+      <title>GuoZheng-de-BaBa/nursing-research-skills (231★, +0/7d)</title>
+      <link>https://github.com/GuoZheng-de-BaBa/nursing-research-skills</link>
+      <guid isPermaLink="false">https://riceai985.cc/#GuoZheng-de-BaBa/nursing-research-skills</guid>
+      <description>护研搭子｜18个开源护理科研AI技能，覆盖检索、设计、数据、统计、写作与图表；新增队列研究和RCT流程、模板及合成示例。</description>
+      <category>General Research</category>
+      <pubDate>Tue, 15 Dec 2026 22:06:03 +0000</pubDate>
     </item>
   </channel>
 </rss>

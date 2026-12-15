@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T17:50:06.189711Z",
+  "checked_at": "2026-12-15T22:07:48.149104Z",
   "repos": {
     "openags/paper-search-mcp": {
       "status": "current",
@@ -49,19 +49,19 @@
           "path": "README.md",
           "status": "changed",
           "reviewed_blob_sha": "f69d6797419171d323bb7689716fdf08231c0188",
-          "current_blob_sha": "859ae19a3090314411763c7b04e6f45635fcf68e",
+          "current_blob_sha": "c2d9d7beb3434a210723df9ac789ead16baafa31",
           "reviewed_url": "https://github.com/Imbad0202/academic-research-skills/blob/23807f987024f2e038d12fd9e4e5d2a7cc228674/README.md",
-          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/08ba9e8557fa8ebb75b51364aea7c08e029784df/README.md",
-          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...08ba9e8557fa8ebb75b51364aea7c08e029784df"
+          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/aec6174144397dcabb27a6c73536cd3c709b5af0/README.md",
+          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...aec6174144397dcabb27a6c73536cd3c709b5af0"
         },
         {
           "path": "docs/SETUP.md",
           "status": "changed",
           "reviewed_blob_sha": "3b32de8c6c35362ccaa626aa9ae327eccf16aea1",
-          "current_blob_sha": "2f9264a96c22cca9c595f537d2cc63dcfd6b1bb1",
+          "current_blob_sha": "c9681235853119ab52021d86be2528175b3f6866",
           "reviewed_url": "https://github.com/Imbad0202/academic-research-skills/blob/23807f987024f2e038d12fd9e4e5d2a7cc228674/docs/SETUP.md",
-          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/08ba9e8557fa8ebb75b51364aea7c08e029784df/docs/SETUP.md",
-          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...08ba9e8557fa8ebb75b51364aea7c08e029784df"
+          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/aec6174144397dcabb27a6c73536cd3c709b5af0/docs/SETUP.md",
+          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...aec6174144397dcabb27a6c73536cd3c709b5af0"
         }
       ]
     },

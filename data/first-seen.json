@@ -1310,6 +1310,11 @@
       "first_seen_at": "2026-12-03T00:53:55Z",
       "first_seen_is_baseline": false
     },
+    "firefly-hefeng/scientific-figures": {
+      "first_seen_date": "2026-12-15",
+      "first_seen_at": "2026-12-15T22:06:03Z",
+      "first_seen_is_baseline": false
+    },
     "flonat/flonat-research": {
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
@@ -2085,6 +2090,11 @@
     "kalarislabs/research-agent-skills": {
       "first_seen_date": "2026-11-05",
       "first_seen_at": "2026-11-05T02:17:59Z",
+      "first_seen_is_baseline": false
+    },
+    "kamal20122012/paper-explainer": {
+      "first_seen_date": "2026-12-15",
+      "first_seen_at": "2026-12-15T22:06:03Z",
       "first_seen_is_baseline": false
     },
     "kangwang42/epiagentkit": {
@@ -3658,6 +3668,11 @@
       "first_seen_at": "2026-11-20T10:32:13Z",
       "first_seen_is_baseline": false
     },
+    "syntaxsmith/humanize-paper": {
+      "first_seen_date": "2026-12-15",
+      "first_seen_at": "2026-12-15T22:06:03Z",
+      "first_seen_is_baseline": false
+    },
     "syntaxsmith/nature-writing-skill": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
@@ -3911,6 +3926,11 @@
     "wantongc/journal-adapt-writing-skill": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "wapsyed/aesthetic-science": {
+      "first_seen_date": "2026-12-15",
+      "first_seen_at": "2026-12-15T22:06:03Z",
       "first_seen_is_baseline": false
     },
     "wcs888666777-commits/translate-chinese-academic-paper-skill": {
