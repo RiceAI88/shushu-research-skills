@@ -5237,5 +5237,51 @@
     "at": "2026-12-15T21:32:05Z",
     "repo": "syntaxsmith/humanize-paper",
     "action": "added"
+  },
+  {
+    "at": "2026-12-17T08:18:35Z",
+    "repo": "haorantang1999/cc-pdf2zh-skill",
+    "action": "renamed",
+    "to": "haorantang1999/pdf-translate-skill"
+  },
+  {
+    "at": "2026-12-17T08:18:35Z",
+    "repo": "xuzhougeng/wisp-science",
+    "action": "removed",
+    "reasons": [
+      "mcp",
+      "workflow",
+      "assistant",
+      "research",
+      "scientific",
+      "science",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-17T08:18:35Z",
+    "repo": "bigdan947/aigcdrop-rewrite",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-17T08:18:35Z",
+    "repo": "csml-rpi/ai-cfd-scientist",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-17T08:18:35Z",
+    "repo": "rowansu/multimodalaihot-hub",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-17T08:18:35Z",
+    "repo": "grimesprg/paper-review-and-digest",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-17T08:18:35Z",
+    "repo": "whitemo0623/methoddraw",
+    "action": "added"
   }
 ]

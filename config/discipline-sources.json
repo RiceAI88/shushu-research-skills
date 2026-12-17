@@ -5038,5 +5038,41 @@
     "source_sha": "61608c65806e27bdc009c803d16d5aa92290451f",
     "reviewed_at": "2026-12-15",
     "review_kind": "documentation_only"
+  },
+  "csml-rpi/ai-cfd-scientist": {
+    "use_zh": "支持学术论文起草与写作的科研技能",
+    "use_en": "Mechanical engineering and robotics simulation",
+    "source_quote": "End-to-end **agentic CFD research pipeline** — from a research topic to literature-aware ideation, mesh-independence-checked OpenFOAM runs (via Foam-Agent), interpreter checks with diagnostics, cross-case anal…",
+    "source_url": "https://github.com/csml-rpi/AI-CFD-Scientist/blob/main/README.md",
+    "source_sha": "049c9fce3de047252a78a9fd3adcc678c9df9b5f",
+    "reviewed_at": "2026-12-17",
+    "review_kind": "documentation_only"
+  },
+  "rowansu/multimodalaihot-hub": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "追踪多模态 AI 的新闻与研究。打开网站阅读，把归档交给你的 Agent。",
+    "source_url": "https://github.com/RowanSu/MultimodalAIHot-Hub/blob/main/README.md",
+    "source_sha": "b187873a649d944df1a112eba6d03a4a78a5cfae",
+    "reviewed_at": "2026-12-17",
+    "review_kind": "documentation_only"
+  },
+  "grimesprg/paper-review-and-digest": {
+    "use_zh": "临床与生物医学：模拟审稿与返修回复、论文精读与研究笔记技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "paper-review + paper-digest",
+    "source_url": "https://github.com/grimesprg/Paper-Review-And-Digest/blob/main/README.md",
+    "source_sha": "6f92c69f031646e165dc02b9f94e5ba956a0cfe7",
+    "reviewed_at": "2026-12-17",
+    "review_kind": "documentation_only"
+  },
+  "whitemo0623/methoddraw": {
+    "use_zh": "支持学术汇报 PPT 制作、科研配图与数据可视化的科研技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "CrossAD · NeurIPS 2025 · 输入 Markdown · 下载可编辑 PPTX",
+    "source_url": "https://github.com/whiteMo0623/MethodDraw/blob/main/README.md",
+    "source_sha": "df68d72476ecc1535b08ccc950198feaf41edf3a",
+    "reviewed_at": "2026-12-17",
+    "review_kind": "documentation_only"
   }
 }

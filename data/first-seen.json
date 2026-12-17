@@ -492,6 +492,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "bigdan947/aigcdrop-rewrite": {
+      "first_seen_date": "2026-12-17",
+      "first_seen_at": "2026-12-17T08:52:23Z",
+      "first_seen_is_baseline": false
+    },
     "bighuang624/ai-research-tools": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
@@ -869,6 +874,11 @@
     "csmar432/finai-research": {
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
+    },
+    "csml-rpi/ai-cfd-scientist": {
+      "first_seen_date": "2026-12-17",
+      "first_seen_at": "2026-12-17T08:52:23Z",
+      "first_seen_is_baseline": false
     },
     "currytang/amadeus": {
       "first_seen_date": "2026-10-27",
@@ -1491,6 +1501,11 @@
     "gostyan/docx-skill-4-cn-paper": {
       "first_seen_date": "2026-11-14",
       "first_seen_at": "2026-11-14T06:02:17Z",
+      "first_seen_is_baseline": false
+    },
+    "grimesprg/paper-review-and-digest": {
+      "first_seen_date": "2026-12-17",
+      "first_seen_at": "2026-12-17T08:52:23Z",
       "first_seen_is_baseline": false
     },
     "grind-lab-core/night_owl_research_agent": {
@@ -3239,6 +3254,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "rowansu/multimodalaihot-hub": {
+      "first_seen_date": "2026-12-17",
+      "first_seen_at": "2026-12-17T08:52:23Z",
+      "first_seen_is_baseline": false
+    },
     "rspace-os/rspace-web": {
       "first_seen_date": "2026-11-27",
       "first_seen_at": "2026-11-27T06:39:35Z",
@@ -3978,6 +3998,11 @@
     "weslynn/alphatree-graphic-deep-neural-network": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "whitemo0623/methoddraw": {
+      "first_seen_date": "2026-12-17",
+      "first_seen_at": "2026-12-17T08:52:23Z",
       "first_seen_is_baseline": false
     },
     "whut09/paper_agent": {
