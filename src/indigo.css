@@ -9445,21 +9445,6 @@ html body .filters.single-filter-bar:has(.sticky-search-slot) {
   border-bottom: 0 !important;
   padding: 9px 0 !important;
 }
-html body .filters.single-filter-bar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  transform: scaleY(0.5);
-  transform-origin: bottom;
-  background: rgba(15, 23, 42, 0.09);
-  pointer-events: none;
-}
-html[data-theme="dark"] body .filters.single-filter-bar::after {
-  background: rgba(255, 255, 255, 0.1);
-}
 html body .filter-bar-divider {
   width: 1px;
   height: 14px;
