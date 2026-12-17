@@ -16,9 +16,9 @@ import { ChartBoundary } from "./ChartBoundary";
 const chartLabels = {
   zh: {
     insightTrendNote: "窗口内增长最快的 3 个项目",
-    insightGrowthNote: "近 7 日新增 Stars 最高的 5 个仓库 · 不随历史窗口切换",
+    insightGrowthNote: "近 7 日 Stars 净增最高的 5 个仓库 · 不随历史窗口切换",
     insightScatterNote:
-      "Stars × 近 7 日变化 · 对数刻度（零值保留） · 点击查看仓库",
+      "Stars（对数）× 近 7 日净增 · 仅含首尾两日均有快照的仓库 · 点击查看详情",
     comparisonNote: "已选比较仓库 · 相对窗口内各自起点",
     dataSince: "数据自",
     historyDetails: "数据与排名说明",
@@ -36,7 +36,7 @@ const chartLabels = {
       "Top 3 by window growth · at least two valid observations first",
     insightGrowthNote:
       "Top 5 by 7-day Stars gained · independent of history window",
-    insightScatterNote: "Stars (log) × 7-day change · click to view repository",
+    insightScatterNote: "Stars (log) × 7-day net change · both dates required · click for details",
     comparisonNote:
       "Selected comparisons · relative to each baseline in this window",
     dataSince: "Data since",

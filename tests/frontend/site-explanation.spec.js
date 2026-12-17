@@ -11,6 +11,12 @@ test("full project name and concise ranking and data source explanation", async 
     /hamster-logo\.png$/,
   );
   const notes = page.getByTestId("data-transparency");
+  const toggle = notes.locator("#transparencyHeading button");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(notes.getByTestId("ranking-data-line")).toBeVisible();
+  await expect(notes.getByTestId("seo-topic-directory")).toBeHidden();
+  await toggle.click();
+  await expect(notes.getByTestId("seo-topic-directory")).toBeVisible();
   await expect(notes.locator("p")).toHaveCount(2);
   await expect(notes).toContainText("Stars");
   await expect(notes).toContainText("GitHub API");

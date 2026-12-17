@@ -34,6 +34,15 @@ for (const width of [1280, 390])
     expect(
       await toolbar.evaluate((e) => e.getBoundingClientRect().height),
     ).toBeCloseTo(height, 0);
+    if (width === 1280) {
+      const input = await page.locator(".sticky-search-slot .hero-search").boundingBox();
+      const actions = await page.locator(".filter-bar-right").boundingBox();
+      const tasks = await page.locator(".filter-bar-left").boundingBox();
+      expect(input.x + input.width).toBeLessThan(actions.x);
+      expect(Math.abs(input.y + input.height / 2 - actions.y - actions.height / 2)).toBeLessThan(3);
+      expect(tasks.y).toBeGreaterThanOrEqual(input.y + input.height);
+      expect(tasks.y + tasks.height).toBeLessThan(90);
+    }
     await page.evaluate(
       (top) => scrollTo({ top: top - 2, behavior: "instant" }),
       initial,
@@ -58,7 +67,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("./#view=card");
-    await expect(page.locator(".week-panel")).toBeVisible();
+    await expect(page.locator(".week-entry")).toBeVisible();
     const input = page.locator("#searchInput");
     const before = await input.boundingBox();
     await input.fill("Zotero");

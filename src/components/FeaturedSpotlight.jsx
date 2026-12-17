@@ -23,6 +23,7 @@ export function weeklyRising(items, limit = 6) {
       (i) =>
         i.repository_kind === "skill" &&
         !i.stale &&
+        i.has_7d_baseline &&
         Number(i.star_delta_7d) > 0 &&
         !isSpotlightExcluded(i.repo),
     )
@@ -46,21 +47,32 @@ export function DiscoveryHero({
   const [selected, select] = useState(null);
   const rising = useMemo(() => weeklyRising(items, 32), [items]);
   const week = useMemo(() => {
+    // Only compare ridges sampled over the same intervals. Never plot a
+    // two-day change as a daily observation or fabricate missing points.
+    const sample = rising[0]?.weekTrend;
+    if (!sample) return null;
+    const days = sample.flatMap((value, i) => value === null ? [] : [i]);
+    if (days.length < 2) return null;
     const rows = rising
-      .filter((item) => item.weekTrend)
-      .map((item) => ({ repo: item.repo, values: item.weekTrend, sum: item.star_delta_7d }));
+      .filter(({ weekTrend }) => weekTrend?.every((value, i) => (value === null) === (sample[i] === null)))
+      .map((item) => ({ repo: item.repo, values: days.map(i => item.weekTrend[i]), sum: item.star_delta_7d }));
     if (rows.length < 2) return null;
-    const dates = Array.from({ length: 7 }, (_, i) =>
-      new Date(Date.parse(generatedAt) - (6 - i) * 86400000).toISOString().slice(0, 10),
-    );
-    return { rows, dates, total: rows.reduce((sum, row) => sum + row.sum, 0), weekly: true };
+    const date = i => new Date(Date.parse(generatedAt) - (6 - i) * 86400000).toISOString().slice(0, 10);
+    const dates = days.map(date);
+    const starts = days.map((_, i) => date(days[i - 1] ?? -1));
+    return { rows, dates, starts, total: rows.reduce((sum, row) => sum + row.sum, 0), weekly: true };
   }, [rising, generatedAt]);
-  const focused = showSpotlight && selected && week?.rows.some((row) => row.repo === selected);
+  const available = showSpotlight && rising.length >= 2;
+  const focused = available && selected && week?.rows.some((row) => row.repo === selected);
   return (
     <>
       <section {...props}>
-        {children}
-        {showSpotlight && rising.length >= 2 && (
+        {children(available && (
+          <button type="button" className="week-entry" popoverTarget="weekly-highlights">
+            {state.lang === "zh" ? "本周看点" : "Highlights"} <ArrowUpOutlined rotate={45} />
+          </button>
+        ))}
+        {available && (
           <WeekPanel top={rising.slice(0, 6)} {...{ state, update, t, fmt, selected, select }} />
         )}
       </section>
@@ -86,6 +98,7 @@ function WeekPanel({ top, state, update, fmt, t, selected, select }) {
   const fit = fitLabels(hero, { lang: state.lang, discipline: "all", major: "all" });
   const range = fit?.kind === "common" ? (zh ? "跨专业通用" : "General") : fit?.labels[0];
   const open = (repo, from) => {
+    document.getElementById("weekly-highlights")?.hidePopover();
     trackEvent("open_featured", { repo, from });
     update((s) => ({ ...s, repo }));
   };
@@ -99,7 +112,10 @@ function WeekPanel({ top, state, update, fmt, t, selected, select }) {
     }
   }
   return (
-    <div className="week-panel" data-testid="featured-spotlight" data-rising={rising}>
+    <div id="weekly-highlights" popover="auto" className="week-panel"
+      data-testid="featured-spotlight" data-rising={rising}
+      onToggle={event => { if (event.newState === "closed") select(null); }}
+    >
       <div className="week-tabs" role="tablist" aria-label={zh ? "本周推荐" : "Weekly highlights"}>
         {labels.map((label, index) => {
           const active = index === Number(rising);
@@ -125,7 +141,7 @@ function WeekPanel({ top, state, update, fmt, t, selected, select }) {
             </button>
           );
         })}
-        <small aria-hidden={!rising}>{zh ? "近 7 天新增 Stars" : "7-day star gain"}</small>
+        <small aria-hidden={!rising}>{zh ? "近 7 日净增 Stars" : "7-day star gain"}</small>
       </div>
       <div className="week-window">
         <div className="week-track">
@@ -143,7 +159,7 @@ function WeekPanel({ top, state, update, fmt, t, selected, select }) {
                   <span>{hero.repo.split("/").at(-1)}</span>
                 </button>
                 <b>
-                  <ArrowUpOutlined rotate={45} /> +{fmt(hero.star_delta_7d)} {zh ? "本周" : "this week"}
+                  <ArrowUpOutlined rotate={45} /> +{fmt(hero.star_delta_7d)} <small>{zh ? "近 7 日" : "7 days"}</small>
                 </b>
               </div>
               <p>{(zh && hero.curated_use_zh) || hero.description}</p>

@@ -17,7 +17,11 @@ test("research palette preserves the original light and dark colors", () => {
 
 test("hamster green retains the logo mint in dark mode after copying the preset", () => {
   const { light, dark } = createThemes(JSON.parse(JSON.stringify(HAMSTER)));
-  assert.equal(light.primary, "#064D3B");
+  assert.equal(light.primary, "#007747");
+  assert.equal(light.bgLayout, "#FFFFFF");
+  assert.equal(light.variables.brand, "#00B96B");
+  assert.equal(light.surface.marker, "#FF8A34");
+  assert.equal(light.variables["tag-bg"], "#F3F6FA");
   assert.equal(dark.surface.ridge, "#69F8BA");
   assert.equal(dark.variables.warm, dark.surface.ridge);
   assert.notEqual(light.warm, dark.warm);

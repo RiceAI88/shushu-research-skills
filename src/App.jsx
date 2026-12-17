@@ -141,7 +141,7 @@ const AgentGuides = lazy(() => import("./components/AgentGuides"));
 const dataset = window.ACADEMIC_SKILLS_RANKINGS || {};
 const growth = JSON.parse(document.getElementById("growth-data")?.textContent || "{}");
 const currentGrowth = growth.generatedAt === dataset.metadata?.generated_at &&
-  growth.weeks?.length === dataset.items?.length && Boolean(growth.atlas);
+  Array.isArray(growth.weeks) && growth.weeks.length === dataset.items?.length;
 const sourceItems = Array.isArray(dataset.items)
   ? dataset.items.map((item) => ({
       ...enrichItem(item),
@@ -399,12 +399,15 @@ function Dashboard({ state, update, switchLang }) {
     () =>
       sourceItems.map((item, index) => {
         const week = currentGrowth && growth.weeks[index];
-        const complete = week && week.reduce((sum, value) => sum + value, 0) === item.star_delta_7d;
+        // Feed deltas can be capped at zero or fall back to one day. Use signed
+        // snapshot changes for every seven-day view, even before history loads.
+        const net = week && week.reduce((sum, value) => sum + (value ?? 0), 0);
         const subEntry = subskillsMap?.[String(item.repo || "").toLowerCase()];
         const subList = subEntry?.items || null;
         return {
           ...item,
-          ...(complete && { weekTrend: week, has_7d_baseline: true }),
+          ...(currentGrowth && { has_7d_baseline: Boolean(week) }),
+          ...(week && { weekTrend: week, star_delta_7d: net }),
           new_today: isNewToday(item, today),
           subskills_list: subList,
           subskills_blob: subList
@@ -718,7 +721,7 @@ function Dashboard({ state, update, switchLang }) {
       message.error(t("copyFailed"));
     }
   }
-  // 本周精选与上升榜固定常驻：切换下方专业、科研任务滑块、筛选或视图时不收起、不跳动（仅在顶部搜索或专属工具包/今日筛选下让位）
+  // 本周看点和推广仅在常规榜单浏览时展示。
   const showSpotlight =
     state.section === "ranking" &&
     !state.query &&
@@ -729,7 +732,7 @@ function Dashboard({ state, update, switchLang }) {
     dataset.metadata?.generated_at,
   );
   const newcomers = scopeItems.filter((item) => item.new_this_week).length;
-  const showAtlas = state.section === "ranking" && currentGrowth;
+  const showAtlas = state.section === "ranking" && currentGrowth && Boolean(growth.atlas);
   return (
     <div
       ref={pageRef}
@@ -894,6 +897,12 @@ function Dashboard({ state, update, switchLang }) {
           className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}${returningVisitor ? " is-returning" : ""}`}
           hidden={state.section === "guides"}
         >
+          {(weeklyEntry) => (<>
+          {state.section === "ranking" && (
+            <Reveal as="h1" kind="hero" tabIndex={-1}>
+              {state.lang === "zh" ? <>科研<em>Skill</em>导航站</> : <>Research<em>Skill</em>Hub</>}
+            </Reveal>
+          )}
           {state.section !== "insights" && (
             <div
               className="hero-live-pill"
@@ -995,23 +1004,8 @@ function Dashboard({ state, update, switchLang }) {
                 </button>
               </>
             )}
+            {weeklyEntry}
             </div>
-          )}
-
-          {state.section !== "insights" && (
-            <>
-              <Reveal as="h1" kind="hero" tabIndex={-1}>
-                {state.lang === "zh" ? (
-                  <>
-                    找到适合你专业的<em>科研 Skills</em>
-                  </>
-                ) : (
-                  <>
-                    Find research <em>Skills for your discipline</em>
-                  </>
-                )}
-              </Reveal>
-            </>
           )}
 
           <div className="hero-toolbar hero-search-stage">
@@ -1027,57 +1021,7 @@ function Dashboard({ state, update, switchLang }) {
             />
           </div>
 
-          {state.section !== "insights" && (
-              <div
-                className="hero-search-hotbar"
-                data-testid="hero-search-hotbar"
-                aria-label={state.lang === "zh" ? "热门搜索" : "Popular searches"}
-              >
-                <span className="hero-hotbar-label">
-                  {state.lang === "zh" ? "热门搜索" : "Popular"}
-                </span>
-                {(state.lang === "zh"
-                  ? ["Zotero", "LaTeX", "文献综述", "SCI 润色", "学术配图", "审稿回复"]
-                  : ["Zotero", "LaTeX", "literature review", "SCI polish", "scientific plot", "rebuttal"]
-                ).map((word, idx) => {
-                  const isCurrent = state.query.trim().toLowerCase() === word.toLowerCase();
-                  return (
-                    <React.Fragment key={word}>
-                      {idx > 0 && (
-                        <i className="hero-hotbar-dot" aria-hidden="true">
-                          ·
-                        </i>
-                      )}
-                      <button
-                        type="button"
-                        className={`hero-hotbar-link${isCurrent ? " is-active" : ""}`}
-                        aria-pressed={isCurrent}
-                        onClick={() => {
-                          update((s) => ({
-                            ...s,
-                            section: "ranking",
-                            query: isCurrent ? "" : word,
-                          }));
-                          if (!isCurrent && window.scrollY < 140) {
-                            const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-                            const target = document.querySelector(".filters");
-                            if (target) {
-                              const top = Math.max(
-                                0,
-                                window.scrollY + target.getBoundingClientRect().top - 12,
-                              );
-                              window.scrollTo({ top, behavior: reduce ? "instant" : "smooth" });
-                            }
-                          }
-                        }}
-                      >
-                        {word}
-                      </button>
-                    </React.Fragment>
-                  );
-                })}
-              </div>
-          )}
+          </>)}
         </DiscoveryHero>
       </header>
       <main
@@ -1090,7 +1034,6 @@ function Dashboard({ state, update, switchLang }) {
       >
         {state.section !== "guides" && (
           <>
-            {showSpotlight && <SponsorSection lang={state.lang} />}
             <section
               ref={filterRef}
               className="filters single-filter-bar"
@@ -1532,6 +1475,7 @@ function Dashboard({ state, update, switchLang }) {
               <DailyArrivals {...{ items, state, update, t }} />
             )}
             <RepositoryViews
+              partners={showSpotlight && <SponsorSection lang={state.lang} />}
               {...{
                 items: visible,
                 allItems: items,
@@ -1553,81 +1497,6 @@ function Dashboard({ state, update, switchLang }) {
               }}
             />
           </Panel>
-          {/* 数据更新状态、数据概览与工具包导出：下沉至列表末尾，首屏只保留核心浏览路径 */}
-          <div className="ranking-data-line" data-testid="ranking-data-line">
-            <UpdateStatus
-              generatedAt={dataset.metadata?.generated_at}
-              collection={dataset.metadata?.collection}
-              lang={state.lang}
-              t={t}
-              compact
-            />
-            <Button
-              type="link"
-              className="overview-toggle-btn"
-              onClick={() => setOverviewOpen((value) => !value)}
-              aria-expanded={overviewOpen}
-              aria-controls="data-overview"
-            >
-              <span>{t("dataOverview")}</span>
-              <svg
-                className={`dropdown-caret${overviewOpen ? " is-open" : ""}`}
-                width="11"
-                height="11"
-                viewBox="0 0 12 12"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M2.5 4.5L6 8l3.5-3.5" />
-              </svg>
-            </Button>
-                <section
-                  id="data-overview"
-                  hidden={!overviewOpen}
-                  className="statistics compact-statistics"
-                  aria-label="Aggregate statistics"
-                >
-                  <span>
-                    {t("repos")} <strong>{fmt(scopeItems.length)}</strong>
-                  </span>
-                  <Tooltip title={t("newWeekHelp")}>
-                    <button
-                      type="button"
-                      data-testid="new-this-week"
-                      aria-pressed={state.newOnly}
-                      onClick={() =>
-                        update((s) => ({ ...s, newOnly: !s.newOnly }))
-                      }
-                    >
-                      {t("statNewWeek")} <strong>{fmt(newcomers)}</strong>
-                    </button>
-                  </Tooltip>
-                  <span title={state.lang==="zh" ? "仅统计具有完整7日对比记录的项目，短期数值不计入。" : "Only projects with complete 7-day history; short-term values excluded."}>
-                    {t("statNet7d")}{" "}
-                    <strong>
-                      {net7 > 0 ? "+" : ""}
-                      {fmt(net7)}
-                    </strong>
-                  </span>
-                  <span>
-                    {t("statRecentPush")}{" "}
-                    <strong>
-                      {fmt(recentCount)} / {fmt(scopeItems.length)}
-                    </strong>
-                  </span>
-                  <a
-                    href={localFile("docs/methodology.md")}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {t("methodTitle")}
-                  </a>
-                </section>
-          </div>
           <div id="beginner-paths">
             {editorialPicks(visible).length > 0 && (
               <ViewportEditorialPicks
@@ -1663,7 +1532,84 @@ function Dashboard({ state, update, switchLang }) {
             </React.Suspense>
           )}
         </div>
-        <DataTransparency t={t} base={base} lang={state.lang} />
+        <DataTransparency t={t} base={base} lang={state.lang}>
+          {state.section === "ranking" && (
+            <div className="ranking-data-line" data-testid="ranking-data-line">
+              <UpdateStatus
+                generatedAt={dataset.metadata?.generated_at}
+                collection={dataset.metadata?.collection}
+                lang={state.lang}
+                t={t}
+                compact
+              />
+              <Button
+                type="link"
+                className="overview-toggle-btn"
+                onClick={() => setOverviewOpen((value) => !value)}
+                aria-expanded={overviewOpen}
+                aria-controls="data-overview"
+              >
+                <span>{t("dataOverview")}</span>
+                <svg
+                  className={`dropdown-caret${overviewOpen ? " is-open" : ""}`}
+                  width="11"
+                  height="11"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 4.5L6 8l3.5-3.5" />
+                </svg>
+              </Button>
+              <section
+                id="data-overview"
+                hidden={!overviewOpen}
+                className="statistics compact-statistics"
+                aria-label="Aggregate statistics"
+              >
+                <span>
+                  {t("repos")} <strong>{fmt(scopeItems.length)}</strong>
+                </span>
+                <Tooltip title={t("newWeekHelp")}>
+                  <button
+                    type="button"
+                    data-testid="new-this-week"
+                    aria-pressed={state.newOnly}
+                    onClick={() =>
+                      update((s) => ({ ...s, newOnly: !s.newOnly }))
+                    }
+                  >
+                    {t("statNewWeek")} <strong>{fmt(newcomers)}</strong>
+                  </button>
+                </Tooltip>
+                <span title={state.lang==="zh" ? "仅统计起止日均有快照的项目，含负增长，短期数值不计入。" : "Net change between snapshots seven days apart, including losses. Shorter periods excluded."}>
+                  {t("statNet7d")}{" "}
+                  <strong>
+                    {net7 > 0 ? "+" : ""}
+                    {fmt(net7)}
+                  </strong>
+                </span>
+                <span>
+                  {t("statRecentPush")}{" "}
+                  <strong>
+                    {fmt(recentCount)} / {fmt(scopeItems.length)}
+                  </strong>
+                </span>
+                <a
+                  href={localFile("docs/methodology.md")}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("methodTitle")}
+                </a>
+              </section>
+            </div>
+          )}
+        </DataTransparency>
       </main>
       <Reveal as="footer" className="site-footer container">
         <span>

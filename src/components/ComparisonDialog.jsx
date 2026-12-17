@@ -191,7 +191,7 @@ export default function ComparisonDialog({
                   item.license?.spdx_id && item.license.spdx_id !== "NOASSERTION"
                     ? item.license.spdx_id
                     : item.license?.name || "";
-                const delta = item.star_delta_7d || 0;
+                const delta = item.has_7d_baseline === false ? 0 : item.star_delta_7d || 0;
                 return (
                   <th scope="col" key={item.repo}>
                     <div className="comparison-col-header">

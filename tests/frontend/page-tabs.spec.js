@@ -63,3 +63,19 @@ test('mobile content slides in both directions without moving the navigation or 
  expect(await switchTo(1)).toEqual({direction:1,shift:0,overflow:0});
  expect(await switchTo(0)).toEqual({direction:-1,shift:0,overflow:0});
 });
+
+for (const theme of ['light', 'dark']) {
+  test(`selected navigation has a solid fill and readable text in ${theme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+    await page.goto('./');
+    const tabs = page.locator('.page-tabs');
+    const fill = await tabs.evaluate(el => {
+      const style = getComputedStyle(el, '::before');
+      return [style.backgroundColor, style.backgroundImage, style.boxShadow];
+    });
+    expect(fill.slice(1)).toEqual(['none', 'none']);
+    expect(fill[0]).not.toBe('rgba(0, 0, 0, 0)');
+    const label = tabs.locator('[aria-selected="true"] span').first();
+    await expect(label).not.toHaveCSS('color', fill[0]);
+  });
+}

@@ -223,7 +223,7 @@ export default function RepositoryTable({
       align: "right",
       render: (_, item) => (
         <span
-          className={`table-growth${item.star_delta_7d ? "" : " no-growth"}`}
+          className={`table-growth${item.star_delta_7d > 0 && item.has_7d_baseline ? "" : " no-growth"}`}
         >
           <GrowthValue {...{ item, history, generatedAt, fmt }} lang={state.lang} />
         </span>

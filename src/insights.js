@@ -127,7 +127,8 @@ export function buildInsightData(
         })
         .slice(0, 3);
   const trends = trendRepos.flatMap((item) => seriesByRepo.get(item.repo));
-  const growth = [...items]
+  const weekly = items.filter(i => i.has_7d_baseline !== false);
+  const growth = weekly
     .filter((i) => Number.isFinite(i.star_delta_7d) && i.star_delta_7d > 0)
     .sort(
       (a, b) =>
@@ -139,7 +140,7 @@ export function buildInsightData(
       growth: i.star_delta_7d,
       label: i.repo.split("/").pop(),
     }));
-  const scatter = items
+  const scatter = weekly
     .filter(
       (i) =>
         Number.isFinite(i.stars) &&

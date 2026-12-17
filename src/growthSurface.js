@@ -141,9 +141,6 @@ export function paintSurface(ctx, surface, dark, ring, colors) {
       const size = random() ** 4 * 1.6 + 0.3;
       ctx.fillRect(random() * 1600, random() * 650, size, size);
     }
-  } else {
-    for (let x = 600; x < 1510; x += 12)
-      for (let y = 100; y < 630; y += 15) ctx.fillRect(x, y, 0.9, 1.2);
   }
   if (ring) guides(ctx, colors, ring);
   const gradient = ctx.createLinearGradient(0, 120, 0, 720);
@@ -160,8 +157,9 @@ export function paintSurface(ctx, surface, dark, ring, colors) {
       path.lineTo(mix(row[i], row[i + 2], ring), mix(row[i + 1], row[i + 3], ring));
     }
     ctx.strokeStyle = dark ? gradient : colors.stroke;
-    ctx.globalAlpha = dark ? (major ? 0.84 : 0.36) : major ? 0.72 : 0.25;
-    ctx.lineWidth = major ? 1.1 : 0.65;
+    const depth = j / LAYERS;
+    ctx.globalAlpha = dark ? (major ? .8 : .32) : (major ? .54 : .16) * (.78 + .57 * depth);
+    ctx.lineWidth = major ? 1.18 : 0.68;
     ctx.stroke(path);
     if (ring < 1) {
       path.lineTo(mix(row.at(-4), row.at(-2), ring), 850);
@@ -193,14 +191,14 @@ export function paintSurface(ctx, surface, dark, ring, colors) {
     for (let i = 0; i < row.length; i += 4)
       ctx.lineTo(mix(row[i], row[i + 2], ring), mix(row[i + 1], row[i + 3], ring));
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 1.7;
+    ctx.lineWidth = 2.15;
     ctx.globalAlpha = dark && !surface.weekly ? ring : 1;
     ctx.stroke();
     ctx.globalAlpha = 1;
   }
   const x = mix(point[0], point[2], ring),
     y = mix(point[1], point[3], ring);
-  ctx.strokeStyle = colors.leader;
+  ctx.strokeStyle = colors.marker + "B3";
   ctx.lineWidth = 0.9;
   ctx.setLineDash([2, 4]);
   ctx.beginPath();
@@ -209,7 +207,7 @@ export function paintSurface(ctx, surface, dark, ring, colors) {
   ctx.lineTo(x - 30, y - 80);
   ctx.stroke();
   ctx.setLineDash([]);
-  circle(ctx, x, y, 11, accent + "40");
-  circle(ctx, x, y, 5, accent);
+  circle(ctx, x, y, 11, colors.marker + "30");
+  circle(ctx, x, y, 5, colors.marker);
   circle(ctx, x, y, 2, "#fff");
 }

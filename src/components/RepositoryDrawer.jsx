@@ -172,7 +172,7 @@ export function RepositoryDrawer({
         )}
         <div>
           <dt>{t("shortDelta7")}</dt>
-          <dd>{delta ? `${delta > 0 ? "+" : ""}${fmt(delta)}` : "—"}</dd>
+          <dd>{item.has_7d_baseline === false ? "—" : delta ? `${delta > 0 ? "+" : ""}${fmt(delta)}` : item.has_7d_baseline ? "0" : "—"}</dd>
         </div>
         <div>
           <dt>{t("drPushed")}</dt>

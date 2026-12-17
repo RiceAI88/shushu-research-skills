@@ -24,20 +24,36 @@ const EmptyResults = lazy(() =>
 );
 import { safeExternalUrl } from "../domain";
 import { installMetricFor } from "../practical";
-function WeekTrend({ values }) {
-  const min = Math.min(...values);
-  const range = Math.max(...values) - min;
-  if (!range) return null;
-  const y = values.map(value => 19 - 14 * (value - min) / range);
-  const path = y.slice(1).reduce((d, height, i) => {
-    const mid = 7 + i * 12;
-    return d + ` C${mid} ${y[i]} ${mid} ${height} ${mid + 6} ${height}`;
-  }, `M1 ${y[0]}`);
+function WeekTrend({ values, lang }) {
+  const id = React.useId();
+  // Cumulative change at real observations. Dashed connectors span missing days.
+  const points = [{ x: 2, value: 0 }];
+  for (const [day, delta] of values.entries()) {
+    if (delta !== null) points.push({ x: 2 + (day + 1) * 10, value: points.at(-1).value + delta });
+  }
+  const min = Math.min(...points.map(p => p.value));
+  const range = Math.max(...points.map(p => p.value)) - min;
+  if (!range || points.length < 3) return null;
+  const xy = points.map(p => [p.x, 20 - (p.value - min) * 16 / range]);
+  const gap = values.includes(null);
+  const label = lang === "zh" ? "近 7 日 Stars 累计变化" : "Cumulative 7-day Stars change";
+  const note = lang === "zh" ? "虚线表示中间缺少快照" : "Dashed lines span missing snapshots";
   return (
-    <svg className="week-trend" viewBox="0 0 76 24" width="72" height="23" fill="none" aria-hidden="true">
-      <path fill="currentColor" fillOpacity=".08" d={path + " L73 23 H1 Z"} />
-      <path stroke="currentColor" strokeWidth="1.4" d={path} />
-      <circle cx="73" cy={y.at(-1)} r="1.75" fill="currentColor" />
+    <svg className="week-trend" viewBox="0 0 76 24" width="72" height="23" fill="none" role="img"
+      aria-label={label}>
+      <title>{gap ? label + " · " + note : label}</title>
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor="currentColor" stopOpacity=".15" />
+          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path fill={`url(#${id})`} d={`M${xy.join(" L")} V24 H2 Z`} />
+      {xy.slice(1).map(([x, y], i) => (
+        <line key={x} x1={xy[i][0]} y1={xy[i][1]} x2={x} y2={y} stroke="currentColor"
+          strokeWidth="1.4" strokeLinecap="round" strokeDasharray={x - xy[i][0] > 10 ? "2 3" : undefined} />
+      ))}
+      <circle cx="72" cy={xy.at(-1)[1]} r="1.85" fill="currentColor" />
     </svg>
   );
 }
@@ -201,6 +217,7 @@ function TableLoadingFallback({ lang }) {
   );
 }
 export function RepositoryViews({
+  partners,
   generatedAt,
   items,
   allItems = items,
@@ -439,8 +456,8 @@ export function RepositoryViews({
                       );
                     })()}
                   </div>
-                  <div className={`card-growth${item.star_delta_7d ? "" : " no-growth"}`}>
-                    {item.weekTrend && <WeekTrend values={item.weekTrend} />}
+                  <div className={`card-growth${item.star_delta_7d > 0 && item.has_7d_baseline ? "" : " no-growth"}`}>
+                    {item.weekTrend && <WeekTrend values={item.weekTrend} lang={state.lang} />}
                     <GrowthValue {...{item,history,generatedAt,fmt}} lang={state.lang} withPeriod />
                   </div>
                 </div>
@@ -456,6 +473,7 @@ export function RepositoryViews({
                 </time>
                 </div>
               </Panel>
+              {index === 2 && partners}
             </React.Fragment>
           ))}
         </div>
@@ -493,6 +511,7 @@ export function RepositoryViews({
           })}
         />
       </DeferredFeature>
+      {partners}
       {more}
     </>
   );

@@ -26,9 +26,9 @@ function homepageGrowth() {
       const { items, metadata } = JSON.parse(readFileSync("data/rankings.json", "utf8"));
       const history = readFileSync("data/history.js", "utf8");
       const { series } = JSON.parse(history.slice(history.indexOf("{"), history.lastIndexOf("}") + 1));
-      const { atlas, trends } = growthData(series, items, metadata.generated_at);
+      const { atlas, trends, intervals } = growthData(series, items, metadata.generated_at);
       // The versioned rankings already carry the repo names in this order.
-      const weeks = items.map(item => trends[item.repo] || null);
+      const weeks = items.map(item => trends[item.repo] || intervals[item.repo] || null);
       const data = JSON.stringify({ atlas, weeks, generatedAt: metadata.generated_at });
       return [{
         tag: "script",

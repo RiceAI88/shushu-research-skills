@@ -63,9 +63,11 @@ test("narrow screens show both projected peaks and respect reduced motion", asyn
   for (const index of [0, 1]) {
     const mode = page.locator(".atlas-mode").nth(index);
     await mode.click();
+    await expect(page.locator(".atlas-figure")).toHaveText("FIG. 0" + (index + 1));
     await expect(mode).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".atlas-marker > div")).toBeInViewport({ ratio: 0.99 });
   }
+  await page.locator(".week-entry").click();
   await page.getByRole("tab", { name: "本周上升榜" }).click();
   await expect(page.locator(".week-track")).toHaveCSS("transition-duration", "0s");
   await expect(page.getByRole("tabpanel", { name: "本周上升榜" })).toBeInViewport({ ratio: 0.98 });
@@ -75,6 +77,7 @@ test("narrow screens show both projected peaks and respect reduced motion", asyn
 
 test("rounded panels draw a single half-pixel outline without shadows", async ({ page }) => {
   await page.goto("./");
+  await page.locator(".week-entry").click();
   for (const selector of [
     ".hero-search .ant-input-affix-wrapper",
     ".week-head .project-icon",
@@ -99,7 +102,7 @@ test("tablet navigation keeps utilities together and aligns discovery content", 
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const lang of ["zh", "en"]) {
     await page.goto(`./#lang=${lang}`);
-    await expect(page.locator(".week-panel")).toBeVisible();
+    await expect(page.locator(".week-entry")).toBeVisible();
     for (const width of [768, 900, 901, 1024]) {
       await page.setViewportSize({ width, height: 940 });
       const nav = page.locator(".site-nav");
@@ -112,7 +115,7 @@ test("tablet navigation keeps utilities together and aligns discovery content", 
       expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(2);
       expect((await nav.boundingBox()).height).toBeLessThanOrEqual(84);
       const search = await page.locator(".hero-toolbar").boundingBox();
-      for (const selector of [".hero-search-hotbar", ".week-panel"]) {
+      for (const selector of ["h1", ".hero-live-pill"]) {
         expect((await page.locator(selector).boundingBox()).x).toBeCloseTo(search.x, 0);
       }
     }
@@ -144,6 +147,7 @@ test("weekly tabs slide both ways and update the graph without moving sponsors",
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("./");
+  await page.locator(".week-entry").click();
   const tabs = page.locator(".week-tabs").getByRole("tab");
   const panel = page.locator(".week-track");
   const sponsor = page.getByTestId("sponsor-section");

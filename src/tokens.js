@@ -22,6 +22,8 @@ function makeTheme(palette, dark) {
   const warmTone = (original, target, weight) => tone("warm", original, mix(accent, target, weight));
   const primary = dark ? brandTone("#8CC9FF", white, .56) : brand;
   const warm = dark ? palette.darkWarm ?? warmTone("#FF9966", white, .47) : accent;
+  const brandFill = dark ? primary : palette.brand ?? primary;
+  const marker = palette.marker ?? warm;
   const primaryStrong = dark ? primary : brandTone("#1B4FA4", black, .12);
   const primaryHover = dark ? brandTone("#B8DDFF", white, .72) : brandTone("#163F83", black, .26);
   const text = dark ? tone("text", "#F4F7FF", mix(ink, white, .96)) : ink;
@@ -34,8 +36,8 @@ function makeTheme(palette, dark) {
   const bgLayout = dark ? darkSurface("bg", "#080D16", .64) : bg;
   const bgContainer = dark ? darkSurface("panel", "#0D1420", .4) : panel;
   const deep = dark ? brandTone("#38BDF8", white, .32) : brandTone("#647FA8", muted, .55);
-  const hint = dark ? tone("text", "#192233", mix(ink, white, .12)) : tone("text", "#EEF1F5", mix(ink, white, .93));
-  const body = dark ? tone("text", "#CDD6E4", mix(ink, white, .84)) : tone("text", "#303A48", mix(ink, white, .15));
+  const hint = dark ? tone("text", "#192233", mix(ink, white, .1)) : tone("text", "#EEF1F5", mix(muted, white, .925));
+  const body = dark ? tone("text", "#CDD6E4", mix(ink, white, .84)) : tone("text", "#303A48", mix(ink, muted, .56));
   const border = dark ? tone("text", "#253346", mix(ink, white, .18)) : tone("text", "#E1E6ED", mix(ink, white, .89));
   const field = dark ? tone("text", "#101A29", mix(ink, white, .04)) : panel;
   const onDark = brandTone("#08182B", black, .8);
@@ -44,6 +46,7 @@ function makeTheme(palette, dark) {
     : warmTone("#AB3619", black, .18);
   const tint = dark ? primary + "24" : brandTone("#EEF4FD", white, .93);
   const variables = {
+    brand: brandFill, growth: dark ? primary : warm,
     primary, "primary-rgb": rgb(primary).join(" "), "primary-strong": primaryStrong,
     "primary-hover": primaryHover, "on-primary-dark": onDark,
     secondary: dark ? primaryHover : primaryStrong, deep,
@@ -51,7 +54,7 @@ function makeTheme(palette, dark) {
     "on-selected": dark ? tone("text", "#09090B", bgLayout) : white,
     bg: bgLayout, panel: bgContainer, field, text, body, muted: textSecondary,
     faint: tone("muted", dark ? "#8592A6" : "#758399", mix(textSecondary, bgContainer, .19)),
-    tint, hint, "tag-bg": dark ? hint : tone("text", "#F4F4F5", mix(ink, white, .95)),
+    tint, hint, "tag-bg": dark ? hint : palette.tag ?? tone("text", "#F4F4F5", mix(ink, white, .95)),
     warm, "warm-rgb": rgb(warm).join(" "), "warm-strong": warmStrong,
     "warm-tint": dark ? warm + "26" : warmTone("#FFF7ED", white, .93),
     "atlas-halo": dark ? brandTone("#57AAFF", white, .4) + "5c" : warmTone("#F16933", white, .18) + "26",
@@ -69,13 +72,13 @@ function makeTheme(palette, dark) {
       dark ? brandTone("#8BC6FF", white, .56) : brandTone("#5B8BBE", white, .25),
     ].map(color => rgb(color).join(", ")),
     surface: {
-      ridge: dark ? palette.darkWarm ?? warmTone("#FFAC70", white, .54) : warmTone("#E94B21", white, .07),
+      marker,
+      ridge: dark ? palette.darkWarm ?? warmTone("#FFAC70", white, .54) : palette.brand ?? warmTone("#E94B21", white, .07),
       guide: dark ? brandTone("#8ABAFF", white, .48) + "60" : brandTone("#8793A5", muted, .8) + "61",
-      dots: dark ? brandTone("#B8DAFF", white, .74) + "80" : brandTone("#9DA6B4", white, .6) + "61",
+      dots: dark ? brandTone("#B8DAFF", white, .74) + "80" : brandTone("#9DA6B4", white, .6) + "48",
       stroke: brandTone("#17263E", ink, .8),
       fill: dark ? brandTone("#041329", black, .86) : tone("bg", "#F6F7F9", mix(bg, ink, .02)),
       spark: brandTone("#A4D9FF", white, .64),
-      leader: dark ? brandTone("#C2D9F0", white, .76) : brandTone("#69798C", muted, .85),
       gradient: [brandTone("#EFFFFF", white, .95), brandTone("#83CCFF", white, .58),
         brandTone("#4789F1", white, .22), brandTone("#243E67", black, .52)],
     },

@@ -7,7 +7,8 @@ const item={repo:'test/item',star_delta_7d:0},generated='2026-11-14T06:00:00Z';
 test('zero change needs a real baseline and current observation, missing values stay unknown',()=>{
  assert.equal(growthState(item,{series:{}},generated),'short');
  assert.equal(growthState(item,{series:{'test/item':[{date:'2026-11-14',stars:100}]}},generated),'short');
- assert.equal(growthState(item,{series:{'test/item':[{date:'2026-11-06',stars:100},{date:'2026-11-14',stars:100}]}},generated),'zero');
+ assert.equal(growthState(item,{series:{'test/item':[{date:'2026-11-06',stars:100},{date:'2026-11-14',stars:100}]}},generated),'short');
+ assert.equal(growthState(item,{series:{'test/item':[{date:'2026-11-07',stars:100},{date:'2026-11-14',stars:100}]}},generated),'zero');
  assert.equal(growthState({...item,star_delta_7d:null},{series:{}},generated),'unavailable');
  assert.equal(growthState({...item,star_delta_7d:-5},{series:{}},generated),'short');
  assert.equal(growthState({...item,star_delta_7d:6},{series:{'test/item':[{date:'2026-11-10',stars:100},{date:'2026-11-14',stars:106}]}},generated),'short');

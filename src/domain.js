@@ -629,6 +629,7 @@ export function filterItems(items, state) {
     updated: (a, b) =>
       (b.last_push_date || "").localeCompare(a.last_push_date || ""),
     delta7: (a, b) =>
+      Number(a.has_7d_baseline === false) - Number(b.has_7d_baseline === false) ||
       (b.star_delta_7d || 0) - (a.star_delta_7d || 0) || ranks(a, b),
     newest: (a, b) =>
       (Date.parse(b.first_seen_at || b.first_seen_date) || 0) -

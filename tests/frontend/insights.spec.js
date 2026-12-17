@@ -1,9 +1,11 @@
 import { test, expect } from "./fixtures.js";
 import { matchesResearchTask, RESEARCH_TASKS } from "../../src/domain.js";
 import { readFileSync } from "node:fs";
-const items = JSON.parse(
+import { weeklyDelta } from "./weekly-snapshots.js";
+const { items: allItems, metadata } = JSON.parse(
   readFileSync(new URL("../../data/rankings.json", import.meta.url), "utf8"),
-).items.filter((item) => ["skill", "related"].includes(item.repository_kind));
+);
+const items = allItems.filter((item) => ["skill", "related"].includes(item.repository_kind));
 const stale = items.find(
   (item) =>
     item.stale &&
@@ -101,7 +103,10 @@ test("scatter has visible data marks and clicking a point opens details", async 
   const marks = page
     .getByTestId("insight-scatter")
     .locator(".plot-host svg .element");
-  await expect(marks).toHaveCount(items.length);
+  const observed = items.filter(
+    (item) => item.stars > 0 && weeklyDelta(item.repo, metadata.generated_at) !== null,
+  );
+  await expect(marks).toHaveCount(observed.length);
   await expect(marks.first()).toBeVisible();
   await marks.first().click();
   await expect(page.getByRole("dialog")).toBeVisible();

@@ -39,11 +39,25 @@ export function growthData(series, items, generatedAt) {
   }
 
   const trends = {};
+  // A missing intermediate day does not invalidate the two endpoints.
+  // Keep the hole and report the next change as a multi-day interval.
+  const intervals = {};
   const projects = [];
   for (const { repo, repository_kind } of items) {
     const points = samples.get(repo);
     const week = changes(points, lastDay, 7);
-    if (week) trends[repo] = week;
+    if (week) {
+      trends[repo] = week;
+    } else if (points.has(lastDay - 7) && points.has(lastDay)) {
+      let previous = points.get(lastDay - 7);
+      intervals[repo] = Array.from({ length: 7 }, (_, i) => {
+        const current = points.get(lastDay - 6 + i);
+        if (current === undefined) return null;
+        const delta = current - previous;
+        previous = current;
+        return delta;
+      });
+    }
     if (repository_kind !== "skill" || days < 7) continue;
     const values = changes(points, end, days);
     if (!values) continue;
@@ -60,5 +74,5 @@ export function growthData(series, items, generatedAt) {
           dates: Array.from({ length: days }, (_, i) => date(end - days + 1 + i)),
           total: rows.reduce((sum, row) => sum + row.sum, 0),
         };
-  return { atlas, trends, generatedAt };
+  return { atlas, trends, intervals, generatedAt };
 }

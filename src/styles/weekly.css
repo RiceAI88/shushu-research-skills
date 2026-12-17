@@ -56,7 +56,7 @@
   font-size: 12px;
 }
 .week-pick {
-  padding-top: 16px;
+  padding-top: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -69,7 +69,7 @@
 .week-head button {
   font-size: 20px;
   min-width: 0;
-  font-weight: 640;
+  font-weight: 650;
   letter-spacing: -0.5px;
   gap: 12px;
   color: var(--ink, var(--prs-text));
@@ -89,6 +89,12 @@ html body .week-head .project-icon {
   font-variant-numeric: tabular-nums;
   font-weight: 550;
 }
+.week-head b small {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+.week-actions .anticon {font-size: 14px}
 .week-pick p {
   margin: 0;
   text-overflow: ellipsis;
@@ -110,7 +116,7 @@ html body .week-head .project-icon {
 }
 .week-actions {
   gap: 24px;
-  margin-top: 5px;
+  margin-top: 3px;
   font-size: 14px;
 }
 .week-actions button:first-child {
@@ -230,7 +236,7 @@ html[lang="en"] .week-tabs button {
   width: 8.5em;
 }
 .week-tabs button:first-child::after,
-.atlas-mode:first-child::after {
+.atlas-mode:first-of-type::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
@@ -238,11 +244,11 @@ html[lang="en"] .week-tabs button {
   background: var(--accent, var(--prs-primary));
   pointer-events: none;
 }
-.atlas-mode:first-child::after {
+.atlas-mode:first-of-type::after {
   bottom: 5px;
 }
 .week-panel[data-rising="true"] .week-tabs button:first-child::after,
-.atlas-controls[data-mode="1"] .atlas-mode:first-child::after {
+.atlas-controls[data-mode="1"] .atlas-mode:first-of-type::after {
   transform: translateX(calc(100% + var(--switch-gap)));
 }
 @media (max-width: 580px) {

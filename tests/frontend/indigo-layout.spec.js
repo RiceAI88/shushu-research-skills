@@ -40,15 +40,13 @@ test("neutral palette, centered search, weekly spotlight and cards follow the fi
   const title = await page.locator("h1").boundingBox();
   const search = await page.locator("#searchInput").boundingBox();
   expect(search.y).toBeGreaterThan(title.y + title.height);
-  // 层级顺序：搜索 → 本周精选 → 独立双推广区 → 单行筛选栏（内含专业触发钮 + 胶囊滑块） → 卡片
-  const spotlight = await page.getByTestId("featured-spotlight").boundingBox();
+  await expect(page.locator(".week-entry")).toBeVisible();
   const sponsor = await page.getByTestId("sponsor-section").boundingBox();
   const disciplines = await page.getByTestId("discipline-selector").boundingBox();
   const filters = await page.locator(".filters").boundingBox();
   const first = await page.getByTestId("repo-card").first().boundingBox();
-  expect(spotlight.y).toBeGreaterThan(search.y + search.height);
-  expect(sponsor.y).toBeGreaterThan(spotlight.y + spotlight.height - 1);
-  expect(filters.y).toBeGreaterThan(sponsor.y + sponsor.height - 1);
+  expect(filters.y).toBeGreaterThan(search.y + search.height);
+  expect(sponsor.y).toBeGreaterThan(first.y + first.height);
   await expect(page.getByTestId("discipline-selector")).toHaveCSS(
     "border-top-width",
     "0px",
@@ -114,6 +112,8 @@ test("weekly spotlight opens quick-start drawer, copies client prompt and steps 
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("./");
   const spotlight = page.getByTestId("featured-spotlight");
+  await expect(spotlight).toBeHidden();
+  await page.locator(".week-entry").click();
   await expect(spotlight).toBeVisible();
   await expect(spotlight).not.toContainText("nature-skills");
   await expect(page.getByTestId("ambient-particles")).toBeVisible();
@@ -121,9 +121,11 @@ test("weekly spotlight opens quick-start drawer, copies client prompt and steps 
   const firstCard = page.getByTestId("repo-card").first();
   await expect(firstCard.getByTestId("card-cn-summary")).toBeVisible();
   await expect(firstCard.locator(".description-clamp")).toBeVisible();
-  // 切换下方任务滑块时，上方精选区保持常驻不变
+  // 切换下方任务滑块时，重新打开看点后精选内容不变
   const beforeText = await spotlight.innerText();
+  await page.keyboard.press("Escape");
   await page.locator('[data-task="find"]').click();
+  await page.locator(".week-entry").click();
   await expect(spotlight).toBeVisible();
   expect(await spotlight.innerText()).toBe(beforeText);
   await spotlight.getByTestId("featured-copy").click();
@@ -148,7 +150,7 @@ test("phone advisor clears the content and dark copy actions are readable", asyn
   expect(advisor.y + advisor.height).toBeLessThanOrEqual(header.height);
   const first = page.getByTestId("repo-card").first();
   expect((await first.boundingBox()).y).toBeLessThan(900);
-  await first.scrollIntoViewIfNeeded();
+  await first.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
   await expect(dock).not.toBeInViewport();
   await first.locator(".repo-title").click();
   const copy = page.locator(".usage-copy-prompt-btn").first();

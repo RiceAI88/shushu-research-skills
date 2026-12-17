@@ -16,8 +16,9 @@ export const INK = {
 
 // Logo 的深绿轮廓与薄荷色书封。亮底上将薄荷色压暗，保证小字可读。
 export const HAMSTER = {
-  primary: "#064D3B", warm: "#00815D", darkWarm: "#69F8BA",
-  bg: "#FAFBFB", panel: "#FFFFFF", text: "#141D1C", muted: "#596966",
+  primary: "#007747", warm: "#008A50", darkWarm: "#69F8BA",
+  brand: "#00B96B", marker: "#FF8A34", tag: "#F3F6FA",
+  bg: "#FFFFFF", panel: "#FFFFFF", text: "#111111", muted: "#595959",
 };
 
 // 运行 npm run dev，访问 /?palette=1 试色。替换下一行即可发布选定色板。

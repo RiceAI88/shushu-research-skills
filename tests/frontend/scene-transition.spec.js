@@ -1,4 +1,5 @@
-import { test, expect, openScope } from "./fixtures.js";
+import { THEME_TOKENS } from "../../src/tokens.js";
+import { test, expect, openScope, cssRgb } from "./fixtures.js";
 async function aligned(page) {
   const line = page.locator(".task-selection-indicator");
   await expect
@@ -25,7 +26,7 @@ test("scene underline slides smoothly and quiet hover does not change selection"
   await page.locator('[data-task="read"]').hover();
   await expect(page.locator('[data-task="read"]')).toHaveCSS(
     "background-color",
-    "rgba(0, 0, 0, 0)",
+    cssRgb(THEME_TOKENS.light.tint),
   );
   expect((await line.boundingBox()).x).toBe(before);
   await list.evaluate((el) => {

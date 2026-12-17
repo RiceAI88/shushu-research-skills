@@ -21,7 +21,7 @@ test("the atlas uses consecutive days and signed growth, excluding incomplete se
     gap: first.filter((_, i) => i !== 3),
     other: points([1, 2, 3, 40, 50, 60, 70, 80]),
   };
-  const { atlas, trends } = growthData(series, items, "2026-11-08T16:00:00Z");
+  const { atlas, trends, intervals } = growthData(series, items, "2026-11-08T16:00:00Z");
   assert.deepEqual(
     atlas.rows.map((row) => row.repo),
     ["one", "two"],
@@ -29,6 +29,8 @@ test("the atlas uses consecutive days and signed growth, excluding incomplete se
   assert.equal(atlas.total, 21);
   assert.deepEqual(trends.one, [2, 3, -1, 3, 1, 2, 2]);
   assert.equal(trends.gap, undefined);
+  assert.deepEqual(intervals.gap, [2, 3, null, 2, 1, 2, 2]);
+  assert.equal(intervals.one, undefined);
   const surface = createSurface(atlas);
   assert.equal(surface.focus.repo, "two");
   assert.equal(atlas.dates[surface.day], "2026-11-02");
@@ -37,6 +39,8 @@ test("the atlas uses consecutive days and signed growth, excluding incomplete se
   const later = growthData(series, items, "2026-11-10");
   assert.equal(later.atlas.dates.at(-1), "2026-11-08");
   assert.equal(later.trends.one, undefined);
+  assert.deepEqual(later.intervals.one, [-1, 3, 1, 2, 2, null, 200]);
+  assert.equal(later.intervals.two, undefined);
 });
 
 test("no invented surface when history is empty or too short", () => {

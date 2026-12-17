@@ -120,6 +120,12 @@ export function GrowthAtlas({ data, theme, lang, focusRepo }) {
   const labels = zh ? ["增长地形", "环形轨迹"] : ["Terrain", "Orbit"];
   const { rows, dates, total } = data;
   const { focus, day, peak } = surface;
+  const start = data.starts?.[day];
+  const span = data.weekly ? 7 : dates.length;
+  const peakLabel = start && Date.parse(dates[day]) - Date.parse(start) > 86400000
+    ? date(start) + "–" + date(dates[day]) : date(dates[day]);
+  const period = (data.starts?.[0] || new Date(Date.parse(dates[0]) - 86400000).toISOString().slice(0, 10))
+    + " – " + dates.at(-1);
 
   const playback = paused ? (zh ? "自动切换图谱" : "Play views") : zh ? "暂停切换图谱" : "Pause views";
   return (
@@ -131,13 +137,14 @@ export function GrowthAtlas({ data, theme, lang, focusRepo }) {
             <div>
               {focus.repo.split("/").at(-1)}
               <strong>
-                {date(dates[day])}　+{format(peak)}
+                {peakLabel}　+{format(peak)}
               </strong>
             </div>
           </div>
         </div>
       </div>
       <div className="atlas-controls container" data-mode={mode}>
+        <span className="atlas-figure" aria-hidden="true">FIG. 0{mode + 1}</span>
         {labels.map((label, index) => (
           <button
             type="button"
@@ -165,20 +172,18 @@ export function GrowthAtlas({ data, theme, lang, focusRepo }) {
         )}
         <span
           className="atlas-summary"
-          title={
-            zh
-              ? "连续快照中净增最多的科研 Skills，曲面高度按每日正增量非线性缩放"
-              : "Top Skills by net growth across consecutive snapshots. Height scales positive daily gains nonlinearly."
-          }
+          title={period + (zh
+            ? " · 曲面展示相邻实测快照之间的增长，跨日变化标注起止日期"
+            : " · Changes between observed snapshots; multi-day peaks show both dates.")}
         >
           {zh
-            ? `${rows.length} 个项目合计 · ${dates.length} 天净增 `
-            : `${rows.length} projects combined · ${dates.length} days `}
+            ? `${rows.length} 个项目 / ${span} 天净增 `
+            : `${rows.length} projects / ${span} days `}
           <strong>+{format(total)}</strong> Stars
         </span>
 
         <span className="sr-only">
-          {focus.repo} · {dates[day]} +{format(peak)} Stars
+          {focus.repo} · {start && start + " – "}{dates[day]} +{format(peak)} Stars
         </span>
       </div>
     </>

@@ -8,7 +8,7 @@ const ZHI1KE_URL = "https://zhi1ke.com?pic=6PEB";
 
 /**
  * 独立合作与自营推广区块：
- * - 从榜单结果卡流中完全抽离，以独立 2 列精致横卡陈列在「本周精选」与筛选栏之间
+ * - 以独立横幅展示，不计入项目排名和分页数量
  * - 左卡：本站自营 AI 订阅正规代充（不展示第三方域名文本）
  * - 右卡：智一刻 AI 学术论文工作台
  * - 两张卡片均固定右上角「推广 / Sponsored」标识并附带 rel="sponsored noopener noreferrer"

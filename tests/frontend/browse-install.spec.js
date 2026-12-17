@@ -161,9 +161,9 @@ test("scope and sorting remain clear without duplicate single-filter chips", asy
 }) => {
   await page.goto("./#task=find");
   await expect(page.getByTestId("active-filters")).toHaveCount(0);
-  // 切换下方任务时，本周精选保持固定常驻不跳动，今日新增不插入首屏
+  // 切换下方任务时，本周看点入口保持可用，今日新增不插入首屏
   await expect(page.getByTestId("daily-arrivals")).toHaveCount(0);
-  await expect(page.getByTestId("featured-spotlight")).toBeVisible();
+  await expect(page.locator(".week-entry")).toBeVisible();
   expect(
     await page
       .locator("#rankings h2.sr-only")

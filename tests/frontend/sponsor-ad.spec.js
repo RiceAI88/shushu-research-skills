@@ -1,10 +1,11 @@
 import { test, expect } from "./fixtures.js";
 
-// 独立双推广区：自营代充 + 智一刻 AI 脱离结果卡流，成对独立陈列，均带「推广」标
-for (const width of [1440, 390]) {
-  test(`standalone partner section shows recharge and Zhi1ke outside repo grid at ${width}px`, async ({
+// 双推广横幅：不参与排名，成对独立陈列，均带「推广」标
+for (const width of [1440, 1024, 390]) {
+  test(`compact partners follow the first row or three mobile cards at ${width}px`, async ({
     page,
   }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("./#view=card");
     await expect(page.getByTestId("hero-poster-ad")).toHaveCount(0);
@@ -36,20 +37,16 @@ for (const width of [1440, 390]) {
     await expect(zhi1ke).toContainText("智一刻 AI");
     await expect(zhi1ke).toHaveAttribute("href", "https://zhi1ke.com?pic=6PEB");
 
-    // 确认两张推广卡均已独立抽离，榜单卡片网格内完全纯净无混排推广位
-    const gridStats = await page.evaluate(() => {
-      const grid = document.querySelector(".repository-grid");
-      const kids = [...grid.children];
-      return {
-        total: kids.length,
-        repoCards: kids.filter((el) => el.matches('[data-testid="repo-card"]')).length,
-        sponsorInsideGrid: grid.querySelectorAll('[data-testid="sponsor-card"], [data-testid="sponsor-zhi1ke"]').length,
-        sectionOutsideGrid: document.querySelector('[data-testid="sponsor-section"]')?.closest(".repository-grid") === null,
-      };
-    });
-    expect(gridStats.sponsorInsideGrid).toBe(0);
-    expect(gridStats.repoCards).toBe(gridStats.total);
-    expect(gridStats.sectionOutsideGrid).toBe(true);
+    const cards = page.getByTestId("repo-card");
+    const count = width === 1024 ? 2 : 3;
+    const firstRowEnd = await cards.nth(count - 1).boundingBox();
+    const next = await cards.nth(count).boundingBox();
+    const banner = await section.boundingBox();
+    expect(banner.y - firstRowEnd.y - firstRowEnd.height).toBeCloseTo(16, 0);
+    expect(next.y - banner.y - banner.height).toBeCloseTo(16, 0);
+    await expect(recharge).toHaveCSS("height", "60px");
+    await expect(zhi1ke).toHaveCSS("height", "60px");
+    await expect(cards).toHaveCount(30);
 
     await page.getByTestId("load-more").click();
     await expect(page.getByTestId("repo-card")).toHaveCount(60);

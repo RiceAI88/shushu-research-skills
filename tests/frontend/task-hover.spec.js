@@ -21,7 +21,15 @@ for (const theme of ["light", "dark"])
     });
     await expect(button).toHaveCSS("border-top-width", "0px");
     await expect(button).toHaveCSS("border-left-width", "0px");
-    await expect(button).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const tint = await button.evaluate(el => {
+      const sample = document.createElement("span");
+      sample.style.color = "var(--prs-tint)";
+      el.append(sample);
+      const color = getComputedStyle(sample).color;
+      sample.remove();
+      return color;
+    });
+    await expect(button).toHaveCSS("background-color", tint);
     const after = await button.boundingBox();
     expect(after.width).toBe(before.width);
     expect(after.height).toBe(before.height);

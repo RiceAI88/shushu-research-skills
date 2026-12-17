@@ -3,8 +3,8 @@
 .atlas-page, .hero-toolbar, .sticky-search-slot {
   --secondary: var(--prs-muted);
   --field: var(--prs-field);
-  --growth: var(--prs-primary);
-  --control: rgb(23 38 60 / 13%);
+  --growth: var(--prs-growth);
+  --control: rgb(23 38 60 / 17%);
 }
 [data-theme=dark] :is(.atlas-page, .hero-toolbar, .sticky-search-slot) {
   --control: rgb(192 213 255 / 13%);
@@ -13,9 +13,9 @@
   --ink: var(--prs-text);
   --copy: var(--prs-body);
   --surface: var(--prs-panel);
-  --hint: var(--prs-hint);
+  --hint: var(--prs-tag-bg);
   --accent: var(--prs-warm);
-  --line: rgb(23 38 60 / 9%);
+  --line: rgb(23 38 60 / 12%);
   --rule: rgb(23 38 60 / 7%);
   background: var(--prs-bg);
 }
@@ -26,7 +26,6 @@
   background: var(--prs-bg);
 }
 .atlas-page :is(.site-header, .repository-grid) {
-  --prs-tag-bg: var(--hint);
   --prs-border: var(--line);
 }
 html body .atlas-page .site-header {
@@ -43,20 +42,20 @@ html body .site-header:has(.hero-toolbar .search-popup) {
 .site-nav .brand i {font-style: normal}
 .site-nav .brand small {font: inherit}
 html body .site-nav .page-tabs::before {
-  top: auto;
-  bottom: 0;
-  height: 1px;
-  clip-path: inset(0 12px 50%);
-  background: var(--accent, var(--prs-warm)) !important;
+  top: calc(50% - 15px);
+  bottom: auto;
+  height: 30px;
+  background: var(--prs-brand) !important;
+  box-shadow: none !important;
 }
-[data-theme=dark] body .site-nav .page-tabs::before {background: var(--prs-primary) !important}
-html body .site-nav .nav-guides-entry.is-active.ant-btn,
 html body .site-nav .page-tabs .ant-btn[aria-selected=true],
 html body .site-nav .page-tabs .ant-btn[aria-selected=true] * {
   background: transparent !important;
-  color: var(--prs-text) !important;
+  color: var(--prs-on-selected) !important;
 }
 html body .site-nav .nav-guides-entry.is-active.ant-btn {
+  background: transparent !important;
+  color: var(--prs-text) !important;
   position: relative;
   font-weight: 600;
 }
@@ -90,24 +89,42 @@ html body .atlas-page .hero-live-pill {
 html body .atlas-page .hero-live-dot {background: var(--accent); box-shadow: none}
 html body .atlas-page .hero-stat-chip strong.is-warm {color: var(--accent)}
 html body .atlas-page .hero.hero-centered h1 {
-  position: absolute;
-  top: 0;
-  clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  margin: 0;
+  margin: 0 0 15px;
+  font-size: clamp(28px, 4vw, 47px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.043em;
 }
+html body .atlas-page .hero.hero-centered h1 em {
+  font: italic 1.19em/1 Georgia, serif;
+  color: var(--prs-growth);
+  letter-spacing: -.05em;
+  margin-inline: .18em;
+}
+.atlas-figure {font: 11px Menlo, monospace; letter-spacing: 1px}
+@media (max-width: 1079px) {
+  .atlas-figure {display: none}
+}
+@media (min-width: 1080px) {
+  .atlas-page:has(.atlas-art) main.container > .filters.single-filter-bar {
+    margin-top: 40px;
+  }
+}
+
 html body .prs-page :is(.hero-toolbar, .sticky-search-slot) > .hero-search .ant-input-affix-wrapper {
   --radius: 10px;
   --line: var(--control);
   background: var(--field);
 }
 html body .prs-page :is(.hero-toolbar, .sticky-search-slot) > .hero-search .ant-input-affix-wrapper:hover {
-  --line: color-mix(in srgb, var(--growth) 42%, var(--control));
+  --line: color-mix(in srgb, var(--prs-primary) 42%, var(--control));
 }
 html body .prs-page :is(.hero-toolbar, .sticky-search-slot) > .hero-search .ant-input-affix-wrapper:focus-within {
-  --line: var(--growth);
+  --line: var(--prs-primary);
+  --field-glow: 0 0 0 6px rgb(var(--prs-primary-rgb) / 7%);
+}
+:is(.hero-toolbar, .sticky-search-slot) .ant-input-affix-wrapper::after {
+  box-shadow: var(--field-glow, 0 0 0 0 transparent);
 }
 html body :is(.hero-toolbar, .sticky-search-slot) .hero-search .ant-input::placeholder,
 html body .atlas-page .hero-search .ant-input::placeholder {color: var(--secondary)}
@@ -125,10 +142,10 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
 }
 .atlas-plane {
   position: absolute;
-  right: max(-1vw, (100% - 1468px) / 2);
-  bottom: -68px;
-  width: min(94.45vw, 1360px);
-  height: 464px;
+  right: max(-12px, (100% - 1304px) / 2);
+  bottom: -34px;
+  width: min(89vw, 1140px);
+  height: 380px;
 }
 .atlas-plane canvas {
   display: block;
@@ -157,15 +174,14 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
 }
 .atlas-marker strong {display: block; margin-top: 5px; color: var(--accent); font: 12px Menlo, monospace}
 [data-theme=dark] .atlas-marker strong {color: var(--prs-warm-strong)}
-.atlas-marker::before {
+[data-theme=dark] .atlas-marker::before {
   content: "";
   position: absolute;
-  inset: -28px;
+  inset: -58px;
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(var(--prs-atlas-halo), transparent 70%);
 }
-[data-theme=dark] .atlas-marker::before {inset: -58px}
 .atlas-plane[data-running=true] .atlas-marker::before {animation: atlas-pulse 3.6s ease-in-out infinite alternate}
 @keyframes atlas-pulse {from {opacity: .35; transform: scale(.7)} to {opacity: 1; transform: scale(1.1)}}
 .atlas-controls {
@@ -223,7 +239,6 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
 }
 @media (min-width: 1080px) {
   html body .site-nav .page-tabs {overflow: visible}
-  html body .site-nav .page-tabs::before {bottom: -8px}
   .site-nav .nav-guides-entry.is-active::after {bottom: -10px}
 }
 @media (min-width: 1210px) {
@@ -240,17 +255,18 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
 }
 @media (min-width: 901px) {
   html body .site-nav.container {min-height: 48px}
+  .atlas-controls.container {padding-top: 8px}
   .site-nav .brand-mark {width: 32px; height: 32px}
   html body .atlas-page .hero.hero-centered {
     display: flex;
     align-items: flex-start;
     text-align: left;
-    padding: 34px 0 22px;
-    min-height: 410px;
-    justify-content: flex-start;
+    padding: 0 0 15px;
+    min-height: 384px;
+    justify-content: center;
     gap: 0;
   }
-  html body .atlas-page .hero-live-pill {margin: 0 0 14px -2px; gap: 9px}
+  html body .atlas-page .hero-live-pill {margin: 0 0 30px; gap: 8px}
   html body .atlas-page .hero-stat-chip {font-size: 13px; color: var(--secondary)}
   html body .atlas-page .hero-toolbar.hero-search-stage {width: min(480px, 42vw); margin: 0}
   html body .hero-toolbar .hero-search .ant-input {font-size: 15px}
@@ -258,7 +274,7 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
   html body .atlas-page :is(.hero-hotbar-link,.hero-hotbar-label) {font-size: 13px; padding: 0 2px}
 }
 @media (max-width: 1079px) {
-  .atlas-plane {width: 88vw; height: 425px; bottom: -58px}
+  .atlas-plane {width: 88vw; height: 360px; bottom: -24px}
 }
 @media (max-width: 900px) {
   .atlas-art {position: relative; inset: auto; height: clamp(184px, 46vw, 285px)}
@@ -321,7 +337,7 @@ html body .atlas-page main.container {padding-top: 0}
 .atlas-page .repository-card {container-type: inline-size}
 html body .atlas-page .repository-card .panel-body {display: flex; flex-direction: column; gap: 0; padding: clamp(15px, 5.6cqi, 22px)}
 html body .atlas-page .repository-card .card-head {margin-bottom: 16px}
-html body .atlas-page .repository-card .repo-title {font-size: clamp(15px, 4.4cqi, 16px); letter-spacing: -.3px}
+html body .atlas-page .repository-card .repo-title {font-size: 16px; font-weight: 600; letter-spacing: -.3px}
 html body .atlas-page .repository-card .card-foot {margin: auto 0 16px}
 html body .atlas-page .repository-card .card-key-metrics {
   position: relative;
@@ -330,30 +346,51 @@ html body .atlas-page .repository-card .card-key-metrics {
   height: auto;
   order: 1;
 }
-html body .atlas-page .repository-card .card-growth {gap: 8px; display: flex; align-items: center}
+html body .atlas-page .repository-card .card-growth {
+  --growth: var(--prs-growth);
+  gap: 8px;
+  display: flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
 html body .atlas-page .repository-card .card-growth,
 html body .atlas-page .repository-card .card-growth strong {color: var(--growth); white-space: nowrap}
-html body .atlas-page .repository-card .card-growth .growth-value > span {display: inline}
+html body .atlas-page .repository-card .card-growth .growth-value > span {display: inline; color: var(--secondary); font-weight: 400}
+html body .atlas-page .repository-card .card-growth .growth-value strong {font-weight: 600}
 html body .atlas-page .repository-card .card-growth .growth-value strong::before {content: none}
 html body .atlas-page .repository-card .card-growth.no-growth {color: var(--secondary)}
 html body .atlas-page .repository-card .card-growth.no-growth strong {color: inherit}
 .atlas-page .week-trend {width: clamp(44px, 18cqi, 72px); flex-shrink: 1}
-@container (width < 365px) {
+@container (width < 332px) {
   .atlas-page .week-trend {display: none}
 }
-@container (width < 325px) {
+@container (width < 310px) {
   html body .atlas-page .repository-card .card-growth .growth-value > span {display: none}
 }
+html body .atlas-page .repository-card .project-fit-line {gap: 6px}
 html body .atlas-page .repository-card .project-fit-line > span {
   padding: 2px 7px;
   margin: 0;
-  border-radius: 5px;
+  border-radius: 999px;
   background: var(--hint);
   color: var(--secondary);
   font-size: 12px;
 }
 html body .atlas-page .repository-card .card-updated-line:not(.card-maintenance) {color: var(--secondary)}
-.atlas-page .editorial-grid {column-gap: 12px}
+.atlas-page .editorial-grid {gap: 12px}
+@media (min-width: 761px) {
+  .editorial-section .editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+  .editorial-card .editorial-preview {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.55;
+  }
+}
 .atlas-page .site-footer a {color: var(--growth)}
 
 /* True hairlines on rounded panels even in browsers rounding .5px up to 1px.
@@ -422,6 +459,7 @@ html body .atlas-page :is(.card-installs-stat, .ranking-load-more, .editorial-se
 
 
 @media (max-width: 760px) {
+  .atlas-page .week-trend {height: 19px}
   html body .atlas-page .repository-card .panel-body {padding: 14px 16px}
   html body .atlas-page .repository-card .card-head {margin-bottom: 8px}
   html body .atlas-page .repository-card .practical-description {margin-bottom: 8px; min-height: 0}
@@ -436,7 +474,7 @@ html body .atlas-page :is(.card-installs-stat, .ranking-load-more, .editorial-se
 @media (min-width: 901px) {
   html body .atlas-page .atlas-controls {
     position: absolute;
-    bottom: 16px;
+    bottom: 30px;
     right: max(2vw, calc((100% - 1220px)/2));
     height: 38px;
     width: min(51vw, 650px);
@@ -486,9 +524,13 @@ html body .atlas-page :is(.card-installs-stat, .ranking-load-more, .editorial-se
 @media (prefers-reduced-motion: no-preference) {
   .prs-page {--switch-motion: 320ms cubic-bezier(.22,.8,.25,1)}
   .atlas-page :is(.repository-card.panel, .editorial-card.panel)::after,
-  :is(.hero-toolbar, .sticky-search-slot) .ant-input-affix-wrapper::after {transition: border-color 180ms ease}
+  :is(.hero-toolbar, .sticky-search-slot) .ant-input-affix-wrapper::after {
+    transition-property: border-color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+  }
   html body .site-nav .page-tabs::before,
-  .week-track, .week-tabs button:first-child::after, .atlas-mode:first-child::after,
+  .week-track, .week-tabs button:first-child::after, .atlas-mode:first-of-type::after,
   .lite-segmented .ant-segmented-group::before {
     transition: transform var(--switch-motion), opacity 180ms ease;
   }
@@ -497,4 +539,58 @@ html body .atlas-page :is(.card-installs-stat, .ranking-load-more, .editorial-se
   html body .site-nav .page-tabs .ant-btn {transition: color 180ms ease}
   .week-track > [aria-hidden] {transition: opacity 230ms ease}
   .week-track > [aria-hidden=true] {opacity: 0}
+}
+
+
+/* Keep the weekly panel out of the page flow, anchored to the metrics. */
+.hero-live-pill {anchor-name: --weekly-metrics}
+.week-entry {
+  background: none;
+  border: 0;
+  border-inline-start: 1px solid var(--prs-border);
+  padding: 0 0 0 12px;
+  margin-left: 6px;
+  color: var(--prs-primary);
+  font: inherit; font-size: 13px; font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#weekly-highlights {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(480px, 100vw - 28px);
+  max-height: 80dvh;
+  margin: auto;
+  inset: 0;
+  height: fit-content;
+  padding: 10px 20px 18px;
+  background: var(--prs-panel);
+  border: 1px solid var(--prs-border);
+  border-radius: 15px;
+  box-shadow: 0 12px 38px #17263220;
+}
+@supports (position-anchor: --weekly-metrics) {
+  #weekly-highlights {
+    position-anchor: --weekly-metrics;
+    inset: calc(anchor(bottom) + 10px) auto auto clamp(14px, anchor(left), 100vw - 494px);
+    margin: 0;
+    position-try-fallbacks: flip-block;
+  }
+}
+@media (max-width: 1079px) {
+  html body .atlas-page .hero-live-pill {flex-wrap: wrap; justify-content: start; row-gap: 8px}
+  html body .atlas-page .hero.hero-centered:not(.is-insights-compact) {align-items: flex-start; text-align: left}
+  .week-entry {font-size: 12px; padding-left: 6px; margin-left: 2px}
+}
+@media (max-width: 900px) {
+  html body .atlas-page .hero.hero-centered:not(.is-insights-compact) {padding-block: 24px 8px}
+  html body .atlas-page .hero-live-pill {margin-bottom: 16px}
+  html body .atlas-page .hero:not(.is-insights-compact) .hero-toolbar.hero-search-stage {margin-inline: 0}
+  #weekly-highlights {padding-inline: 12px}
+}
+@media (max-width: 580px) {
+  .atlas-page .hero.hero-centered {position: relative}
+  .atlas-page .hero-live-pill {position: static}
+  .week-entry {position: absolute; top: 25px; right: 0; line-height: 34px; border: 0}
+  html[lang=en] .atlas-page .hero.hero-centered h1 {font-size: clamp(23px, 6.4vw, 28px)}
 }
