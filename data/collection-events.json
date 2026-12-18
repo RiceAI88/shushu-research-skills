@@ -5283,5 +5283,36 @@
     "at": "2026-12-17T08:18:35Z",
     "repo": "whitemo0623/methoddraw",
     "action": "added"
+  },
+  {
+    "at": "2026-12-18T08:00:00Z",
+    "repo": "daosword/time-series-forecasting-and-deep-learning",
+    "action": "removed",
+    "reasons": [
+      "paper",
+      "papers",
+      "science",
+      "missing_skill_signal",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-18T08:00:00Z",
+    "repo": "mingfenghong/css-research-skills",
+    "action": "removed",
+    "reasons": [
+      "below_min_stars",
+      "skill",
+      "skills",
+      "research",
+      "science",
+      "missing_high_confidence_academic_signal"
+    ]
+  },
+  {
+    "at": "2026-12-18T08:00:00Z",
+    "repo": "ferry1231/easyaris",
+    "action": "added"
   }
 ]

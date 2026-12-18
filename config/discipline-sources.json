@@ -5074,5 +5074,14 @@
     "source_sha": "df68d72476ecc1535b08ccc950198feaf41edf3a",
     "reviewed_at": "2026-12-17",
     "review_kind": "documentation_only"
+  },
+  "ferry1231/easyaris": {
+    "use_zh": "支持模拟审稿与返修回复、论文排版与格式处理、学术论文起草与写作的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "**Low-cost — works with your existing AI subscription:** No extra inference API bill required. Install EasyARIS directly into **WorkBuddy**, **Codex**, **Claude Code**, **Antigravity**, **Cursor / Grok Build**…",
+    "source_url": "https://github.com/Ferry1231/EasyARIS/blob/main/README.md",
+    "source_sha": "5a9aa75efbddf3bec96f4a7990e1cf03330c6808",
+    "reviewed_at": "2026-12-18",
+    "review_kind": "documentation_only"
   }
 }

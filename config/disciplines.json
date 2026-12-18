@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-17",
+  "reviewed_at": "2026-12-18",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5303,6 +5303,13 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-17",
+      "evidence": true
+    },
+    "ferry1231/easyaris": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-18",
       "evidence": true
     }
   }
