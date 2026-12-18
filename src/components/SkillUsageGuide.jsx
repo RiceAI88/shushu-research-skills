@@ -1,3 +1,4 @@
+import { studioPreview } from "../palette";
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "antd";
 import { CheckOutlined, CopyOutlined } from "@ant-design/icons";
@@ -46,6 +47,9 @@ function renderPromptWithPlaceholders(text, editableSet, slotValues = {}, onFocu
     );
   });
 }
+
+const EnvironmentStep = studioPreview ? "details" : "div";
+const EnvironmentHeading = studioPreview ? "summary" : "div";
 
 export function SkillUsageGuide({
   item,
@@ -123,13 +127,13 @@ export function SkillUsageGuide({
       aria-label={zh ? "快速上手指南" : "Quick start guide"}
     >
       {/* 第 1 步：准备 AI Agent 与运行环境 */}
-      <div className="usage-step drawer-module-card">
-        <div className="usage-step-header">
+      <EnvironmentStep className="usage-step drawer-module-card">
+        <EnvironmentHeading className="usage-step-header">
           <span className="usage-step-num" aria-hidden="true">
             1
           </span>
           <h3>{zh ? "适用 AI Agent 与运行环境" : "Compatible AI Agents & Environment"}</h3>
-        </div>
+        </EnvironmentHeading>
         <div className="usage-step-body">
           {thresholds.length > 0 && (
             <div
@@ -222,7 +226,7 @@ export function SkillUsageGuide({
             </p>
           )}
         </div>
-      </div>
+      </EnvironmentStep>
 
       {/* 第 2 步：执行安装（三合一分段切换：客户端一句话 / 命令行 / 国内镜像） */}
       <div className="usage-step drawer-module-card">

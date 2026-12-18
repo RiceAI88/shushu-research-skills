@@ -13,6 +13,7 @@ import { Reveal, useSectionMotion, useSiteReducedMotion } from "./components/Sit
 import { DailyArrivals } from "./components/DailyArrivals";
 import { DiscoveryHero } from "./components/FeaturedSpotlight";
 import { SponsorSection } from "./components/SponsorCard";
+import { studioPreview } from "./palette";
 import { AmbientParticles } from "./components/AmbientParticles";
 import { loadSubskillsCatalog } from "./subskillsLoader";
 import { BackToTop } from "./components/BackToTop";
@@ -328,10 +329,6 @@ export default function App() {
   );
 }
 function Dashboard({ state, update, switchLang }) {
-  // 回访用户（已有收藏或浏览记录）仅在首次挂载时判定，避免会话中途首屏跳动
-  const [returningVisitor] = useState(
-    () => (state.recent?.length || 0) + (state.favorites?.length || 0) > 0,
-  );
   const [historyData, setHistoryData] = useState(
     () => window.ACADEMIC_SKILLS_HISTORY || null,
   );
@@ -732,13 +729,14 @@ function Dashboard({ state, update, switchLang }) {
     dataset.metadata?.generated_at,
   );
   const newcomers = scopeItems.filter((item) => item.new_this_week).length;
+  const [showGraph, setShowGraph] = useState(false);
   const showAtlas = state.section === "ranking" && currentGrowth && Boolean(growth.atlas);
   return (
     <div
       ref={pageRef}
-      className={`prs-page${showAtlas ? " atlas-page" : ""}${stickySearchVisible ? " sticky-search-active" : ""}`}
+      className={`prs-page${studioPreview ? " studio" : ""}${showAtlas ? " atlas-page" : ""}${stickySearchVisible ? " sticky-search-active" : ""}`}
     >
-      <AmbientParticles theme={state.theme} />
+      {!studioPreview && <AmbientParticles theme={state.theme} />}
       <a
         className="skip-link"
         href="#main"
@@ -892,12 +890,15 @@ function Dashboard({ state, update, switchLang }) {
         </Reveal>
         <DiscoveryHero
           {...{ items, state, update, t, fmt, showSpotlight }}
-          atlas={showAtlas ? growth.atlas : null}
+          atlas={showAtlas && (!studioPreview || showGraph) ? growth.atlas : null}
           generatedAt={dataset.metadata?.generated_at}
-          className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}${returningVisitor ? " is-returning" : ""}`}
+          className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}`}
           hidden={state.section === "guides"}
         >
           {(weeklyEntry) => (<>
+          {studioPreview && state.section === "ranking" && (
+            <span className="studio-kicker" aria-hidden="true">RESEARCH SKILLS</span>
+          )}
           {state.section === "ranking" && (
             <Reveal as="h1" kind="hero" tabIndex={-1}>
               {state.lang === "zh" ? <>科研<em>Skill</em>导航站</> : <>Research<em>Skill</em>Hub</>}
@@ -1004,7 +1005,7 @@ function Dashboard({ state, update, switchLang }) {
                 </button>
               </>
             )}
-            {weeklyEntry}
+            {!studioPreview && weeklyEntry}
             </div>
           )}
 
@@ -1021,6 +1022,17 @@ function Dashboard({ state, update, switchLang }) {
             />
           </div>
 
+          {studioPreview && state.section === "ranking" && (
+            <div className="studio-tools">
+              {weeklyEntry}
+              {showAtlas && (
+                <button type="button" aria-expanded={showGraph} onClick={() => setShowGraph(value => !value)}>
+                  {state.lang === "zh" ? (showGraph ? "收起图谱" : "增长图谱") : (showGraph ? "Hide graph" : "Growth atlas")}
+                  <span aria-hidden="true">{showGraph ? "−" : "+"}</span>
+                </button>
+              )}
+            </div>
+          )}
           </>)}
         </DiscoveryHero>
       </header>

@@ -1,3 +1,5 @@
+import { ProjectIcon } from "./RepoAvatar";
+import { studioPreview } from "../palette";
 import React, { lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button, Drawer } from "antd";
 import { ExportOutlined } from "@ant-design/icons";
@@ -162,9 +164,10 @@ export function RepositoryDrawerDialog({
               </nav>
             </div>
             <div className="drawer-title-bar">
+              {studioPreview && <ProjectIcon repo={activeItem.repo} />}
               <span className="drawer-repo">
                 <span className="drawer-repo-owner">
-                  {activeItem.repo.split("/")[0]}/
+                  {activeItem.repo.split("/")[0]}{!studioPreview && "/"}
                 </span>
                 <strong className="drawer-repo-name">
                   {activeItem.repo.split("/").slice(1).join("/")}
@@ -182,7 +185,7 @@ export function RepositoryDrawerDialog({
         if (!open) setRetained(null);
       }}
       size={640}
-      className="repository-drawer"
+      className={studioPreview ? "repository-drawer studio-detail" : "repository-drawer"}
       footer={
         activeItem ? (
           <div className="drawer-footer-actions">

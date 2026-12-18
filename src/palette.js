@@ -22,4 +22,11 @@ export const HAMSTER = {
 };
 
 // 运行 npm run dev，访问 /?palette=1 试色。替换下一行即可发布选定色板。
-export const PALETTE = HAMSTER;
+export const STUDIO = {
+  primary: "#16161F", warm: "#FF6321", darkWarm: "#FF9969",
+  brand: "#FF6321", marker: "#FF6321", tag: "#F4F2F0",
+  bg: "#F5F4F3", panel: "#FFFFFF", text: "#060612", muted: "#69686E",
+};
+
+export const studioPreview = (import.meta.env?.VITE_STUDIO ?? (typeof process !== "undefined" ? process.env.VITE_STUDIO : undefined)) === "true";
+export const PALETTE = studioPreview ? STUDIO : HAMSTER;

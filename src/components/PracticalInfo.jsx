@@ -1,3 +1,4 @@
+import { studioPreview } from "../palette";
 import React from "react";
 import { SearchHighlight } from "./SearchHighlight";
 import { Button, Space, Tag, Tooltip } from "antd";
@@ -28,6 +29,17 @@ export function SummaryText({ item, t, query = "", full = false, lang = "" }) {
     lang === "zh" &&
     Boolean(curatedZh) &&
     curatedZh.trim() !== rawDesc.trim();
+  const description = (
+      <p
+        className={full ? "description-full" : "description-clamp"}
+        title={full ? undefined : rawDesc}
+      >
+        <SearchHighlight
+          text={rawDesc || t("noDescription")}
+          query={query}
+        />
+      </p>
+  );
   return (
     <div
       className={`practical-description${showCuratedZh ? " has-curated-use" : ""}`}
@@ -44,15 +56,12 @@ export function SummaryText({ item, t, query = "", full = false, lang = "" }) {
           />
         </div>
       )}
-      <p
-        className={full ? "description-full" : "description-clamp"}
-        title={full ? undefined : rawDesc}
-      >
-        <SearchHighlight
-          text={rawDesc || t("noDescription")}
-          query={query}
-        />
-      </p>
+      {studioPreview && showCuratedZh && full ? (
+        <details className="studio-original">
+          <summary>项目原文</summary>
+          {description}
+        </details>
+      ) : description}
     </div>
   );
 }

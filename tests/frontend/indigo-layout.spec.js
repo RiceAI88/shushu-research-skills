@@ -164,3 +164,24 @@ test("narrow English toolbar keeps discipline and sort buttons separate", async 
   const sort = await page.getByTestId("sort-dropdown-trigger").boundingBox();
   expect(discipline.x + discipline.width).toBeLessThan(sort.x);
 });
+
+test("homepage heading stays visible on return with recent or saved projects", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./#view=card&lang=zh");
+  const heading = page.getByRole("heading", { level: 1, name: /科研\s*Skill\s*导航站/ });
+  const repo = data.items.find(item => item.repository_kind === "skill").repo;
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 840 });
+    for (const key of [null, "ars-recent", "ars-favorites"]) {
+      await page.evaluate(({ key, repo }) => {
+        localStorage.removeItem("ars-recent");
+        localStorage.removeItem("ars-favorites");
+        if (key) localStorage.setItem(key, JSON.stringify([repo]));
+      }, { key, repo });
+      await page.reload();
+      await expect(heading).toBeInViewport();
+      expect(await heading.evaluate(el => getComputedStyle(el).clip)).toBe("auto");
+      expect((await heading.boundingBox()).height).toBeGreaterThan(24);
+    }
+  }
+});

@@ -1,0 +1,242 @@
+/* Warm paper, ink type and orange highlights. */
+.studio {
+  --paper-shadow: 0 12px 24px -12px #1d140f22, 0 2px 4px #1d140f08;
+  --paper-edge: color-mix(in srgb, var(--prs-text) 8%, transparent);
+}
+html body .studio .site-header {padding-top: 24px; border: none}
+html body .studio .site-header::after {display: none}
+html body .studio .site-nav.container {
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  gap: 32px;
+  padding: 8px 14px;
+  background: var(--prs-panel);
+  border: 1px solid var(--paper-edge);
+  border-radius: 11px;
+  box-shadow: var(--paper-shadow);
+}
+html body .studio .site-nav .brand :is(i, small) {display: none}
+html body .studio .site-nav .brand-mark {width: 29px; height: 29px}
+html body .studio .site-nav .page-tabs::before {background: var(--prs-selected) !important; border-radius: 6px}
+html body .studio .site-nav .page-tabs .ant-btn {font-weight: 500}
+html body .studio.atlas-page .hero.hero-centered {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 438px;
+  padding: 48px 0 50px;
+  position: relative;
+  gap: 0;
+}
+.studio-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px;
+  font: 600 10px/1.1 Arial,sans-serif;
+  letter-spacing: .15em;
+  color: var(--prs-muted);
+  border: 1px solid var(--paper-edge);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--prs-bg) 96%, var(--prs-text));
+  box-shadow: inset 0 1px 2px var(--paper-edge), 0 1px var(--prs-panel);
+}
+.studio-kicker::before,.studio-kicker::after {content: "›";opacity:.65}
+.studio-kicker::after {transform: rotate(180deg)}
+html body .studio.atlas-page .hero.hero-centered h1 {
+  font-size: clamp(46px,5vw,72px);
+  letter-spacing: -.055em;
+  font-weight: 620;
+  line-height: 1.18;
+  margin: 23px 0 17px;
+}
+html body .studio.atlas-page .hero.hero-centered h1 em {
+  font: 580 1.1em/1 Arial,sans-serif;
+  letter-spacing: -.065em;
+  color: var(--prs-brand);
+  margin-inline: .16em;
+}
+html body .studio.atlas-page .hero-live-pill {justify-content: center; margin: 0 0 27px; gap: 10px}
+html body .studio.atlas-page .hero-live-dot {background: var(--prs-brand)}
+html body .studio.atlas-page .hero.hero-centered .hero-toolbar.hero-search-stage {
+  width: min(510px,100%);
+  margin: 0;
+}
+html body .studio .hero-toolbar > .hero-search .ant-input-affix-wrapper {
+  box-shadow: var(--paper-shadow);
+  border-radius: 10px;
+  min-height: 48px;
+}
+.studio-tools {display:flex; gap:12px; margin-top:20px; anchor-name: --studio-tools}
+.studio-tools button {
+  position:static;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:0;
+  height:38px;
+  padding:0 18px;
+  border:0;
+  border-radius:8px;
+  font-size:14px; font-weight:550;
+  color:var(--prs-on-selected);
+  background:var(--prs-selected);
+  box-shadow: inset 0 1px 2px #ffffff50, 0 2px 3px #1b0c031f;
+  cursor:pointer;
+  transition:filter .18s;
+}
+.studio-tools .week-entry {background:var(--prs-brand); color:#fff; font-size:14px}
+.studio-tools button:hover {filter:brightness(.91)}
+.studio #weekly-highlights {position-anchor:--studio-tools; left:50%; translate:-50% 0}
+.studio-orbits {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1;
+  mask-image:linear-gradient(transparent,#000 12%,#000 83%,transparent);
+}
+.studio-orbits > div {
+  position:absolute; top:50%; right:76%; width: clamp(1100px,78vw,1450px); aspect-ratio:1;
+  transform:translateY(-50%); border-radius:50%;
+  background:var(--prs-bg);
+  box-shadow:inset -6px 0 6px -4px #1e140d24, 1px 0 #ffffff96;
+}
+.studio-orbits > div::before,.studio-orbits > div::after {
+  content:"";position:absolute;inset:8%;border-radius:50%;box-shadow:inherit;
+}
+.studio-orbits > div::after {inset:16%}
+.studio-orbits > div+div {left:76%;right:auto;transform:translateY(-50%) scaleX(-1)}
+.studio-wheel {position:absolute;inset:0}
+.studio-wheel::before,.studio-wheel::after {
+  content:"";position:absolute;inset:8%;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--prs-muted) 28%,transparent);
+  mask-image:repeating-conic-gradient(transparent 0deg,black 9deg,transparent 10deg 30deg);
+}
+.studio-wheel::after {inset:16%;transform:rotate(15deg)}
+.studio-wheel > span {
+  position:absolute;left:50%;top:50%;width:50%;height:0;transform-origin:left center;
+}
+.studio-orbits .anticon {
+  position:absolute;right:0;top:0;transform:translate(50%,-50%);
+  width:64px;height:64px;display:grid;place-items:center;
+  color:color-mix(in srgb,var(--prs-muted) 68%, var(--prs-panel));
+  background:var(--prs-panel);border-radius:10px;box-shadow:var(--paper-shadow);font-size:28px;
+}
+.studio-orbits > div+div svg {transform:scaleX(-1)}
+html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered {align-items:start;text-align:left}
+html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered h1 {font-size:clamp(34px,3.7vw,54px)}
+html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered .hero-toolbar.hero-search-stage {width:min(480px,42vw)}
+.studio .atlas-art {top:70px}
+.studio .repository-card {background:var(--prs-panel)}
+html body .studio .filters.single-filter-bar {margin-top:12px}
+html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed=false] {background:var(--prs-panel)!important}
+@media (max-width:1100px) {
+  .studio-orbits > div {right:82%}
+  .studio-orbits > div+div {left:82%}
+  html body .studio .site-nav.container {gap:10px}
+}
+@media (max-width:900px) {
+  html body .studio .site-header {padding-top:12px}
+  html body .studio .site-nav.container {width:calc(100% - 28px);max-width:none;gap:4px;padding:6px 10px}
+  .studio-orbits .anticon {width:42px;height:42px;font-size:20px}
+  html body .studio.atlas-page .hero.hero-centered, html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered {align-items:center;text-align:center;min-height:0;padding:50px 0 36px}
+  html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered .hero-toolbar.hero-search-stage {width:min(100%,510px)}
+  .studio .atlas-art {top:0}
+}
+@media (max-width:700px) {
+  html body .studio.atlas-page .hero.hero-centered h1 {font-size:clamp(32px,10vw,46px)}
+  .studio-orbits .anticon {width:8px;height:8px;border-radius:50%;background:var(--prs-brand);box-shadow:none}
+  .studio-orbits .anticon svg {display:none}
+  .studio-orbits > div {right:94%}
+  .studio-orbits > div+div {left:94%}
+  html body .studio.atlas-page .hero-live-pill {gap:3px;margin-bottom:18px}
+  html body .studio.atlas-page .hero.hero-centered .hero-toolbar.hero-search-stage {width:95%}
+  .studio-tools button {height:36px;font-size:13px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .studio-wheel {animation:studio-revolve 88s linear infinite}
+  .studio-orbits > div+div .studio-wheel {animation-direction:reverse}
+  @keyframes studio-revolve {to {transform:rotate(1turn)}}
+}
+
+/* The atlas draws its half-pixel outline on ::after, not on the panel. */
+.studio.atlas-page .repository-card {
+  --radius:16px;
+  --line:color-mix(in srgb,var(--prs-text) 16%,transparent);
+}
+.studio.atlas-page .repository-card:is(:hover,:focus-within) {
+  --line:color-mix(in srgb,var(--prs-text) 42%,transparent);
+}
+html body .studio .repository-card .panel-body {padding:23px}
+html body .studio .repository-card .repo-title {
+  font-size:17px;font-weight:600;letter-spacing:-.025em;color:var(--prs-text);
+}
+html body .studio .repository-card .practical-description {gap:6px;margin-block:2px 18px}
+html body .studio .repository-card .practical-description.has-curated-use .curated-use-line {
+  font-size:14px;font-weight:500;color:color-mix(in srgb,var(--prs-text) 78%,var(--prs-muted));
+}
+html body .studio .repository-card .practical-description .description-clamp {
+  font-size:13px;line-height:21px;max-height:42px;color:var(--prs-muted);
+}
+html body .studio .repository-card :is(.repository-owner,.card-updated-line) {
+  color:var(--prs-muted);font-size:12px;font-weight:400;
+}
+html body .studio .repository-card :is(.discipline-card-fit,.card-tasks) {
+  background:var(--prs-bg);border:0;border-radius:6px;color:var(--prs-muted);font-weight:400;
+}
+html body .studio .repository-card .project-icon {background:var(--prs-bg);color:var(--prs-text);border:none;box-shadow:none}
+html body .studio .repository-card .card-growth strong {color:var(--prs-text)}
+.studio-detail {
+  --studio-line:color-mix(in srgb,var(--prs-text) 9%,var(--prs-panel));
+  --studio-wash:color-mix(in srgb,var(--prs-brand) 8%,var(--prs-panel));
+  --studio-inset:color-mix(in srgb,var(--prs-text) 3%,var(--prs-panel));
+}
+html body .studio-detail .drawer-title-bar {justify-content:flex-start;gap:12px;margin-top:6px}
+.studio-detail .drawer-title-bar :is(.project-icon,.repo-avatar-40) {
+  display:grid;place-items:center;flex:none;width:46px;height:46px;
+  border-radius:12px;background:var(--studio-inset);color:var(--prs-text);font-size:22px;
+}
+.studio-detail .drawer-repo {display:flex;flex-direction:column;gap:2px}
+html body .studio-detail .drawer-repo-name {order:-1;font-size:21px;line-height:1.28;letter-spacing:-.025em}
+html body .studio-detail .drawer-repo-owner {font-size:12px}
+html body .studio-detail :is(.drawer-module-card,.subskills-explorer) {
+  padding:20px;background:var(--prs-panel);border:1px solid var(--studio-line);
+  border-radius:14px;box-shadow:0 2px 6px #10102004;
+}
+html body .studio-detail .drawer-overview-card {padding:0 0 6px;border:none;box-shadow:none}
+html body .studio-detail .usage-guide-flow {gap:16px}
+html body .studio-detail .usage-step-header {margin:0;gap:10px}
+html body .studio-detail .usage-step-header h3 {font-size:15px;font-weight:600;line-height:1.5}
+html body .studio-detail .usage-step-body {margin-top:16px}
+html body .studio-detail .usage-step-num {
+  color:var(--prs-text);font:600 12px monospace;border:1px solid color-mix(in srgb,var(--prs-brand) 32%,transparent);
+  background:var(--studio-wash);width:30px;height:26px;border-radius:8px;
+}
+html body .studio-detail .usage-step:not(details),html body .studio-detail .usage-step[open] {
+  border-top-color:color-mix(in srgb,var(--prs-brand) 44%,var(--prs-panel));
+}
+html body .studio-detail .usage-scenario-tag {background:var(--studio-inset);color:var(--prs-muted);font-weight:400}
+html body .studio-detail :is(.usage-how-intro,.install-doc-concise,.description-full) {
+  font-size:13px;line-height:1.75;color:var(--prs-muted);
+}
+.studio-detail .usage-step-num::before {content:"0"}
+.studio-detail :is(.studio-original,.usage-step) > summary {cursor:pointer;list-style:none}
+.studio-detail :is(.studio-original,.usage-step) > summary::-webkit-details-marker {display:none}
+.studio-detail :is(.studio-original,.usage-step) > summary::after {content:"+";margin-left:auto;color:var(--prs-brand);font:400 17px/1 sans-serif}
+.studio-detail :is(.studio-original,.usage-step)[open] > summary::after {content:"−"}
+.studio-detail .studio-original summary {display:inline-flex;align-items:center;gap:6px;color:var(--prs-muted);font-size:13px}
+html body .studio-detail .description-full {color:var(--prs-muted);margin-top:10px}
+html body .studio-detail :is(.client-install-strip,.usage-prompt-card) {
+  padding:16px;border:none;background:var(--studio-inset);box-shadow:none;border-radius:10px;
+}
+html body .studio-detail .usage-prompt-kind {color:var(--prs-text)}
+html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn,.usage-copy-prompt-btn,.ant-btn-primary) {
+  background:#d93e00;color:#fff;border:none;border-radius:8px;
+  font-weight:550;box-shadow:0 1px 2px #1111110d;min-height:34px;padding-inline:14px;transition:background .2s;
+}
+html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn,.usage-copy-prompt-btn,.ant-btn-primary):hover {background:#c93400;color:#fff}
+@media(max-width:600px) {
+  html body .studio .repository-card .panel-body {padding:16px}
+  html body .studio-detail :is(.usage-step,.subskills-explorer) {padding:14px}
+  html body .studio-detail :is(.client-install-strip,.usage-prompt-card) {padding:12px}
+  html body .studio-detail .drawer-repo-name {font-size:18px}
+  html body .studio-detail .usage-step-header h3 {font-size:14px}
+}

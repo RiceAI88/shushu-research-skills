@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from "react";
+import { studioPreview } from "../palette";
+import { ExperimentOutlined, ReadOutlined, CodeOutlined, LineChartOutlined } from "@ant-design/icons";
 import { GrowthAtlas } from "./GrowthAtlas";
 import { trackEvent } from "../analytics";
 import { fitLabels } from "../projectFacts";
@@ -7,6 +9,23 @@ import { ProjectIcon } from "./RepoAvatar";
 import { useFeedback } from "./FeedbackProvider";
 import { clientInstallPrompt } from "../practical";
 import { copyText } from "../clipboard";
+
+function StudioOrbit({ icons }) {
+  return (
+    <div>
+      <div className="studio-wheel">
+        {Array.from({ length: 16 }, (_, index) => {
+          const Icon = icons[index % icons.length];
+          return (
+            <span key={index} style={{ transform: `rotate(${(index + 0.5) * 22.5}deg)` }}>
+              <Icon />
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 // 本周精选与上升榜排除名单（不出现在首屏推荐区，仍保留在常规客观榜单中）
 const SPOTLIGHT_EXCLUDED = new Set(["yuan1z0825/nature-skills"]);
@@ -66,6 +85,12 @@ export function DiscoveryHero({
   const focused = available && selected && week?.rows.some((row) => row.repo === selected);
   return (
     <>
+      {studioPreview && state.section === "ranking" && !atlas && (
+        <div className="studio-orbits" aria-hidden="true">
+          <StudioOrbit icons={[ReadOutlined, ExperimentOutlined, CodeOutlined, LineChartOutlined]} />
+          <StudioOrbit icons={[CodeOutlined, LineChartOutlined, ReadOutlined, ExperimentOutlined]} />
+        </div>
+      )}
       <section {...props}>
         {children(available && (
           <button type="button" className="week-entry" popoverTarget="weekly-highlights">
