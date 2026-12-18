@@ -1026,9 +1026,14 @@ function Dashboard({ state, update, switchLang }) {
             <div className="studio-tools">
               {weeklyEntry}
               {showAtlas && (
-                <button type="button" aria-expanded={showGraph} onClick={() => setShowGraph(value => !value)}>
-                  {state.lang === "zh" ? (showGraph ? "收起图谱" : "增长图谱") : (showGraph ? "Hide graph" : "Growth atlas")}
-                  <span aria-hidden="true">{showGraph ? "−" : "+"}</span>
+                <button
+                  type="button"
+                  className="studio-graph-toggle"
+                  aria-expanded={showGraph}
+                  onClick={() => setShowGraph(value => !value)}
+                >
+                  <span>{state.lang === "zh" ? (showGraph ? "收起图谱" : "增长图谱") : (showGraph ? "Hide graph" : "Growth atlas")}</span>
+                  <span className="studio-graph-plus" aria-hidden="true">+</span>
                 </button>
               )}
             </div>

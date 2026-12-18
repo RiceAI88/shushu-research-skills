@@ -22,7 +22,7 @@ function makeTheme(palette, dark) {
   const warmTone = (original, target, weight) => tone("warm", original, mix(accent, target, weight));
   const primary = dark ? brandTone("#8CC9FF", white, .56) : brand;
   const warm = dark ? palette.darkWarm ?? warmTone("#FF9966", white, .47) : accent;
-  const brandFill = dark ? primary : palette.brand ?? primary;
+  const brandFill = dark ? (palette.darkBrand ?? primary) : palette.brand ?? primary;
   const marker = palette.marker ?? warm;
   const primaryStrong = dark ? primary : brandTone("#1B4FA4", black, .12);
   const primaryHover = dark ? brandTone("#B8DDFF", white, .72) : brandTone("#163F83", black, .26);
@@ -46,7 +46,7 @@ function makeTheme(palette, dark) {
     : warmTone("#AB3619", black, .18);
   const tint = dark ? primary + "24" : brandTone("#EEF4FD", white, .93);
   const variables = {
-    brand: brandFill, growth: dark ? primary : warm,
+    brand: brandFill, growth: dark ? (palette.darkBrand ? warm : primary) : warm,
     primary, "primary-rgb": rgb(primary).join(" "), "primary-strong": primaryStrong,
     "primary-hover": primaryHover, "on-primary-dark": onDark,
     secondary: dark ? primaryHover : primaryStrong, deep,

@@ -1,7 +1,35 @@
-/* Warm paper, ink type and orange highlights. */
+/* Porcelain white, charcoal ink, tactile Agnos buttons and single-focus signal orange. */
 .studio {
-  --paper-shadow: 0 12px 24px -12px #1d140f22, 0 2px 4px #1d140f08;
+  --paper-shadow: 0 2px 3px rgba(23, 23, 23, 0.04), 0 14px 24px -10px rgba(23, 23, 23, 0.07);
+  --paper-shadow-hover: 0 3px 8px rgba(23, 23, 23, 0.06), 0 18px 32px -12px rgba(23, 23, 23, 0.12);
   --paper-edge: color-mix(in srgb, var(--prs-text) 8%, transparent);
+  --studio-surface-inset: #F6F6F5;
+  --studio-icon-bg: #F7F7F6;
+  --studio-tag-bg: #F4F4F3;
+  --studio-rule: color-mix(in srgb, var(--prs-text) 7%, transparent);
+  --studio-brand-text: #C94712;
+  --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] .studio {
+  --prs-bg: #0F0E0D;
+  --prs-panel: #171615;
+  --prs-field: #171615;
+  --prs-text: #F2EFEA;
+  --prs-body: #DFDBD5;
+  --prs-muted: #9D9892;
+  --prs-tag-bg: #1E1D1B;
+  --paper-shadow: 0 1px 0 rgba(255, 250, 245, 0.04) inset, 0 14px 28px -14px rgba(0, 0, 0, 0.65);
+  --paper-shadow-hover: 0 1px 0 rgba(255, 250, 245, 0.08) inset, 0 20px 36px -14px rgba(0, 0, 0, 0.82);
+  --paper-edge: rgba(255, 250, 245, 0.09);
+  --studio-surface-inset: #121110;
+  --studio-icon-bg: #1E1C1A;
+  --studio-tag-bg: #1E1D1B;
+  --studio-rule: rgba(255, 250, 245, 0.08);
+  --studio-brand-text: #FF884D;
+}
+html body .studio.atlas-page {
+  --rule: var(--studio-rule);
+  --control: color-mix(in srgb, var(--prs-text) 14%, transparent);
 }
 html body .studio .site-header {padding-top: 24px; border: none}
 html body .studio .site-header::after {display: none}
@@ -32,16 +60,16 @@ html body .studio.atlas-page .hero.hero-centered {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 5px 9px;
+  padding: 5px 10px;
   font: 600 10px/1.1 Arial,sans-serif;
   letter-spacing: .15em;
   color: var(--prs-muted);
   border: 1px solid var(--paper-edge);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--prs-bg) 96%, var(--prs-text));
-  box-shadow: inset 0 1px 2px var(--paper-edge), 0 1px var(--prs-panel);
+  border-radius: 6px;
+  background: var(--prs-panel);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
-.studio-kicker::before,.studio-kicker::after {content: "›";opacity:.65}
+.studio-kicker::before,.studio-kicker::after {content: "›";opacity:.6}
 .studio-kicker::after {transform: rotate(180deg)}
 html body .studio.atlas-page .hero.hero-centered h1 {
   font-size: clamp(46px,5vw,72px);
@@ -56,8 +84,10 @@ html body .studio.atlas-page .hero.hero-centered h1 em {
   color: var(--prs-brand);
   margin-inline: .16em;
 }
+[data-theme="dark"] .studio.atlas-page .hero.hero-centered h1 em {color: var(--studio-brand-text)}
 html body .studio.atlas-page .hero-live-pill {justify-content: center; margin: 0 0 27px; gap: 10px}
 html body .studio.atlas-page .hero-live-dot {background: var(--prs-brand)}
+html body .studio.atlas-page .hero-stat-chip strong.is-warm {color: var(--studio-brand-text)}
 html body .studio.atlas-page .hero.hero-centered .hero-toolbar.hero-search-stage {
   width: min(510px,100%);
   margin: 0;
@@ -67,176 +97,463 @@ html body .studio .hero-toolbar > .hero-search .ant-input-affix-wrapper {
   border-radius: 10px;
   min-height: 48px;
 }
+
+/* Agnos 实体键帽按钮：外描边 + 顶部受光内高光 + Hover 纵向渐变 Overlay */
 .studio-tools {display:flex; gap:12px; margin-top:20px; anchor-name: --studio-tools}
 .studio-tools button {
-  position:static;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  margin:0;
-  height:38px;
-  padding:0 18px;
-  border:0;
-  border-radius:8px;
-  font-size:14px; font-weight:550;
-  color:var(--prs-on-selected);
-  background:var(--prs-selected);
-  box-shadow: inset 0 1px 2px #ffffff50, 0 2px 3px #1b0c031f;
-  cursor:pointer;
-  transition:filter .18s;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  height: 38px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--prs-on-selected);
+  background: var(--prs-selected);
+  box-shadow:
+    0 0 0 1px rgba(74, 74, 74, 0.72),
+    inset 0 1.4px 1px rgba(255, 255, 255, 0.14),
+    0 2px 5px rgba(23, 23, 23, 0.18);
+  cursor: pointer;
+  transition: transform 160ms var(--studio-ease), box-shadow 200ms ease, background-color 200ms ease;
 }
-.studio-tools .week-entry {background:var(--prs-brand); color:#fff; font-size:14px}
-.studio-tools button:hover {filter:brightness(.91)}
-.studio #weekly-highlights {position-anchor:--studio-tools; left:50%; translate:-50% 0}
-.studio-orbits {
-  position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1;
-  mask-image:linear-gradient(transparent,#000 12%,#000 83%,transparent);
+.studio-tools button > * {position: relative; z-index: 1}
+.studio-tools button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 100%);
+  transition: opacity 200ms ease;
 }
-.studio-orbits > div {
-  position:absolute; top:50%; right:76%; width: clamp(1100px,78vw,1450px); aspect-ratio:1;
-  transform:translateY(-50%); border-radius:50%;
-  background:var(--prs-bg);
-  box-shadow:inset -6px 0 6px -4px #1e140d24, 1px 0 #ffffff96;
+.studio-tools button:hover::before {opacity: 1}
+.studio-tools button:active {transform: scale(0.98)}
+.studio-tools .week-entry {
+  background: var(--prs-brand);
+  color: #fff;
+  font-size: 14px;
+  box-shadow:
+    0 0 0 1px #c44410,
+    inset 0 1.4px 1px rgba(255, 255, 255, 0.18),
+    0 2px 6px rgba(232, 85, 24, 0.28);
 }
-.studio-orbits > div::before,.studio-orbits > div::after {
-  content:"";position:absolute;inset:8%;border-radius:50%;box-shadow:inherit;
+.studio-tools .week-entry::before {
+  background: linear-gradient(180deg, rgba(6, 6, 18, 0.26) 0%, rgba(6, 6, 18, 0) 100%);
 }
-.studio-orbits > div::after {inset:16%}
-.studio-orbits > div+div {left:76%;right:auto;transform:translateY(-50%) scaleX(-1)}
-.studio-wheel {position:absolute;inset:0}
-.studio-wheel::before,.studio-wheel::after {
-  content:"";position:absolute;inset:8%;border-radius:50%;
-  border:1px solid color-mix(in srgb,var(--prs-muted) 28%,transparent);
-  mask-image:repeating-conic-gradient(transparent 0deg,black 9deg,transparent 10deg 30deg);
+.studio-tools .week-entry .anticon {transition: transform 220ms var(--studio-ease)}
+.studio-tools .week-entry:hover .anticon {transform: translate(1.5px, -1.5px)}
+.studio-graph-plus {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 320ms var(--studio-ease);
 }
-.studio-wheel::after {inset:16%;transform:rotate(15deg)}
-.studio-wheel > span {
-  position:absolute;left:50%;top:50%;width:50%;height:0;transform-origin:left center;
+.studio-graph-toggle[aria-expanded="true"] .studio-graph-plus {transform: rotate(45deg)}
+
+/* 锚点修复：常规居中跟随视口，展开图谱左对齐后跟随左侧 --studio-tools 锚点，不遮挡图谱控制器 */
+.studio #weekly-highlights {
+  position-anchor: --studio-tools;
+  left: 50%;
+  translate: -50% 0;
+  border-color: var(--paper-edge);
+  box-shadow: var(--paper-shadow-hover);
 }
-.studio-orbits .anticon {
-  position:absolute;right:0;top:0;transform:translate(50%,-50%);
-  width:64px;height:64px;display:grid;place-items:center;
-  color:color-mix(in srgb,var(--prs-muted) 68%, var(--prs-panel));
-  background:var(--prs-panel);border-radius:10px;box-shadow:var(--paper-shadow);font-size:28px;
+@supports (position-anchor: --studio-tools) {
+  .studio.atlas-page:has(.atlas-art) #weekly-highlights {
+    left: clamp(14px, anchor(left), 100vw - 494px);
+    translate: 0 0;
+  }
 }
-.studio-orbits > div+div svg {transform:scaleX(-1)}
-html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered {align-items:start;text-align:left}
-html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered h1 {font-size:clamp(34px,3.7vw,54px)}
-html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered .hero-toolbar.hero-search-stage {width:min(480px,42vw)}
-.studio .atlas-art {top:70px}
-.studio .repository-card {background:var(--prs-panel)}
-html body .studio .filters.single-filter-bar {margin-top:12px}
-html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed=false] {background:var(--prs-panel)!important}
-@media (max-width:1100px) {
-  .studio-orbits > div {right:82%}
-  .studio-orbits > div+div {left:82%}
-  html body .studio .site-nav.container {gap:10px}
-}
-@media (max-width:900px) {
-  html body .studio .site-header {padding-top:12px}
-  html body .studio .site-nav.container {width:calc(100% - 28px);max-width:none;gap:4px;padding:6px 10px}
-  .studio-orbits .anticon {width:42px;height:42px;font-size:20px}
-  html body .studio.atlas-page .hero.hero-centered, html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered {align-items:center;text-align:center;min-height:0;padding:50px 0 36px}
-  html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered .hero-toolbar.hero-search-stage {width:min(100%,510px)}
-  .studio .atlas-art {top:0}
-}
-@media (max-width:700px) {
-  html body .studio.atlas-page .hero.hero-centered h1 {font-size:clamp(32px,10vw,46px)}
-  .studio-orbits .anticon {width:8px;height:8px;border-radius:50%;background:var(--prs-brand);box-shadow:none}
-  .studio-orbits .anticon svg {display:none}
-  .studio-orbits > div {right:94%}
-  .studio-orbits > div+div {left:94%}
-  html body .studio.atlas-page .hero-live-pill {gap:3px;margin-bottom:18px}
-  html body .studio.atlas-page .hero.hero-centered .hero-toolbar.hero-search-stage {width:95%}
-  .studio-tools button {height:36px;font-size:13px}
-}
-@media (prefers-reduced-motion:no-preference) {
-  .studio-wheel {animation:studio-revolve 88s linear infinite}
-  .studio-orbits > div+div .studio-wheel {animation-direction:reverse}
-  @keyframes studio-revolve {to {transform:rotate(1turn)}}
+@media (prefers-reduced-motion: no-preference) {
+  .studio #weekly-highlights {
+    transform-origin: top center;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    filter: blur(3px);
+    transition:
+      opacity 220ms var(--studio-ease),
+      transform 280ms var(--studio-ease),
+      filter 220ms ease,
+      overlay 240ms var(--studio-ease) allow-discrete,
+      display 240ms var(--studio-ease) allow-discrete;
+  }
+  .studio.atlas-page:has(.atlas-art) #weekly-highlights {
+    transform-origin: top left;
+  }
+  .studio #weekly-highlights:popover-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  @starting-style {
+    .studio #weekly-highlights:popover-open {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      filter: blur(3px);
+    }
+  }
 }
 
-/* The atlas draws its half-pixel outline on ::after, not on the panel. */
+/* 底部悬浮对比条：与顶部胶囊导航同源的净白毛玻璃 / 暖石墨样式，去除旧版深蓝底与荧光绿 */
+html body .studio .compare-tray {
+  background: color-mix(in srgb, var(--prs-panel) 94%, transparent);
+  border: 1px solid var(--paper-edge);
+  box-shadow: 0 16px 36px -12px rgba(23, 23, 23, 0.16), 0 2px 6px rgba(23, 23, 23, 0.06);
+  backdrop-filter: blur(14px);
+  color: var(--prs-text);
+  animation: studio-tray-in 260ms var(--studio-ease) both;
+}
+[data-theme="dark"] .studio .compare-tray {
+  background: rgba(26, 25, 23, 0.94);
+  border-color: rgba(255, 250, 245, 0.11);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.65);
+}
+@keyframes studio-tray-in {
+  from {opacity: 0; transform: translate(-50%, 10px) scale(0.97)}
+  to {opacity: 1; transform: translate(-50%, 0) scale(1)}
+}
+html body .studio .compare-tray > strong {
+  color: var(--prs-text);
+  font-weight: 600;
+}
+html body .studio .compare-tray .compare-names .ant-tag {
+  background: var(--studio-tag-bg);
+  border-color: var(--studio-rule);
+  color: var(--prs-text);
+}
+html body .studio .compare-tray .compare-names .ant-tag .anticon-close {
+  color: var(--prs-muted);
+}
+html body .studio .compare-tray .compare-names .ant-tag .anticon-close:hover {
+  color: var(--prs-text);
+}
+html body .studio .compare-tray .compare-open-btn.ant-btn:not(:disabled) {
+  background: var(--prs-brand);
+  border-color: #c44410;
+  color: #fff;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 2px 5px rgba(232, 85, 24, 0.24);
+}
+html body .studio .compare-tray .compare-open-btn.ant-btn:not(:disabled):hover {
+  background: #d14810;
+  border-color: #b53d0c;
+  color: #fff;
+}
+html body .studio .compare-tray .compare-open-btn.ant-btn:disabled {
+  background: var(--studio-tag-bg);
+  border-color: var(--studio-rule);
+  color: var(--prs-muted);
+  opacity: 0.85;
+}
+html body .studio .compare-tray .compare-clear-btn.ant-btn {
+  color: var(--prs-muted);
+}
+html body .studio .compare-tray .compare-clear-btn.ant-btn:hover {
+  color: var(--prs-text);
+  background: var(--studio-tag-bg);
+}
+
+/* 凹槽双侧旋转轨道：陶瓷柔影 + 切图谱时优雅向外扩散淡出 */
+.studio-orbits {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1;
+  mask-image: linear-gradient(transparent, #000 12%, #000 83%, transparent);
+  transition: opacity 480ms var(--studio-ease), transform 560ms var(--studio-ease), filter 420ms ease;
+}
+.studio-orbits.is-receded {
+  opacity: 0;
+  transform: scale(1.055);
+  filter: blur(4px);
+}
+.studio-orbits > div {
+  position: absolute; top: 50%; right: 76%; width: clamp(1100px, 78vw, 1450px); aspect-ratio: 1;
+  transform: translateY(-50%); border-radius: 50%;
+  background: var(--prs-bg);
+  box-shadow: inset -6px 0 8px -4px rgba(23, 23, 23, 0.09), 1px 0 rgba(255, 255, 255, 0.92);
+}
+[data-theme="dark"] .studio-orbits > div {
+  box-shadow: inset -6px 0 12px -4px rgba(0, 0, 0, 0.72), 1px 0 rgba(255, 250, 245, 0.06);
+}
+.studio-orbits > div::before,.studio-orbits > div::after {
+  content: ""; position: absolute; inset: 8%; border-radius: 50%; box-shadow: inherit;
+}
+.studio-orbits > div::after {inset: 16%}
+.studio-orbits > div+div {left: 76%; right: auto; transform: translateY(-50%) scaleX(-1)}
+.studio-wheel {position: absolute; inset: 0}
+.studio-wheel::before,.studio-wheel::after {
+  content: ""; position: absolute; inset: 8%; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--prs-muted) 22%, transparent);
+  mask-image: repeating-conic-gradient(transparent 0deg, black 9deg, transparent 10deg 30deg);
+}
+.studio-wheel::after {inset: 16%; transform: rotate(15deg)}
+.studio-wheel > span {
+  position: absolute; left: 50%; top: 50%; width: 50%; height: 0; transform-origin: left center;
+}
+.studio-orbits .anticon {
+  position: absolute; right: 0; top: 0; transform: translate(50%, -50%);
+  width: 64px; height: 64px; display: grid; place-items: center;
+  color: color-mix(in srgb, var(--prs-muted) 62%, var(--prs-panel));
+  background: var(--prs-panel);
+  border: 1px solid var(--paper-edge);
+  border-radius: 10px;
+  box-shadow: var(--paper-shadow);
+  font-size: 28px;
+}
+.studio-orbits > div+div svg {transform: scaleX(-1)}
+
+/* 展开三维图谱态布局与入场动效 */
+html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered {align-items: start; text-align: left}
+html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered h1 {font-size: clamp(34px, 3.7vw, 54px)}
+html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered .hero-toolbar.hero-search-stage {width: min(480px, 42vw)}
+.studio .atlas-art {top: 70px}
+html body .studio .filters.single-filter-bar {margin-top: 12px}
+html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed=false] {background: var(--prs-panel) !important}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 对标 Agnos 舒缓双向对流转速 (~140s/圈) */
+  .studio-wheel {animation: studio-revolve 140s linear infinite}
+  .studio-orbits > div+div .studio-wheel {animation-direction: reverse}
+  @keyframes studio-revolve {to {transform: rotate(1turn)}}
+
+  /* 指标引导语轻量呼吸模糊显现（致敬 Agnos 批注动效） */
+  .studio .hero-live-pill {
+    animation: studio-blur-in 480ms var(--studio-ease) 90ms both;
+  }
+  @keyframes studio-blur-in {
+    from {opacity: 0; filter: blur(6px); transform: translateY(6px)}
+    to {opacity: 1; filter: blur(0); transform: none}
+  }
+
+  /* 三维增长图谱丝滑入场 + 底部控制器错峰上浮 */
+  .studio .atlas-art {
+    animation: studio-atlas-in 560ms var(--studio-ease) both;
+  }
+  @keyframes studio-atlas-in {
+    from {opacity: 0; transform: translate3d(34px, 0, 0) scale(0.975); filter: blur(4px)}
+    to {opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0)}
+  }
+  .studio .atlas-controls {
+    animation: studio-controls-in 420ms var(--studio-ease) 110ms both;
+  }
+  @keyframes studio-controls-in {
+    from {opacity: 0; transform: translateY(10px)}
+    to {opacity: 1; transform: none}
+  }
+}
+
+@media (max-width: 1100px) {
+  .studio-orbits > div {right: 82%}
+  .studio-orbits > div+div {left: 82%}
+  html body .studio .site-nav.container {gap: 10px}
+}
+@media (max-width: 900px) {
+  html body .studio .site-header {padding-top: 12px}
+  html body .studio .site-nav.container {width: calc(100% - 28px); max-width: none; gap: 4px; padding: 6px 10px}
+  .studio-orbits .anticon {width: 42px; height: 42px; font-size: 20px}
+  html body .studio.atlas-page .hero.hero-centered, html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered {align-items: center; text-align: center; min-height: 0; padding: 50px 0 36px}
+  html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered .hero-toolbar.hero-search-stage {width: min(100%, 510px)}
+  .studio .atlas-art {top: 0}
+}
+@media (max-width: 700px) {
+  html body .studio.atlas-page .hero.hero-centered h1 {font-size: clamp(32px, 10vw, 46px)}
+  .studio-orbits .anticon {width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--prs-muted) 32%, transparent); border: 0; box-shadow: none}
+  .studio-orbits .anticon svg {display: none}
+  .studio-orbits > div {right: 97%}
+  .studio-orbits > div+div {left: 97%}
+  html body .studio.atlas-page .hero-live-pill {gap: 3px; margin-bottom: 18px}
+  html body .studio.atlas-page .hero.hero-centered .hero-toolbar.hero-search-stage {width: 95%}
+  .studio-tools button {height: 36px; font-size: 13px}
+}
+
+/* 首页卡片：净白纸面 + 8% 极淡描边 + Agnos 双层柔影悬浮 + 双语灰度分层 */
 .studio.atlas-page .repository-card {
-  --radius:16px;
-  --line:color-mix(in srgb,var(--prs-text) 16%,transparent);
+  --radius: 16px;
+  --line: color-mix(in srgb, var(--prs-text) 8%, transparent);
+  background: var(--prs-panel);
+  box-shadow: var(--paper-shadow) !important;
+  transition: box-shadow 220ms var(--studio-ease), transform 220ms var(--studio-ease);
 }
-.studio.atlas-page .repository-card:is(:hover,:focus-within) {
-  --line:color-mix(in srgb,var(--prs-text) 42%,transparent);
+.studio.atlas-page .repository-card:is(:hover, :focus-within) {
+  --line: color-mix(in srgb, var(--prs-text) 18%, transparent);
+  box-shadow: var(--paper-shadow-hover) !important;
 }
-html body .studio .repository-card .panel-body {padding:23px}
+html body .studio .repository-card .panel-body {padding: 23px}
 html body .studio .repository-card .repo-title {
-  font-size:17px;font-weight:600;letter-spacing:-.025em;color:var(--prs-text);
+  font-size: 17px; font-weight: 600; letter-spacing: -.025em; color: var(--prs-text);
+  transition: color 180ms ease;
 }
-html body .studio .repository-card .practical-description {gap:6px;margin-block:2px 18px}
+html body .studio .repository-card:hover .repo-title {color: var(--studio-brand-text)}
+html body .studio .repository-card .practical-description {gap: 6px; margin-block: 2px 18px}
 html body .studio .repository-card .practical-description.has-curated-use .curated-use-line {
-  font-size:14px;font-weight:500;color:color-mix(in srgb,var(--prs-text) 78%,var(--prs-muted));
+  font-size: 14px; font-weight: 500;
+  color: color-mix(in srgb, var(--prs-text) 88%, var(--prs-muted));
 }
 html body .studio .repository-card .practical-description .description-clamp {
-  font-size:13px;line-height:21px;max-height:42px;color:var(--prs-muted);
+  font-size: 12.5px; line-height: 20px; max-height: 40px;
+  color: color-mix(in srgb, var(--prs-muted) 82%, var(--prs-panel));
 }
-html body .studio .repository-card :is(.repository-owner,.card-updated-line) {
-  color:var(--prs-muted);font-size:12px;font-weight:400;
+html body .studio .repository-card :is(.repository-owner, .card-updated-line) {
+  color: var(--prs-muted); font-size: 12px; font-weight: 400;
 }
-html body .studio .repository-card :is(.discipline-card-fit,.card-tasks) {
-  background:var(--prs-bg);border:0;border-radius:6px;color:var(--prs-muted);font-weight:400;
+html body .studio .repository-card :is(.discipline-card-fit, .card-tasks) {
+  background: var(--studio-tag-bg); border: 0; border-radius: 6px;
+  color: var(--prs-muted); font-weight: 400;
 }
-html body .studio .repository-card .project-icon {background:var(--prs-bg);color:var(--prs-text);border:none;box-shadow:none}
-html body .studio .repository-card .card-growth strong {color:var(--prs-text)}
+html body .studio .repository-card .project-icon {
+  background: var(--studio-icon-bg);
+  color: color-mix(in srgb, var(--prs-text) 72%, var(--prs-muted));
+  border: none;
+  --line: var(--studio-rule);
+  box-shadow: none;
+}
+html body .studio .repository-card .card-growth:not(.no-growth) strong {
+  color: var(--studio-brand-text);
+}
+/* 哑光金属前三名勋章，去除卡通高饱和色 */
+.studio .card-medal[data-rank="1"] {color: #C87D32}
+.studio .card-medal[data-rank="2"] {color: #8C8B88}
+.studio .card-medal[data-rank="3"] {color: #A67556}
+[data-theme="dark"] .studio .card-medal[data-rank="1"] {color: #E09B4B}
+[data-theme="dark"] .studio .card-medal[data-rank="2"] {color: #A6A29C}
+[data-theme="dark"] .studio .card-medal[data-rank="3"] {color: #C28A68}
+
+/* 详情抽屉：三层净白景深（#FAF9F8 底 → #FFFFFF 白卡 → #F6F6F5 槽）+ 唯一橙主焦点 */
 .studio-detail {
-  --studio-line:color-mix(in srgb,var(--prs-text) 9%,var(--prs-panel));
-  --studio-wash:color-mix(in srgb,var(--prs-brand) 8%,var(--prs-panel));
-  --studio-inset:color-mix(in srgb,var(--prs-text) 3%,var(--prs-panel));
+  --studio-line: color-mix(in srgb, var(--prs-text) 7.5%, transparent);
+  --studio-inset: #F6F6F5;
+  --studio-step-bg: #F3F3F2;
+  --studio-step-fg: #525250;
+  --studio-drawer-bg: var(--prs-bg);
+  --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
-html body .studio-detail .drawer-title-bar {justify-content:flex-start;gap:12px;margin-top:6px}
-.studio-detail .drawer-title-bar :is(.project-icon,.repo-avatar-40) {
-  display:grid;place-items:center;flex:none;width:46px;height:46px;
-  border-radius:12px;background:var(--studio-inset);color:var(--prs-text);font-size:22px;
+[data-theme="dark"] .studio-detail {
+  --prs-bg: #0F0E0D;
+  --prs-panel: #171615;
+  --prs-text: #F2EFEA;
+  --prs-body: #DFDBD5;
+  --prs-muted: #9D9892;
+  --studio-line: rgba(255, 250, 245, 0.08);
+  --studio-inset: #121110;
+  --studio-step-bg: #23211F;
+  --studio-step-fg: #B8B3AC;
 }
-.studio-detail .drawer-repo {display:flex;flex-direction:column;gap:2px}
-html body .studio-detail .drawer-repo-name {order:-1;font-size:21px;line-height:1.28;letter-spacing:-.025em}
-html body .studio-detail .drawer-repo-owner {font-size:12px}
-html body .studio-detail :is(.drawer-module-card,.subskills-explorer) {
-  padding:20px;background:var(--prs-panel);border:1px solid var(--studio-line);
-  border-radius:14px;box-shadow:0 2px 6px #10102004;
+html body .repository-drawer.studio-detail .ant-drawer-content {
+  background: var(--studio-drawer-bg);
 }
-html body .studio-detail .drawer-overview-card {padding:0 0 6px;border:none;box-shadow:none}
-html body .studio-detail .usage-guide-flow {gap:16px}
-html body .studio-detail .usage-step-header {margin:0;gap:10px}
-html body .studio-detail .usage-step-header h3 {font-size:15px;font-weight:600;line-height:1.5}
-html body .studio-detail .usage-step-body {margin-top:16px}
+html body .repository-drawer.studio-detail :is(.ant-drawer-header, .ant-drawer-footer) {
+  background: var(--prs-panel);
+  border-color: var(--studio-line);
+}
+html body .studio-detail .drawer-title-bar {justify-content: flex-start; gap: 12px; margin-top: 6px}
+.studio-detail .drawer-title-bar :is(.project-icon, .repo-avatar-40) {
+  display: grid; place-items: center; flex: none; width: 46px; height: 46px;
+  border-radius: 12px; background: var(--studio-inset);
+  border: 1px solid var(--studio-line);
+  color: color-mix(in srgb, var(--prs-text) 78%, var(--prs-muted));
+  font-size: 22px;
+}
+.studio-detail .drawer-repo {display: flex; flex-direction: column; gap: 2px}
+html body .studio-detail .drawer-repo-name {order: -1; font-size: 21px; line-height: 1.28; letter-spacing: -.025em}
+html body .studio-detail .drawer-repo-owner {font-size: 12px}
+
+/* 抽屉内所有主模块（含下半区适用依据与替代推荐）统一纳入纯白圆角白卡体系 */
+html body .studio-detail :is(.drawer-module-card, .subskills-explorer, .discipline-evidence, .drawer-alternatives) {
+  padding: 20px;
+  background: var(--prs-panel);
+  border: 1px solid var(--studio-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+html body .studio-detail .drawer-overview-card {
+  padding: 2px 2px 6px; background: transparent; border: none; box-shadow: none;
+}
+html body .studio-detail .usage-guide-flow {gap: 14px}
+html body .studio-detail .usage-step-header {margin: 0; gap: 10px}
+html body .studio-detail .usage-step-header h3 {font-size: 15px; font-weight: 600; line-height: 1.5}
+html body .studio-detail .usage-step-body {margin-top: 16px}
+
+/* 瑞士冷静灰编号 01 / 02 / 03，去掉橙框降噪 */
 html body .studio-detail .usage-step-num {
-  color:var(--prs-text);font:600 12px monospace;border:1px solid color-mix(in srgb,var(--prs-brand) 32%,transparent);
-  background:var(--studio-wash);width:30px;height:26px;border-radius:8px;
+  color: var(--studio-step-fg);
+  font: 600 12px monospace;
+  border: none;
+  background: var(--studio-step-bg);
+  width: 30px; height: 26px; border-radius: 7px;
 }
-html body .studio-detail .usage-step:not(details),html body .studio-detail .usage-step[open] {
-  border-top-color:color-mix(in srgb,var(--prs-brand) 44%,var(--prs-panel));
+html body .studio-detail .usage-step-num::before {content: "0"}
+html body .studio-detail .usage-step:not(details),
+html body .studio-detail .usage-step[open] {
+  border-top-color: var(--studio-line);
 }
-html body .studio-detail .usage-scenario-tag {background:var(--studio-inset);color:var(--prs-muted);font-weight:400}
-html body .studio-detail :is(.usage-how-intro,.install-doc-concise,.description-full) {
-  font-size:13px;line-height:1.75;color:var(--prs-muted);
+html body .studio-detail :is(.usage-scenario-tag, .install-mode) {
+  background: var(--studio-step-bg); border: none; color: var(--prs-muted); font-weight: 450;
 }
-.studio-detail .usage-step-num::before {content:"0"}
-.studio-detail :is(.studio-original,.usage-step) > summary {cursor:pointer;list-style:none}
-.studio-detail :is(.studio-original,.usage-step) > summary::-webkit-details-marker {display:none}
-.studio-detail :is(.studio-original,.usage-step) > summary::after {content:"+";margin-left:auto;color:var(--prs-brand);font:400 17px/1 sans-serif}
-.studio-detail :is(.studio-original,.usage-step)[open] > summary::after {content:"−"}
-.studio-detail .studio-original summary {display:inline-flex;align-items:center;gap:6px;color:var(--prs-muted);font-size:13px}
-html body .studio-detail .description-full {color:var(--prs-muted);margin-top:10px}
-html body .studio-detail :is(.client-install-strip,.usage-prompt-card) {
-  padding:16px;border:none;background:var(--studio-inset);box-shadow:none;border-radius:10px;
+html body .studio-detail :is(.usage-how-intro, .install-doc-concise, .description-full) {
+  font-size: 13px; line-height: 1.75; color: var(--prs-muted);
 }
-html body .studio-detail .usage-prompt-kind {color:var(--prs-text)}
-html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn,.usage-copy-prompt-btn,.ant-btn-primary) {
-  background:#d93e00;color:#fff;border:none;border-radius:8px;
-  font-weight:550;box-shadow:0 1px 2px #1111110d;min-height:34px;padding-inline:14px;transition:background .2s;
+
+/* 折叠开关：+ 旋转 45° 变形为 ×（致敬 Agnos FAQ 手风琴微交互） */
+.studio-detail :is(.studio-original, .usage-step) > summary {cursor: pointer; list-style: none}
+.studio-detail :is(.studio-original, .usage-step) > summary::-webkit-details-marker {display: none}
+.studio-detail :is(.studio-original, .usage-step) > summary::after {
+  content: "+"; margin-left: auto; color: var(--prs-muted);
+  font: 400 18px/1 sans-serif;
+  transition: transform 260ms var(--studio-ease), color 180ms ease;
 }
-html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn,.usage-copy-prompt-btn,.ant-btn-primary):hover {background:#c93400;color:#fff}
-@media(max-width:600px) {
-  html body .studio .repository-card .panel-body {padding:16px}
-  html body .studio-detail :is(.usage-step,.subskills-explorer) {padding:14px}
-  html body .studio-detail :is(.client-install-strip,.usage-prompt-card) {padding:12px}
-  html body .studio-detail .drawer-repo-name {font-size:18px}
-  html body .studio-detail .usage-step-header h3 {font-size:14px}
+.studio-detail :is(.studio-original, .usage-step) > summary:hover::after {color: var(--prs-text)}
+.studio-detail :is(.studio-original, .usage-step)[open] > summary::after {
+  transform: rotate(45deg); color: var(--prs-text);
+}
+.studio-detail .studio-original summary {display: inline-flex; align-items: center; gap: 6px; color: var(--prs-muted); font-size: 13px}
+html body .studio-detail .description-full {color: var(--prs-muted); margin-top: 10px}
+
+/* 第 3 层内嵌槽（命令条 / Prompt 示范框 / 替代推荐子卡） */
+html body .studio-detail :is(.client-install-strip, .usage-prompt-card, .drawer-alt-card) {
+  padding: 16px;
+  border: 1px solid var(--studio-line);
+  background: var(--studio-inset);
+  box-shadow: none;
+  border-radius: 10px;
+}
+html body .studio-detail .usage-prompt-kind {color: var(--prs-muted)}
+
+/* 全抽屉唯一实心橙主按钮（仅第 02 步安装动作） */
+html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn, .install-command-block .ant-btn-primary) {
+  background: #E85518; color: #fff; border: none; border-radius: 8px;
+  font-weight: 550; min-height: 34px; padding-inline: 14px;
+  box-shadow: 0 0 0 1px #c44410, inset 0 1.2px 1px rgba(255, 255, 255, 0.18), 0 2px 5px rgba(232, 85, 24, 0.24);
+  transition: background 180ms ease, transform 160ms var(--studio-ease);
+}
+html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn, .install-command-block .ant-btn-primary):hover {
+  background: #D14810; color: #fff;
+}
+html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn, .install-command-block .ant-btn-primary):active {
+  transform: scale(0.98);
+}
+
+/* 第 03 步「复制这段话」降为深炭黑实体按钮，形成清晰主次 */
+html body .repository-drawer.studio-detail .usage-step .usage-copy-prompt-btn {
+  background: var(--prs-selected); color: var(--prs-on-selected); border: none; border-radius: 8px;
+  font-weight: 550; min-height: 32px; padding-inline: 14px;
+  box-shadow: 0 0 0 1px rgba(74, 74, 74, 0.45), inset 0 1.2px 1px rgba(255, 255, 255, 0.14);
+  transition: filter 180ms ease, transform 160ms var(--studio-ease);
+}
+html body .repository-drawer.studio-detail .usage-step .usage-copy-prompt-btn:hover {
+  filter: brightness(1.12); color: var(--prs-on-selected);
+}
+html body .repository-drawer.studio-detail .usage-step .usage-copy-prompt-btn:active {
+  transform: scale(0.98);
+}
+
+@media(max-width: 600px) {
+  html body .studio .repository-card .panel-body {padding: 16px}
+  html body .studio-detail :is(.usage-step, .subskills-explorer, .discipline-evidence, .drawer-alternatives) {padding: 14px}
+  html body .studio-detail :is(.client-install-strip, .usage-prompt-card) {padding: 12px}
+  html body .studio-detail .drawer-repo-name {font-size: 18px}
+  html body .studio-detail .usage-step-header h3 {font-size: 14px}
 }

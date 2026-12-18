@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { studioPreview } from "../palette";
 import { ExperimentOutlined, ReadOutlined, CodeOutlined, LineChartOutlined } from "@ant-design/icons";
 import { GrowthAtlas } from "./GrowthAtlas";
@@ -9,6 +9,7 @@ import { ProjectIcon } from "./RepoAvatar";
 import { useFeedback } from "./FeedbackProvider";
 import { clientInstallPrompt } from "../practical";
 import { copyText } from "../clipboard";
+import { useSiteReducedMotion } from "./SiteMotion";
 
 function StudioOrbit({ icons }) {
   return (
@@ -64,6 +65,54 @@ export function DiscoveryHero({
   ...props
 }) {
   const [selected, select] = useState(null);
+  const heroRef = useRef(null);
+  const flipRectsRef = useRef(null);
+  const reduced = useSiteReducedMotion();
+  const hasAtlas = Boolean(atlas);
+
+  // 切换「增长图谱」前捕获首屏各子元素坐标，借助 FLIP 实现丝滑左移/居中归位
+  const captureHeroFlip = (event) => {
+    if (!studioPreview || reduced || !heroRef.current) return;
+    if (!event.target?.closest?.(".studio-graph-toggle")) return;
+    const rects = new Map();
+    for (const child of heroRef.current.children) {
+      if (child.id === "weekly-highlights") continue;
+      rects.set(child, child.getBoundingClientRect());
+    }
+    flipRectsRef.current = rects;
+  };
+
+  useLayoutEffect(() => {
+    const prev = flipRectsRef.current;
+    flipRectsRef.current = null;
+    if (!prev || reduced || !heroRef.current) return;
+    const anims = [];
+    let order = 0;
+    for (const child of heroRef.current.children) {
+      const before = prev.get(child);
+      if (!before || typeof child.animate !== "function") continue;
+      const after = child.getBoundingClientRect();
+      const dx = before.left - after.left;
+      const dy = before.top - after.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+      const anim = child.animate(
+        [
+          { transform: `translate3d(${dx}px, ${dy}px, 0)` },
+          { transform: "translate3d(0, 0, 0)" },
+        ],
+        {
+          duration: 540,
+          delay: order * 24,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "backwards",
+        },
+      );
+      anims.push(anim);
+      order += 1;
+    }
+    return () => anims.forEach((a) => a.cancel());
+  }, [hasAtlas, reduced]);
+
   const rising = useMemo(() => weeklyRising(items, 32), [items]);
   const week = useMemo(() => {
     // Only compare ridges sampled over the same intervals. Never plot a
@@ -85,13 +134,16 @@ export function DiscoveryHero({
   const focused = available && selected && week?.rows.some((row) => row.repo === selected);
   return (
     <>
-      {studioPreview && state.section === "ranking" && !atlas && (
-        <div className="studio-orbits" aria-hidden="true">
+      {studioPreview && state.section === "ranking" && (
+        <div
+          className={`studio-orbits${hasAtlas ? " is-receded" : ""}`}
+          aria-hidden="true"
+        >
           <StudioOrbit icons={[ReadOutlined, ExperimentOutlined, CodeOutlined, LineChartOutlined]} />
           <StudioOrbit icons={[CodeOutlined, LineChartOutlined, ReadOutlined, ExperimentOutlined]} />
         </div>
       )}
-      <section {...props}>
+      <section {...props} ref={heroRef} onClickCapture={captureHeroFlip}>
         {children(available && (
           <button type="button" className="week-entry" popoverTarget="weekly-highlights">
             {state.lang === "zh" ? "本周看点" : "Highlights"} <ArrowUpOutlined rotate={45} />
