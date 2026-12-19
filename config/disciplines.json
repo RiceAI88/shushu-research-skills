@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-18",
+  "reviewed_at": "2026-12-19",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5310,6 +5310,70 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-18",
+      "evidence": true
+    },
+    "will-hxw/drawio-diagram-builder": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-19",
+      "evidence": true
+    },
+    "handsomezr-netizen/mathmodel-skill": {
+      "disciplines": [
+        "science"
+      ],
+      "majors": [
+        "mathematics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-19",
+      "evidence": true
+    },
+    "fanglei-liu/academic-figure-generator-openai": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-19",
+      "evidence": true
+    },
+    "flooflogic/mardo": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-19",
+      "evidence": true
+    },
+    "xueyongfu11/awesome-deep-learning-resource": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-19",
+      "evidence": true
+    },
+    "jakiewbe/origin-sci-pipeline-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-19",
+      "evidence": true
+    },
+    "whereareme/fireflyccw": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-19",
+      "evidence": true
+    },
+    "yrui-cmd/cell_ppt": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-19",
       "evidence": true
     }
   }

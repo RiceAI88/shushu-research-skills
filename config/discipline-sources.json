@@ -5083,5 +5083,77 @@
     "source_sha": "5a9aa75efbddf3bec96f4a7990e1cf03330c6808",
     "reviewed_at": "2026-12-18",
     "review_kind": "documentation_only"
+  },
+  "will-hxw/drawio-diagram-builder": {
+    "use_zh": "支持科研配图与数据可视化的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "An original scientific diagramming skill for top-tier research papers, built for Codex, Claude Code, Antigravity, and Cursor. Translate paper drafts, mathematical formulations, and experimental media into nati…",
+    "source_url": "https://github.com/Will-hxw/drawio-diagram-builder/blob/main/README.md",
+    "source_sha": "1a8b7096826fc77a44aa290444df4b320ce21bcc",
+    "reviewed_at": "2026-12-19",
+    "review_kind": "documentation_only"
+  },
+  "handsomezr-netizen/mathmodel-skill": {
+    "use_zh": "数学与数学建模",
+    "use_en": "Mathematics and mathematical modeling",
+    "source_quote": "数学建模竞赛的 AI 队友：从读题到交卷，陪你的队伍把一篇论文做扎实",
+    "source_url": "https://github.com/handsomeZR-netizen/mathmodel-skill/blob/main/README.md",
+    "source_sha": "105ab0361cf8db4773ed7e898d980401a847ccc5",
+    "reviewed_at": "2026-12-19",
+    "review_kind": "documentation_only"
+  },
+  "fanglei-liu/academic-figure-generator-openai": {
+    "use_zh": "支持科研配图与数据可视化、前沿论文合集与研读清单的科研技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "A published paper becomes a **4800 × 1920 pastel method figure**. This example reads Section 3 of Masked Autoencoders Are Scalable Vision Learners (He et al., CVPR 2022) and visualizes its asymmetric encoder-d…",
+    "source_url": "https://github.com/Fanglei-Liu/Academic-Figure-Generator-OpenAI/blob/main/README.md",
+    "source_sha": "77ac3c2e02648520386c9b4f1c1312ed5d86546a",
+    "reviewed_at": "2026-12-19",
+    "review_kind": "documentation_only"
+  },
+  "flooflogic/mardo": {
+    "use_zh": "支持论文精读与研究笔记的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Mardo is a free native macOS Markdown viewer, Finder Quick Look extension, and optional editor from Floof Logic. It renders ordinary local `.md` files (15 Markdown extensions across 9 macOS UTIs) with Core Tex…",
+    "source_url": "https://github.com/FloofLogic/mardo/blob/main/README.md",
+    "source_sha": "3e6271f3a6253a06aa5ad16ce428c12b7bb59841",
+    "reviewed_at": "2026-12-19",
+    "review_kind": "documentation_only"
+  },
+  "xueyongfu11/awesome-deep-learning-resource": {
+    "use_zh": "学术论文精读、翻译与笔记结构化",
+    "use_en": "Paper reading, translation and structured notes",
+    "source_quote": "awesome-deep-learning-resource",
+    "source_url": "https://github.com/xueyongfu11/awesome-deep-learning-resource/blob/main/README.md",
+    "source_sha": "fc7543b9f5e859faad5449fcb7f6c414cee09f37",
+    "reviewed_at": "2026-12-19",
+    "review_kind": "documentation_only"
+  },
+  "jakiewbe/origin-sci-pipeline-skills": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "设计起点 &nbsp;·&nbsp; 快速开始 &nbsp;·&nbsp; 多 Agent 部署 &nbsp;·&nbsp; 核心能力 &nbsp;·&nbsp; 学科预设（13 图） &nbsp;·&nbsp; 实机拼版（11 组 / 83 图） &nbsp;·&nbsp; 版本支持 &nbsp;·&nbsp; 目录结构 &nbsp;·&nbsp; 局部编辑与 MCP",
+    "source_url": "https://github.com/Jakiewbe/Origin-Sci-pipeline-Skills/blob/main/README.md",
+    "source_sha": "fde1bd24881217bfe87b395740ceede6c1b18a0d",
+    "reviewed_at": "2026-12-19",
+    "review_kind": "documentation_only"
+  },
+  "whereareme/fireflyccw": {
+    "use_zh": "支持学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "**Harness：Deep Agents Python SDK。** 使用它基于 LangGraph 的工具执行、规划、子任务、上下文管理能力；本地运行，不要求部署托管 Agent 服务。 **应用层：Python。** 聊天、写作和编程分别创建 Agent；界面不直接拼装提示词、查询记忆或管理工具线程。 **桌面层：Qt / Live2D。** 已接入透明桌面形象、三模式对话窗口、设置中心和写作/编程变更审视工…",
+    "source_url": "https://github.com/whereareme/FireFlyCCW/blob/main/README.md",
+    "source_sha": "482daf977b9307a274214f6d045a039fe57efaac",
+    "reviewed_at": "2026-12-19",
+    "review_kind": "documentation_only"
+  },
+  "yrui-cmd/cell_ppt": {
+    "use_zh": "科研配图、流程图与汇报文稿制作",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "cell_ppt** 把论文、实验图表和指定模板整理成一套学术 PPT，配一份逐页对应的 Word 演讲稿。屏幕上，听众能看到你在讲哪张图。讲稿里，你知道该从哪个细节讲起，讲到哪里换页。",
+    "source_url": "https://github.com/yrui-cmd/cell_ppt/blob/main/README.md",
+    "source_sha": "3540880498eb0e34dced519e8ff4c74384ed63f4",
+    "reviewed_at": "2026-12-19",
+    "review_kind": "documentation_only"
   }
 }
