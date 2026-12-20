@@ -5155,5 +5155,41 @@
     "source_sha": "3540880498eb0e34dced519e8ff4c74384ed63f4",
     "reviewed_at": "2026-12-19",
     "review_kind": "documentation_only"
+  },
+  "qinghonglin/paperdoctor": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Evidence-Grounded and Actionable Feedback for Scientific Papers in Progress",
+    "source_url": "https://github.com/QinghongLin/paperdoctor/blob/main/README.md",
+    "source_sha": "32af0ee62c1c288a094341bb3067345b280c437c",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "fishball0703/empiricalwiki": {
+    "use_zh": "计量经济与因果推断：前沿论文合集与研读清单技能",
+    "use_en": "Economics and econometric analysis",
+    "source_quote": "经管实证研究的 AI 知识库 — 从文献阅读到 Stata 执行，一条流水线串到底**",
+    "source_url": "https://github.com/fishball0703/empiricalwiki/blob/main/README.md",
+    "source_sha": "91b9e4161c2d76ef96c59be8c0c5af2729f87175",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "delores-lin/paper-close-reading": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "- Structured Google Scholar paper lookup and citation counts. - On-request PDF downloads with file validation and separate identity/version checks. - Richer paper maps with main authors, institutions, and sour…",
+    "source_url": "https://github.com/Delores-Lin/paper-close-reading/blob/main/README.md",
+    "source_sha": "e0c9a10122af4b72ecdc62f05e46b2380a9e42f0",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "triwifarma-commits/sitaka-academic-research-suite": {
+    "use_zh": "临床与生物医学：系统性文献综述、多源文献检索与追踪技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "| Mode | Command | What It Does | Primary Deliverable | |---|---|---|---| | **A. Literature Research** | `/sitaka-research` | Broad survey, thematic clustering, 4-gate evidence screening | 6-Section Master Rep…",
+    "source_url": "https://github.com/triwifarma-commits/sitaka-academic-research-suite/blob/main/README.md",
+    "source_sha": "0e95676fe1c47d3add0d71b4c91e23bbb981deb4",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
   }
 }

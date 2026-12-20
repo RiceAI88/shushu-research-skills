@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-19",
+  "reviewed_at": "2026-12-20",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -5374,6 +5374,38 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-19",
+      "evidence": true
+    },
+    "qinghonglin/paperdoctor": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "fishball0703/empiricalwiki": {
+      "disciplines": [
+        "economics"
+      ],
+      "majors": [
+        "economics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "delores-lin/paper-close-reading": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "triwifarma-commits/sitaka-academic-research-suite": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
       "evidence": true
     }
   }

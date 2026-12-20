@@ -1009,6 +1009,11 @@
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
     },
+    "delores-lin/paper-close-reading": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T08:25:46Z",
+      "first_seen_is_baseline": false
+    },
     "dengzhe-hou/research-writing-prompts": {
       "first_seen_date": "2026-12-12",
       "first_seen_at": "2026-12-12T17:18:53Z",
@@ -1338,6 +1343,11 @@
     "firefly-hefeng/scientific-figures": {
       "first_seen_date": "2026-12-15",
       "first_seen_at": "2026-12-15T22:06:03Z",
+      "first_seen_is_baseline": false
+    },
+    "fishball0703/empiricalwiki": {
+      "first_seen_date": "2026-11-25",
+      "first_seen_at": "2026-11-25T16:14:32Z",
       "first_seen_is_baseline": false
     },
     "flonat/flonat-research": {
@@ -3130,6 +3140,11 @@
       "first_seen_at": "2026-11-23T06:36:57Z",
       "first_seen_is_baseline": false
     },
+    "qinghonglin/paperdoctor": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T08:25:46Z",
+      "first_seen_is_baseline": false
+    },
     "qingshanliuci/cnki-aigc---skill": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -3858,6 +3873,11 @@
     "tririver/arc": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "triwifarma-commits/sitaka-academic-research-suite": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T08:25:46Z",
       "first_seen_is_baseline": false
     },
     "tsinghua-fib-lab/agentsociety": {

@@ -5359,5 +5359,54 @@
     "at": "2026-12-19T07:43:04Z",
     "repo": "yueyuel/dl-based-android-malware-defenses-review",
     "action": "added"
+  },
+  {
+    "at": "2026-12-20T07:53:51Z",
+    "repo": "hzysvilla/academic_smart_contract_papers",
+    "action": "removed",
+    "reasons": [
+      "academic",
+      "research",
+      "paper",
+      "papers",
+      "missing_skill_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-20T07:53:51Z",
+    "repo": "lambenthan/empiricalwiki",
+    "action": "renamed",
+    "to": "fishball0703/empiricalwiki"
+  },
+  {
+    "at": "2026-12-20T07:53:51Z",
+    "repo": "fishball0703/empiricalwiki",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T07:53:51Z",
+    "repo": "zlab-princeton-internal/writing-guide",
+    "action": "removed",
+    "reasons": [
+      "paper",
+      "missing_skill_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-20T07:53:51Z",
+    "repo": "qinghonglin/paperdoctor",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T07:53:51Z",
+    "repo": "delores-lin/paper-close-reading",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T07:53:51Z",
+    "repo": "triwifarma-commits/sitaka-academic-research-suite",
+    "action": "added"
   }
 ]
