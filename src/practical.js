@@ -147,7 +147,67 @@ export function installMetricFor(item, lang = "zh") {
   };
 }
 
-export function enrichItem(item, content = EDITORIAL_CONTENT) {
+const COMPACT_KNOWN_KEYS = new Set([
+  "r", "k", "s", "d", "m", "t", "oi", "sc", "b", "st", "vc", "cc", "fb",
+  "c", "e", "rk", "rs", "l", "i", "cd", "lp", "fa", "fd", "z", "n", "p", "h", "u",
+  "o", "a", "g",
+]);
+
+function unpackCompactItem(raw, dict, index = 0) {
+  const dec = (v) => (typeof v === "number" && Array.isArray(dict) ? dict[v] : v);
+  const decArr = (arr) => (Array.isArray(arr) ? arr.map(dec) : []);
+  const d7 = raw.d ?? 0;
+  const fa = raw.fa !== undefined ? dec(raw.fa) : undefined;
+  const fd =
+    raw.fd !== undefined
+      ? dec(raw.fd)
+      : typeof fa === "string"
+        ? fa.slice(0, 10)
+        : undefined;
+  const out = {
+    rank: raw.k ?? index + 1,
+    repo: raw.r,
+    stars: raw.s ?? 0,
+    star_delta_7d: d7,
+    star_delta_30d: raw.m ?? d7,
+    trend_score: raw.t ?? 0,
+    open_issues: raw.oi ?? 0,
+    skills_count: raw.sc === undefined ? 0 : raw.sc,
+    repository_kind: raw.rk !== undefined ? dec(raw.rk) : "skill",
+    category: raw.c !== undefined ? dec(raw.c) : "general-research",
+    trend: raw.e !== undefined ? dec(raw.e) : "steady",
+    refresh_status: raw.rs !== undefined ? dec(raw.rs) : "fresh",
+    description: raw.p !== undefined ? dec(raw.p) : "",
+    language: raw.l !== undefined ? dec(raw.l) : "",
+    homepage: raw.h !== undefined ? dec(raw.h) : "",
+    topics: decArr(raw.o),
+    agents: decArr(raw.a),
+    precision_signals: decArr(raw.g),
+    stale: Boolean(raw.st),
+    verifies_citations: Boolean(raw.vc),
+    skills_count_complete: raw.cc !== 0,
+    first_seen_is_baseline: Boolean(raw.fb),
+  };
+  if (raw.b !== undefined) out.has_7d_baseline = Boolean(raw.b);
+  if (raw.i !== undefined) out.license = dec(raw.i);
+  if (raw.cd !== undefined) out.created_date = dec(raw.cd);
+  if (raw.lp !== undefined) out.last_push_date = dec(raw.lp);
+  if (fa !== undefined) out.first_seen_at = fa;
+  if (fd !== undefined) out.first_seen_date = fd;
+  if (raw.z !== undefined) out.curated_use_zh = dec(raw.z);
+  if (raw.n !== undefined) out.curated_use_en = dec(raw.n);
+  if (raw.u !== undefined) out.url = dec(raw.u);
+  for (const [k, v] of Object.entries(raw)) {
+    if (!COMPACT_KNOWN_KEYS.has(k)) out[k] = v;
+  }
+  return out;
+}
+
+export function enrichItem(rawItem, content = EDITORIAL_CONTENT, dict = null, index = 0) {
+  const item =
+    rawItem && typeof rawItem === "object" && !("repo" in rawItem) && typeof rawItem.r === "string"
+      ? unpackCompactItem(rawItem, dict, index)
+      : rawItem;
   const category =
     typeof item.category === "string"
       ? CATEGORY_CATALOG[item.category] || {

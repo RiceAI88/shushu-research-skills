@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   installationFor,
   editorialPicks,
@@ -192,6 +193,29 @@ test("enrichItem hydrates slim rankings.js payloads and strips internal admissio
   assert.deepEqual(filterPublicSignals(["negative:game", "paper writing"]), [
     "paper writing",
   ]);
+
+  // 验证字典压缩版 data/rankings.js 与完整 data/rankings.json 在前端还原后 100% 无损等价
+  const fullJson = JSON.parse(
+    readFileSync(new URL("../../data/rankings.json", import.meta.url), "utf8"),
+  );
+  const rawJs = readFileSync(new URL("../../data/rankings.js", import.meta.url), "utf8");
+  const packed = JSON.parse(rawJs.slice(rawJs.indexOf("{"), rawJs.lastIndexOf("}") + 1));
+  assert.ok(Array.isArray(packed.dict) && packed.dict.length > 50);
+  assert.equal(packed.items.length, fullJson.items.length);
+  for (const idx of [0, 1, 25, 100, packed.items.length - 1]) {
+    const hydrated = enrichItem(packed.items[idx], undefined, packed.dict, idx);
+    const source = fullJson.items[idx];
+    assert.equal(hydrated.repo, source.repo);
+    assert.equal(hydrated.stars, source.stars);
+    assert.equal(hydrated.star_delta_7d, source.star_delta_7d);
+    assert.equal(hydrated.star_delta_30d, source.star_delta_30d);
+    assert.equal(hydrated.category?.id, source.category?.id);
+    assert.equal(hydrated.trend?.id, source.trend?.id);
+    assert.equal(hydrated.repository_kind, source.repository_kind);
+    assert.equal(hydrated.curated_use_zh, source.curated_use_zh);
+    assert.equal(hydrated.curated_use_en, source.curated_use_en);
+    assert.deepEqual(hydrated.topics, source.topics || []);
+  }
 });
 
 test("bot worker rejects requests without allowed Origin and evicts rate limits incrementally", async () => {

@@ -54,3 +54,10 @@ jobs:
 
       - name: Browser regression tests
         run: npm run test:e2e
+
+      - name: Verify Studio production build and asset tests
+        env:
+          VITE_STUDIO: "true"
+        run: |
+          npm run build
+          npm test

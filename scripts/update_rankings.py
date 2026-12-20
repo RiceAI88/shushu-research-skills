@@ -1741,6 +1741,7 @@ def render_csv(items: list[dict[str, Any]]) -> None:
 
 _BACKEND_ONLY_JS_FIELDS = frozenset({
     "default_branch",
+    "forks",
     "has_discussions",
     "has_issues",
     "has_wiki",
@@ -1831,6 +1832,140 @@ def _has_7d_baseline(
     return any(t <= cutoff for t in pts) and any(t >= cutoff + 6 * 86400000 for t in pts)
 
 
+_COMPACT_STR_KEYS: dict[str, str] = {
+    "category": "c",
+    "trend": "e",
+    "repository_kind": "rk",
+    "refresh_status": "rs",
+    "language": "l",
+    "license": "i",
+    "created_date": "cd",
+    "last_push_date": "lp",
+    "first_seen_at": "fa",
+    "first_seen_date": "fd",
+    "curated_use_zh": "z",
+    "curated_use_en": "n",
+    "description": "p",
+    "homepage": "h",
+    "url": "u",
+}
+_COMPACT_ARR_KEYS: dict[str, str] = {
+    "topics": "o",
+    "agents": "a",
+    "precision_signals": "g",
+}
+_COMPACT_HANDLED_KEYS = frozenset({
+    "repo", "rank", "stars", "star_delta_7d", "star_delta_30d",
+    "trend_score", "open_issues", "skills_count", "has_7d_baseline",
+    "stale", "verifies_citations", "skills_count_complete", "first_seen_is_baseline",
+    *_COMPACT_STR_KEYS, *_COMPACT_ARR_KEYS,
+})
+
+
+def _pack_compact_js_items(slim_items: list[dict[str, Any]]) -> tuple[list[str], list[dict[str, Any]]]:
+    """无损短键 + 高频字符串字典编码：大幅缩减首屏 rankings.js 体积，由前端 enrichItem 1:1 还原。"""
+    intermediate: list[dict[str, Any]] = []
+    freq: dict[str, int] = {}
+
+    def bump(val: Any) -> None:
+        if isinstance(val, str) and len(val) >= 3:
+            freq[val] = freq.get(val, 0) + 1
+
+    for index, item in enumerate(slim_items):
+        row: dict[str, Any] = {"r": item["repo"]}
+        rank = item.get("rank")
+        if rank is not None and rank != index + 1:
+            row["k"] = rank
+        stars = item.get("stars", 0)
+        if stars:
+            row["s"] = stars
+        d7 = item.get("star_delta_7d", 0)
+        if d7:
+            row["d"] = d7
+        d30 = item.get("star_delta_30d", d7)
+        if d30 != d7:
+            row["m"] = d30
+        ts = item.get("trend_score", 0)
+        if ts:
+            row["t"] = ts
+        oi = item.get("open_issues", 0)
+        if oi:
+            row["oi"] = oi
+        if "skills_count" in item and item["skills_count"] != 0:
+            row["sc"] = item["skills_count"]
+        if "has_7d_baseline" in item:
+            row["b"] = 1 if item["has_7d_baseline"] else 0
+        if item.get("stale"):
+            row["st"] = 1
+        if item.get("verifies_citations"):
+            row["vc"] = 1
+        if item.get("skills_count_complete") is False:
+            row["cc"] = 0
+        if item.get("first_seen_is_baseline"):
+            row["fb"] = 1
+
+        fa = item.get("first_seen_at")
+        for full_k, short_k in _COMPACT_STR_KEYS.items():
+            if full_k not in item:
+                continue
+            val = item[full_k]
+            if not isinstance(val, str) or val == "":
+                continue
+            if full_k == "category" and val == "general-research":
+                continue
+            if full_k == "trend" and val == "steady":
+                continue
+            if full_k == "repository_kind" and val == "skill":
+                continue
+            if full_k == "refresh_status" and val == "fresh":
+                continue
+            if full_k == "first_seen_date" and isinstance(fa, str) and fa[:10] == val:
+                continue
+            row[short_k] = val
+            bump(val)
+
+        for full_k, short_k in _COMPACT_ARR_KEYS.items():
+            arr = item.get(full_k)
+            if isinstance(arr, list) and arr:
+                row[short_k] = arr
+                for elem in arr:
+                    bump(elem)
+
+        for extra_k, extra_v in item.items():
+            if extra_k not in _COMPACT_HANDLED_KEYS:
+                row[extra_k] = extra_v
+        intermediate.append(row)
+
+    # 按净节省字节数降序建立字典，确保最高频词获得 1~2 位短下标
+    candidates = []
+    for s, count in freq.items():
+        if count < 2:
+            continue
+        encoded_len = len(json.dumps(s, ensure_ascii=False))
+        # 粗估 2 位下标开销：总出现次数 * (原长 - 2) 需大于字典条目自身开销 (原长 + 1) + 4 字节余量
+        saved = count * (encoded_len - 2) - (encoded_len + 5)
+        if saved > 0:
+            candidates.append((saved, count, s))
+    candidates.sort(key=lambda x: (-x[0], -x[1], x[2]))
+    dictionary = [s for _, _, s in candidates]
+    str_to_idx = {s: idx for idx, s in enumerate(dictionary)}
+
+    str_short_keys = set(_COMPACT_STR_KEYS.values())
+    arr_short_keys = set(_COMPACT_ARR_KEYS.values())
+    packed: list[dict[str, Any]] = []
+    for row in intermediate:
+        out_row: dict[str, Any] = {}
+        for k, v in row.items():
+            if k in str_short_keys and isinstance(v, str) and v in str_to_idx:
+                out_row[k] = str_to_idx[v]
+            elif k in arr_short_keys and isinstance(v, list):
+                out_row[k] = [str_to_idx[e] if isinstance(e, str) and e in str_to_idx else e for e in v]
+            else:
+                out_row[k] = v
+        packed.append(out_row)
+    return dictionary, packed
+
+
 def render_data_js(
     data: dict[str, Any],
     history_series: dict[str, Any] | None = None,
@@ -1847,10 +1982,18 @@ def render_data_js(
             if has_base is not None:
                 slim["has_7d_baseline"] = has_base
         slim_items.append(slim)
-    slim_data = {
-        **data,
-        "items": slim_items,
-    }
+    if len(slim_items) >= 10 and all(isinstance(x, dict) and isinstance(x.get("repo"), str) for x in slim_items):
+        dictionary, packed_items = _pack_compact_js_items(slim_items)
+        slim_data = {
+            **data,
+            "dict": dictionary,
+            "items": packed_items,
+        }
+    else:
+        slim_data = {
+            **data,
+            "items": slim_items,
+        }
     payload = json.dumps(slim_data, ensure_ascii=False, separators=(",", ":"))
     return f"window.ACADEMIC_SKILLS_RANKINGS={payload};\n"
 
@@ -2361,14 +2504,48 @@ def seo_skill_repos(data: dict[str, Any]) -> list[str]:
     return repos
 
 
+def seo_guide_slugs() -> list[str]:
+    """Read guide frontmatter slugs from content/guides/*.md in deterministic order (matching build-site.mjs)."""
+    guides_dir = ROOT / "content" / "guides"
+    if not guides_dir.is_dir():
+        return []
+    found: list[tuple[int, str, str]] = []
+    for md_path in sorted(guides_dir.glob("*.md")):
+        if md_path.name.lower() == "readme.md":
+            continue
+        raw = md_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+        if not raw.startswith("---\n"):
+            continue
+        end = raw.find("\n---\n", 4)
+        if end < 0:
+            continue
+        meta: dict[str, str] = {}
+        for line in raw[4:end].split("\n"):
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+        slug = meta.get("slug", "")
+        if slug and meta.get("title") and re.fullmatch(r"[A-Za-z0-9_-]+", slug):
+            try:
+                order = int(meta.get("order", "99"))
+            except ValueError:
+                order = 99
+            found.append((order, md_path.name, slug))
+    found.sort(key=lambda t: (t[0], t[1]))
+    return [slug for _, _, slug in found]
+
+
 def render_sitemap(data: dict[str, Any]) -> str:
-    """Generate sitemap.xml covering the dashboard, static topic/discipline/skill landing pages, and data endpoints."""
+    """Generate sitemap.xml covering the dashboard, static topic/discipline/guide/skill landing pages, and data endpoints."""
     lastmod = (data.get("metadata", {}).get("generated_at") or "")[:10]
+    guide_slugs = seo_guide_slugs()
     urls = [
         ("", lastmod, "1.0", "daily"),
         ("en/", lastmod, "0.9", "daily"),
         ("llms.txt", lastmod, "0.7", "daily"),
         ("llms-full.txt", lastmod, "0.6", "daily"),
+        ("guides/", lastmod, "0.8", "weekly"),
+        *[(f"guides/{slug}/", lastmod, "0.8", "weekly") for slug in guide_slugs],
         *[(f"disciplines/{did}/", lastmod, "0.8", "daily") for did in SEO_DISCIPLINE_IDS],
         *[(f"topics/{tid}/", lastmod, "0.8", "daily") for tid in SEO_TOPIC_IDS],
         *[(f"skills/{repo}/", lastmod, "0.7", "weekly") for repo in seo_skill_repos(data)],
@@ -2454,8 +2631,8 @@ def render_og_cover(data: dict[str, Any], lang: str = "zh") -> str:
     total = len(items)
     generated = (metadata.get("generated_at") or "")[:10]
     top = items[0] if items else None
-    # Short enough that a 36px name never collides with the star count below.
-    top_name = truncate(top["repo"], 30) if top else "—"
+    # Plenty of room across the 976px bottom inset bar at 20px font size.
+    top_name = truncate(top["repo"], 48) if top else "—"
     top_stars = f"{top['stars']:,}★" if top else ""
 
     # Single CJK-capable family for every text run: cairo's toy font API does
@@ -2472,20 +2649,27 @@ def render_og_cover(data: dict[str, Any], lang: str = "zh") -> str:
     scope_label = "Skills only · Ranked by GitHub Stars" if lang == "en" else "仅统计 Skills · 按 GitHub Stars 排序"
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#F8FAFC"/>
-  <rect x="64" y="56" width="64" height="48" rx="8" fill="#0D9F6E"/>
-  <text x="96" y="87" text-anchor="middle" font-family="{font}" font-size="18" font-weight="700" fill="#FFFFFF">鼠</text>
-  <text x="146" y="87" font-family="{font}" font-size="25" font-weight="600" fill="#0F172A">{brand}</text>
-  <line x1="64" y1="128" x2="1136" y2="128" stroke="#E2E8F0"/>
-  <text x="64" y="234" font-family="{font}" font-size="72" font-weight="700" fill="#0F172A">{title}</text>
-  <text x="64" y="324" font-family="{font}" font-size="72" font-weight="700" fill="#0D9F6E">{subtitle}</text>
-  <text x="68" y="384" font-family="{font}" font-size="25" fill="#64748B">{caption}</text>
-  <line x1="64" y1="426" x2="1136" y2="426" stroke="#E2E8F0"/>
-  <text x="68" y="475" font-family="{font}" font-size="24" fill="#0F172A">{count_label} · {scope_label}</text>
-  <text x="1136" y="475" text-anchor="end" font-family="{font}" font-size="20" fill="#64748B">Updated {generated}</text>
-  <text x="68" y="542" font-family="{font}" font-size="19" fill="#64748B">#1 {xml_escape(top_name)}</text>
-  <text x="1136" y="542" text-anchor="end" font-family="{font}" font-size="24" font-weight="600" fill="#0D9F6E">{xml_escape(top_stars)}</text>
-  <rect x="0" y="618" width="1200" height="12" fill="#0D9F6E"/>
+  <rect width="1200" height="630" fill="#FAF9F8"/>
+  <circle cx="-170" cy="315" r="390" fill="none" stroke="#ECE9E5" stroke-width="2"/>
+  <circle cx="-170" cy="315" r="326" fill="none" stroke="#F1EFEA" stroke-width="1.5"/>
+  <circle cx="1370" cy="315" r="390" fill="none" stroke="#ECE9E5" stroke-width="2"/>
+  <circle cx="1370" cy="315" r="326" fill="none" stroke="#F1EFEA" stroke-width="1.5"/>
+  <rect x="44" y="34" width="1112" height="562" rx="22" fill="#FFFFFF" stroke="#E7E5E2" stroke-width="1.5"/>
+  <rect x="84" y="72" width="58" height="44" rx="10" fill="#E85518"/>
+  <text x="113" y="101" text-anchor="middle" font-family="{font}" font-size="18" font-weight="700" fill="#FFFFFF">鼠</text>
+  <text x="160" y="102" font-family="{font}" font-size="25" font-weight="600" fill="#171717">{brand}</text>
+  <rect x="932" y="76" width="184" height="36" rx="8" fill="#F6F6F5" stroke="#E7E5E2"/>
+  <text x="1024" y="99" text-anchor="middle" font-family="{font}" font-size="13" font-weight="700" letter-spacing="2" fill="#6E6E6C">RESEARCH SKILLS</text>
+  <line x1="84" y1="142" x2="1116" y2="142" stroke="#ECEAE6"/>
+  <text x="84" y="242" font-family="{font}" font-size="68" font-weight="700" fill="#171717">{title}</text>
+  <text x="84" y="330" font-family="{font}" font-size="68" font-weight="700" fill="#E85518">{subtitle}</text>
+  <text x="86" y="388" font-family="{font}" font-size="24" fill="#6E6E6C">{caption}</text>
+  <rect x="84" y="432" width="1032" height="124" rx="14" fill="#FAF9F8" stroke="#ECEAE6"/>
+  <text x="112" y="478" font-family="{font}" font-size="23" font-weight="600" fill="#171717">{count_label} · {scope_label}</text>
+  <text x="1088" y="478" text-anchor="end" font-family="{font}" font-size="19" fill="#6E6E6C">Updated {generated}</text>
+  <text x="112" y="528" font-family="{font}" font-size="20" fill="#6E6E6C">#1 {xml_escape(top_name)}</text>
+  <text x="1088" y="528" text-anchor="end" font-family="{font}" font-size="24" font-weight="700" fill="#E85518">{xml_escape(top_stars)}</text>
+  <rect x="44" y="586" width="1112" height="10" rx="5" fill="#E85518"/>
 </svg>
 """
 

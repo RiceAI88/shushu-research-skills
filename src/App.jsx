@@ -144,15 +144,18 @@ const growth = JSON.parse(document.getElementById("growth-data")?.textContent ||
 const currentGrowth = growth.generatedAt === dataset.metadata?.generated_at &&
   Array.isArray(growth.weeks) && growth.weeks.length === dataset.items?.length;
 const sourceItems = Array.isArray(dataset.items)
-  ? dataset.items.map((item) => ({
-      ...enrichItem(item),
-      new_this_week: isNewThisWeek(item, dataset.metadata?.generated_at),
-      inactive90:
-        Number.isFinite(Date.parse(item.last_push_date)) &&
-        Date.parse(dataset.metadata?.generated_at) -
-          Date.parse(item.last_push_date + "T00:00:00Z") >=
-          90 * 86400000,
-    }))
+  ? dataset.items.map((raw, index) => {
+      const item = enrichItem(raw, undefined, dataset.dict, index);
+      return {
+        ...item,
+        new_this_week: isNewThisWeek(item, dataset.metadata?.generated_at),
+        inactive90:
+          Number.isFinite(Date.parse(item.last_push_date)) &&
+          Date.parse(dataset.metadata?.generated_at) -
+            Date.parse(item.last_push_date + "T00:00:00Z") >=
+            90 * 86400000,
+      };
+    })
   : [];
 let storage;
 try {

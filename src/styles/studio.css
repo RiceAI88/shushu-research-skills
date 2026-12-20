@@ -11,12 +11,7 @@
   --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-theme="dark"] .studio {
-  --prs-bg: #0F0E0D;
-  --prs-panel: #171615;
-  --prs-field: #171615;
-  --prs-text: #F2EFEA;
   --prs-body: #DFDBD5;
-  --prs-muted: #9D9892;
   --prs-tag-bg: #1E1D1B;
   --paper-shadow: 0 1px 0 rgba(255, 250, 245, 0.04) inset, 0 14px 28px -14px rgba(0, 0, 0, 0.65);
   --paper-shadow-hover: 0 1px 0 rgba(255, 250, 245, 0.08) inset, 0 20px 36px -14px rgba(0, 0, 0, 0.82);
@@ -46,7 +41,8 @@ html body .studio .site-nav.container {
 html body .studio .site-nav .brand :is(i, small) {display: none}
 html body .studio .site-nav .brand-mark {width: 29px; height: 29px}
 html body .studio .site-nav .page-tabs::before {background: var(--prs-selected) !important; border-radius: 6px}
-html body .studio .site-nav .page-tabs .ant-btn {font-weight: 500}
+html body .studio .site-nav .page-tabs .ant-btn,
+html body .studio .site-nav .page-tabs .ant-btn:hover {font-weight: 500}
 html body .studio.atlas-page .hero.hero-centered {
   align-items: center;
   justify-content: center;
@@ -157,7 +153,7 @@ html body .studio .hero-toolbar > .hero-search .ant-input-affix-wrapper {
 }
 .studio-graph-toggle[aria-expanded="true"] .studio-graph-plus {transform: rotate(45deg)}
 
-/* 锚点修复：常规居中跟随视口，展开图谱左对齐后跟随左侧 --studio-tools 锚点，不遮挡图谱控制器 */
+/* 锚点修复：常规与移动端居中跟随视口，桌面端展开图谱左对齐后跟随左侧 --studio-tools 锚点，不遮挡图谱控制器 */
 .studio #weekly-highlights {
   position-anchor: --studio-tools;
   left: 50%;
@@ -166,9 +162,11 @@ html body .studio .hero-toolbar > .hero-search .ant-input-affix-wrapper {
   box-shadow: var(--paper-shadow-hover);
 }
 @supports (position-anchor: --studio-tools) {
-  .studio.atlas-page:has(.atlas-art) #weekly-highlights {
-    left: clamp(14px, anchor(left), 100vw - 494px);
-    translate: 0 0;
+  @media (min-width: 901px) {
+    .studio.atlas-page:has(.atlas-art) #weekly-highlights {
+      left: clamp(14px, anchor(left), 100vw - 494px);
+      translate: 0 0;
+    }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -259,22 +257,28 @@ html body .studio .compare-tray .compare-clear-btn.ant-btn:hover {
   background: var(--studio-tag-bg);
 }
 
-/* 凹槽双侧旋转轨道：陶瓷柔影 + 切图谱时优雅向外扩散淡出 */
+/* 凹槽双侧旋转轨道：陶瓷柔影 + 切图谱时优雅向外扩散淡出（缩放作用于内层圆环，避免外层突破视口产生横向滚动条） */
 .studio-orbits {
   position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1;
   mask-image: linear-gradient(transparent, #000 12%, #000 83%, transparent);
-  transition: opacity 480ms var(--studio-ease), transform 560ms var(--studio-ease), filter 420ms ease;
+  transition: opacity 480ms var(--studio-ease);
 }
 .studio-orbits.is-receded {
   opacity: 0;
-  transform: scale(1.055);
-  filter: blur(4px);
 }
 .studio-orbits > div {
   position: absolute; top: 50%; right: 76%; width: clamp(1100px, 78vw, 1450px); aspect-ratio: 1;
   transform: translateY(-50%); border-radius: 50%;
   background: var(--prs-bg);
   box-shadow: inset -6px 0 8px -4px rgba(23, 23, 23, 0.09), 1px 0 rgba(255, 255, 255, 0.92);
+  transition: transform 560ms var(--studio-ease), filter 420ms ease;
+}
+.studio-orbits.is-receded > div {
+  transform: translateY(-50%) scale(1.06);
+  filter: blur(4px);
+}
+.studio-orbits.is-receded > div+div {
+  transform: translateY(-50%) scaleX(-1) scale(1.06);
 }
 [data-theme="dark"] .studio-orbits > div {
   box-shadow: inset -6px 0 12px -4px rgba(0, 0, 0, 0.72), 1px 0 rgba(255, 250, 245, 0.06);
@@ -432,11 +436,7 @@ html body .studio .repository-card .card-growth:not(.no-growth) strong {
   --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-theme="dark"] .studio-detail {
-  --prs-bg: #0F0E0D;
-  --prs-panel: #171615;
-  --prs-text: #F2EFEA;
   --prs-body: #DFDBD5;
-  --prs-muted: #9D9892;
   --studio-line: rgba(255, 250, 245, 0.08);
   --studio-inset: #121110;
   --studio-step-bg: #23211F;

@@ -680,12 +680,17 @@ class SharingAssetsTest(unittest.TestCase):
         sitemap = render_sitemap({"metadata": {"generated_at": "2026-10-25"}})
         self.assertIn("/en/</loc>", sitemap)
         self.assertIn("/reports/</loc>", sitemap)
+        self.assertIn("/guides/</loc>", sitemap)
+        self.assertIn("/guides/antigravity-setup/</loc>", sitemap)
+        self.assertIn("/guides/claude-code-setup/</loc>", sitemap)
 
     def test_covers_are_localized_indigo_and_escape_repository_names(self):
         import xml.etree.ElementTree as ET
         data = {"items": [{"repo": "sample/a&b<tool>", "stars": 1234,"repository_kind":"skill"}], "metadata": {"generated_at": "2026-10-25"}}
         zh = render_og_cover(data)
-        self.assertIn("#0D9F6E", zh)
+        self.assertIn("#FAF9F8", zh)
+        self.assertIn("#E85518", zh)
+        self.assertNotIn("#0D9F6E", zh)
         self.assertNotIn("#4A3FBF", zh)
         self.assertNotIn("#691eff", zh)
         en = render_og_cover(data, lang="en")

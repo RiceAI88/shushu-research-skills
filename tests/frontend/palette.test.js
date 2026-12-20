@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { RESEARCH, IRIS, INK, HAMSTER } from "../../src/palette.js";
+import { RESEARCH, IRIS, INK, HAMSTER, STUDIO } from "../../src/palette.js";
 import { createThemes, themeCss } from "../../src/tokens.js";
 import { createColorMaps } from "../../src/insights.js";
 
@@ -27,9 +27,19 @@ test("hamster green retains the logo mint in dark mode after copying the preset"
   assert.notEqual(light.warm, dark.warm);
 });
 
+test("studio porcelain palette preserves signal orange brand and growth tokens in both modes", () => {
+  const { light, dark } = createThemes(JSON.parse(JSON.stringify(STUDIO)));
+  assert.equal(light.bgLayout, "#FAF9F8");
+  assert.equal(light.bgContainer, "#FFFFFF");
+  assert.equal(light.variables.brand, "#E85518");
+  assert.equal(light.variables.growth, "#E85518");
+  assert.equal(dark.variables.brand, "#E55A1F");
+  assert.equal(dark.variables.growth, "#FF884D");
+});
+
 test("preset changes reach controls, charts and both canvas renderers", () => {
   const reference = createThemes(RESEARCH);
-  for (const palette of [IRIS, INK, HAMSTER]) {
+  for (const palette of [IRIS, INK, HAMSTER, STUDIO]) {
     const themes = createThemes(palette);
     for (const mode of ["light", "dark"]) {
       const t = themes[mode];

@@ -745,8 +745,11 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps(rankings_data, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+        history_series = update_rankings.render_history_series(
+            update_rankings.load_history_snapshots()
+        )
         RANKINGS_JS_PATH.write_text(
-            update_rankings.render_data_js(rankings_data),
+            update_rankings.render_data_js(rankings_data, history_series=history_series),
             encoding="utf-8",
         )
     return 0

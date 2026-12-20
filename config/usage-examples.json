@@ -246,5 +246,45 @@
     "prompt_en": "Query the Shiji knowledge base for passages across annals and biographies related to [historical figure/event], map the entity relationships and timeline, and cite exact chapter titles and original text.",
     "output_zh": "输出跨篇目互证的原文引文、人物事件关系梳理与可核查史料出处。",
     "output_en": "Delivers cross-referenced classical passages, entity timelines, and verifiable chapter citations."
+  },
+  "google-deepmind/science-skills": {
+    "scenario_zh": "基因组学与结构生物学计算实验工作流",
+    "scenario_en": "Genomics & structural biology workflows",
+    "prompt_zh": "请调用 science-skills 分析当前目录的【目标基因/蛋白质序列数据】，完成同源结构检索、关键功能位点注释与可复现实验步骤记录。",
+    "prompt_en": "Use science-skills on [target gene or protein sequence file] to run homologous structure lookup, annotate functional domains, and produce a reproducible analysis log.",
+    "output_zh": "输出标准化生信/结构生物学分析脚本、位点注释表与可复现记录。",
+    "output_en": "Produces reproducible bioinformatics scripts, domain annotations, and structured workflow logs."
+  },
+  "Norman-bury/research-writing-skill": {
+    "scenario_zh": "按学科规范分流的学术论文结构化写作",
+    "scenario_en": "Discipline-routed academic manuscript writing",
+    "prompt_zh": "请按【计算机科学 / 医学 / 社科】学科规范，围绕核心贡献【一句话描述方法与实验结论】拟定引言与方法章节大纲，并检查论点与实验证据的对应关系。",
+    "prompt_en": "Following [CS / Medicine / Social Science] conventions, draft an Introduction and Methods outline around [core contribution & findings] and verify claim-to-evidence alignment.",
+    "output_zh": "输出贴合目标学科体例的章节框架、段落论点链与学术表达建议。",
+    "output_en": "Generates discipline-appropriate section outlines, claim-evidence mappings, and academic prose."
+  },
+  "yb2460/harness-anything": {
+    "scenario_zh": "Zotero 文献库与本地 Word/WPS 论文联动编排",
+    "scenario_en": "Zotero & local Office/WPS document automation",
+    "prompt_zh": "请连接我的本地 Zotero 文献库检索【研究主题】相关文献，提取核心结论并按学位的章节格式整理进当前【thesis_draft.docx】文档对应小节。",
+    "prompt_en": "Query my local Zotero library for papers on [research topic], synthesize key findings, and insert formatted notes into the corresponding section of [thesis_draft.docx].",
+    "output_zh": "打通本地 Zotero 引文检索与 Office/WPS 文档结构化写入。",
+    "output_en": "Bridges local Zotero reference lookup with structured Office/WPS manuscript editing."
+  },
+  "blazickjp/arxiv-mcp-server": {
+    "scenario_zh": "arXiv 论文 LaTeX 源码级公式与章节精读",
+    "scenario_en": "LaTeX-source reading & BibTeX extraction on arXiv",
+    "prompt_zh": "请通过 arxiv-mcp-server 拉取论文【arXiv ID，如 2501.12345】的原始 LaTeX 源码，重点解析第 3 节核心损失函数推导细节，并导出标准 BibTeX 引用条目。",
+    "prompt_en": "Fetch the original LaTeX source of arXiv:[2501.12345] via arxiv-mcp-server, explain the loss derivation in Section 3 step by step, and export a clean BibTeX entry.",
+    "output_zh": "直接基于 arXiv 原始 LaTeX 源码还原精确数学公式推导并导出 BibTeX。",
+    "output_en": "Extracts exact LaTeX equations, section-level explanations, and clean BibTeX entries."
+  },
+  "openags/paper-search-mcp": {
+    "scenario_zh": "跨 arXiv / PubMed / Semantic Scholar 多源文献联检",
+    "scenario_en": "Cross-database academic paper search & retrieval",
+    "prompt_zh": "请使用 paper-search-mcp 在 arXiv、PubMed 与 Semantic Scholar 中联合检索近 3 年关于【多模态临床预后预测】的高被引论文，按任务、数据集与核心指标汇总成对比表。",
+    "prompt_en": "Search arXiv, PubMed, and Semantic Scholar via paper-search-mcp for recent papers (last 3 years) on [multimodal clinical prognosis], summarizing datasets, methods, and metrics in a comparison table.",
+    "output_zh": "输出跨库去重后的文献清单、元数据链接与方法指标对比表。",
+    "output_en": "Delivers deduplicated cross-database paper lists, metadata links, and structured comparison tables."
   }
 }

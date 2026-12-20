@@ -151,9 +151,9 @@
     "audience_en": "Management, business and social-science researchers",
     "steps": [
       {
-        "repo": "ScrapeCreators/social-media-research-skills",
-        "task_zh": "采集与分析社媒和商业传播数据",
-        "task_en": "Mine public social-media and competitive research data"
+        "repo": "brycewang-stanford/Awesome-Journal-Skills",
+        "task_zh": "对齐经管与社科顶刊（AER / QJE / 管理世界等）选题与论证规范",
+        "task_en": "Align research framing and empirical writing with top economics & management journals"
       },
       {
         "repo": "brycewang-stanford/Auto-Empirical-Research-Skills",

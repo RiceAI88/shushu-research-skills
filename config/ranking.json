@@ -6,7 +6,11 @@
     "RiceAI88/awesome-paper-research-skills",
     "kael-odin/awesome-academic-research-skills",
     "wuyoscar/AISafetyHot",
-    "Tyche-MKR/scientific-agent-skills"
+    "Tyche-MKR/scientific-agent-skills",
+    "firecrawl/firecrawl",
+    "ScrapeCreators/social-media-research-skills",
+    "ScrapeAtlas/social-media-agent-skills",
+    "Minglink/dsh-jailbreak-workflow"
   ],
   "seed_repositories": [
     "LAMDA-NeSy/Research-Starter-Kit",

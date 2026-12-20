@@ -26,6 +26,7 @@ export const STUDIO = {
   primary: "#181817", warm: "#E85518", darkWarm: "#FF884D",
   brand: "#E85518", darkBrand: "#E55A1F", marker: "#E85518", tag: "#F4F4F3",
   bg: "#FAF9F8", panel: "#FFFFFF", text: "#171717", muted: "#6E6E6C",
+  darkBg: "#0F0E0D", darkPanel: "#171615", darkText: "#F2EFEA", darkMuted: "#9D9892",
 };
 
 export const studioPreview = (import.meta.env?.VITE_STUDIO ?? (typeof process !== "undefined" ? process.env.VITE_STUDIO : undefined)) === "true";

@@ -25,6 +25,42 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://riceai985.cc/guides/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://riceai985.cc/guides/antigravity-setup/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://riceai985.cc/guides/claude-code-setup/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://riceai985.cc/guides/codex-cli-setup/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://riceai985.cc/guides/cursor-skills-setup/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://riceai985.cc/guides/what-is-agent-skill/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://riceai985.cc/disciplines/science/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
@@ -145,12 +181,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://riceai985.cc/skills/firecrawl/firecrawl/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://riceai985.cc/skills/Imbad0202/academic-research-skills/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
@@ -206,12 +236,6 @@
   </url>
   <url>
     <loc>https://riceai985.cc/skills/Companion-Inc/feynman/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://riceai985.cc/skills/ScrapeCreators/social-media-research-skills/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -398,12 +422,6 @@
   </url>
   <url>
     <loc>https://riceai985.cc/skills/dw-dengwei/daily-arXiv-ai-enhanced/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://riceai985.cc/skills/Minglink/dsh-jailbreak-workflow/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1958,12 +1976,6 @@
   </url>
   <url>
     <loc>https://riceai985.cc/skills/snipp-zha/Paper-to-patent-Skill/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://riceai985.cc/skills/ScrapeAtlas/social-media-agent-skills/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
