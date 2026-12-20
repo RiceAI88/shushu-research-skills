@@ -5407,6 +5407,722 @@
       "common": true,
       "reviewed_at": "2026-12-20",
       "evidence": true
+    },
+    "iamgio/quarkdown": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "learningcircuit/local-deep-research": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "54yyyu/zotero-mcp": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "mikubaka88/ccfa-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "gabberflast/academic-pptx-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "weavon/weavon": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "rimagination/scansci-pdf": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "deepxiv/deepxiv_sdk": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "jianzhnie/awesome-text-to-video": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "ethanweber/posterskill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "lattice-writer/lattice": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "docsagent/docsagent": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "cookjohn/gs-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "exon-research/genomi": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "benbrastmckie/nvim": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "runchuan-bu/bioclaw": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "spectrai-initiative/innoscale": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "k-dense-ai/science-superpowers": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "alaliqing/claude-paper": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "lucaswangzcx/literature-downloader-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "firecrawl/firecrawl-claude-plugin": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "rimagination/easyslides": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "fanglei-liu/paper-preflight": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "leima-max/origin-pro-mcp-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "jaccen/awesome-gaussian-skills": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "agents365-ai/zotero-cli-ai": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "flamingotom/auto-cv": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "calix-l/awesome-latex-skills": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "polaris-aeterna/loom-notes": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "trahloff/aldine": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "cyanheads/pubmed-mcp-server": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "ltczding-gif/ref-downloader": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "boheling/deltasci": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "piaoyangguohai1/cli-anything-zotero": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "hajimi-kun/latex-to-word-workflow": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "cookjohn/wos-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "sokolovgit/kpi-thesis": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "ghqqqq/codex-overleaf-link": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "nanoagentteam/research-claw": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "qinshengqian/overleaf-remote-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "jlsteenwyk/iris": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "deuslirio/ufgtex-presentation": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "xuezheng627/zotero-literature-visualizer": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "appleweiping/oneiros": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "digitalarchivst/open-genealogy": {
+      "disciplines": [
+        "history"
+      ],
+      "majors": [
+        "history"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "xuzhougeng/wispstudy": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "battam1111/omniseek": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "deathcats4/instsci-workflow": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "amet13/overfull": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "rimagination/easygee": {
+      "disciplines": [
+        "science"
+      ],
+      "majors": [
+        "geoscience"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "rimagination/thu-digitizer": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "bubble-ooo/zotero-research-assistant-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "patsnap/patent-literature-search-mcp": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "cookjohn/sd-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "ordinary-s/falsify-the-problem": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "dgilford/ai-science-toolkit": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "ruisi-lu/academic-literature-mining-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "zechang-xiong/chinese-reference-formatter-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "jxtse/scientific-research-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "opensourceagi/qwksearch-research-agent": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "oscardvs/zoteus": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "color4-alt/citecheck": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "dechenzhang/valg-ml-theory-agent": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "lehengthu/humanize-ml-paper": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "mmthebest/research-architect": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "drguptavivek/zotero-use": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "amelieloher/math-paper-skills": {
+      "disciplines": [
+        "science"
+      ],
+      "majors": [
+        "mathematics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "pinshuai/literature-review-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "amet13/proofback": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "cislab-hkust/revise-paper": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "kerim/zotero-code-execution": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "rimagination/scansci-svg": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "alstonlo/camera-ready": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "jmrplens/libgen-mcp": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "richard-kim-79/archora-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "zakeryzhu/agent-for-research": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "eliot5566/paper-radar": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "l0o0/scholar-sketch": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "xiuyiw/cfd-scipaper-agent": {
+      "disciplines": [
+        "science",
+        "engineering"
+      ],
+      "majors": [
+        "physics",
+        "mechanical"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "issol14/paper2code-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "hujizhou35-cmd/journal-cover-letter-tutorial": {
+      "disciplines": [
+        "management"
+      ],
+      "majors": [
+        "information-management"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "proyecto26/sherlock-ai-plugin": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "pengqianhan/codex-paper-figure-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "hungryangel/claude-paper-setup": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "rimagination/scansci-harness": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "longkou1988/cnki-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "kingslayer-bot/paper-reading-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "howardtuan/anything-to-journal": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "jiadizhunine/deeptutor": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "taewooopark/scholar-megasearch": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "youngeun1209/oh-my-claudecode-research": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "u9401066/pubmed-search-mcp": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "nbill27/academic-writing-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "yanzhanlin/literature-review-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-20",
+      "evidence": true
     }
   }
 }

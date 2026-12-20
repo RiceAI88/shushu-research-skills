@@ -62,6 +62,11 @@
       "first_seen_at": "2026-11-24T02:39:08Z",
       "first_seen_is_baseline": false
     },
+    "45645678a/scholar-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "52cv/cv-surveys": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -70,6 +75,11 @@
     "52cv/cvpr-2021-papers": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "54yyyu/zotero-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "5zjk5/prompt-engineering": {
@@ -164,6 +174,11 @@
       "first_seen_at": "2026-10-27T16:17:18Z",
       "first_seen_is_baseline": false
     },
+    "afrise/academic-search-mcp-server": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "afrozsaqlain/papr": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T08:55:06Z",
@@ -172,6 +187,11 @@
     "agentichealthai/awesome-ai-agents-for-healthcare": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T08:55:06Z",
+      "first_seen_is_baseline": false
+    },
+    "agents365-ai/zotero-cli-ai": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "agi4sci/sciforge": {
@@ -272,6 +292,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "alaliqing/claude-paper": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "alberttan404/ai-phd.skill": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -320,6 +345,11 @@
       "first_seen_at": "2026-11-17T02:59:41Z",
       "first_seen_is_baseline": false
     },
+    "allenai/ai2-scholarqa-lib": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "allenai/asta-bench": {
       "first_seen_date": "2026-10-29",
       "first_seen_at": "2026-10-29T08:49:02Z",
@@ -330,6 +360,11 @@
       "first_seen_at": "2026-11-19T10:48:03Z",
       "first_seen_is_baseline": false
     },
+    "alstonlo/camera-ready": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "alterlab-ieu/alterlab-academic-skills": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
@@ -338,6 +373,21 @@
     "amberljc/llmsys-paperlist": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T08:55:06Z",
+      "first_seen_is_baseline": false
+    },
+    "amelieloher/math-paper-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "amet13/overfull": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "amet13/proofback": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "aminghuf/academic-papers-guide": {
@@ -389,6 +439,11 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "appleweiping/oneiros": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "ar9av/paperorchestra": {
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
@@ -408,6 +463,11 @@
       "first_seen_at": "2026-11-14T06:02:17Z",
       "first_seen_is_baseline": false
     },
+    "artnitolog/awesome-arxiv": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "aryan-pardeshi/citeproof-ai-mcp": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:17:18Z",
@@ -420,6 +480,11 @@
     },
     "aspi6246/claude-code-skills-for-academics": {
       "first_seen_date": "2026-09-27",
+      "first_seen_is_baseline": false
+    },
+    "astro-koko/deepseek-copilot-for-zotero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "athlonk8/cs329z": {
@@ -440,6 +505,11 @@
     "awslabs/hcls-agent-skills": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
+      "first_seen_is_baseline": false
+    },
+    "ayaka-notes/ayakaleaf-pro": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "ayanbiswas0022-sudo/endnote-21": {
@@ -477,6 +547,11 @@
       "first_seen_at": "2026-11-15T03:41:23Z",
       "first_seen_is_baseline": false
     },
+    "battam1111/omniseek": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "beckyglobal/paidtostudyabroad": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
@@ -485,6 +560,11 @@
     "benboerba620/ai-signal": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T04:33:21Z",
+      "first_seen_is_baseline": false
+    },
+    "benbrastmckie/nvim": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "bethww/lit-review": {
@@ -562,6 +642,11 @@
       "first_seen_at": "2026-11-12T03:33:40Z",
       "first_seen_is_baseline": false
     },
+    "boheling/deltasci": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "bohyy/academic-ai-prompt": {
       "first_seen_date": "2026-09-03",
       "first_seen_is_baseline": false
@@ -606,6 +691,11 @@
       "first_seen_at": "2026-11-14T06:02:17Z",
       "first_seen_is_baseline": false
     },
+    "bubble-ooo/zotero-research-assistant-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "bytedance/pasa": {
       "first_seen_date": "2026-10-29",
       "first_seen_at": "2026-10-29T03:21:50Z",
@@ -619,6 +709,11 @@
     "caciniep/texada-studio-with-agentskills": {
       "first_seen_date": "2026-11-27",
       "first_seen_at": "2026-11-27T06:39:35Z",
+      "first_seen_is_baseline": false
+    },
+    "calix-l/awesome-latex-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "calkit/calkit": {
@@ -753,6 +848,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "cislab-hkust/revise-paper": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "citrus-bit/anaxa": {
       "first_seen_date": "2026-09-28",
       "first_seen_is_baseline": false
@@ -799,6 +899,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "color4-alt/citecheck": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "colrev-environment/colrev": {
       "first_seen_date": "2026-11-26",
       "first_seen_at": "2026-11-26T08:00:33Z",
@@ -818,8 +923,28 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "continualai/continual-learning-papers": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "cookjohn/cnki-skills": {
       "first_seen_date": "2026-09-27",
+      "first_seen_is_baseline": false
+    },
+    "cookjohn/gs-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "cookjohn/sd-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "cookjohn/wos-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "cookjohn/zotero-mcp": {
@@ -890,6 +1015,11 @@
       "first_seen_at": "2026-10-27T16:17:18Z",
       "first_seen_is_baseline": false
     },
+    "cyanheads/pubmed-mcp-server": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "cynicalight/neoread": {
       "first_seen_date": "2026-10-30",
       "first_seen_at": "2026-10-30T02:03:55Z",
@@ -908,6 +1038,11 @@
     "da1yuqin/starpaper": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T16:14:32Z",
+      "first_seen_is_baseline": false
+    },
+    "dai0-2/margino": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "daidaij/websearch-mcpserver": {
@@ -945,6 +1080,11 @@
       "first_seen_at": "2026-10-30T02:03:55Z",
       "first_seen_is_baseline": false
     },
+    "darkroaster/pubmearch": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "datawhalechina/agent-learning-hub": {
       "first_seen_date": "2026-10-30",
       "first_seen_at": "2026-10-30T02:03:55Z",
@@ -960,6 +1100,16 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "davidzwz/awesome-deep-research": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "davidzwz/awesome-rag-reasoning": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "daydayup-xq/cns-paper-figure-gallery": {
       "first_seen_date": "2026-12-01",
       "first_seen_at": "2026-12-01T19:40:59Z",
@@ -973,6 +1123,11 @@
     "ddxyy189/zhengdabei-survey-report-skill": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
+      "first_seen_is_baseline": false
+    },
+    "deathcats4/instsci-workflow": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "deathcats4/scholar-ppt-cn": {
@@ -995,6 +1150,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "dechenzhang/valg-ml-theory-agent": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "deep-jlu/awesome-graph-engineering": {
       "first_seen_date": "2026-10-30",
       "first_seen_at": "2026-10-30T08:55:18Z",
@@ -1003,6 +1163,11 @@
     "deepshare-official/ccf-figure": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:17:18Z",
+      "first_seen_is_baseline": false
+    },
+    "deepxiv/deepxiv_sdk": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "delibae/claude-prism": {
@@ -1029,9 +1194,29 @@
       "first_seen_at": "2026-11-24T02:39:08Z",
       "first_seen_is_baseline": false
     },
+    "deuslirio/ufgtex-presentation": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "dgilford/ai-science-toolkit": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "dianel555/paper-search-mcp-nodejs": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "dictation354/paper-fetch-skill": {
       "first_seen_date": "2026-10-31",
       "first_seen_at": "2026-10-31T03:03:15Z",
+      "first_seen_is_baseline": false
+    },
+    "digitalarchivst/open-genealogy": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "dingyanglyu/matclaw": {
@@ -1042,6 +1227,11 @@
     "dl3dv-10k/dataset": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "docsagent/docsagent": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "dod-o/statistical-learning-method_code": {
@@ -1056,6 +1246,11 @@
     },
     "doryoku1223/lunwen-skill": {
       "first_seen_date": "2026-09-27",
+      "first_seen_is_baseline": false
+    },
+    "dougwyu/claude-zotero-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "dqxcj-a11y/thesis-skill-hub": {
@@ -1089,6 +1284,11 @@
     "dream-rec/dreampaper": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:17:18Z",
+      "first_seen_is_baseline": false
+    },
+    "drguptavivek/zotero-use": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "drpedapati/sciclaw": {
@@ -1129,6 +1329,11 @@
       "first_seen_at": "2026-11-03T03:54:51Z",
       "first_seen_is_baseline": false
     },
+    "dvanoni/notero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "dvdsosa/scientific-writing-skills": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
@@ -1159,6 +1364,11 @@
       "first_seen_at": "2026-10-31T03:03:15Z",
       "first_seen_is_baseline": false
     },
+    "eclipse-cj/paper-distill-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "edu-ai-builders/paper-sense-making": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
@@ -1181,6 +1391,11 @@
     "eldergenix/plato-scientific-research-autonomous-agent": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T10:48:03Z",
+      "first_seen_is_baseline": false
+    },
+    "eliot5566/paper-radar": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "eniktab/scientific-paper-writer": {
@@ -1206,6 +1421,16 @@
     "eternity4719/howtolivebetter": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "ethanweber/posterskill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "euniai/awesome-code-agents": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "eust-w/opengeniemaster": {
@@ -1238,6 +1463,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "exon-research/genomi": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "exsinger-hub/sivia": {
       "first_seen_date": "2026-11-14",
       "first_seen_at": "2026-11-14T06:02:17Z",
@@ -1260,6 +1490,11 @@
     "fanglei-liu/academic-figure-generator-openai": {
       "first_seen_date": "2026-12-19",
       "first_seen_at": "2026-12-19T08:16:17Z",
+      "first_seen_is_baseline": false
+    },
+    "fanglei-liu/paper-preflight": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "fangqian616/consensus-pipeline": {
@@ -1340,6 +1575,11 @@
       "first_seen_at": "2026-12-03T00:53:55Z",
       "first_seen_is_baseline": false
     },
+    "firecrawl/firecrawl-claude-plugin": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "firefly-hefeng/scientific-figures": {
       "first_seen_date": "2026-12-15",
       "first_seen_at": "2026-12-15T22:06:03Z",
@@ -1348,6 +1588,16 @@
     "fishball0703/empiricalwiki": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T16:14:32Z",
+      "first_seen_is_baseline": false
+    },
+    "fkguo/zotero-inspire": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "flamingotom/auto-cv": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "flonat/flonat-research": {
@@ -1434,6 +1684,16 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "gabberflast/academic-pptx-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "gabyran/gotero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "gai4se/llm4se": {
       "first_seen_date": "2026-11-02",
       "first_seen_at": "2026-11-02T09:50:45Z",
@@ -1481,6 +1741,11 @@
     "ggbond-bo/memomics-agent": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "ghqqqq/codex-overleaf-link": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "givemotion/givemotion": {
@@ -1543,6 +1808,11 @@
       "first_seen_at": "2026-11-20T10:32:13Z",
       "first_seen_is_baseline": false
     },
+    "grll/pubmedmcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "grotyx/academic_writing_c_claudecode": {
       "first_seen_date": "2026-11-27",
       "first_seen_at": "2026-11-27T06:39:35Z",
@@ -1551,6 +1821,11 @@
     "groundbreakerlhy/ccf-rank": {
       "first_seen_date": "2026-11-29",
       "first_seen_at": "2026-11-29T10:38:36Z",
+      "first_seen_is_baseline": false
+    },
+    "guaguastandup/zotero-pdf2zh": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "guanyingc/latex_paper_writing_tips": {
@@ -1588,6 +1863,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "hadley/stats337": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "haimbeau1o/thesis-optimizer": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:17:18Z",
@@ -1596,6 +1876,11 @@
     "haipenglai/treasure-questions": {
       "first_seen_date": "2026-11-01",
       "first_seen_at": "2026-11-01T09:32:53Z",
+      "first_seen_is_baseline": false
+    },
+    "hajimi-kun/latex-to-word-workflow": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "handsome-rich/awesome-auto-research-tools": {
@@ -1699,6 +1984,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "hidadeng/cntext": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "hijkzzz/awesome-llm-strawberry": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -1766,6 +2056,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "howardtuan/anything-to-journal": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "hqhq1025/ai-course-notes": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
@@ -1822,6 +2117,16 @@
       "first_seen_at": "2026-11-05T09:48:29Z",
       "first_seen_is_baseline": false
     },
+    "hujizhou35-cmd/journal-cover-letter-tutorial": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "hungryangel/claude-paper-setup": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "hwang847/codex-paper-reader": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -1855,6 +2160,11 @@
     "hzysvilla/academic_smart_contract_papers": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "iamgio/quarkdown": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "icip-cas/pptagent": {
@@ -1935,6 +2245,16 @@
       "first_seen_at": "2026-11-25T16:14:32Z",
       "first_seen_is_baseline": false
     },
+    "introfini/mcp-server-zotero-dev": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "introfini/zotseek": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "isaac-sim/isaaclab": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -1948,6 +2268,21 @@
     "isitcredible/research_skills": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
+      "first_seen_is_baseline": false
+    },
+    "issol14/paper2code-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "jaccen/awesome-gaussian-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "jackkuo666/pubmed-mcp-server": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "jadense-ai/jadense-in-zotero": {
@@ -1994,9 +2329,19 @@
       "first_seen_at": "2026-11-14T06:02:17Z",
       "first_seen_is_baseline": false
     },
+    "jiadizhunine/deeptutor": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "jiankang1991/nsfc-benzi-audit": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "jianzhnie/awesome-text-to-video": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "jianzushen/computational-chemistry-skill": {
@@ -2051,9 +2396,24 @@
       "first_seen_at": "2026-11-27T06:39:35Z",
       "first_seen_is_baseline": false
     },
+    "jlegewie/beaver-zotero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "jlsteenwyk/iris": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "jmiao24/paper2agent": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "jmrplens/libgen-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "johnson7788/meta-analysis-assistant": {
@@ -2079,6 +2439,11 @@
     "joshzyj/open-scholar-skill": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:17:18Z",
+      "first_seen_is_baseline": false
+    },
+    "js-lee-ai/awesome-llm-agent-papers": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "jschen-biostat/math-modelcn": {
@@ -2109,14 +2474,29 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "jxtse/scientific-research-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "k-dense-ai/claude-scientific-writer": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "k-dense-ai/claude-skills-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "k-dense-ai/k-dense-byok": {
       "first_seen_date": "2026-11-14",
       "first_seen_at": "2026-11-14T06:02:17Z",
+      "first_seen_is_baseline": false
+    },
+    "k-dense-ai/science-superpowers": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "k-dense-ai/scientific-agent-skills": {
@@ -2145,6 +2525,11 @@
     "kalarislabs/research-agent-skills": {
       "first_seen_date": "2026-11-05",
       "first_seen_at": "2026-11-05T02:17:59Z",
+      "first_seen_is_baseline": false
+    },
+    "kaliaboi/mcp-zotero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "kamal20122012/paper-explainer": {
@@ -2177,6 +2562,16 @@
       "first_seen_at": "2026-11-23T06:36:57Z",
       "first_seen_is_baseline": false
     },
+    "kerim/zotero-code-execution": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "kevinraymond/florilegium": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "kewang0622/mrfoundry": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -2190,6 +2585,11 @@
     "khoj-ai/openpaper": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "kingslayer-bot/paper-reading-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "kiterlin/anti-defensive-writing": {
@@ -2226,9 +2626,19 @@
       "first_seen_at": "2026-11-29T10:38:36Z",
       "first_seen_is_baseline": false
     },
+    "kujenga/zotero-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "kyegomez/awesome-multi-agent-papers": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "l0o0/scholar-sketch": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "l2461090/nature-figure-editable": {
@@ -2270,6 +2680,11 @@
       "first_seen_at": "2026-10-27T16:17:18Z",
       "first_seen_is_baseline": false
     },
+    "lattice-writer/lattice": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "lawrenceriver/figfox-gen-skill": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
@@ -2280,6 +2695,11 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "learningcircuit/local-deep-research": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "leey21/arxiv-translator": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
@@ -2288,6 +2708,16 @@
     "leey21/awesome-ai-research-writing": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "lehengthu/humanize-ml-paper": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "leima-max/origin-pro-mcp-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "lensback940701/evidence-bound-press-conference-revision-skill": {
@@ -2378,6 +2808,11 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "linxueyuanstdio/academic-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "lishix520/academic-paper-skills": {
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
@@ -2390,6 +2825,11 @@
     "lisresearchgroup/math-rsi": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "literaf/dsh-ai4scholar": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "liubenyuan/nudtpaper": {
@@ -2444,6 +2884,11 @@
       "first_seen_at": "2026-10-27T16:17:18Z",
       "first_seen_is_baseline": false
     },
+    "longkou1988/cnki-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "lottshin/scholar-kit": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
@@ -2459,9 +2904,19 @@
       "first_seen_at": "2026-11-27T06:39:35Z",
       "first_seen_is_baseline": false
     },
+    "lricher7329/zotero-mcp-claude-code": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "lstudlo/scholarmcp": {
       "first_seen_date": "2026-12-08",
       "first_seen_at": "2026-12-08T13:39:09Z",
+      "first_seen_is_baseline": false
+    },
+    "ltczding-gif/ref-downloader": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "ltjed/freephdlabor": {
@@ -2472,6 +2927,11 @@
     "lucasuiii/modeling-workbench": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T11:44:10Z",
+      "first_seen_is_baseline": false
+    },
+    "lucaswangzcx/literature-downloader-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "lunarxuan/paper-deconstruction": {
@@ -2524,6 +2984,11 @@
     },
     "m1n-n9/paper-lifecycle": {
       "first_seen_date": "2026-09-27",
+      "first_seen_is_baseline": false
+    },
+    "maciechen/zotero-mcp-workbuddy-guide": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "marktechpost-ai-media-inc/ai-agents-projects-tutorials": {
@@ -2622,6 +3087,11 @@
       "first_seen_at": "2026-11-24T02:39:08Z",
       "first_seen_is_baseline": false
     },
+    "mikubaka88/ccfa-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "mims-harvard/tooluniverse": {
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
@@ -2666,9 +3136,19 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "mmthebest/research-architect": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "modelscope/awesome-vibe-research": {
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
+    },
+    "mohamedelashri/awesome-zotero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
     },
     "momo2young/humanize-academic-writing": {
       "first_seen_date": "2026-11-22",
@@ -2734,9 +3214,19 @@
       "first_seen_at": "2026-11-27T06:39:35Z",
       "first_seen_is_baseline": false
     },
+    "nanoagentteam/research-claw": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "nanogenomic/nerfaudit": {
       "first_seen_date": "2026-12-04",
       "first_seen_at": "2026-12-04T03:35:34Z",
+      "first_seen_is_baseline": false
+    },
+    "nbill27/academic-writing-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "nealcaren/social-data-analysis": {
@@ -2915,6 +3405,11 @@
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
     },
+    "openmindclub/awesome-zotero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "openmoss/scienceevolve": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T11:44:10Z",
@@ -2944,6 +3439,11 @@
       "first_seen_at": "2026-11-20T10:32:13Z",
       "first_seen_is_baseline": false
     },
+    "opensourceagi/qwksearch-research-agent": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "optpku/reasbook": {
       "first_seen_date": "2026-11-27",
       "first_seen_at": "2026-11-27T06:39:35Z",
@@ -2953,9 +3453,19 @@
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
     },
+    "ordinary-s/falsify-the-problem": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "orrrge/cos-topconf-skill": {
       "first_seen_date": "2026-12-03",
       "first_seen_at": "2026-12-03T00:53:55Z",
+      "first_seen_is_baseline": false
+    },
+    "oscardvs/zoteus": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "osu-nlp-group/gui-agents-paper-list": {
@@ -2988,6 +3498,11 @@
       "first_seen_at": "2026-11-25T16:14:32Z",
       "first_seen_is_baseline": false
     },
+    "paper2chinese/cvpr-2026-reading-papers-with-code": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "paper2poster/paper2poster": {
       "first_seen_date": "2026-11-21",
       "first_seen_at": "2026-11-21T07:00:33Z",
@@ -3005,6 +3520,11 @@
     "papersgpt/papersgpt-for-zotero": {
       "first_seen_date": "2026-12-03",
       "first_seen_at": "2026-12-03T00:53:55Z",
+      "first_seen_is_baseline": false
+    },
+    "patsnap/patent-literature-search-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "patsnap/skills": {
@@ -3046,6 +3566,11 @@
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
     },
+    "peijiping/dsh-plugin-zotero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "peilin-ff/awesome-deep-research": {
       "first_seen_date": "2026-11-14",
       "first_seen_at": "2026-11-14T06:02:17Z",
@@ -3055,14 +3580,29 @@
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
     },
+    "pengqianhan/codex-paper-figure-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "pensivefei/deep-read-summarize": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "peterdresslar/zotero-gemini-notebook": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "phy041/claude-skill-academic-ppt": {
       "first_seen_date": "2026-12-04",
       "first_seen_at": "2026-12-04T03:35:34Z",
+      "first_seen_is_baseline": false
+    },
+    "piaoyangguohai1/cli-anything-zotero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "picrew/awesome-rsi": {
@@ -3073,6 +3613,11 @@
     "pigeondan1/paper_claw": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "pinshuai/literature-review-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "pku-dair/autosci": {
@@ -3105,6 +3650,11 @@
       "first_seen_at": "2026-10-28T05:55:35Z",
       "first_seen_is_baseline": false
     },
+    "polaris-aeterna/loom-notes": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "poldrack/ai-peer-review": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
@@ -3118,6 +3668,11 @@
     "promethe-us/awesome-jev": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T16:14:32Z",
+      "first_seen_is_baseline": false
+    },
+    "proyecto26/sherlock-ai-plugin": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "pryndor/lixplore_cli": {
@@ -3153,6 +3708,11 @@
     "qinky1234-sys/chinese-academic-paper-skill": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
+      "first_seen_is_baseline": false
+    },
+    "qinshengqian/overleaf-remote-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "qinyan-ai/qinyan-academic-skills": {
@@ -3250,6 +3810,11 @@
       "first_seen_at": "2026-11-13T02:37:43Z",
       "first_seen_is_baseline": false
     },
+    "renyumeng1/mcp_scholar": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "researai/awesome-ai-scientist": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
@@ -3265,9 +3830,24 @@
       "first_seen_at": "2026-11-26T08:00:33Z",
       "first_seen_is_baseline": false
     },
+    "richard-kim-79/archora-skills": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "rimagination/easygee": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "rimagination/easyplot": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "rimagination/easyslides": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "rimagination/good-question": {
@@ -3282,6 +3862,26 @@
     },
     "rimagination/instsci": {
       "first_seen_date": "2026-09-27",
+      "first_seen_is_baseline": false
+    },
+    "rimagination/scansci-harness": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "rimagination/scansci-pdf": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "rimagination/scansci-svg": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "rimagination/thu-digitizer": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "robosafe-lab/ad-safety-research-skills": {
@@ -3319,6 +3919,21 @@
       "first_seen_at": "2026-11-23T06:36:57Z",
       "first_seen_is_baseline": false
     },
+    "rucaibox/llmsurvey": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "ruisi-lu/academic-literature-mining-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "runchuan-bu/bioclaw": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "russellbrenner/jurisd": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -3337,6 +3952,11 @@
     "sabercomo/mefinder": {
       "first_seen_date": "2026-11-28",
       "first_seen_at": "2026-11-28T10:37:52Z",
+      "first_seen_is_baseline": false
+    },
+    "safe-graph/graph-fraud-detection-papers": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "sagirimo/biodsh": {
@@ -3523,6 +4143,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "silung/scholar-search-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "siril9/presentation-skill": {
       "first_seen_date": "2026-12-11",
       "first_seen_at": "2026-12-11T18:31:19Z",
@@ -3556,6 +4181,11 @@
     "skyming/awesome-ai-agent": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "sleepymalc/vscode-latex-inkscape": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "sliday/genealogy-research": {
@@ -3621,6 +4251,11 @@
       "first_seen_at": "2026-12-05T11:00:24Z",
       "first_seen_is_baseline": false
     },
+    "sokolovgit/kpi-thesis": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "songhahaha66/paperagent": {
       "first_seen_date": "2026-11-26",
       "first_seen_at": "2026-11-26T08:00:33Z",
@@ -3638,6 +4273,11 @@
     "sparks-baird/auto-paper": {
       "first_seen_date": "2026-11-26",
       "first_seen_at": "2026-11-26T08:00:33Z",
+      "first_seen_is_baseline": false
+    },
+    "spectrai-initiative/innoscale": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "spectrum527/academic-automation-skill": {
@@ -3758,6 +4398,11 @@
       "first_seen_at": "2026-10-28T05:55:35Z",
       "first_seen_is_baseline": false
     },
+    "taewooopark/scholar-megasearch": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "takamatsu-hikaru/ai-research-guide": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
@@ -3851,6 +4496,11 @@
       "first_seen_at": "2026-10-28T05:55:35Z",
       "first_seen_is_baseline": false
     },
+    "tonybotni/zotlink": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "topdu/openocr": {
       "first_seen_date": "2026-12-01",
       "first_seen_at": "2026-12-01T19:40:59Z",
@@ -3861,6 +4511,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "touchfishpioneer/seu-beamer-slide": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "touhid-alam/q1-paper-anatomy": {
       "first_seen_date": "2026-11-29",
       "first_seen_at": "2026-11-29T10:38:36Z",
@@ -3868,6 +4523,16 @@
     },
     "trae1oung/paper-plot-skills": {
       "first_seen_date": "2026-09-27",
+      "first_seen_is_baseline": false
+    },
+    "trae1oung/paperplothub": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "trahloff/aldine": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "tririver/arc": {
@@ -3910,9 +4575,24 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "u9401066/pubmed-search-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "uaanchorage/gsoc": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "ucl-erl/skills": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "urschrei/pyzotero": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "ustc-ai4science/academic-search": {
@@ -3930,6 +4610,11 @@
       "first_seen_at": "2026-11-20T10:32:13Z",
       "first_seen_is_baseline": false
     },
+    "valuebyte-ai/awesome-llm-in-social-science": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "vanthree31/paperlens": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
@@ -3938,6 +4623,11 @@
     "variomeanalytics/bioinformatics-agent-skills": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "ventr1c/awesome-rl-based-agentic-search-papers": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "vergilshawn/awesome-humanoid-robot-learning": {
@@ -3979,6 +4669,11 @@
       "first_seen_at": "2026-11-21T07:00:33Z",
       "first_seen_is_baseline": false
     },
+    "waldsatte/dotany": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "wangdongdut/paperwriting": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
@@ -3987,6 +4682,11 @@
     "wanghao9610/star": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "wangqrkkk/paperquay": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "wanshuiyin/auto-claude-code-research-in-sleep": {
@@ -4011,6 +4711,11 @@
     "wdcpclover/ai4paper": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "weavon/weavon": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "webioinfo01/awesome-ai-meets-biology": {
@@ -4117,6 +4822,11 @@
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
     },
+    "wuruiqi/cnki-mcp": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "wuxiaolang/visual_slam_related_research": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -4169,6 +4879,11 @@
       "first_seen_at": "2026-12-12T17:18:53Z",
       "first_seen_is_baseline": false
     },
+    "xiaohanyu/awesome-tikz": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "xiaomacoltai/math-modeling-skill": {
       "first_seen_date": "2026-09-05",
       "first_seen_is_baseline": false
@@ -4201,6 +4916,11 @@
     "xiudingcai/awesome-mamba-collection": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
+      "first_seen_is_baseline": false
+    },
+    "xiuyiw/cfd-scipaper-agent": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "xjtulyc/medgeclaw": {
@@ -4238,6 +4958,21 @@
       "first_seen_at": "2026-11-26T08:00:33Z",
       "first_seen_is_baseline": false
     },
+    "xuezheng627/zotero-literature-visualizer": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "xuhan-rgb/zotero-ai-sidebar": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "xujialiu/zotero-openreader": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "xujingchen1996/research-app-toolkit": {
       "first_seen_date": "2026-10-14",
       "first_seen_is_baseline": false
@@ -4247,9 +4982,19 @@
       "first_seen_at": "2026-10-28T05:55:35Z",
       "first_seen_is_baseline": false
     },
+    "xunhe730/zotpilot": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "xuzhougeng/wisp-science": {
       "first_seen_date": "2026-11-14",
       "first_seen_at": "2026-11-14T09:21:34Z",
+      "first_seen_is_baseline": false
+    },
+    "xuzhougeng/wispstudy": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "xxiaer/source-first": {
@@ -4276,6 +5021,11 @@
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
     },
+    "yanzhanlin/literature-review-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "yaojingang/geolab": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
@@ -4288,6 +5038,11 @@
     "ycc-lover/research-starter-skills": {
       "first_seen_date": "2026-11-03",
       "first_seen_at": "2026-11-03T09:53:13Z",
+      "first_seen_is_baseline": false
+    },
+    "ydeng11/zotero-zotadata": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "yerbapage/awesome-repo-level-code-generation": {
@@ -4344,6 +5099,11 @@
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
     },
+    "yinizhilian/iclr2025-papers-with-code": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "yipng05-max/-skills": {
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
@@ -4359,6 +5119,11 @@
     "ymx10086/researchclaw": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "youngeun1209/oh-my-claudecode-research": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "yrui-cmd/cell": {
@@ -4392,6 +5157,11 @@
     "yuanchen-home/cumcm-step-review": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
+      "first_seen_is_baseline": false
+    },
+    "yuanjua/chiken": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "yuanyuanma03/academic-research-skills": {
@@ -4473,9 +5243,19 @@
       "first_seen_at": "2026-11-24T02:39:08Z",
       "first_seen_is_baseline": false
     },
+    "zakeryzhu/agent-for-research": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
     "zaoqu-liu/scienceclaw": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "zechang-xiong/chinese-reference-formatter-skill": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "zehchou/cn-economics-thesis-workflow-skill": {
@@ -4570,6 +5350,11 @@
     "zju-real/polaris": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "zjunlp/llmagentpapers": {
+      "first_seen_date": "2026-12-20",
+      "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
     "zjunlp/mechanist": {

@@ -5,71 +5,71 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 20 Dec 2026 08:25:46 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 15:28:45 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>NJUAgent/Research-Starter-Kit (11,141★, +13/7d)</title>
+      <title>iamgio/quarkdown (16,439★, +0/7d)</title>
+      <link>https://github.com/iamgio/quarkdown</link>
+      <guid isPermaLink="false">https://riceai985.cc/#iamgio/quarkdown</guid>
+      <description>🪐 Markdown with superpowers: from ideas to papers, presentations, websites, books, and knowledge bases.</description>
+      <category>Deep Research</category>
+      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
+    </item>
+    <item>
+      <title>RUCAIBox/LLMSurvey (12,235★, +0/7d)</title>
+      <link>https://github.com/RUCAIBox/LLMSurvey</link>
+      <guid isPermaLink="false">https://riceai985.cc/#RUCAIBox/LLMSurvey</guid>
+      <description>The official GitHub page for the survey paper &quot;A Survey of Large Language Models&quot;.</description>
+      <category>Deep Research</category>
+      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
+    </item>
+    <item>
+      <title>NJUAgent/Research-Starter-Kit (11,150★, +9/7d)</title>
       <link>https://github.com/NJUAgent/Research-Starter-Kit</link>
       <guid isPermaLink="false">https://riceai985.cc/#NJUAgent/Research-Starter-Kit</guid>
       <description>从0开始，掌握做科研、写论文的基本流程。</description>
       <category>Discipline Specific</category>
-      <pubDate>Sun, 20 Dec 2026 08:25:46 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
     </item>
     <item>
-      <title>FoShmily/ai-paper-system (546★, +0/7d)</title>
-      <link>https://github.com/FoShmily/ai-paper-system</link>
-      <guid isPermaLink="false">https://riceai985.cc/#FoShmily/ai-paper-system</guid>
-      <description>AI论文系统 · AI论文生成、AI论文写作，一键论文生成，降AIGC、降重、答辩PPT · OEM白标招商加盟</description>
-      <category>Deep Research</category>
-      <pubDate>Sun, 20 Dec 2026 08:25:46 +0000</pubDate>
-    </item>
-    <item>
-      <title>quacat748-droid/graduation-thesis-ai (512★, +0/7d)</title>
-      <link>https://github.com/quacat748-droid/graduation-thesis-ai</link>
-      <guid isPermaLink="false">https://riceai985.cc/#quacat748-droid/graduation-thesis-ai</guid>
-      <description>🔥🔥🔥毕业论文AI助手，AI毕业论文，毕业论文写作，开题报告，文献综述，AI论文生成，降AIGC率，降重查重，格式排版，答辩PPT，论文润色，任务书，课程论文，专科论文，本硕论文</description>
-      <category>Paper Writing</category>
-      <pubDate>Sun, 20 Dec 2026 08:25:46 +0000</pubDate>
-    </item>
-    <item>
-      <title>ChazY11/medradar (460★, +0/7d)</title>
-      <link>https://github.com/ChazY11/medradar</link>
-      <guid isPermaLink="false">https://riceai985.cc/#ChazY11/medradar</guid>
-      <description>Evidence-first medical device intelligence: 5.26M UDI records, 510(k), MAUDE, trials, patents and papers on one server-rendered site — every number traceable to its source.</description>
+      <title>LearningCircuit/local-deep-research (9,841★, +0/7d)</title>
+      <link>https://github.com/LearningCircuit/local-deep-research</link>
+      <guid isPermaLink="false">https://riceai985.cc/#LearningCircuit/local-deep-research</guid>
+      <description>~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local &amp; Encry…</description>
       <category>General Research</category>
-      <pubDate>Sun, 20 Dec 2026 08:25:46 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
     </item>
     <item>
-      <title>Will-hxw/drawio-diagram-builder (431★, +2/7d)</title>
-      <link>https://github.com/Will-hxw/drawio-diagram-builder</link>
-      <guid isPermaLink="false">https://riceai985.cc/#Will-hxw/drawio-diagram-builder</guid>
-      <description>Portable agent skill for research-style editable draw.io diagrams and screenshot-driven refinement</description>
+      <title>guaguastandup/zotero-pdf2zh (8,958★, +0/7d)</title>
+      <link>https://github.com/guaguastandup/zotero-pdf2zh</link>
+      <guid isPermaLink="false">https://riceai985.cc/#guaguastandup/zotero-pdf2zh</guid>
+      <description>PDF2zh for Zotero | Zotero PDF多语言翻译插件</description>
+      <category>Literature Review</category>
+      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
+    </item>
+    <item>
+      <title>54yyyu/zotero-mcp (6,501★, +0/7d)</title>
+      <link>https://github.com/54yyyu/zotero-mcp</link>
+      <guid isPermaLink="false">https://riceai985.cc/#54yyyu/zotero-mcp</guid>
+      <description>Zotero MCP: Connects your Zotero research library with Claude and other AI assistants via the Model Context Protocol to discuss papers, get summaries, analyze citations, and more.</description>
+      <category>Literature Review</category>
+      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
+    </item>
+    <item>
+      <title>mikubaka88/CCFA-Skills (5,375★, +0/7d)</title>
+      <link>https://github.com/mikubaka88/CCFA-Skills</link>
+      <guid isPermaLink="false">https://riceai985.cc/#mikubaka88/CCFA-Skills</guid>
+      <description>A skill family for shaping the research storyline of CCF-A papers.</description>
       <category>General Research</category>
-      <pubDate>Sun, 20 Dec 2026 08:25:46 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
     </item>
     <item>
-      <title>jaechang-hits/SciAgent-Skills (400★, +0/7d)</title>
-      <link>https://github.com/jaechang-hits/SciAgent-Skills</link>
-      <guid isPermaLink="false">https://riceai985.cc/#jaechang-hits/SciAgent-Skills</guid>
-      <description>197 bioinformatics &amp; life science skills for Claude Code and AI agents — BixBench 92.0% accuracy. RNA-seq, single-cell, drug discovery, proteomics, and more. Powers OmicsHorizon.</description>
-      <category>Discipline Specific</category>
-      <pubDate>Sun, 20 Dec 2026 08:25:46 +0000</pubDate>
-    </item>
-    <item>
-      <title>handsomeZR-netizen/mathmodel-skill (314★, +0/7d)</title>
-      <link>https://github.com/handsomeZR-netizen/mathmodel-skill</link>
-      <guid isPermaLink="false">https://riceai985.cc/#handsomeZR-netizen/mathmodel-skill</guid>
-      <description>数学建模竞赛的 AI 队友：CUMCM 国赛 · MCM/ICM 美赛 · 电工杯。从读题到交卷，说一句“继续”就接着做；每篇论文都过同一道内容、品味与合规质量线。支持 Claude Code 与 Codex。</description>
-      <category>Paper Writing</category>
-      <pubDate>Sun, 20 Dec 2026 08:25:46 +0000</pubDate>
-    </item>
-    <item>
-      <title>hongramirez/mendeley (294★, +0/7d)</title>
-      <link>https://github.com/hongramirez/mendeley</link>
-      <guid isPermaLink="false">https://riceai985.cc/#hongramirez/mendeley</guid>
-      <description>Mendeley for Windows 10/11. Organizes research papers into a searchable library, reads and annotates PDFs, and generates citations and bibliographies in Word, LaTeX or LibreOffice as you write.</description>
-      <category>Paper Writing</category>
-      <pubDate>Sun, 20 Dec 2026 08:25:46 +0000</pubDate>
+      <title>dvanoni/notero (3,283★, +0/7d)</title>
+      <link>https://github.com/dvanoni/notero</link>
+      <guid isPermaLink="false">https://riceai985.cc/#dvanoni/notero</guid>
+      <description>A Zotero plugin for syncing items and notes into Notion</description>
+      <category>Literature Review</category>
+      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
     </item>
   </channel>
 </rss>

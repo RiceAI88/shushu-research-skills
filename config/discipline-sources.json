@@ -5191,5 +5191,851 @@
     "source_sha": "0e95676fe1c47d3add0d71b4c91e23bbb981deb4",
     "reviewed_at": "2026-12-20",
     "review_kind": "documentation_only"
+  },
+  "iamgio/quarkdown": {
+    "use_zh": "支持学术汇报 PPT 制作、前沿论文合集与研读清单的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "Quarkdown on the cloud • Get early access now at quarkdown.com/studio",
+    "source_url": "https://github.com/iamgio/quarkdown/blob/main/README.md",
+    "source_sha": "2c381d41480236b2184ddf43a725d008736a9044",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "learningcircuit/local-deep-research": {
+    "use_zh": "临床与生物医学：多源文献检索与追踪技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "🚀 What is Local Deep Research?",
+    "source_url": "https://github.com/LearningCircuit/local-deep-research/blob/main/README.md",
+    "source_sha": "cad23dee488729152fc1c94e7b87ecc60e96ae7f",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "54yyyu/zotero-mcp": {
+    "use_zh": "支持Zotero 与参考文献管理、前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Zotero MCP: Chat with your Research Library in Claude, ChatGPT, and more",
+    "source_url": "https://github.com/54yyyu/zotero-mcp/blob/main/README.md",
+    "source_sha": "4aefa40c8709a197d089675f809210063faab209",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "mikubaka88/ccfa-skills": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "“The structure of the prose becomes the structure of the scientific argument.”* George D. Gopen and Judith A. Swan, *The Science of Scientific Writing*",
+    "source_url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/README.md",
+    "source_sha": "9072822ca7542a70e2d62c845cfc460f731b427a",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "gabberflast/academic-pptx-skill": {
+    "use_zh": "支持学术汇报 PPT 制作、学术论文起草与写作的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Write every slide title as a **complete sentence stating the takeaway** (\"action title\"), not a topic label Structure the deck as a **logical argument** (situation → complication → resolution), not a collectio…",
+    "source_url": "https://github.com/Gabberflast/academic-pptx-skill/blob/main/README.md",
+    "source_sha": "0ae6648153aae53e8b4117fd9e513904cf28fcde",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "weavon/weavon": {
+    "use_zh": "人工智能与深度学习：文献精准问答与原文溯源、论文排版与格式处理技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Weavon is a fast, single-binary document converter and publishing tool written in Rust. It turns Markdown, Word, HTML, LaTeX, PDF, and dozens of other formats into each other, and it works as a drop-in replace…",
+    "source_url": "https://github.com/weavon/weavon/blob/main/README.md",
+    "source_sha": "6d3a805188d83d90704e6c21d01ce6dfd00d8ceb",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "rimagination/scansci-pdf": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "ScanSci PDF 是面向 AI Agent 的学术文献获取与发现工具。** 给它 DOI、arXiv ID、文章链接、文献清单，或一个研究问题；它会按当前配置查找候选来源，并尝试获取可访问的文献，把结果整理为 PDF、引用和附件。",
+    "source_url": "https://github.com/Rimagination/scansci-pdf/blob/main/README.md",
+    "source_sha": "927c6c3495f84863bc370d6c30f6fc8954a5dfd6",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "deepxiv/deepxiv_sdk": {
+    "use_zh": "支持多源文献检索与追踪、前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "A CLI and Python SDK over a service that has already read the literature. Papers arrive parsed into sections rather than PDFs, retrieval runs over full bodies rather than abstracts, and an agentic endpoint ans…",
+    "source_url": "https://github.com/DeepXiv/deepxiv_sdk/blob/main/README.md",
+    "source_sha": "b2b73be1e023c053db3e9141813d892a8239082c",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "jianzhnie/awesome-text-to-video": {
+    "use_zh": "支持论文自动生成讲解视频、前沿论文合集与研读清单的科研技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Awesome-Text-To-Video ![Awesome](https://awesome.re)",
+    "source_url": "https://github.com/jianzhnie/awesome-text-to-video/blob/main/README.md",
+    "source_sha": "d7593db04a566d1e48c720938dec9fad31b78a25",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "ethanweber/posterskill": {
+    "use_zh": "支持学术海报生成的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "A Claude Code skill that generates print-ready conference posters from your paper. Point it at your Overleaf source and project website — it extracts the content, downloads figures, fetches logos, and builds a…",
+    "source_url": "https://github.com/ethanweber/posterskill/blob/main/README.md",
+    "source_sha": "ab82ed995ed436853acb67fcbbc36b05db262b38",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "lattice-writer/lattice": {
+    "use_zh": "支持论文排版与格式处理、学术论文起草与写作、前沿论文合集与研读清单的科研技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "An outline rail follows your sections, `\\cite` keys show their reference on hover, and six highlighters with meanings mark what still needs work. Start a project from a NeurIPS, ICML, ICLR, ACL, CVPR (includin…",
+    "source_url": "https://github.com/lattice-writer/lattice/blob/main/README.md",
+    "source_sha": "e27bf8542c7047b595ea18162f2d938af55a462d",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "docsagent/docsagent": {
+    "use_zh": "人工智能与深度学习：Zotero 与参考文献管理、文献精准问答与原文溯源技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "DocsAgent MCP — Zotero, Obsidian & Apple Notes for AI agents 📚⚡",
+    "source_url": "https://github.com/docsagent/docsagent/blob/main/README.md",
+    "source_sha": "84a42d484b5554e18220f5f47bc3ab7140e2577b",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "cookjohn/gs-skills": {
+    "use_zh": "支持Zotero 与参考文献管理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Search papers, track citations, get full-text links, and export to Zotero — all from the Claude Code CLI.",
+    "source_url": "https://github.com/cookjohn/gs-skills/blob/master/README.md",
+    "source_sha": "6af86d8ca78d48c0d72957798148b24c6317842e",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "exon-research/genomi": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Bioinformatics and omics analysis",
+    "source_quote": "Genomi** is an open-source **agent harness for personal genomics**. It gives your AI agent—Codex, Claude Code, Gemini CLI, OpenCode, OpenClaw, Hermes, or any MCP host—a searchable local index of your DNA, offl…",
+    "source_url": "https://github.com/exon-research/genomi/blob/master/README.md",
+    "source_sha": "439403ff064fd62504710d04ce49890b7cdfa2fb",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "benbrastmckie/nvim": {
+    "use_zh": "支持论文排版与格式处理、学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "A feature-rich Neovim configuration with AI integration optimized for LaTeX, Markdown, Jupyter Notebooks, and managing NixOS.",
+    "source_url": "https://github.com/benbrastmckie/nvim/blob/master/README.md",
+    "source_sha": "71640699129122e5321b3c7475ad16c5ae0af7cd",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "runchuan-bu/bioclaw": {
+    "use_zh": "面向生物信息与组学的科研辅助技能",
+    "use_en": "Bioinformatics and omics analysis",
+    "source_quote": "AI-Powered Bioinformatics Research Assistant",
+    "source_url": "https://github.com/Runchuan-BU/BioClaw/blob/main/README.md",
+    "source_sha": "13b918cfdf4129dfa36cc54000552e8035104000",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "spectrai-initiative/innoscale": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary research, data analysis and reproducibility",
+    "source_quote": "**Cited answers.** After a workspace is synced, questions are answered from the indexed files, with the sources shown. **Paper study in one place.** Search ArXiv, PubMed, bioRxiv, and Semantic Scholar, then su…",
+    "source_url": "https://github.com/SpectrAI-Initiative/InnoScale/blob/main/README.md",
+    "source_sha": "52962b3d624c85ed5541dee87762d174935b0544",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "k-dense-ai/science-superpowers": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Science Superpowers is a complete computational-science methodology for your research agents, built on a set of composable skills plus initial instructions that make sure your agent actually uses them. It has…",
+    "source_url": "https://github.com/K-Dense-AI/science-superpowers/blob/main/README.md",
+    "source_sha": "1e7c34a97508d3e7e0a0b38de1778c17ae33f199",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "alaliqing/claude-paper": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "**Automatic PDF parsing** - Extract title, authors, abstract, links, and complete paper text **Context-safe previews** - Save complete text to `paper.txt` while keeping a 50k preview in metadata **Code reposit…",
+    "source_url": "https://github.com/alaliqing/claude-paper/blob/main/README.md",
+    "source_sha": "dc302b74fd463358144ca586c9f6665fa24e8b4a",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "lucaswangzcx/literature-downloader-skill": {
+    "use_zh": "支持多源文献检索与追踪的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "面向中国大学生、研究生、博士和老师的中文文献检索与合法全文获取 Codex Skill。",
+    "source_url": "https://github.com/Lucaswangzcx/literature-downloader-skill/blob/main/README.md",
+    "source_sha": "f0446d9cf401413de26f6965137ad1f276c84537",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "firecrawl/firecrawl-claude-plugin": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Cross-disciplinary research, data analysis and reproducibility",
+    "source_quote": "This plugin includes twenty-one skills: the core `firecrawl` skill, plus workflows for brand assets, business contacts, website design, professional enrichment, lead discovery, fantasy sports, deep research, j…",
+    "source_url": "https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/README.md",
+    "source_sha": "b332fb07b5441f2ed1ed9302470432f2ac06e093",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "rimagination/easyslides": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Turn a research paper into editable PowerPoint slides for a journal club, thesis defense or grant review. Keep the original figures and their sources.",
+    "source_url": "https://github.com/Rimagination/easyslides/blob/main/README.md",
+    "source_sha": "aad754a2cf2dd8c4a3f11ef54a9fe0446e3f7030",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "fanglei-liu/paper-preflight": {
+    "use_zh": "人工智能与深度学习：Zotero 与参考文献管理、模拟审稿与返修回复技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Language models invent references, and copy-pasted BibTeX carries wrong years, wrong authors and dead DOIs. paper-preflight reads your paper (LaTeX, Word, Markdown, Typst, a PDF or a plain reference list) and…",
+    "source_url": "https://github.com/Fanglei-Liu/paper-preflight/blob/main/README.md",
+    "source_sha": "cbb0ad903633c0295b2904952bf52873254b8604",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "leima-max/origin-pro-mcp-skill": {
+    "use_zh": "支持可编辑科研图表制作、科研配图与数据可视化的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "This repository is a sanitized, reusable package. It does not contain personal API keys, Zotero configuration, local workspace state, generated experiment outputs, or machine-specific MCP configuration.",
+    "source_url": "https://github.com/leima-max/origin-pro-mcp-skill/blob/main/README.md",
+    "source_sha": "250ebf5452d6536db75a516d7a3fc2a29692b418",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "jaccen/awesome-gaussian-skills": {
+    "use_zh": "人工智能与深度学习：多源文献检索与追踪、前沿论文合集与研读清单技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "Why This Repo? Live Demo Quick Start Integrations Online Book What's New (Oct 2026) Knowledge Base ⭐ Featured Skill: cg-paper-writing 18 AI-Powered Skills Visualization Samples Research Innovation Highlights R…",
+    "source_url": "https://github.com/jaccen/Awesome-Gaussian-Skills/blob/main/README.md",
+    "source_sha": "c3c25ac4052f2e994007357b438d503e74f083c9",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "agents365-ai/zotero-cli-ai": {
+    "use_zh": "支持Zotero 与参考文献管理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "zot — A Zotero CLI for Any AI Agent",
+    "source_url": "https://github.com/Agents365-ai/zotero-cli-ai/blob/main/README.md",
+    "source_sha": "8d761ee3ffb95e16bef375462a7fe82ece0cfd91",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "flamingotom/auto-cv": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "一个基于 LaTeX 的中文简历模板，配合 Claude Code 的 `/Auto-CV` 对话式技能，实现**自然语言描述、生成简历 PDF**。",
+    "source_url": "https://github.com/flamingoTOM/Auto-CV/blob/main/README.md",
+    "source_sha": "a2ca557962d94ece9a97720f2775a6e9604e4a14",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "calix-l/awesome-latex-skills": {
+    "use_zh": "人工智能与深度学习：论文排版与格式处理、学术论文起草与写作技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "NeurIPS · ICML · CVPR · ACL/EMNLP · ICLR · ECCV · AAAI · TMLR · IEEE · Nature · Science · COLING · KDD · SIGIR · Interspeech.",
+    "source_url": "https://github.com/Calix-L/awesome-latex-skills/blob/main/README.md",
+    "source_sha": "9336d5a7468d517ed3c02c16a202042e8decb9b3",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "polaris-aeterna/loom-notes": {
+    "use_zh": "支持论文排版与格式处理、论文精读与研究笔记、前沿论文合集与研读清单的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Notes you both **read** and **fill**: statements and intuition to take in, blanks and proof-skeletons to work out. Learn by active recall, on paper that looks like an illuminated manuscript.*",
+    "source_url": "https://github.com/Polaris-Aeterna/loom-notes/blob/main/README.md",
+    "source_sha": "ef247051fe99a4560c783090b96eb9f63260e9a1",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "trahloff/aldine": {
+    "use_zh": "支持Zotero 与参考文献管理、论文排版与格式处理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Aldine is a self-hosted, open-source collaborative LaTeX editor and an Overleaf alternative. It is slim and built for speed: real-time multi-cursor editing, every project a real git repo with branches, native…",
+    "source_url": "https://github.com/trahloff/Aldine/blob/main/README.md",
+    "source_sha": "8b4f3012c1416232f126af1392cf97ac01f96cf1",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "cyanheads/pubmed-mcp-server": {
+    "use_zh": "面向生物信息与组学的科研辅助技能",
+    "use_en": "Bioinformatics and omics analysis",
+    "source_quote": "Biomedical literature from PubMed, PubMed Central, and Europe PMC. Search it, fetch metadata and full text, resolve identifiers and partial citations, format references, and ground queries in MeSH vocabulary…",
+    "source_url": "https://github.com/cyanheads/pubmed-mcp-server/blob/main/README.md",
+    "source_sha": "3c47399a9863a38db5e5d79a9991c0c3ca3a32a4",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "ltczding-gif/ref-downloader": {
+    "use_zh": "支持Zotero 与参考文献管理、系统性文献综述的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "**Stop losing an afternoon to chasing reference PDFs by hand.** One DOI, PDF, `.bib`, `.ris`, or Zotero collection in — verified main PDFs, supplementary materials, and Zotero/Obsidian manifests out.",
+    "source_url": "https://github.com/ltczding-gif/ref-downloader/blob/main/README.md",
+    "source_sha": "70445da990d7e96cc1d2a769d4f368d461295e2c",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "boheling/deltasci": {
+    "use_zh": "面向人工智能与深度学习的科研辅助技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "**A verification layer for scientific work.** Paste any scientific text — or a whole PDF — and every PMID, DOI, arXiv ID and GitHub repo is checked against the real record: does it exist, does its metadata mat…",
+    "source_url": "https://github.com/boheling/deltasci/blob/main/README.md",
+    "source_sha": "136eaee94a9e1c50b94cf1ef61aea8bcba060f32",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "piaoyangguohai1/cli-anything-zotero": {
+    "use_zh": "人工智能与深度学习：Zotero 与参考文献管理、论文精读与研究笔记技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Let AI manage your Zotero library.**",
+    "source_url": "https://github.com/PiaoyangGuohai1/cli-anything-zotero/blob/main/README.md",
+    "source_sha": "3a19a0d1efbc6ecfd3b07641b339962b41ece8ad",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "hajimi-kun/latex-to-word-workflow": {
+    "use_zh": "支持Zotero 与参考文献管理、论文排版与格式处理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "LaTeX-to-Word conversion is highly dependent on the manuscript, target template, citation workflow, numbering semantics, and local Word environment. This skill therefore provides a lean routing contract, detai…",
+    "source_url": "https://github.com/hajimi-kun/latex-to-word-workflow/blob/main/README.md",
+    "source_sha": "63af9b663fe99a0208fc3a663ae5ed1f7da4994a",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "cookjohn/wos-skills": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Search papers, extract metadata, navigate results, export citations, download PDFs, and push to Zotero — all from the Claude Code CLI.",
+    "source_url": "https://github.com/cookjohn/wos-skills/blob/main/README.md",
+    "source_sha": "9dd93975f314d40aef5c8e64bcf59aee06bf4598",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "sokolovgit/kpi-thesis": {
+    "use_zh": "支持论文排版与格式处理、学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "LaTeX-клас і шаблони для дипломного проєкту бакалавра й курсових робіт КПІ ім. Ігоря Сікорського, ФІОТ, кафедра інформатики та програмної інженерії (ОП «Інженерія програмного забезпечення інформаційних систем»…",
+    "source_url": "https://github.com/sokolovgit/kpi-thesis/blob/main/README.md",
+    "source_sha": "d9f5114b396e4491f46756585360c74b08d65f43",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "ghqqqq/codex-overleaf-link": {
+    "use_zh": "支持论文排版与格式处理、学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Codex Overleaf Link Empower Overleaf with Codex and Antigravity.",
+    "source_url": "https://github.com/Ghqqqq/codex-overleaf-link/blob/main/README.md",
+    "source_sha": "22fccc7b69ab398240f42b6900a7199cb6f26812",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "nanoagentteam/research-claw": {
+    "use_zh": "人工智能与深度学习：多源文献检索与追踪、论文排版与格式处理技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Research Claw is a personal AI research assistant you run on your own machine. It manages your LaTeX projects, syncs with Overleaf, searches literature, tracks deadlines — and answers you on the channels you a…",
+    "source_url": "https://github.com/nanoAgentTeam/research-claw/blob/main/README.md",
+    "source_sha": "51932269288da1baa4282fff4bbaeb46ea3280c9",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "qinshengqian/overleaf-remote-skills": {
+    "use_zh": "支持论文排版与格式处理的科研技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Directly edit and manage Overleaf projects from Codex or a terminal. The bundled enhanced `olcli` sends small, verified remote changes instead of requiring a download-edit-upload cycle for the whole project.",
+    "source_url": "https://github.com/qinshengqian/overleaf-remote-skills/blob/main/README.md",
+    "source_sha": "3f85f5c8f30045d0e4a885caac3b8f86ac755403",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "jlsteenwyk/iris": {
+    "use_zh": "支持科研配图与数据可视化的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "Make a figure a reader can check.** Start from a measurement, draw the relevant anatomy, show the individual observations and follow the result back to its source.",
+    "source_url": "https://github.com/JLSteenwyk/iris/blob/main/README.md",
+    "source_sha": "d9098829ad90148f73c051a8b2d2393d85b707ac",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "deuslirio/ufgtex-presentation": {
+    "use_zh": "支持学术汇报 PPT 制作、论文排版与格式处理的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "What is it? A Latex template to help students, professors, or researchers from Universidade Federal de Goiás (UFG) to prepare their presentation slides in the **format 16:9**. This template is based on the ver…",
+    "source_url": "https://github.com/deuslirio/UFGTeX-Presentation/blob/master/README.md",
+    "source_sha": "1bce11966eb893b63b2b75462b41ac7a63ca0f43",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "xuezheng627/zotero-literature-visualizer": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "`zotero-literature-visualizer` 是面向 Codex 的学术文献工作流 skill。它可从研究主题或已有 Zotero 文献库出发，完成文献检索、期刊质量核查、已有本地 PDF 的全文整理、Zotero 条目整理、中英文研究摘要，以及交互式文献 dashboard 的生成。",
+    "source_url": "https://github.com/xuezheng627/zotero-literature-visualizer/blob/main/README.md",
+    "source_sha": "3c8fa8f5c86c60ff71cd5362faccfda3ca6ee62b",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "appleweiping/oneiros": {
+    "use_zh": "人工智能与深度学习：全流程自动化科研探索与实验、模拟审稿与返修回复技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "English &middot; 简体中文 &middot; Architecture &middot; Result Contract &middot; 14 Portable Skills &middot; Live W1-W7 Trace &middot; ICML Paper &middot; NeurIPS D&amp;B Paper &middot; ICLR Paper",
+    "source_url": "https://github.com/appleweiping/Oneiros/blob/main/README.md",
+    "source_sha": "b92b5096251c4746c0c40fda389cb0afb3853a34",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "digitalarchivst/open-genealogy": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Historical archives and textual study",
+    "source_quote": "A toolkit of **AI prompts and utilities for genealogical research**, designed to follow the Genealogical Proof Standard (GPS). For genealogists at every level — from hobbyists exploring their first census reco…",
+    "source_url": "https://github.com/DigitalArchivst/Open-Genealogy/blob/main/README.md",
+    "source_sha": "caa4e280a3a930dce23bedc064aa2a04915c6d54",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "xuzhougeng/wispstudy": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Home page · Install · Features · FAQ · Tutorials · Zotero import · Command line and MCP · Data and privacy · Development",
+    "source_url": "https://github.com/xuzhougeng/WispStudy/blob/main/README.md",
+    "source_sha": "6ce92b7390aecea57169847c4059cab47bc6f1f7",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "battam1111/omniseek": {
+    "use_zh": "人工智能与深度学习：多源文献检索与追踪、前沿论文合集与研读清单技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Give your AI agent the parts of the internet web search doesn't reach.**",
+    "source_url": "https://github.com/Battam1111/omniseek/blob/main/README.md",
+    "source_sha": "b63f9341ca447d94fd779afc90c0d24aa695c915",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "deathcats4/instsci-workflow": {
+    "use_zh": "法学检索与文书：Zotero 与参考文献管理技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "InstSci Workflow is a public preview build for researchers who want a cleaner way to collect papers, verify access, and hand finished PDFs into Zotero.",
+    "source_url": "https://github.com/deathcats4/instsci-workflow/blob/main/README.md",
+    "source_sha": "593ead94b97957dbe011ed2f4faa0a3f04327761",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "amet13/overfull": {
+    "use_zh": "支持Zotero 与参考文献管理、多源文献检索与追踪、论文排版与格式处理的科研技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "**Does every reference exist and match?** Each entry is looked up in CrossRef, doi.org, arXiv, DBLP, Semantic Scholar, the ACL Anthology, Europe PMC and OpenAlex. A DOI that points to another paper, a title no…",
+    "source_url": "https://github.com/Amet13/overfull/blob/main/README.md",
+    "source_sha": "37a7d7036e330a57ccd53465c4b649543c6ed164",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "rimagination/easygee": {
+    "use_zh": "地球科学与遥感分析",
+    "use_en": "Earth sciences and remote sensing",
+    "source_quote": "在地图上圈选研究区，用自然语言调用 Google Earth Engine 筛选遥感影像、运行分析和查看结果。**",
+    "source_url": "https://github.com/Rimagination/easygee/blob/main/README.md",
+    "source_sha": "ea5988ea8a7290999f35496fdcc3b58e278b56e7",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "rimagination/thu-digitizer": {
+    "use_zh": "科研配图、流程图与汇报文稿制作",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "Extract data from charts in research PDFs or images. Check each digitized point against the original plot using a CSV, an overlay and a calibration report. English quick start",
+    "source_url": "https://github.com/Rimagination/thu-digitizer/blob/main/README.md",
+    "source_sha": "c9c1102abebd36e55e1b3dfdb1360cd198de9db5",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "bubble-ooo/zotero-research-assistant-skill": {
+    "use_zh": "支持Zotero 与参考文献管理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "📚 Zotero Research Assistant Skill",
+    "source_url": "https://github.com/Bubble-OoO/zotero-research-assistant-skill/blob/main/README.md",
+    "source_sha": "0540311ca722d785f09d4b3bc2001be67c814bac",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "patsnap/patent-literature-search-mcp": {
+    "use_zh": "临床与生物医学：学术成果转专利撰写、多源文献检索与追踪技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Patent & Literature Search MCP",
+    "source_url": "https://github.com/patsnap/patent-literature-search-mcp/blob/main/README.md",
+    "source_sha": "064d00855ed8269d26bb9defd74920f3f4045652",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "cookjohn/sd-skills": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Search papers, browse journals, extract metadata, export citations, download PDFs, and push to Zotero — all from the Claude Code CLI.",
+    "source_url": "https://github.com/cookjohn/sd-skills/blob/master/README.md",
+    "source_sha": "640281f7d46d2a35c9367e5f24bbff4927602cdf",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "ordinary-s/falsify-the-problem": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "falsify-the-problem — An Agent Skill for Problem Framing",
+    "source_url": "https://github.com/ordinary-s/falsify-the-problem/blob/master/README.md",
+    "source_sha": "048a67247ecb67eb0d2fee9a06801143e9e4222f",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "dgilford/ai-science-toolkit": {
+    "use_zh": "人工智能与深度学习：模拟审稿与返修回复、硕博科研进阶规划技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "| Skill | Command | Purpose | |---|---|---| | **ai-review** | `/ai-review` | Comprehensive senior-engineer repo review; orchestrates a parallel fan-out that delegates to code-review/security-review/unstale/ove…",
+    "source_url": "https://github.com/dgilford/ai-science-toolkit/blob/main/README.md",
+    "source_sha": "7a9c4daf1dc4a00128e77ae456062ab20987eb63",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "ruisi-lu/academic-literature-mining-skill": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "A citation-complete, agent-assisted scholarly literature mining system built in Rust. It discovers academically valuable papers, verifies persistent identifiers, downloads authorized PDFs, optionally hands sub…",
+    "source_url": "https://github.com/Ruisi-Lu/academic-literature-mining-skill/blob/main/README.md",
+    "source_sha": "dbca33da007a2ffc115ab2ea52dd82748cd9c13b",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "zechang-xiong/chinese-reference-formatter-skill": {
+    "use_zh": "支持Zotero 与参考文献管理、学术论文起草与写作的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "把“只有题名”的文献，整理成可核验的中文论文参考文献和 BibTeX。",
+    "source_url": "https://github.com/Zechang-Xiong/chinese-reference-formatter-skill/blob/main/README.md",
+    "source_sha": "aa099fb267805837066ee14446b13132439b24c8",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "jxtse/scientific-research-skills": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "🔬 Scientific Research Skills",
+    "source_url": "https://github.com/jxtse/scientific-research-skills/blob/main/README.md",
+    "source_sha": "b2c987891f8419cb654df64abda41ed445bbf8ba",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "opensourceagi/qwksearch-research-agent": {
+    "use_zh": "支持文献精准问答与原文溯源、学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "🔍 **Web Search** - 100+ popular sites search across 10 categories: Web Search, Academic, Videos, Images, Files, News, etc 📝 **Article Preview** - Extract, format with APA cite, and summarize articles, PDFs, Yo…",
+    "source_url": "https://github.com/OpenSourceAGI/qwksearch-research-agent/blob/master/README.md",
+    "source_sha": "bdd948e7026d46ef1ddabe4cdb3972e44d0aeefd",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "oscardvs/zoteus": {
+    "use_zh": "支持Zotero 与参考文献管理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "A Zotero MCP server for Claude, ChatGPT and any other MCP client.**",
+    "source_url": "https://github.com/oscardvs/zoteus/blob/main/README.md",
+    "source_sha": "c019e24b0fb23c4359a2f37fb106bb0cc8350a06",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "color4-alt/citecheck": {
+    "use_zh": "支持学术论文起草与写作的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "CiteCheck — Cross-Agent Citation Verification Skill",
+    "source_url": "https://github.com/color4-alt/CiteCheck/blob/main/README.md",
+    "source_sha": "535dc78d1776445d21c93e294ccd2807a6c2b3bf",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "dechenzhang/valg-ml-theory-agent": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "🚀 Quick Start | 🔥 Why It Matters | ⚙️ Workflow | 🧪 Case Studies | 📚 Documentation | 📝 Citation",
+    "source_url": "https://github.com/DechenZhang/VALG-ML-Theory-Agent/blob/main/README.md",
+    "source_sha": "3036f433804cd33432fed14253d1b31c9f3c2368",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "lehengthu/humanize-ml-paper": {
+    "use_zh": "人工智能与深度学习：论文排版与格式处理、学术论文起草与写作技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "An agent skill for writing ML conference papers (ICLR, NeurIPS, ICML) in the style of human-written papers.**",
+    "source_url": "https://github.com/LehengTHU/humanize-ml-paper/blob/main/README.md",
+    "source_sha": "ae931254e36a4aed85d675ec7174599169a87105",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "mmthebest/research-architect": {
+    "use_zh": "支持学术论文起草与写作的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "It provides an end-to-end research workflow for building a study from scratch: selecting a research question, conducting a focused literature review, identifying the research gap, designing the study, organizi…",
+    "source_url": "https://github.com/mmTheBest/Research-Architect/blob/main/README.md",
+    "source_sha": "632ee4d1e894b88495f194fda20bef7a58a0bfcf",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "drguptavivek/zotero-use": {
+    "use_zh": "支持Zotero 与参考文献管理、论文排版与格式处理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "This is an agent skill for my Zotero workflow. It is written for any coding/research agent that can load local skills and follow file-based instructions.",
+    "source_url": "https://github.com/drguptavivek/zotero-use/blob/main/README.md",
+    "source_sha": "eeea2c5a26fd35476b708466c626ef0ce800538b",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "amelieloher/math-paper-skills": {
+    "use_zh": "支持论文排版与格式处理、学术论文起草与写作、前沿论文合集与研读清单的科研技能",
+    "use_en": "Mathematics and mathematical modeling",
+    "source_quote": "Agent skills for writing research-level mathematics in LaTeX, for making figures and animations that express a mathematical idea, and for turning a finished paper into an audited, interactive \"visual paper\" we…",
+    "source_url": "https://github.com/amelieloher/math-paper-skills/blob/main/README.md",
+    "source_sha": "02d4a3e4d27b66e2833963e7136be42991ecf3d4",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "pinshuai/literature-review-skill": {
+    "use_zh": "支持系统性文献综述的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "A Claude Code skill for conducting systematic, comprehensive literature reviews — searching academic databases, screening and synthesizing findings thematically, verifying every citation, and generating a prof…",
+    "source_url": "https://github.com/pinshuai/literature-review-skill/blob/main/README.md",
+    "source_sha": "43a96906cf5d523c30f2e8207be535143fb70136",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "amet13/proofback": {
+    "use_zh": "支持模拟审稿与返修回复、论文排版与格式处理、论文精读与研究笔记的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Your supervisor sent the PDF back with forty-seven marks on chapter 3. proofback reads them and tells you, for each one, the file, line and characters in your LaTeX source it refers to. It keeps a record of wh…",
+    "source_url": "https://github.com/Amet13/proofback/blob/main/README.md",
+    "source_sha": "e3af0f1ffff1db6ba07b13e2de7d937275a49e5d",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "cislab-hkust/revise-paper": {
+    "use_zh": "支持论文排版与格式处理、前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Paper structure, reverse outline, and narrative flow Title, abstract, introduction, related work, and conclusion Grammar, terminology, abbreviations, tense, and LaTeX typography Figures, tables, captions, cros…",
+    "source_url": "https://github.com/CISLab-HKUST/revise-paper/blob/main/README.md",
+    "source_sha": "1b279b48b8e6261d3dbda9d2b1a7033dd23c3721",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "kerim/zotero-code-execution": {
+    "use_zh": "支持Zotero 与参考文献管理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Efficient multi-strategy Zotero search using code execution pattern",
+    "source_url": "https://github.com/kerim/zotero-code-execution/blob/main/README.md",
+    "source_sha": "8e6acd1de092f0c73416808bddd19d6ad6678d38",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "rimagination/scansci-svg": {
+    "use_zh": "科研配图、流程图与汇报文稿制作",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "Create editable scientific illustrations and botanical line drawings in SVG.** Give the agent a photo, a sketch or an existing figure. Specify which parts should remain independently editable. You get SVG sour…",
+    "source_url": "https://github.com/Rimagination/scansci-svg/blob/main/README.md",
+    "source_sha": "67e79ab369a8a2cd7577377566969fa0167f3211",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "alstonlo/camera-ready": {
+    "use_zh": "支持学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "An editing skill for camera-ready academic writing.",
+    "source_url": "https://github.com/alstonlo/camera-ready/blob/main/README.md",
+    "source_sha": "eef0bfc110ae8431601da4754f63fd31fa0e87c4",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "jmrplens/libgen-mcp": {
+    "use_zh": "临床与生物医学：多源文献检索与追踪、前沿论文合集与研读清单技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "A Model Context Protocol (MCP) server, written in Go, for federated search, citation and reading of books, papers, comics, magazines and standards across the Library Genesis catalog and open-access sources.**…",
+    "source_url": "https://github.com/jmrplens/libgen-mcp/blob/main/README.md",
+    "source_sha": "a4cd07e4c9312f7fa20d8b250f5ed3129b02b5e5",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "richard-kim-79/archora-skills": {
+    "use_zh": "支持模拟审稿与返修回复、实验设计与复现评测、科学计算与数学建模的科研技能",
+    "use_en": "Mock peer review and rebuttal preparation",
+    "source_quote": "| Skill | Description | |-------|-------------| | hypothesis | Generate falsifiable research hypotheses from notes and documents | | validation | Design experimental protocols to test each hypothesis | | draft…",
+    "source_url": "https://github.com/richard-kim-79/archora-skills/blob/main/README.md",
+    "source_sha": "b14b8220f0c75557a41293efe329736fdadc2a4b",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "zakeryzhu/agent-for-research": {
+    "use_zh": "支持Zotero 与参考文献管理、多源文献检索与追踪、论文精读与研究笔记的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "An AI research agent built into Zotero.**",
+    "source_url": "https://github.com/ZakeryZhu/Agent-for-Research/blob/main/README.md",
+    "source_sha": "ba6bd1391a7c5dc079450abca896ec0c89af39fc",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "eliot5566/paper-radar": {
+    "use_zh": "人工智能与深度学习：系统性文献综述、多源文献检索与追踪技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "About 1,500 new papers reach arXiv every weekday. Paper Radar tells you which few to read, and why.**",
+    "source_url": "https://github.com/Eliot5566/paper-radar/blob/main/README.md",
+    "source_sha": "cfd46c8c03f87f197bd2c0baa21f839d13da217f",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "l0o0/scholar-sketch": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Markdown &amp; Whiteboard for Zotero",
+    "source_url": "https://github.com/l0o0/scholar-sketch/blob/main/README.md",
+    "source_sha": "56534604374dd534e853643da95834c37e40ca84",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "xiuyiw/cfd-scipaper-agent": {
+    "use_zh": "支持科研配图与数据可视化、学术论文起草与写作、科学计算与数学建模的科研技能",
+    "use_en": "Physics modeling and computation; Mechanical engineering and robotics simulation",
+    "source_quote": "CFD-Paper-Agent is an open-source, author-in-the-loop workflow for turning mature CFD evidence into defensible paper topics, figures, and manuscript prose. Its host-assisted materials-to-manuscript workflow co…",
+    "source_url": "https://github.com/Xiuyiw/CFD-SCIPaper-Agent/blob/main/README.md",
+    "source_sha": "4c99ebc74a3dfe8436d3ec1244cc80ffa4a98b5a",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "issol14/paper2code-skill": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Paper2Code** is a Claude Code Skill that systematically converts research papers (PDF/arXiv) into fully functional, reproducible code. Unlike naive approaches that simply feed papers to an LLM, this skill uses…",
+    "source_url": "https://github.com/issol14/paper2code-skill/blob/main/README.md",
+    "source_sha": "0be65371eec6bc2d3be1c6d034740b8ef93d0382",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "hujizhou35-cmd/journal-cover-letter-tutorial": {
+    "use_zh": "信息管理与文献计量分析",
+    "use_en": "Information management and bibliometrics",
+    "source_quote": "Write a journal cover letter from manuscript files—or improve the Skill with manuscript and expert-letter examples.",
+    "source_url": "https://github.com/hujizhou35-cmd/journal-cover-letter-tutorial/blob/main/README.md",
+    "source_sha": "21cc945e1c4ffc804b6c59c9d50bc89cd4d280f4",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "proyecto26/sherlock-ai-plugin": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary research, data analysis and reproducibility",
+    "source_quote": "📚 **2. Deep Research (The Detective)** The heavy lifter for comprehensive reports.* **Multi-Pass Drafting**: Spawns parallel sub-agents to draft different sections of a report. **Evidence Tracking**: Maintains…",
+    "source_url": "https://github.com/proyecto26/sherlock-ai-plugin/blob/main/README.md",
+    "source_sha": "04a250ec371526630352a2ec9988789d572dd590",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "pengqianhan/codex-paper-figure-skill": {
+    "use_zh": "支持科研配图与数据可视化的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Generate paper-style workflow diagrams, mechanism figures, model architecture figures, experimental design diagrams, and graphical abstract drafts from manuscript text. Use `image_gen` for composition explorat…",
+    "source_url": "https://github.com/pengqianhan/codex-paper-figure-skill/blob/main/README.md",
+    "source_sha": "22568d85e360565afb7403c32a6e260024f0d43b",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "hungryangel/claude-paper-setup": {
+    "use_zh": "支持Zotero 与参考文献管理、学术论文起草与写作的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "설치는 링크 한 줄입니다. Claude Code에 붙여넣으면 논문 폴더·작업 규칙·Zotero 연결까지 세팅하고, 그다음은 `RQ` → `선행연구` → `분석` → `초안` → `리뷰어 답변`이 한 폴더에서 이어집니다. 리뷰어 코멘트는 1:1 대응표로 매칭해 답변서(Response Letter)와 수정본(Manuscript)을 함께 추적하고, 확인하지 못한 인용은 `[un…",
+    "source_url": "https://github.com/hungryangel/claude-paper-setup/blob/main/README.md",
+    "source_sha": "4200952ff59d1ee774f86eb5dfc86d95665acd4e",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "rimagination/scansci-harness": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "证据优先的科研 AI 工作台：从找论文到交付成果，每一步都能回到原文。 多源检索并获取全文，在本地知识库做句子级证据召回、原文高亮与引用核验，支撑证据问答和文献综述。 Pi Agent 按任务编排模型、工具与技能，进一步制作学术幻灯片；证据不足时明确说明，不编造。",
+    "source_url": "https://github.com/Rimagination/scansci-harness/blob/main/README.md",
+    "source_sha": "42164045ad7de04998bf5196e8fffdca9d45cc57",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "longkou1988/cnki-skills": {
+    "use_zh": "支持Zotero 与参考文献管理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "| 技能 | 用途 | |---|---| | cnki-search | 基础关键词检索 | | cnki-advanced-search | 主题、篇名、作者、机构、来源与日期筛选 | | cnki-parse-results | 提取结果、去重、保留原始排序 | | cnki-navigate-pages | 翻页、每页条数、日期排序 | | cnki-paper-detail | 完整题录、摘要、可访问全文…",
+    "source_url": "https://github.com/longkou1988/cnki-skills/blob/main/README.md",
+    "source_sha": "cd9dc9be9ab6be73a3d68dac937d38d39fdb15e6",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "kingslayer-bot/paper-reading-skill": {
+    "use_zh": "学术论文精读、翻译与笔记结构化",
+    "use_en": "Paper reading, translation and structured notes",
+    "source_quote": "Paper Reading Skill · 面向 AI Agent 的论文阅读 Skill",
+    "source_url": "https://github.com/Kingslayer-bot/paper-reading-skill/blob/main/README.md",
+    "source_sha": "9968a2964dd75d4e6479bb947748daaca1db5673",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "howardtuan/anything-to-journal": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Turn anything in one research folder into an evidence-traceable journal manuscript, editable LaTeX project, inspected PDF, local PDF/LaTeX Workspace, and one-file Overleaf upload.",
+    "source_url": "https://github.com/howardtuan/Anything-to-Journal/blob/main/README.md",
+    "source_sha": "dec46e8bc9669a3393da3b4b713d85a336fe876a",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "jiadizhunine/deeptutor": {
+    "use_zh": "跨学科通用科研辅助工作流",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "在选择研究生导师之前，用 AI 做一次深度尽职调查。DeepTutor 自动检索导师的学术成果、学生去向、社交舆情与实验室文化，生成一份独立的 HTML 评估报告，帮你做出更明智的读研决策。",
+    "source_url": "https://github.com/jiadizhunine/deeptutor/blob/main/README.md",
+    "source_sha": "6ea2b292ecfaf2fa69d3e0973ac52f7ed3b2fe7d",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "taewooopark/scholar-megasearch": {
+    "use_zh": "临床与生物医学：系统性文献综述、多源文献检索与追踪技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Massive multi-source academic literature search for Claude Code and Codex. One skill that fans out subagents across 20+ scholarly databases, merges everything into a single deduplicated corpus, and acquires th…",
+    "source_url": "https://github.com/TaewoooPark/scholar-megasearch/blob/main/README.md",
+    "source_sha": "485b5cda0bd46f9f777af4f837176967f4f2d331",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "youngeun1209/oh-my-claudecode-research": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Mock peer review and rebuttal preparation",
+    "source_quote": "OMCR is a research workspace for Claude Code: six agents — `@supervisor`, `@analysis-implementer`, `@paper-writer`, `@figure-descriptor`, `@reviewer`, `@literature-curator` — you work alongside on hypothesis…",
+    "source_url": "https://github.com/youngeun1209/oh-my-claudecode-research/blob/main/README.md",
+    "source_sha": "360520d898014f1db05285a152f96f0eb235adc9",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "u9401066/pubmed-search-mcp": {
+    "use_zh": "生物信息与组学：系统性文献综述、多源文献检索与追踪技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "**Know when to stop screening**: prioritized `evidence_ledger` batches now carry a `stopping` block with two rules from the screening literature (a gain-curve budget and 100 consecutive excludes). Replayed on…",
+    "source_url": "https://github.com/u9401066/pubmed-search-mcp/blob/master/README.md",
+    "source_sha": "8f7715f870db95ea179a2b0a5af60841150b2bc9",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "nbill27/academic-writing-skills": {
+    "use_zh": "支持学术论文起草与写作的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "| Skill | What it does | | --- | --- | | `academic-writing` | Routes an academic writing task to the smallest suitable skill or chain: outline, draft, edit, audit. Identifies genre, applicable rules, evidence…",
+    "source_url": "https://github.com/Nbill27/academic-writing-skills/blob/main/README.md",
+    "source_sha": "612d4724ef263b4d461a0574c93c9e8976422dd9",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
+  },
+  "yanzhanlin/literature-review-skill": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "学术文献综述全流程的 Claude Code Skills 套件——从找文献、拿 PDF、精读做笔记,到写独立综述论文、写学位论文里的 Lit Review 章。",
+    "source_url": "https://github.com/YANZHANLIN/literature-review-skill/blob/main/README.md",
+    "source_sha": "f1c68ef12ed31f79527ca1343a1503c029ae3d47",
+    "reviewed_at": "2026-12-20",
+    "review_kind": "documentation_only"
   }
 }

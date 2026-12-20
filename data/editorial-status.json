@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20T08:27:11.842675Z",
+  "checked_at": "2026-12-20T15:31:05.231133Z",
   "repos": {
     "openags/paper-search-mcp": {
       "status": "current",
@@ -51,8 +51,8 @@
           "reviewed_blob_sha": "f69d6797419171d323bb7689716fdf08231c0188",
           "current_blob_sha": "d2667571ce8a4fdbe04873f7ecda0e3ccb667745",
           "reviewed_url": "https://github.com/Imbad0202/academic-research-skills/blob/23807f987024f2e038d12fd9e4e5d2a7cc228674/README.md",
-          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/1d38b81509a7d70188a27532359126e96ae6d26c/README.md",
-          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...1d38b81509a7d70188a27532359126e96ae6d26c"
+          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/8a70cb5a6e0a65ed884cc17478533eb655dcdf02/README.md",
+          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...8a70cb5a6e0a65ed884cc17478533eb655dcdf02"
         },
         {
           "path": "docs/SETUP.md",
@@ -60,8 +60,8 @@
           "reviewed_blob_sha": "3b32de8c6c35362ccaa626aa9ae327eccf16aea1",
           "current_blob_sha": "c9681235853119ab52021d86be2528175b3f6866",
           "reviewed_url": "https://github.com/Imbad0202/academic-research-skills/blob/23807f987024f2e038d12fd9e4e5d2a7cc228674/docs/SETUP.md",
-          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/1d38b81509a7d70188a27532359126e96ae6d26c/docs/SETUP.md",
-          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...1d38b81509a7d70188a27532359126e96ae6d26c"
+          "current_url": "https://github.com/Imbad0202/academic-research-skills/blob/8a70cb5a6e0a65ed884cc17478533eb655dcdf02/docs/SETUP.md",
+          "diff_url": "https://github.com/Imbad0202/academic-research-skills/compare/23807f987024f2e038d12fd9e4e5d2a7cc228674...8a70cb5a6e0a65ed884cc17478533eb655dcdf02"
         }
       ]
     },

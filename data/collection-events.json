@@ -1,802 +1,5 @@
 [
   {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "0antique/auto-visio-helper",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "0xe1337/thesis-figure-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "1692775560/dsh-mimir-academic-research",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "199-biotechnologies/claude-deep-research-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "7tocr/paper2patent",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "adkid-zephyr/anti-defensive-writing-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "adkid-zephyr/oral-paper-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "aipoch/medical-research-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "aiscientists-dev/academic-humanizer",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "alephpi/texo",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "alfonso0512/research-writing-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "anon-research-tools/academic-literature-route",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "ar9av/paperorchestra",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "aspi6246/claude-code-skills-for-academics",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "bohyy/academic-ai-prompt",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "boom5426/nature-paper-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "brycewang-stanford/auto-empirical-research-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "brycewang-stanford/auto-research-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "brycewang-stanford/awesome-journal-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "cheneternity/zotero-analytical-workflow-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "chenliu-1996/figures4papers",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "chtc66/academic-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "citrus-bit/anaxa",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "claesbackman/ai-research-feedback",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "clin-c/paper-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "cloudwave818/ieee-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "congcongwang0122/zotero-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "cookjohn/cnki-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "cpt13-g/clarify-research-idea",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "csmar432/finai-research",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "delibae/claude-prism",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "doryoku1223/lunwen-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "dqxcj-a11y/thesis-skill-hub",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "drchronx/ai-agent-research-starter-kit",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "dushiqi1987/codex-remote-bridge",
-    "action": "renamed",
-    "to": "dushiqi1987/codex-remote-skill"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "dushiqi1987/codex-remote-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "edwardxlai/easyread",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "fakerqwq/social-science-paper-writing-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "fcakyon/phd-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "flonat/flonat-research",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "ganzhi-black/humanities-thesis-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "handsomezr-netizen/ko5.6sol",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "hanlulong/econ-writing-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "haojae/scipilot-writing-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "haonanalex/mgmt-paper-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "hkcanan/katmer-code",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "hkustdial/supervisor-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "hoochanlon/hamuleite",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "hrdzhu/modelviz-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "huangkiki/dailypaper-skills",
-    "action": "removed",
-    "reasons": [
-      "skill",
-      "skills",
-      "agent skill",
-      "research",
-      "paper",
-      "review",
-      "missing_high_confidence_academic_signal"
-    ]
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "huangwb8/chineseresearchlatex",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "hughyau/academicforge",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "imbad0202/academic-research-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "imbad0202/academic-research-skills-codex",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "jesseovo/papercash",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "jihe520/mathmodelagent",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "jihe520/sci-box",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "jimmc414/kosmos",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "juliaerror/econ-topjournal-writing-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "juliye2025/evil-read-arxiv",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "k-dense-ai/scientific-agent-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "kiterlin/anti-defensive-writing",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "leonchaox/qinyan-academic-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "liangdabiao/stem-illustration-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "light0305/light-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "ligphidonk/academic-figure-generator",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "ligphidonk/oh-my--paper",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "limhyungtae/awesome-claudecode-paper-proofreading",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "lishix520/academic-paper-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "liuxiangjian-ai/reference-checker-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "llmsresearch/paperbanana",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "lmdhq-0420/researchpilot-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "lupynow/math-modeling-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "lzh-phd/topic-feasibility-screener",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "m1n-n9/paper-lifecycle",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "master-cai/research-paper-writing-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "maxwell2732/codex-stata-for-economists",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "maxwell2732/my-submission-formatting-agent",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "maxwell2732/paper-replicate-agent-demo",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "mims-harvard/tooluniverse",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "modelscope/awesome-vibe-research",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "mrlee2r/intelligrapher",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "norman-bury/research-writing-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "openags/paper-search-mcp",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "openlair/dr-claw",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "opennswm-lab/faros",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "orchestra-research/ai-research-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "paperdebugger/paperdebugger",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "pedrohcgs/claude-code-my-workflow",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "pengjunchi0/codex-visio-paper-figure-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "rimagination/instsci",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "shzhao27208/aut_sci_write",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "smbai1998/sci-ps-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "snl-ucsb/paper-writing-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "spark-to-paper-skills/paperjury",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "stephenlzc/ai-powered-literature-review-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "stryxtn/awesome-ai-research-writing",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "thisislittlesky/waterpaper",
-    "action": "removed",
-    "reasons": [
-      "below_min_stars",
-      "skill",
-      "academic",
-      "paper",
-      "literature",
-      "论文"
-    ]
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "tingxiyu/academic-figure-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "trae1oung/paper-plot-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "voltagent/awesome-ai-agent-papers",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "wanshuiyin/auto-claude-code-research-in-sleep",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "weizhena/deep-research-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "wentorai/research-plugins",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "wenyuchiou/ai-research-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "wilbert-md-phd/medical-illustration",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "wp-a/nature-academic-search",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "wubing2023/paperspine",
-    "action": "removed",
-    "reasons": [
-      "research",
-      "paper",
-      "papers",
-      "review",
-      "missing_skill_signal",
-      "missing_high_confidence_academic_signal"
-    ]
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "wycmochi/cn-academic-spark",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "xiao24bei/xiaobei-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "xiaofenggan01/aigc-reduce",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "xiaomacoltai/math-modeling-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "xujingchen1996/research-app-toolkit",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "yanlin-cheng/skill-thesis-writer",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "yb2460/harness-anything",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "yilewang/llm-for-zotero",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "yipng05-max/-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "yjz211/vivid-figures-skill",
-    "action": "renamed",
-    "to": "yjz211/vivid-illustration-skill"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "yjz211/vivid-illustration-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "yrui-cmd/cell",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "yuan1z0825/nature-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "z-liu-xiugou/research-workbench-assistant",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "zheng95z/teach-yourself-research",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "zlanqing/codex-claude-academic-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "zouchenzhen/thesis-defense-pptx-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "zsyggg/paper-craft-skills",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-26T07:28:45Z",
-    "repo": "zyhsechub/chinese-thesis-workbench-skill",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-27T05:04:03Z",
-    "repo": "lamda-nesy/research-starter-kit",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "wubing2023/paperspine",
-    "action": "restored"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "1195343015/nwputhesis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "aarongig/pdf2zh-desktop",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "aaronluo00/phd-survival-guide",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "ace-trump-tech/paper-harness",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "achuan-2/illustrator_sci_toolbox",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "afishinlake/wordformat",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "ahmadhassan-bted/turnitout-humanizer",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "ai-in-transportation-lab/awesome-mechanistic-interpretability",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "ai-in-transportation-lab/awesome-tinyml",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "ai4s-research/ai4s-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "amusi/cvpr2026-papers-with-code",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "andrehuang/academic-writing-agents",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "aperivue/medsci-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "aryan-pardeshi/citeproof-ai-mcp",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "awesome-thesis/awesome-thesis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "bahayonghang/academic-writing-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "beckyglobal/paidtostudyabroad",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "bighuang624/ai-research-tools",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "binary-husky/gpt_academic",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "bitnp/bithesis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "chanchichoi/awesome-face_recognition",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "chb-learner/paperpilot",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "chenruishuo/posterly",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "chi111i/bypassaigc",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "cookjohn/zotero-mcp",
-    "action": "added"
-  },
-  {
     "at": "2026-10-27T15:57:47Z",
     "repo": "crys-chen/ic-guide",
     "action": "added"
@@ -5407,6 +4610,875 @@
   {
     "at": "2026-12-20T07:53:51Z",
     "repo": "triwifarma-commits/sitaka-academic-research-suite",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "54yyyu/zotero-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "gulucaptain/best-paper-writing-skill",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "hansonlegacy/great-aaai-writing-skills",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "paper",
+      "review",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "hkustdial/deepseek-ducktor",
+    "action": "removed",
+    "reasons": [
+      "research",
+      "科研",
+      "missing_skill_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "hkustdial/ducktor",
+    "action": "removed",
+    "reasons": [
+      "codex",
+      "plugin",
+      "research",
+      "missing_strong_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "kedreamix/awesome-talking-head-synthesis",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "learningcircuit/local-deep-research",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "matsuikentaro1/humanizer_academic",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "claude code",
+      "academic",
+      "paper",
+      "papers",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "mikubaka88/ccfa-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "opendatabox/awesome-data-llm",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "visterainer/aidea-zotero",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "wenyuchiou/research-hub",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "wenyuchiou/zotero-skills",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "xuzhougeng/wisp-science",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "gabberflast/academic-pptx-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "docsagent/docsagent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "cookjohn/gs-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "k-dense-ai/claude-skills-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "alaliqing/claude-paper",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "lucaswangzcx/literature-downloader-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "ventr1c/awesome-rl-based-agentic-search-papers",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "firecrawl/firecrawl-claude-plugin",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "silung/scholar-search-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "leima-max/origin-pro-mcp-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "jaccen/awesome-gaussian-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "agents365-ai/zotero-cli-ai",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "dianel555/paper-search-mcp-nodejs",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "calix-l/awesome-latex-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "euniai/awesome-code-agents",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "kaliaboi/mcp-zotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "kujenga/zotero-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "cookjohn/wos-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "ghqqqq/codex-overleaf-link",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "nanoagentteam/research-claw",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "jackkuo666/pubmed-mcp-server",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "qinshengqian/overleaf-remote-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "grll/pubmedmcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "afrise/academic-search-mcp-server",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "45645678a/scholar-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "bubble-ooo/zotero-research-assistant-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "patsnap/patent-literature-search-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "cookjohn/sd-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "ruisi-lu/academic-literature-mining-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "zechang-xiong/chinese-reference-formatter-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "jxtse/scientific-research-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "opensourceagi/qwksearch-research-agent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "dechenzhang/valg-ml-theory-agent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "amelieloher/math-paper-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "eclipse-cj/paper-distill-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "pinshuai/literature-review-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "renyumeng1/mcp_scholar",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "jmrplens/libgen-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "dougwyu/claude-zotero-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "richard-kim-79/archora-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "zakeryzhu/agent-for-research",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "issol14/paper2code-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "linxueyuanstdio/academic-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "xiuyiw/cfd-scipaper-agent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "introfini/mcp-server-zotero-dev",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "lricher7329/zotero-mcp-claude-code",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "maciechen/zotero-mcp-workbuddy-guide",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "wuruiqi/cnki-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "pengqianhan/codex-paper-figure-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "hungryangel/claude-paper-setup",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "kingslayer-bot/paper-reading-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "longkou1988/cnki-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "youngeun1209/oh-my-claudecode-research",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "u9401066/pubmed-search-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "nbill27/academic-writing-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "yanzhanlin/literature-review-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "dvanoni/notero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "ayaka-notes/ayakaleaf-pro",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "rimagination/scansci-pdf",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "lattice-writer/lattice",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "mohamedelashri/awesome-zotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "k-dense-ai/science-superpowers",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "jlegewie/beaver-zotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "rimagination/easyslides",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "fanglei-liu/paper-preflight",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "introfini/zotseek",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "fkguo/zotero-inspire",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "flamingotom/auto-cv",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "polaris-aeterna/loom-notes",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "trahloff/aldine",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "darkroaster/pubmearch",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "hajimi-kun/latex-to-word-workflow",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "piaoyangguohai1/cli-anything-zotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "sokolovgit/kpi-thesis",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "tonybotni/zotlink",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "deuslirio/ufgtex-presentation",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "xuezheng627/zotero-literature-visualizer",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "appleweiping/oneiros",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "digitalarchivst/open-genealogy",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "battam1111/omniseek",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "deathcats4/instsci-workflow",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "amet13/overfull",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "rimagination/easygee",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "rimagination/thu-digitizer",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "ydeng11/zotero-zotadata",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "yuanjua/chiken",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "xujialiu/zotero-openreader",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "ordinary-s/falsify-the-problem",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "dgilford/ai-science-toolkit",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "dai0-2/margino",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "xunhe730/zotpilot",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "color4-alt/citecheck",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "oscardvs/zoteus",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "trae1oung/paperplothub",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "mmthebest/research-architect",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "drguptavivek/zotero-use",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "amet13/proofback",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "cislab-hkust/revise-paper",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "waldsatte/dotany",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "kerim/zotero-code-execution",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "rimagination/scansci-svg",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "peterdresslar/zotero-gemini-notebook",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "alstonlo/camera-ready",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "literaf/dsh-ai4scholar",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "eliot5566/paper-radar",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "l0o0/scholar-sketch",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "hujizhou35-cmd/journal-cover-letter-tutorial",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "proyecto26/sherlock-ai-plugin",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "xuhan-rgb/zotero-ai-sidebar",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "astro-koko/deepseek-copilot-for-zotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "rimagination/scansci-harness",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "peijiping/dsh-plugin-zotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "howardtuan/anything-to-journal",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "jiadizhunine/deeptutor",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "taewooopark/scholar-megasearch",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "gabyran/gotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "guaguastandup/zotero-pdf2zh",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "xiaohanyu/awesome-tikz",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "kevinraymond/florilegium",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "urschrei/pyzotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "weavon/weavon",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "deepxiv/deepxiv_sdk",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "jianzhnie/awesome-text-to-video",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "yinizhilian/iclr2025-papers-with-code",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "sleepymalc/vscode-latex-inkscape",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "exon-research/genomi",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "artnitolog/awesome-arxiv",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "davidzwz/awesome-rag-reasoning",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "openmindclub/awesome-zotero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "touchfishpioneer/seu-beamer-slide",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "benbrastmckie/nvim",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "spectrai-initiative/innoscale",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "zjunlp/llmagentpapers",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "ethanweber/posterskill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "cyanheads/pubmed-mcp-server",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "js-lee-ai/awesome-llm-agent-papers",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "runchuan-bu/bioclaw",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "wangqrkkk/paperquay",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "ltczding-gif/ref-downloader",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "boheling/deltasci",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "jlsteenwyk/iris",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "xuzhougeng/wispstudy",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "lehengthu/humanize-ml-paper",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "iamgio/quarkdown",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "rucaibox/llmsurvey",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "safe-graph/graph-fraud-detection-papers",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "hadley/stats337",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "davidzwz/awesome-deep-research",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "continualai/continual-learning-papers",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "valuebyte-ai/awesome-llm-in-social-science",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "hidadeng/cntext",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "allenai/ai2-scholarqa-lib",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "paper2chinese/cvpr-2026-reading-papers-with-code",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-20T14:49:48Z",
+    "repo": "uaanchorage/gsoc",
     "action": "added"
   }
 ]
