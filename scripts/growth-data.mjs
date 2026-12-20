@@ -48,15 +48,19 @@ export function growthData(series, items, generatedAt) {
     const week = changes(points, lastDay, 7);
     if (week) {
       trends[repo] = week;
-    } else if (points.has(lastDay - 7) && points.has(lastDay)) {
-      let previous = points.get(lastDay - 7);
-      intervals[repo] = Array.from({ length: 7 }, (_, i) => {
-        const current = points.get(lastDay - 6 + i);
-        if (current === undefined) return null;
-        const delta = current - previous;
-        previous = current;
-        return delta;
-      });
+    } else if (points.has(lastDay)) {
+      // 当精确 7 天前快照漏采时，向前回退最多 2 天匹配最近真实基线，避免全站 7 日增长归零
+      const baselineDay = [lastDay - 7, lastDay - 8, lastDay - 9].find((day) => points.has(day));
+      if (baselineDay !== undefined) {
+        let previous = points.get(baselineDay);
+        intervals[repo] = Array.from({ length: 7 }, (_, i) => {
+          const current = points.get(lastDay - 6 + i);
+          if (current === undefined) return null;
+          const delta = current - previous;
+          previous = current;
+          return delta;
+        });
+      }
     }
     if (repository_kind !== "skill" || days < 7) continue;
     const values = changes(points, end, days);

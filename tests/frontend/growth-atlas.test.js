@@ -43,6 +43,30 @@ test("the atlas uses consecutive days and signed growth, excluding incomplete se
   assert.equal(later.intervals.two, undefined);
 });
 
+test("weekly intervals fall back up to two days when the exact 7-day baseline snapshot is missing", () => {
+  // 缺少 11-03（精确 7 天前）与 11-06，但 11-02（8 天前）和 11-10（最新）存在真实观测
+  const missingExactBase = {
+    one: [
+      { date: "2026-11-02", stars: 100 },
+      { date: "2026-11-04", stars: 112 },
+      { date: "2026-11-05", stars: 120 },
+      { date: "2026-11-07", stars: 135 },
+      { date: "2026-11-08", stars: 140 },
+      { date: "2026-11-09", stars: 150 },
+      { date: "2026-11-10", stars: 165 },
+    ],
+    // 仅近 4 天才收录的新项目，不应被误判为有 7 日基线
+    two: [
+      { date: "2026-11-07", stars: 10 },
+      { date: "2026-11-10", stars: 50 },
+    ],
+  };
+  const { trends, intervals } = growthData(missingExactBase, items, "2026-11-10T08:00:00Z");
+  assert.equal(trends.one, undefined);
+  assert.deepEqual(intervals.one, [12, 8, null, 15, 5, 10, 15]);
+  assert.equal(intervals.two, undefined);
+});
+
 test("no invented surface when history is empty or too short", () => {
   assert.equal(growthData({}, items, "2026-11-10").atlas, null);
   assert.equal(growthData({ one: points([1, 2, 3]) }, items, "2026-11-10").atlas, null);
