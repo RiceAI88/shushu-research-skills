@@ -1337,6 +1337,13 @@ def _prepare_readme_context(data: dict[str, Any]) -> dict[str, Any]:
     editorial_platforms = load_json(ROOT / "config" / "editorial.json", {}).get("platforms", {})
     if not isinstance(editorial_platforms, dict):
         editorial_platforms = {}
+    disciplines_cfg = load_json(ROOT / "config" / "disciplines.json", {})
+    profiles = disciplines_cfg.get("profiles", {}) if isinstance(disciplines_cfg, dict) else {}
+    reviewed_disciplines = sum(
+        1
+        for entry in (profiles.values() if isinstance(profiles, dict) else [])
+        if isinstance(entry, dict) and entry.get("reviewed_at") and entry.get("evidence") is True
+    )
 
     def preview_rows(
         entries: list[dict[str, Any]],
@@ -1366,6 +1373,7 @@ def _prepare_readme_context(data: dict[str, Any]) -> dict[str, Any]:
         "updated_en": updated_en,
         "date_badge": metadata["generated_at"][:10].replace("-", "--"),
         "preview_rows": preview_rows,
+        "reviewed_disciplines": reviewed_disciplines,
     }
 
 
@@ -1384,6 +1392,7 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
     updated = ctx["updated_zh"]
     date_badge = ctx["date_badge"]
     preview_rows = ctx["preview_rows"]
+    reviewed_disciplines = ctx["reviewed_disciplines"]
 
     table_header = "| # | 仓库 | Stars | 近 7 日 | 适用 AI Agent | 作者原文简介 |\n|---:|---|---:|---:|---|---|"
     skill_table = (
@@ -1412,7 +1421,7 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
 
 ### [打开科研 Skills 导航 →]({SITE_URL}/)
 
-[![Skills](https://img.shields.io/badge/Skills-{len(skills)}-0d9f6e)](#skills-榜单)
+[![Skills](https://img.shields.io/badge/Skills-{len(skills)}-e85518)](#skills-榜单)
 [![Updated](https://img.shields.io/badge/updated-{date_badge}-64748b)](#收录与更新)
 [![CI](https://github.com/RiceAI88/shushu-research-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/RiceAI88/shushu-research-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
@@ -1421,7 +1430,7 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
 
 [![科研 Skills 导航：专业分类、科研任务与项目安装入口](assets/readme-dashboard.png)]({SITE_URL}/)
 
-*专业筛选界面示例；图片中的数量仅代表截图时的数据，最新结果以网站为准。*
+*Studio 新版界面预览（极净瓷白 / 深色曜石双主题）；图片中的数量仅代表截图时的数据，最新结果以网站为准。*
 
 觉得有帮助，欢迎点一个 Star 🌟；有好用的 Skills，也欢迎[提交推荐](https://github.com/RiceAI88/shushu-research-skills/issues/new?template=recommend-repo.yml)。
 
@@ -1433,7 +1442,7 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
 
 [法学]({SITE_URL}/#discipline=law) · [文学]({SITE_URL}/#discipline=literature) · [历史学]({SITE_URL}/#discipline=history) · [哲学]({SITE_URL}/#discipline=philosophy) · [教育学]({SITE_URL}/#discipline=education) · [艺术学]({SITE_URL}/#discipline=arts)
 
-专业归属依据官方文档（目前已覆盖 160+ 个项目的专业档案，全站 Skills 100% 配备中文导读，持续补充中）；尚未核验专业归属的项目可在“全部”中浏览。选择学科门类后可直观查看各门类数量，并通过栏内“包含通用”开关或工具栏“收录范围”决定是否合并展示跨专业通用 Skills 及科研相关项目。
+专业归属依据官方文档（目前已核对覆盖 {reviewed_disciplines} 个项目的专业档案，全站 Skills 100% 配备中文导读，持续补充中）；尚未核验专业归属的项目可在“全部”中浏览。选择学科门类后可直观查看各门类数量，并通过栏内“包含通用”开关或工具栏“收录范围”决定是否合并展示跨专业通用 Skills 及科研相关项目。
 
 ## 按科研任务找 Skills
 
@@ -1452,15 +1461,13 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
 
 ## 网站怎么用
 
-- **第一次接触 Skill**：先点网站首屏的“30 秒看懂 Skill”，了解 Skill 是什么、需要搭配哪些 AI Agent（如 Claude Code、Codex、Cursor、Antigravity 等）；没装命令行工具的同学也可查看“在网页版 DeepSeek / Kimi / ChatGPT 直接用”的零门槛方法。
-- **论文阶段急救速配**：支持一键切换“本科毕设起步 / 开题文献综述 / 顶刊配图流程图 / 问卷与实证计量 / 组会 PPT 与海报 / 润色改写与返修” 6 大高频场景，解决多项目选择困难。
-- **按专业和任务查找**：选择学科门类、具体专业与科研任务，支持中文意图词搜索（如“润色”“降重”“画流程图”“跑实验”“计量”），并可按专业适用优先、Stars、上升最快或最新收录排序。
-- **沿专业路径上手**：首屏“专业科研路径”或工具栏“专业路径”提供覆盖理工农医、经管法、人文社科的 10 条串联科研路径，列出每一步的工具、环境、依赖与安装来源，按需选用不必全部安装。
-- **3 步快速上手与门槛提示**：点击卡片打开详情，顶部直观标出环境门槛小标签（如纯规则文档、需本地 Python、需 GPU、自备外部 API Key），并按“准备环境 → 安装 Skill（区分终端与对话框执行，附‘让 AI 帮你装’与网页版 AI 引导词）→ 复制双语科研提示词开用”三步上手；已核对项目提供官方文档来源与核对记录，文档核对不等于已执行安装或运行实测。
-- **筛选适用 AI Agent**：按 Claude Code、Codex、Antigravity、Cursor、OpenClaw、MCP 等适用 AI Agent 筛选；不同项目支持的客户端不同，安装前以官方文档为准。
-- **发现新项目**：查看“今日新增”，也可按近 7 日增长、趋势或最近更新排序。
-- **收藏、对比与同门分享**：收藏感兴趣的项目后，可一键生成“课题组专属收藏清单（`#pack=...`）”或单项目微信群/小红书安利文案发给同门，对方打开即可一键收入收藏；收藏保存在当前浏览器。
-- **观察趋势**：切换到“数据洞察”，查看专业分布、专业与场景覆盖及内容缺口；展开更多图表可看 Stars 增长与规模比较，筛选条件与榜单联动。
+- **本周看点 & 三维增长图谱**：首屏点击“本周看点”快速查看近 7 日增速最快的科研 Skills 与精选推荐；点击“增长图谱”可展开可交互三维增长地形 / 环形轨迹视图，直观追踪热门项目趋势。
+- **零门槛上手与 Agent 装机教程**：顶栏内置“Agent 装机教程”与“30 秒看懂 Skill”入门指引，手把手配置 Claude Code、Codex、Cursor、Antigravity 等客户端；没装命令行工具的同学也可复制提示词在网页版 DeepSeek / Kimi / ChatGPT 直接用。
+- **按专业、任务与科研路径查找**：按 12 个学科门类、具体专业、8 类科研任务及 10 条“专业路径”快速筛选，支持中文意图词搜索（如“润色”“降重”“画流程图”“跑实验”“计量”），并可按 Stars、下载量、近 7 日增长或最近更新排序。
+- **3 步极简上手详情抽屉**：点击任意卡片打开右侧详情抽屉，按“01 适用 AI Agent 与运行环境 → 02 一键安装（客户端自动装 / 终端命令行 / 国内镜像加速）→ 03 复制双语科研提示词开用”三步落地，同时展示子技能检索、官方文档来源与同场景替代推荐。
+- **筛选适用 AI Agent 与收录范围**：按 Claude Code、Codex、Antigravity、Cursor、OpenClaw、MCP 等适用 AI Agent 筛选，并可在“收录范围”切换是否包含科研相关工具与学习资料。
+- **收藏、横向对比与同门分享**：点击卡片或抽屉图标收藏并最多选取 3 个项目横向对比；还可一键生成“课题组专属收藏清单（`#pack=...`）”或单项目推荐文案发给同门。
+- **数据洞察与明暗双主题**：切换到“数据洞察”查看近 7 日增长 Top 5、各专业收录分布、专业 × 任务覆盖热力图与内容缺口；顶栏支持中英切换与极净瓷白 / 深色曜石双主题。
 - **分享与订阅**：复制当前筛选链接，或使用 [RSS](feed.xml)、[月报](reports/)、[JSON](data/rankings.json) 和 [CSV](data/rankings.csv)。
 
 ## 今日新增 Skills
@@ -1545,6 +1552,7 @@ def render_readme_en(data: dict[str, Any], window_snapshot: dict[str, Any] | Non
     updated = ctx["updated_en"]
     date_badge = ctx["date_badge"]
     preview_rows = ctx["preview_rows"]
+    reviewed_disciplines = ctx["reviewed_disciplines"]
 
     table_header = "| # | Repository | Stars | 7d Growth | Supported AI Agents | Author Description |\n|---:|---|---:|---:|---|---|"
     skill_table = (
@@ -1577,7 +1585,7 @@ def render_readme_en(data: dict[str, Any], window_snapshot: dict[str, Any] | Non
 
 ### [Open English Research Skills Directory →]({SITE_URL}/en/)
 
-[![Skills](https://img.shields.io/badge/Skills-{len(skills)}-0d9f6e)](#top-research-skills)
+[![Skills](https://img.shields.io/badge/Skills-{len(skills)}-e85518)](#top-research-skills)
 [![Updated](https://img.shields.io/badge/updated-{date_badge}-64748b)](#collection--methodology)
 [![CI](https://github.com/RiceAI88/shushu-research-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/RiceAI88/shushu-research-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
@@ -1596,7 +1604,7 @@ Choose your academic division first, then narrow down by major and research task
 
 [Law & social studies]({SITE_URL}/en/#discipline=law) · [Languages & literature]({SITE_URL}/en/#discipline=literature) · [History]({SITE_URL}/en/#discipline=history) · [Philosophy]({SITE_URL}/en/#discipline=philosophy) · [Education]({SITE_URL}/en/#discipline=education) · [Arts]({SITE_URL}/en/#discipline=arts)
 
-Discipline classifications are grounded in official repository documentation (160+ curated profiles and growing). Cross-discipline general research Skills and broader academic tools can be toggled inline via the scope selector.
+Discipline classifications are grounded in official repository documentation ({reviewed_disciplines} reviewed profiles and growing). Cross-discipline general research Skills and broader academic tools can be toggled inline via the scope selector.
 
 ## Browse by Research Task
 
@@ -1615,12 +1623,12 @@ By default, the directory lists repositories with verified `SKILL.md` evidence. 
 
 ## How to Use
 
-- **New to Agent Skills?** Click **"Understand Skills in 30s"** on the hero banner to see how Skills work with CLI/IDE agents (Claude Code, Codex, Cursor, Antigravity) — plus a **zero-CLI fallback guide** for pasting `SKILL.md` rules directly into web chat apps (ChatGPT, Claude.ai, DeepSeek, Kimi).
-- **6 High-Frequency Research Presets**: One-click scenario filters for *Undergraduate Thesis Starter*, *Proposal & Literature Review*, *Journal Figures & Flowcharts*, *Surveys & Econometrics*, *Group Meeting Slides & Posters*, and *Polishing & Rebuttal*.
-- **10 Curated Discipline Workflows**: Step-by-step toolchains across STEM, Medicine, Economics/Law, and Humanities showing prerequisites and verified source links.
-- **3-Step Quick-Start & Output Previews**: Open any repository drawer to view environment badges (Pure Markdown, Local Python, GPU, External API Key), Before/After deliverable previews, copyable install commands, and bilingual research prompts.
-- **Built-in AI Skill Advisor**: Click the animated Research Hamster assistant in the bottom-right corner to ask for tailored tool recommendations in natural language.
-- **Shareable Lab Packs & Open Data**: Bookmark favorites into a shareable `#pack=...` URL for labmates, explore live **Data Insights**, or subscribe via [RSS](feed.xml), [Monthly Reports](reports/), [JSON](data/rankings.json), and [CSV](data/rankings.csv).
+- **Weekly Highlights & Interactive 3D Growth Atlas**: Open **"Highlights"** on the hero bar to browse this week's top-rising research Skills, or toggle **"Growth atlas"** to explore an animated 3D terrain / orbit visualization of recent community momentum.
+- **Agent Setup Guides & Zero-CLI Fallback**: Follow built-in **Agent Setup** walkthroughs for Claude Code, Codex, Cursor, and Antigravity — or copy zero-CLI `SKILL.md` prompts directly into web chat apps (ChatGPT, Claude.ai, DeepSeek, Kimi).
+- **3-Step Quick-Start Detail Drawer**: Click any card to inspect compatible agents and prerequisites, copy one-click AI client / CLI / mirror install commands, search bundled sub-skills, and grab ready-to-paste bilingual research prompts.
+- **Side-by-Side Comparison & Shareable Lab Packs**: Bookmark favorites, compare up to 3 repositories side by side, or generate a shareable `#pack=...` URL for your research group.
+- **Data Insights & Porcelain / Obsidian Themes**: Switch to **Data Insights** for 7-day top growers, discipline coverage heatmaps, and gap analysis; toggle Light / Dark themes and ZH / EN in the floating navigation bar.
+- **Open Data & Feeds**: Subscribe via [RSS](feed.xml), [Monthly Reports](reports/), [JSON](data/rankings.json), and [CSV](data/rankings.csv).
 
 ## New Skills Today
 

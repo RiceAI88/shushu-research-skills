@@ -8,7 +8,7 @@
 
 ### [Open English Research Skills Directory →](https://riceai985.cc/en/)
 
-[![Skills](https://img.shields.io/badge/Skills-570-0d9f6e)](#top-research-skills)
+[![Skills](https://img.shields.io/badge/Skills-570-e85518)](#top-research-skills)
 [![Updated](https://img.shields.io/badge/updated-2026--12--20-64748b)](#collection--methodology)
 [![CI](https://github.com/RiceAI88/shushu-research-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/RiceAI88/shushu-research-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
@@ -27,7 +27,7 @@ Choose your academic division first, then narrow down by major and research task
 
 [Law & social studies](https://riceai985.cc/en/#discipline=law) · [Languages & literature](https://riceai985.cc/en/#discipline=literature) · [History](https://riceai985.cc/en/#discipline=history) · [Philosophy](https://riceai985.cc/en/#discipline=philosophy) · [Education](https://riceai985.cc/en/#discipline=education) · [Arts](https://riceai985.cc/en/#discipline=arts)
 
-Discipline classifications are grounded in official repository documentation (160+ curated profiles and growing). Cross-discipline general research Skills and broader academic tools can be toggled inline via the scope selector.
+Discipline classifications are grounded in official repository documentation (577 reviewed profiles and growing). Cross-discipline general research Skills and broader academic tools can be toggled inline via the scope selector.
 
 ## Browse by Research Task
 
@@ -46,12 +46,12 @@ By default, the directory lists repositories with verified `SKILL.md` evidence. 
 
 ## How to Use
 
-- **New to Agent Skills?** Click **"Understand Skills in 30s"** on the hero banner to see how Skills work with CLI/IDE agents (Claude Code, Codex, Cursor, Antigravity) — plus a **zero-CLI fallback guide** for pasting `SKILL.md` rules directly into web chat apps (ChatGPT, Claude.ai, DeepSeek, Kimi).
-- **6 High-Frequency Research Presets**: One-click scenario filters for *Undergraduate Thesis Starter*, *Proposal & Literature Review*, *Journal Figures & Flowcharts*, *Surveys & Econometrics*, *Group Meeting Slides & Posters*, and *Polishing & Rebuttal*.
-- **10 Curated Discipline Workflows**: Step-by-step toolchains across STEM, Medicine, Economics/Law, and Humanities showing prerequisites and verified source links.
-- **3-Step Quick-Start & Output Previews**: Open any repository drawer to view environment badges (Pure Markdown, Local Python, GPU, External API Key), Before/After deliverable previews, copyable install commands, and bilingual research prompts.
-- **Built-in AI Skill Advisor**: Click the animated Research Hamster assistant in the bottom-right corner to ask for tailored tool recommendations in natural language.
-- **Shareable Lab Packs & Open Data**: Bookmark favorites into a shareable `#pack=...` URL for labmates, explore live **Data Insights**, or subscribe via [RSS](feed.xml), [Monthly Reports](reports/), [JSON](data/rankings.json), and [CSV](data/rankings.csv).
+- **Weekly Highlights & Interactive 3D Growth Atlas**: Open **"Highlights"** on the hero bar to browse this week's top-rising research Skills, or toggle **"Growth atlas"** to explore an animated 3D terrain / orbit visualization of recent community momentum.
+- **Agent Setup Guides & Zero-CLI Fallback**: Follow built-in **Agent Setup** walkthroughs for Claude Code, Codex, Cursor, and Antigravity — or copy zero-CLI `SKILL.md` prompts directly into web chat apps (ChatGPT, Claude.ai, DeepSeek, Kimi).
+- **3-Step Quick-Start Detail Drawer**: Click any card to inspect compatible agents and prerequisites, copy one-click AI client / CLI / mirror install commands, search bundled sub-skills, and grab ready-to-paste bilingual research prompts.
+- **Side-by-Side Comparison & Shareable Lab Packs**: Bookmark favorites, compare up to 3 repositories side by side, or generate a shareable `#pack=...` URL for your research group.
+- **Data Insights & Porcelain / Obsidian Themes**: Switch to **Data Insights** for 7-day top growers, discipline coverage heatmaps, and gap analysis; toggle Light / Dark themes and ZH / EN in the floating navigation bar.
+- **Open Data & Feeds**: Subscribe via [RSS](feed.xml), [Monthly Reports](reports/), [JSON](data/rankings.json), and [CSV](data/rankings.csv).
 
 ## New Skills Today
 
