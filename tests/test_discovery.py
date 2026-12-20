@@ -232,3 +232,43 @@ class HumanitiesResearchAdmissionTest(unittest.TestCase):
         ]
         for desc, text in rejected_cases:
             self.assertFalse(is_academic_skill_repo(repo(description=desc, _readme_evidence={'status': 'verified', 'text': text}))[0], desc)
+
+    def test_html_badge_wall_hyphenated_title_zotero_mcp_and_trusted_seed_are_recovered(self):
+        # 超长顶部 HTML 徽章墙（超过 2500 字符）不应挤掉真正的科研简介正文
+        long_badges = '<p align="center">' + ('<a href="https://trendshift.io/repositories/151023?utm_source=trendshift-badge"><img src="https://trendshift.io/api/badge/trendshift/repositories/151023/daily" width="250"/></a> ' * 20) + '</p>\n'
+        ccfa = repo(nameWithOwner='mikubaka88/CCFA-Skills', description='CCF-A skills', _readme_evidence={
+            'status': 'verified',
+            'text': long_badges + '# CCFA-Skills\nAgent skills for academic paper writing and peer review in Claude Code.',
+        })
+        self.assertTrue(is_academic_skill_repo(ccfa)[0])
+
+        # 连字符仓库名 + ### 副标题应能正常命中科研写作语义
+        best_paper = repo(nameWithOwner='gulucaptain/Best-Paper-Writing-Skill', description='', _readme_evidence={
+            'status': 'verified',
+            'text': '<div align="center">\n# Best-Paper-Writing-Skill\n### Write Your Draft Like a Best Paper\nWorks with Claude, Codex and Gemini agents.\n</div>',
+        })
+        self.assertTrue(is_academic_skill_repo(best_paper)[0])
+
+        # Zotero / Research Library MCP 应被识别为科研工具
+        zotero_mcp = repo(nameWithOwner='54yyyu/zotero-mcp', description='Zotero MCP server', _readme_evidence={
+            'status': 'verified',
+            'text': '<h1>Zotero MCP: Chat with your Research Library in Claude</h1><p>Search, read, cite and annotate your papers from Claude and Codex.</p>',
+        })
+        self.assertTrue(is_academic_skill_repo(zotero_mcp)[0])
+
+        # 人工白名单 trusted_seed 通过硬排除后不因排版格式被误杀，但仍严格受非科研规则与硬排除约束
+        seed = repo(nameWithOwner='example/trusted-tool', description='Curated assistant', _readme_evidence={
+            'status': 'verified',
+            'text': '# Trusted Tool\nMinimal homepage without standard prose.',
+        })
+        self.assertTrue(is_academic_skill_repo(seed, trusted_repositories={'example/trusted-tool'})[0])
+        self.assertFalse(is_academic_skill_repo({**seed, 'isArchived': True}, trusted_repositories={'example/trusted-tool'})[0])
+
+    def test_topic_queries_are_scheduled_in_search_plan(self):
+        plan = discovery.search_plan({
+            'min_stars': 30,
+            'search_queries': [],
+            'discovery': {'queries': [], 'topic_queries': ['topic:agent-skills research']},
+        }, NOW)
+        self.assertTrue(any(p['query'] == 'topic:agent-skills research stars:>=30' and p['strategy'] == 'topic' for p in plan))
+        self.assertTrue(any('topic:agent-skills research' in p['query'] and p['strategy'] == 'topic_recent' for p in plan))

@@ -466,6 +466,9 @@ def is_academic_skill_repo(
     if repo.get("_readme_evidence") is not None:
         hard_failure = stars < min_stars or repo.get("isArchived") or repo.get("isFork") or bool(negative_hits)
         admitted, evidence_reasons = discovery.readme_admission(repo)
+        # 人工白名单 trusted_seed 在通过硬排除与非科研拦截后，不因 README 顶部排版格式被误杀
+        if not admitted and trusted and "nonresearch_primary_purpose" not in evidence_reasons and not hard_failure:
+            return True, reasons + evidence_reasons + ["admission:trusted_seed"]
         return bool(admitted and not hard_failure), reasons + evidence_reasons
     return accepted, reasons
 
@@ -963,9 +966,13 @@ def collect_repositories(config: dict[str, Any], token: str | None) -> collectio
         repo["_readme_evidence"] = evidence
         return is_academic_skill_repo(repo, min_stars=int(config.get("min_stars", DEFAULT_MIN_STARS)), trusted_repositories=trusted)
     def priority(repo):
-        old = entries.get(repo["nameWithOwner"].lower(), {}).get("metadata", {}).get("_readme_evidence", {})
+        name_lower = repo["nameWithOwner"].lower()
+        old = entries.get(name_lower, {}).get("metadata", {}).get("_readme_evidence", {})
         corpus = text_corpus(repo)
-        has_skill = any(term in corpus for term in SKILL_TERMS) or any(term in corpus for term in discovery.CAPABILITY)
+        # 优先核验仓库名/简介自带 skill/mcp/agent 信号的新候选，并将泛 awesome-*-papers 论文清单降级排后，避免吃光每日 README 预算
+        name_skill = any(token in name_lower for token in ("skill", "mcp", "claude", "codex", "cursor", "agent"))
+        is_awesome_papers = "awesome" in name_lower and "paper" in name_lower and not name_skill
+        has_skill = name_skill or any(term in corpus for term in SKILL_TERMS) or any(term in corpus for term in discovery.CAPABILITY)
         has_academic = (
             any(term in corpus for term in ACADEMIC_TERMS)
             or any(term in corpus for term in discovery.ACADEMIC)
@@ -974,11 +981,13 @@ def collect_repositories(config: dict[str, Any], token: str | None) -> collectio
         # Relevant high-star unreviewed candidates with BOTH skill + academic signals first; cached decisions cost no API requests.
         return (
             bool(old.get("checked_at")),
+            is_awesome_papers,
+            not (name_skill and has_academic),
             not (has_skill and has_academic),
             not has_academic,
             -int(repo.get("stargazerCount") or 0),
             old.get("checked_at", ""),
-            repo["nameWithOwner"].lower(),
+            name_lower,
         )
     result = collection.collect({**config, "search_queries": list(specs)}, catalog=catalog, previous_items=previous,
         known_names=list(registry), fetch=fetch, search=search, eligible=eligible, prioritize=priority,

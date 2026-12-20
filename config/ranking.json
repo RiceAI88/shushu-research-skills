@@ -46,7 +46,8 @@
     "papersgpt/papersgpt-for-zotero",
     "InternScience/InternAgent",
     "poldrack/ai-peer-review",
-    "smileformylove/XScientist"
+    "smileformylove/XScientist",
+    "gulucaptain/Best-Paper-Writing-Skill"
   ],
   "search_queries": [
     "academic skill in:name,description,readme",
@@ -68,7 +69,18 @@
     "academic writing agent in:name,description,readme",
     "科研 skill in:name,description,readme",
     "论文 skill in:name,description,readme",
-    "文献综述 skill in:name,description,readme"
+    "文献综述 skill in:name,description,readme",
+    "zotero mcp in:name,description,readme",
+    "zotero skill in:name,description,readme",
+    "overleaf skill in:name,description,readme",
+    "latex skill in:name,description,readme",
+    "pubmed skill in:name,description,readme",
+    "pubmed mcp in:name,description,readme",
+    "bioinformatics skill in:name,description,readme",
+    "biomedical skill in:name,description,readme",
+    "codex research skill in:name,description,readme",
+    "cursor rules academic in:name,description,readme",
+    "antigravity research skill in:name,description,readme"
   ],
   "discovery": {
     "queries": [
@@ -79,9 +91,23 @@
       "\"科研\" \"skill\"",
       "\"论文\" \"skill\"",
       "\"科研\" \"agent\"",
-      "\"论文\" \"agent\""
+      "\"论文\" \"agent\"",
+      "\"zotero\" \"mcp\"",
+      "\"arxiv\" \"mcp\"",
+      "\"pubmed\" \"mcp\"",
+      "\"latex\" \"skill\""
     ],
-    "readme_budget": 280,
+    "topic_queries": [
+      "topic:agent-skills research",
+      "topic:agent-skills academic",
+      "topic:claude-skills research",
+      "topic:claude-code-skills research",
+      "topic:mcp-server arxiv",
+      "topic:mcp-server zotero",
+      "topic:mcp-server pubmed",
+      "topic:mcp-server academic"
+    ],
+    "readme_budget": 560,
     "discipline_queries": [
       "\"single-cell\" \"skill\"",
       "\"econometrics\" \"skill\"",

@@ -11,14 +11,19 @@ ACADEMIC = [
     'academic', 'research paper', 'research papers', 'paper writing', 'paper review',
     'literature review', 'literature survey', 'literature search', 'literature discovery', 'peer review',
     'scientific research', 'scientific writing', 'research workflow', 'research guide',
-    'research starter', 'phd', 'thesis', 'manuscript', 'reference manager',
+    'research starter', 'research library', 'phd', 'thesis', 'manuscript', 'reference manager',
+    'zotero', 'overleaf', 'pubmed',
+    'conference paper', 'journal paper', 'ccf a', 'sci paper',
     'scientific plotting', 'publication figures', 'bibliometric', 'scientometric', 'science mapping', 'academic poster', 'paper reading', 'paper management', 'citation management',
-    '科研', '学术', '论文', '文献检索', '文献阅读', '文献综述', '实验复现',
+    '科研', '学术', '论文', '文献检索', '文献阅读', '文献综述', '实验复现', '学术论文', '期刊论文', '参考文献', '顶刊', '顶会',
 ]
 TASK_PURPOSE = re.compile(
     r'\b(?:paper|academic|thesis|scientific) (?:writing|reading|review|management|search|discovery|analysis|draft|translation|plotting|poster|figure|workflow|template|literature|documents?)'
-    r'|\bresearch (?:writing|poster|figure|papers?|workflow|template)'
-    r'|literature (?:review|surveys?|search|discovery|management|retrieval)|reference manager|citation (?:management|check|verif)|manuscript|dissertation|latex'
+    r'|\bresearch (?:writing|poster|figure|papers?|workflow|template|library)'
+    r'|literature (?:review|surveys?|search|discovery|management|retrieval)|reference manager|citation (?:management|check|verif)|manuscript|dissertation|latex|overleaf|zotero'
+    r'|\b(?:pubmed|arxiv).{0,25}(?:mcp|skill|agent|literature search|paper search)'
+    r'|\b(?:search|read|cite|annotate).{0,25}(?:your )?(?:papers?|research library)'
+    r'|\b(?:best paper writing|write your draft like a best paper|humanize.{0,20}paper|ccf ?a.{0,20}skills?)'
     r'|research workflow|scientific agent|ai scientist|ai research agent|autonomous research|from idea to paper|poster generation from papers|editable research figures|scientific experiment|laboratory workflow|experiment automation|bibliometric|scientometric|science mapping|academic conference poster|publication figures|学术翻译|科研组图|科研插图|学术插图|科研可视化|(?:agent skills?|skill[.]md).{0,100}(?:academic|scientific|科研|学术)'
     r'|\b(?:academic|scientific).{0,50}skills?'
     r'|\b(?:write|read|review|search|manage|draft|translat)[a-z]*.{0,25}(?:research papers?|academic papers?|literature)'
@@ -66,6 +71,10 @@ def search_plan(config, now):
                 continue
             band = f'{low}..{high}' if high is not None else f'>={low}'
             plan.append({'query':f'{q} stars:{band}', 'sort':'updated', 'max_pages':1, 'strategy':'star_band'})
+    # 定向 Topic 召回（如 topic:agent-skills / topic:claude-skills / topic:mcp-server）
+    for tq in config.get('discovery', {}).get('topic_queries', []):
+        plan.append({'query': f'{tq} stars:>={minimum}', 'sort': 'stars', 'max_pages': 2, 'strategy': 'topic'})
+        plan.append({'query': f'{tq} stars:>={minimum} pushed:>={cutoff}', 'sort': 'updated', 'max_pages': 1, 'strategy': 'topic_recent'})
     return list({p['query']:p for p in plan}.values())
 
 
@@ -81,6 +90,8 @@ def _clean_intro_section(section, *, strip_bullets=False):
     # Linked tools are references, not a declaration of this project's purpose.
     section = re.sub(r'!?\[[^\]]*\]\([^)]*\)', '', section)
     section = re.sub(r'<a\b[^>]*>.*?</a>', '', section, flags=re.S)
+    section = re.sub(r'<(?:img|source|picture|br|hr)\b[^>]*>', ' ', section, flags=re.I)
+    section = re.sub(r'</?(?:p|div|span|center|picture|sub|sup|b|strong|em|h[1-6])\b[^>]*>', ' ', section, flags=re.I)
     section = re.sub(r'^\s*(?:[-*+] |\d+[.)] ).*https?://.*$', '', section, flags=re.M)
     if strip_bullets:
         section = re.sub(r'^\s*(?:[-*+] |\d+[.)] |\||#).*$', '', section, flags=re.M)
@@ -94,14 +105,21 @@ def readme_admission(repo):
             return True, ['admission:retained', 'readme_recheck_pending']
         return False, ['readme_'+evidence.get('status','unverified')]
     text = readme_scope(evidence.get('text', ''))
-    academic = [word for word in ACADEMIC if word in text]
-    sections = re.split(r'^#{2,6}\s+', text, maxsplit=2, flags=re.M)
-    intro = _clean_intro_section(sections[0][:2500])
+    text_norm = text.replace('-', ' ')
+    academic = [word for word in ACADEMIC if word in text or word in text_norm]
+    # 剥离顶部徽章墙 HTML 后再截断，避免长徽章 URL 挤掉真正正文
+    sections = re.split(r'^#{2,6}\s+', text, maxsplit=3, flags=re.M)
+    intro = _clean_intro_section(sections[0])[:2500]
     # When the block before the first ## is just a badge wall or a short 1-line
     # slogan (<60 chars of prose), include non-bullet prose from the first section.
     prose_only = " ".join(re.sub(r'<[^>]+>', ' ', re.sub(r'^\s*#[^\n]*', '', intro, flags=re.M)).split())
     if len(prose_only) < 60 and len(sections) > 1:
-        intro = (intro + '\n' + _clean_intro_section(sections[1][:1500], strip_bullets=True))[:2500]
+        for extra in sections[1:3]:
+            cleaned_extra = _clean_intro_section(extra, strip_bullets=True)
+            intro = (intro + '\n' + cleaned_extra[:1500])[:2500]
+            prose_only = " ".join(re.sub(r'<[^>]+>', ' ', re.sub(r'^\s*#[^\n]*', '', intro, flags=re.M)).split())
+            if len(prose_only) >= 60:
+                break
     topics = repo.get('repositoryTopics', {}).get('nodes', [])
     declared = ' '.join([(repo.get('description') or '')[:500], *(n.get('topic', {}).get('name', '') for n in topics)]).lower()
     purpose = (intro + ' ' + (repo.get('description') or '')[:500]).replace('-', ' ')
@@ -116,9 +134,9 @@ def readme_admission(repo):
         focused = True
     if not academic or not focused:
         return False, ['missing_readme_academic_scope']
-    if any(word in text for word in CAPABILITY):
+    if any(word in text or word in text_norm for word in CAPABILITY):
         return True, ['admission:skill_candidate', 'readme_scope', *academic[:3]]
-    if any(word in text for word in RELATED):
+    if any(word in text or word in text_norm for word in RELATED):
         return True, ['admission:related', 'readme_scope', *academic[:3]]
     return False, ['missing_readme_project_purpose']
 
