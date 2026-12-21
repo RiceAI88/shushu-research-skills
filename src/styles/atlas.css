@@ -247,7 +247,7 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
   .site-nav .brand small {font-size: 15px; font-weight: 450; letter-spacing: 0; padding-left: 12px; margin-left: 12px}
   html body .site-nav .nav-actions .ant-btn {font-size: 14px}
   .site-nav .brand small::before {content: ""}
-  html body .site-nav .nav-primary-group {gap: 14px}
+  html body .site-nav .nav-primary-group {gap: 2px}
 }
 @media (min-width: 901px) and (max-width: 1240px) {
   html[lang=en] .site-nav .brand :is(i, small) {display: none}
