@@ -5,55 +5,59 @@ group: 客户端可视化教程
 card_title: OpenAI Codex 客户端
 badge: 数理实验强
 card_desc: 桌面端直连 ChatGPT 账号 · 免配环境
-title: OpenAI Codex 客户端（桌面 App & 图形扩展）零基础安装与实战指南
-summary: 告别繁琐命令行与 API Key 配置：直接安装 OpenAI 官方 Codex 桌面客户端或可视化扩展，一键登录 ChatGPT 账号即可跑通数理建模、统计检验与科研绘图 Skills。
-reading_time: 4 分钟
-updated: 2026-11-28
+title: OpenAI Codex 客户端（桌面 App & VS Code 扩展）保姆级实战指南
+summary: 告别繁琐命令行与 API Key！直接用你平时的 ChatGPT Plus / Pro 账号登录 OpenAI 官方 Codex 图形扩展或桌面客户端，轻松跑通数理建模、Stata/R/Python 统计回归与实验复现 Skills。
+reading_time: 5 分钟
+updated: 2026-12-21
 ---
 
-**OpenAI Codex** 在数学公式推导、实证统计回归、复杂实验代码复现上表现极稳。过去很多教程只教怎么在黑框终端里装命令行，其实 OpenAI 已经推出了**官方 Codex 桌面客户端与 IDE 可视化面板**——**直接用你平时的 ChatGPT 账号点一下就能登录，全程不需要敲命令、也不需要申请 API Key**。
+**OpenAI Codex** 在数学推导、Stata/R/Python 实证统计回归、消融实验代码复现与顶刊数据绘图上表现非常稳。很多人以为用 Codex 必须配命令行和按量收费的 API Key——其实 **OpenAI 官方已经提供免费的可视化 VS Code 扩展与桌面客户端，直接用你的 ChatGPT Plus / Pro / Team 账号网页一键登录就能用**。
 
-## 1. 安装 OpenAI Codex 可视化客户端（二选一）
+## 1. 安装 OpenAI Codex 可视化客户端（推荐 VS Code 官方扩展）
 
-### 方式一：安装 OpenAI Codex 独立桌面客户端（最简洁直观）
+### 方式一：在 VS Code 中一键装「OpenAI Codex」官方图形面板（Windows / macOS 全通用）
 
-1. 下载并安装官方 **Codex Desktop 客户端**（macOS 可直接下载 Codex App 或通过 ChatGPT 桌面客户端开启工作区；Windows 用户推荐直接使用下方方式二官方图形扩展或 Windows 桌面预览版）。
-2. 打开客户端后点击 **Sign in with ChatGPT**，浏览器自动跳转登录你的 ChatGPT Plus / Pro / Team / Edu 账号即可直接激活，**零 API Key 配置**。
-3. 点击界面左上角的 **Open Project / 添加文件夹**，选中你存放实验数据、代码或论文的本地文件夹。
+1. 打开免费的 **VS Code**，点击最左侧竖栏的 **Extensions（扩展商店）** 图标。
+2. 搜索 **`Codex`**，认准下面实录图里带有 **OpenAI 官方蓝标认证** 的 `Codex – OpenAI's coding agent`，点击绿色 **`Install`** 按钮：
 
-### 方式二：在 VS Code / Cursor 中一键安装「Codex」官方图形面板（全平台通用）
+![VS Code 官方扩展商店实录：认准 OpenAI 蓝标认证的 Codex 扩展，支持直接使用 ChatGPT Plus / Pro 账号登录](guides/vscode-codex-extension.png)
 
-1. 打开 VS Code（Windows 与 macOS 均完全免费），点击左侧扩展商店图标（**Extensions**）。
-2. 搜索 **OpenAI Codex**（认准 OpenAI 官方发布），点击 **Install** 按钮完成安装。
-3. 点击左侧栏新增的 **Codex 图标**呼出图形对话侧边栏，点击 **Sign in with ChatGPT** 完成网页授权，即可在可视化界面里多任务并行跑实验、看图表、点选应用修改。
+3. 安装完成后点击左侧栏出现的 **Codex 图标**呼出聊天侧栏，点击 **Sign in with ChatGPT** 在弹出的浏览器里授权登录，**无需填写任何 API Key**。
+4. 点击顶部 **File → Open Folder** 打开你的实验数据或论文文件夹。
+
+### 方式二：安装 OpenAI Codex 独立桌面客户端
+
+macOS 用户也可以直接下载官方 Codex 桌面端，打开后同样点击 **Sign in with ChatGPT** 登录，左上角点击 **Open Project** 选中课题文件夹即可开始使用。
 
 > [!TIP]
-> Codex 客户端内置了清晰的**可视化审批卡片**：每当它准备读取数据表、生成统计图或保存脚本时，界面上都会直观列出改动预览，你点一下确认即可安全执行。
+> Codex 内置了直观的**操作审批卡片**：每当它准备运行 Python/R 脚本、清洗数据表或修改文档时，界面会先列出预览，你点一下 `Approve` 才会执行，完全可控。
 
-## 2. 零命令行把科研 Skills 装入 Codex 客户端
+## 2. 一键挂载本站科研 Skills（无需手动敲命令）
 
-Codex 客户端原生识别工作区下的 `.agents/skills/` 目录，同样不需要你自己打开终端敲命令：
+在本站首页工具栏「全部平台」中筛选 **`Codex (GPT)`**，点开任意高星科研 Skill 卡片的详情抽屉：
 
-### 方法一：在 Codex 客户端聊天框发一句话自动安装（推荐）
+![科研鼠鼠详情抽屉实录：点第 2 步橙色「复制客户端口令」，发给 Codex 对话框即可自动配置到位](guides/site-drawer-quickstart.png)
 
-从本站挑好需要的科研 Skill 后，直接把下面这句话（替换成你想装的仓库地址）发进 Codex 客户端对话框：
+### 方法一：聊天框发一句话自动装（推荐）
+
+点击抽屉第 2 步的 **「复制客户端口令」**，粘贴到 Codex 对话框直接发送：
 
 ```text
 请帮我把这个 GitHub 仓库里的科研技能下载并配置到当前项目的 .agents/skills/ 文件夹中：https://github.com/K-Dense-AI/scientific-agent-skills
 ```
 
-在客户端弹出的网络与写入请求框点击 **Approve（批准）**，Codex 就会自动把技能包下载整理到位。
+在对话框弹出的网络与写入确认卡片上点 **Approve（批准）**，Codex 会自动把整套技能包配置进 `.agents/skills/` 目录。
 
-### 方法二：浏览器下载 ZIP 拖入文件夹
+### 方法二：手动下载 ZIP 拖入目录
 
-打开该 Skill 的 GitHub 页面，点击 **Code → Download ZIP** 解压到本地，直接用鼠标把含 `SKILL.md` 的文件夹拖进课题文件夹下的 `.agents/skills/` 目录即可。
+如果校园网限制导致拉取超时，可先按《第 0 课》开启代理 **TUN 模式**；或在浏览器打开 GitHub 点绿色 `<> Code → Download ZIP` 解压后，直接把含 `SKILL.md` 的文件夹拖进课题目录下的 `.agents/skills/` 中。
 
 ## 3. 在客户端里跑通数据分析与论文配图
 
-打开你的实验数据文件夹后，直接在 Codex 客户端输入框里拖入表格或点名文件，发送中文需求：
+把你的实验数据（如 `experiment.csv` 或 `.dta`）放进课题文件夹后，在 Codex 对话框里直接用中文发需求：
 
 ```text
-请使用已安装的科学数据分析与绘图技能，读取当前文件夹下的 experiment.csv：先做正态性与组间显著性检验并汇总成三线表，再生成一张期刊投稿级高清箱线散点组合图（保存为 figure1.pdf 和可复现脚本）。
+请使用已安装的科学数据分析与绘图技能，读取当前文件夹下的 experiment.csv：先做正态性与组间显著性检验并汇总成学术三线表，再生成一张期刊投稿级高清箱线散点组合图（保存为 figure1.pdf 和可复现脚本）。
 ```
 
-完成后，你可以在客户端右侧直接点开生成的 PDF 矢量图查看效果；如果字号或配色想调，直接用中文追问「把图例移到右上角、改成色盲友好蓝橙配色」，客户端会立即重新出图。
+跑完后，你可以直接在左侧文件树里点开生成的 `figure1.pdf` 预览；如果坐标轴字号太小或配色想换成色盲友好蓝橙色板，直接用中文追问一句，Codex 会自动修改脚本并重新出图。
