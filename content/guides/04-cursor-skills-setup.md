@@ -25,7 +25,11 @@ updated: 2026-12-21
 
 ## 2. 一键挂载本站科研 Skills（零命令行）
 
-Cursor 原生兼容 `.cursor/skills/` 与 `.agents/skills/` 两种技能目录。在本站首页工具栏「全部平台」筛出 **`Cursor`**，点开任意科研 Skill 卡片的详情抽屉：
+Cursor 原生兼容 `.cursor/skills/` 与 `.agents/skills/` 两种技能目录。在本站首页工具栏「全部平台」筛出 **`Cursor`**：
+
+![科研鼠鼠首页实录：在「全部平台」下拉中选择 Cursor 快速筛出适配的科研 Skills](guides/site-platform-filter.png)
+
+点开任意科研 Skill 卡片的详情抽屉：
 
 ![科研鼠鼠详情抽屉实录：点击第 2 步橙色「复制客户端口令」，直接发给 Cursor 右侧 Agent 对话框](guides/site-drawer-quickstart.png)
 
@@ -41,10 +45,17 @@ Cursor 原生兼容 `.cursor/skills/` 与 `.agents/skills/` 两种技能目录�
 
 ### 方法二：手动下载 ZIP 拖入目录
 
-1. 也可以在 GitHub 页面点击绿色 **`<> Code → Download ZIP`** 解压后，用鼠标把含 `SKILL.md` 的文件夹直接拖进左侧文件树的 `.cursor/skills/` 目录中。
+1. 也可以在 GitHub 页面点击绿色 **`<> Code → Download ZIP`** 解压后，用鼠标把含 `SKILL.md` 的文件夹直接拖进左侧文件树的 `.cursor/skills/` 目录中：
+
+![GitHub 下载实录：点击绿色 Code → Download ZIP 下载压缩包，解压后拖入 .cursor/skills/ 即可生效](guides/github-download-zip.png)
+
 2. 打开 `Cursor Settings（设置） → Rules & Skills`，即可直观看到当前项目已识别到的全部本地科研 Skills 开关。
 
 ## 3. 左看原稿、右发指令：可视化逐句改论文
+
+装好后，也可以在详情抽屉下方查看该仓库自带的**子技能列表与典型产出文件**，点击任意子技能名直接复制调用词：
+
+![科研鼠鼠详情抽屉实录：查看典型产出文件并一键复制子技能调用词](guides/site-drawer-prompt.png)
 
 在右侧聊天框输入 `@` 选中你的论文文件与想要调用的科研技能，发送具体需求：
 

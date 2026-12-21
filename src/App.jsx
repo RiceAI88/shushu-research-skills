@@ -831,61 +831,64 @@ function Dashboard({ state, update, switchLang }) {
                 role="tablist"
                 aria-label={t("pageViews")}
               >
-                {["ranking", "insights"].map((section) => (
-                  <Button
-                    key={section}
-                    role="tab"
-                    id={`tab-${section}`}
-                    aria-selected={state.section === section}
-                    aria-controls={`panel-${section}`}
-                    tabIndex={state.section === section ? 0 : -1}
-                    onKeyDown={(event) => {
-                      if (
-                        ["ArrowLeft", "ArrowRight", "Home", "End"].includes(
-                          event.key,
-                        )
-                      ) {
-                        event.preventDefault();
-                        const next =
-                          event.key === "Home"
-                            ? "ranking"
-                            : event.key === "End"
-                              ? "insights"
-                              : section === "ranking"
-                                ? "insights"
-                                : "ranking";
-                        update((s) => ({ ...s, section: next }));
-                        document.getElementById(`tab-${next}`)?.focus();
-                      }
-                    }}
-                    onClick={() => update((s) => ({ ...s, section }))}
-                  >
-                    {t(section === "ranking" ? "tableTitle" : "insightsTitle")}
-                  </Button>
-                ))}
+                {["ranking", "insights", "guides"].map((section) => {
+                  const isGuides = section === "guides";
+                  return (
+                    <Button
+                      key={section}
+                      role="tab"
+                      id={`tab-${section}`}
+                      data-testid={isGuides ? "nav-agent-guides" : undefined}
+                      href={isGuides ? localFile("guides/") : undefined}
+                      aria-selected={state.section === section}
+                      aria-controls={`panel-${section}`}
+                      tabIndex={state.section === section ? 0 : -1}
+                      onKeyDown={(event) => {
+                        if (
+                          ["ArrowLeft", "ArrowRight", "Home", "End"].includes(
+                            event.key,
+                          )
+                        ) {
+                          event.preventDefault();
+                          const order = ["ranking", "insights", "guides"];
+                          const idx = order.indexOf(section);
+                          const next =
+                            event.key === "Home"
+                              ? "ranking"
+                              : event.key === "End"
+                                ? "guides"
+                                : event.key === "ArrowRight"
+                                  ? order[(idx + 1) % order.length]
+                                  : order[(idx - 1 + order.length) % order.length];
+                          update((s) => ({ ...s, section: next }));
+                          document.getElementById(`tab-${next}`)?.focus();
+                        }
+                      }}
+                      onClick={(e) => {
+                        if (isGuides) {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) {
+                            return;
+                          }
+                          e.preventDefault();
+                          trackEvent("open_agent_guides", {
+                            from: state.section,
+                          });
+                        }
+                        setMobileMenuOpen(false);
+                        update((s) => ({ ...s, section }));
+                      }}
+                    >
+                      {section === "ranking"
+                        ? t("tableTitle")
+                        : section === "insights"
+                          ? t("insightsTitle")
+                          : state.lang === "zh"
+                            ? "新手指南"
+                            : "Starter Guide"}
+                    </Button>
+                  );
+                })}
               </div>
-              <Button
-                className={`nav-guides-entry${state.section === "guides" ? " is-active" : ""}`}
-                data-testid="nav-agent-guides"
-                href={localFile("guides/")}
-                aria-current={state.section === "guides" ? "page" : undefined}
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                    e.preventDefault();
-                    trackEvent("open_agent_guides", {
-                      from: state.section,
-                    });
-                    update((s) => ({
-                      ...s,
-                      section: s.section === "guides" ? "ranking" : "guides",
-                    }));
-                  }
-                }}
-              >
-                <span>
-                  {state.lang === "zh" ? "新手指南" : "Starter Guide"}
-                </span>
-              </Button>
               <Button
                 className="nav-community-entry"
                 aria-label={state.lang === "zh" ? "加入各专业科研交流群" : "Join research community"}

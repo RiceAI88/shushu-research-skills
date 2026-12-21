@@ -16,7 +16,9 @@ updated: 2026-12-21
 
 ## 1. 下载安装客户端并关联你的课题文件夹
 
-1. 前往 **Google Antigravity 官方网站**下载对应系统的桌面安装包（macOS 支持 Apple Silicon 与 Intel 芯片 `.dmg`，Windows 支持 Win10/11 `.exe` 安装程序），像装微信或 WPS 一样双击完成安装。
+1. 前往 **Google Antigravity 官方网站**（[antigravity.google](https://antigravity.google/)）点击右上角 **Download** 下载对应系统的桌面安装包（macOS 支持 Apple Silicon 与 Intel 芯片 `.dmg`，Windows 支持 Win10/11 `.exe` 安装程序），像装微信或 WPS 一样双击完成安装：
+
+![Google Antigravity 官网实录：点击右上角 Download 按钮下载对应 macOS 或 Windows 桌面安装包](guides/antigravity-official-site.png)
 2. 打开客户端并登录你的 Google 账号（请确保代理节点已切到美国/日本/新加坡等支持地区，且已按《外网怎么用不封号》开启 TUN 模式）。
 3. 在电脑桌面新建一个专门存放当前课题的文件夹（例如 `毕业论文-2026`），把要读的 PDF 文献、实验数据 `.csv` 或 Word/LaTeX 初稿放进去。
 4. 点击客户端左上角的 **File → Open Folder（打开文件夹）** 选中这个目录。
@@ -26,7 +28,11 @@ updated: 2026-12-21
 
 ## 2. 从本站一键挂载科研 Skills（无需敲命令）
 
-在本站挑中任意一款科研 Skill 后，点开卡片详情抽屉，你会看到下方这样的 3 步上手界面：
+在本站首页工具栏先点 **「全部平台」** 筛出 `Antigravity`（也可以顺便按专业和任务筛），挑中一款高星科研 Skill：
+
+![科研鼠鼠首页实录：在工具栏「全部平台」下拉中直接筛选 Antigravity 适配的科研 Skills](guides/site-platform-filter.png)
+
+点开卡片详情抽屉，你会看到下方这样的 3 步上手界面：
 
 ![科研鼠鼠详情抽屉实录：点击第 2 步「复制客户端口令」，直接发给 Antigravity 右侧对话框即可自动装好](guides/site-drawer-quickstart.png)
 
@@ -50,7 +56,11 @@ updated: 2026-12-21
 
 ## 3. 在客户端发出第一句科研指令
 
-装好后，回到本站详情抽屉的第 3 步复制现成的「提示词案例」，把【】替换成你目录里的真实文件名发给右侧对话框：
+装好后，回到本站详情抽屉，除了第 3 步的「提示词案例」，还可以往下滑看它包含的**子技能列表与典型产出文件**，点任意子技能即可一键复制调用词：
+
+![科研鼠鼠详情抽屉实录：查看该 Skill 的典型产出文件，并点击子技能名一键复制专属调用词](guides/site-drawer-prompt.png)
+
+把【】替换成你目录里的真实文件名发给右侧对话框：
 
 ```text
 请调用已安装的科研绘图技能，读取当前文件夹中的 experiment_results.csv，绘制一张符合 Nature 子刊风格的双栏分组柱状图（含误差棒与显著性标注），导出 300 DPI PDF 矢量图并保留可复现 Python 脚本。

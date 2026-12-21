@@ -28,14 +28,20 @@ updated: 2026-12-21
 
 ### 方式二：安装 OpenAI Codex 独立桌面客户端
 
-macOS 用户也可以直接下载官方 Codex 桌面端，打开后同样点击 **Sign in with ChatGPT** 登录，左上角点击 **Open Project** 选中课题文件夹即可开始使用。
+macOS / Windows 用户也可以在 OpenAI 官方文档页查看并下载 Codex 桌面客户端，打开后同样点击 **Sign in with ChatGPT** 登录，左上角点 **Choose project** 选中课题文件夹即可开始使用：
+
+![OpenAI Codex 官方文档与客户端界面实录：左侧管理多个科研项目目录，右侧直接用自然语言发科研任务](guides/openai-codex-docs.png)
 
 > [!TIP]
 > Codex 内置了直观的**操作审批卡片**：每当它准备运行 Python/R 脚本、清洗数据表或修改文档时，界面会先列出预览，你点一下 `Approve` 才会执行，完全可控。
 
 ## 2. 一键挂载本站科研 Skills（无需手动敲命令）
 
-在本站首页工具栏「全部平台」中筛选 **`Codex (GPT)`**，点开任意高星科研 Skill 卡片的详情抽屉：
+在本站首页工具栏「全部平台」中筛选 **`Codex (GPT)`**，挑中你的学科 Skill：
+
+![科研鼠鼠首页实录：在工具栏「全部平台」中直接筛出适配 Codex (GPT) 的科研 Skills](guides/site-platform-filter.png)
+
+点开任意高星科研 Skill 卡片的详情抽屉：
 
 ![科研鼠鼠详情抽屉实录：点第 2 步橙色「复制客户端口令」，发给 Codex 对话框即可自动配置到位](guides/site-drawer-quickstart.png)
 
@@ -51,7 +57,9 @@ macOS 用户也可以直接下载官方 Codex 桌面端，打开后同样点击 
 
 ### 方法二：手动下载 ZIP 拖入目录
 
-如果校园网限制导致拉取超时，可先按《外网怎么用不封号》开启代理 **TUN 模式**；或在浏览器打开 GitHub 点绿色 `<> Code → Download ZIP` 解压后，直接把含 `SKILL.md` 的文件夹拖进课题目录下的 `.agents/skills/` 中。
+如果校园网限制导致拉取超时，可先按《外网怎么用不封号》开启代理 **TUN 模式**；或在浏览器打开 GitHub 点绿色 `<> Code → Download ZIP` 解压后，直接把含 `SKILL.md` 的文件夹拖进课题目录下的 `.agents/skills/` 中：
+
+![GitHub 下载实录：点绿色 Code → Download ZIP 下载压缩包，解压后将含 SKILL.md 的文件夹拖入 .agents/skills/](guides/github-download-zip.png)
 
 ## 3. 在客户端里跑通数据分析与论文配图
 

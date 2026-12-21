@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { CheckOutlined, CopyOutlined } from "@ant-design/icons";
 import { copyText } from "../clipboard";
 import { useFeedback } from "./FeedbackProvider";
@@ -238,6 +239,49 @@ export default function AgentGuides({
   const message = useFeedback();
   const [copiedIdx, setCopiedIdx] = useState(null);
   const [activeGroup, setActiveGroup] = useState("all");
+  const [isFiltering, setIsFiltering] = useState(false);
+  const [isArticleLoading, setIsArticleLoading] = useState(false);
+  const filterTimerRef = useRef(null);
+  const articleTimerRef = useRef(null);
+  const prevSlugRef = useRef(activeSlug);
+
+  const prefersReducedMotion = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+  const handleSelectGroup = (nextGroup) => {
+    if (nextGroup === activeGroup) return;
+    setActiveGroup(nextGroup);
+    if (prefersReducedMotion()) return;
+    if (filterTimerRef.current) clearTimeout(filterTimerRef.current);
+    setIsFiltering(true);
+    filterTimerRef.current = setTimeout(() => {
+      setIsFiltering(false);
+    }, 190);
+  };
+
+  useEffect(() => {
+    const prev = prevSlugRef.current;
+    prevSlugRef.current = activeSlug;
+    // 仅在页面内交互切换文章时展示轻量骨架屏，直达静态页首屏直出无延迟
+    if (activeSlug && prev !== activeSlug && !prefersReducedMotion()) {
+      if (articleTimerRef.current) clearTimeout(articleTimerRef.current);
+      setIsArticleLoading(true);
+      articleTimerRef.current = setTimeout(() => {
+        setIsArticleLoading(false);
+      }, 200);
+    } else if (!activeSlug) {
+      setIsArticleLoading(false);
+    }
+  }, [activeSlug]);
+
+  useEffect(
+    () => () => {
+      if (filterTimerRef.current) clearTimeout(filterTimerRef.current);
+      if (articleTimerRef.current) clearTimeout(articleTimerRef.current);
+    },
+    [],
+  );
 
   const current = useMemo(
     () => (activeSlug ? ALL_GUIDES.find((g) => g.slug === activeSlug) || null : null),
@@ -333,10 +377,17 @@ export default function AgentGuides({
               role="tab"
               aria-selected={activeGroup === "all"}
               className={`guides-filter-pill${activeGroup === "all" ? " is-active" : ""}`}
-              onClick={() => setActiveGroup("all")}
+              onClick={() => handleSelectGroup("all")}
             >
-              <span>{zh ? "全部文章" : "All posts"}</span>
-              <em>{ALL_GUIDES.length}</em>
+              {activeGroup === "all" && (
+                <motion.span
+                  layoutId="guides-filter-pill-bg"
+                  className="guides-filter-pill-bg"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              )}
+              <span className="guides-filter-pill-label">{zh ? "全部文章" : "All posts"}</span>
+              <em className="guides-filter-pill-count">{ALL_GUIDES.length}</em>
             </button>
             {groups.map(([grp, count]) => (
               <button
@@ -345,15 +396,51 @@ export default function AgentGuides({
                 role="tab"
                 aria-selected={activeGroup === grp}
                 className={`guides-filter-pill${activeGroup === grp ? " is-active" : ""}`}
-                onClick={() => setActiveGroup(grp)}
+                onClick={() => handleSelectGroup(grp)}
               >
-                <span>{grp}</span>
-                <em>{count}</em>
+                {activeGroup === grp && (
+                  <motion.span
+                    layoutId="guides-filter-pill-bg"
+                    className="guides-filter-pill-bg"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="guides-filter-pill-label">{grp}</span>
+                <em className="guides-filter-pill-count">{count}</em>
               </button>
             ))}
           </div>
         </header>
 
+        {isFiltering ? (
+          <div className="guides-skeleton-wrap" aria-busy="true" aria-label={zh ? "正在切换文章分类" : "Loading articles"}>
+            {activeGroup === "all" && (
+              <div className="guides-skeleton-featured">
+                <div className="guides-skel guides-skel-featured-cover" />
+                <div className="guides-skel-featured-body">
+                  <div className="guides-skel guides-skel-tag" />
+                  <div className="guides-skel guides-skel-title" />
+                  <div className="guides-skel guides-skel-line" />
+                  <div className="guides-skel guides-skel-line is-short" />
+                </div>
+              </div>
+            )}
+            <div className="guides-blog-grid">
+              {Array.from({ length: Math.min(Math.max(gridPosts.length, 2), 3) }).map((_, i) => (
+                <div className="guides-skeleton-card" key={i}>
+                  <div className="guides-skel guides-skel-cover" />
+                  <div className="guides-skel-card-body">
+                    <div className="guides-skel guides-skel-tag" />
+                    <div className="guides-skel guides-skel-title" />
+                    <div className="guides-skel guides-skel-line" />
+                    <div className="guides-skel guides-skel-line is-short" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="guides-blog-fade" key={activeGroup}>
         {featured && (
           <article
             className="guides-featured-post"
@@ -458,6 +545,8 @@ export default function AgentGuides({
             </article>
           ))}
         </div>
+          </div>
+        )}
       </section>
     );
   }
@@ -493,7 +582,19 @@ export default function AgentGuides({
       </nav>
 
       <div className="agent-guides-layout">
-        <article className="agent-guides-article" key={current.slug}>
+        {isArticleLoading ? (
+          <div className="agent-guides-article guides-article-skeleton" aria-busy="true" aria-label={zh ? "正在加载文章内容" : "Loading article"}>
+            <div className="guides-skel guides-skel-tag" />
+            <div className="guides-skel guides-skel-h1" />
+            <div className="guides-skel guides-skel-line" />
+            <div className="guides-skel guides-skel-line is-short" />
+            <div className="guides-skel guides-skel-article-media" />
+            <div className="guides-skel guides-skel-line" />
+            <div className="guides-skel guides-skel-line" />
+            <div className="guides-skel guides-skel-line is-short" />
+          </div>
+        ) : (
+        <article className="agent-guides-article guides-blog-fade" key={current.slug}>
           <header className="agent-article-header">
             <div className="agent-article-meta">
               {current.badge && (
@@ -624,14 +725,20 @@ export default function AgentGuides({
           </div>
 
           <div className="agent-recharge-card" data-testid="guide-recharge-card">
-            <div>
-              <strong>
-                鼠鼠推荐 · GPT / Claude / Gemini 代充
-              </strong>
-              <p>
-                稳定安全 · 拒绝黑充 ·{" "}
-                <em>质保 30 天订阅 · 支持开发票</em>
-              </p>
+            <div className="agent-recharge-main">
+              <div className="agent-recharge-head">
+                <span className="agent-recharge-pill">
+                  <span className="agent-recharge-dot" aria-hidden="true" />
+                  鼠鼠推荐
+                </span>
+                <strong>GPT / Claude / Gemini 正规代充</strong>
+              </div>
+              <div className="agent-recharge-perks">
+                <span>稳定安全</span>
+                <span>拒绝黑充</span>
+                <span className="is-highlight">质保 30 天订阅</span>
+                <span className="is-highlight">支持开发票</span>
+              </div>
             </div>
             <a
               href="https://catfk.com/shop/1991"
@@ -645,7 +752,8 @@ export default function AgentGuides({
                 })
               }
             >
-              立即选购 →
+              <span>立即选购</span>
+              <span className="agent-recharge-arrow" aria-hidden="true">→</span>
             </a>
           </div>
 
@@ -692,6 +800,7 @@ export default function AgentGuides({
             </button>
           </div>
         </article>
+        )}
 
         <aside className="agent-guides-toc" aria-label={zh ? "本篇目录与协助" : "On this page"}>
           {current.toc.length > 0 && (
@@ -710,13 +819,20 @@ export default function AgentGuides({
             </div>
           )}
 
-          <div className="agent-side-box">
-            <strong>鼠鼠推荐 · AI代充</strong>
-            <p>GPT / Claude / Gemini 正规直充，稳定安全、拒绝黑充，<b>质保 30 天订阅</b>，支持开发票。</p>
+          <div className="agent-side-box is-recharge">
+            <span className="agent-recharge-pill">
+              <span className="agent-recharge-dot" aria-hidden="true" />
+              鼠鼠推荐
+            </span>
+            <strong>GPT / Claude / Gemini 代充</strong>
+            <p>
+              正规直充，稳定安全、拒绝黑充，<b>质保 30 天订阅</b>，<b>支持开发票</b>。
+            </p>
             <a
               href="https://catfk.com/shop/1991"
               target="_blank"
               rel="sponsored noopener noreferrer"
+              className="agent-side-recharge-cta"
               onClick={() =>
                 trackEvent("click_recharge", {
                   slot: "agent_guide_sidebar",
@@ -738,13 +854,14 @@ export default function AgentGuides({
             </div>
           )}
 
-          <div className="agent-side-box">
+          <div className="agent-side-box is-paper">
             <strong>急交开题或初稿？</strong>
             <p>来不及装桌面客户端，可用合作工作台 <b>智一刻 AI</b> 在线生成带引文的论文提纲与初稿。</p>
             <a
               href="https://zhi1ke.com?pic=6PEB"
               target="_blank"
               rel="sponsored noopener noreferrer"
+              className="agent-side-paper-cta"
               onClick={() => trackEvent("click_zhi1ke", { slot: "agent_guide" })}
             >
               打开在线工作台 ↗

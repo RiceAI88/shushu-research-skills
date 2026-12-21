@@ -30,12 +30,19 @@ updated: 2026-12-21
 
 ### 路线 B：Claude Desktop 官方桌面客户端（适合纯写 Word / Markdown 同学）
 
-1. 前往 Claude 官网下载安装 macOS 或 Windows 版 **Claude Desktop 桌面客户端**并登录账号。
+1. 前往 Claude 官方下载页（[claude.ai/download](https://claude.ai/download)）下载安装 macOS 或 Windows 版 **Claude Desktop 桌面客户端**并登录账号：
+
+![Claude 官方下载页实录：支持 macOS 与 Windows 桌面客户端，安装后可直接授权访问本地论文文件夹](guides/claude-desktop-download.png)
+
 2. 在软件顶栏切换到 **Code / Cowork（本地文件夹工作区模式）**，点击 **Select Folder** 选中你电脑上的论文目录，即可直接在聊天窗口读写本地 PDF 与草稿。
 
 ## 2. 一键挂载本站科研 Skills（零命令行）
 
-在本站看中任意一款支持 Claude Code 的科研 Skill（可以在首页工具栏「全部平台」里直接筛出 `Claude Code`），点开详情抽屉：
+在本站首页工具栏的 **「全部平台」** 下拉中直接筛出 **`Claude Code`**，挑中合适的科研 Skill：
+
+![科研鼠鼠首页实录：在工具栏「全部平台」下拉菜单中筛选支持 Claude Code 的科研 Skills](guides/site-platform-filter.png)
+
+点开详情抽屉即可看到 3 步上手面板：
 
 ![科研鼠鼠详情抽屉实录：点第 2 步橙色「复制客户端口令」，直接粘贴到 Claude Code 聊天框回车即可](guides/site-drawer-quickstart.png)
 
@@ -51,7 +58,9 @@ updated: 2026-12-21
 
 ### 方法二：手动下载 ZIP 拖入 `.claude/skills/`
 
-如果校园网限制导致拉取超时，可先按《外网怎么用不封号》开启代理的 **TUN 模式**；或者直接在 GitHub 点绿色 `<> Code → Download ZIP` 解压，把含 `SKILL.md` 的文件夹拖进论文目录下的 `.claude/skills/` 目录（隐藏文件夹显示快捷键见《GitHub 零基础上手》）。
+如果校园网限制导致拉取超时，可先按《外网怎么用不封号》开启代理的 **TUN 模式**；或者直接在 GitHub 点绿色 `<> Code → Download ZIP` 解压，把含 `SKILL.md` 的文件夹拖进论文目录下的 `.claude/skills/` 目录（隐藏文件夹显示快捷键见《GitHub 零基础上手》）：
+
+![GitHub 下载实录：点击绿色 Code → Download ZIP 下载压缩包，解压后拖入 .claude/skills/ 即可](guides/github-download-zip.png)
 
 ## 3. 在客户端面板里润色论文与写 Rebuttal
 
