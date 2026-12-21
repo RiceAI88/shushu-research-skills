@@ -135,22 +135,6 @@ export function SkillUsageGuide({
           <h3>{zh ? "适用 AI Agent 与运行环境" : "Compatible AI Agents & Environment"}</h3>
         </EnvironmentHeading>
         <div className="usage-step-body">
-          {thresholds.length > 0 && (
-            <div
-              className="setup-threshold-strip"
-              data-testid="setup-thresholds"
-              aria-label={zh ? "环境与使用门槛提示" : "Setup threshold hints"}
-            >
-              {thresholds.map((badge) => (
-                <span
-                  key={badge.id}
-                  className={`threshold-pill threshold-${badge.tone}`}
-                >
-                  {badge.label}
-                </span>
-              ))}
-            </div>
-          )}
           {preferredAgent && preferredAgent !== "all" && (
             <div className="preferred-agent-banner" data-testid="preferred-agent-banner">
               <span>
@@ -223,6 +207,22 @@ export function SkillUsageGuide({
           {!isReference && rawCmd && <InstallationMode item={item} t={t} />}
         </div>
         <div className="usage-step-body">
+          {thresholds.length > 0 && (
+            <div
+              className="setup-threshold-strip"
+              data-testid="setup-thresholds"
+              aria-label={zh ? "环境与使用门槛提示" : "Setup threshold hints"}
+            >
+              {thresholds.map((badge) => (
+                <span
+                  key={badge.id}
+                  className={`threshold-pill threshold-${badge.tone}`}
+                >
+                  {badge.label}
+                </span>
+              ))}
+            </div>
+          )}
           {!isReference && rawCmd ? (
             <div className="install-method-switcher">
               <div
@@ -408,6 +408,59 @@ export function SkillUsageGuide({
                 hideExtras
               />
             </>
+          )}
+          {!isReference && (
+            <details className="install-troubleshoot-fold" data-testid="install-troubleshoot">
+              <summary>
+                <span>
+                  {zh
+                    ? "装不上或连不上 GitHub？3 秒自查"
+                    : "Install failed or GitHub timeout? Quick check"}
+                </span>
+                <svg
+                  className="dropdown-caret"
+                  width="11"
+                  height="11"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 4.5L6 8l3.5-3.5" />
+                </svg>
+              </summary>
+              <ul className="install-troubleshoot-list">
+                <li>
+                  {zh
+                    ? "下载超时 / 连不上 GitHub：打开代理工具的 TUN（虚拟网卡/全局）模式并重启客户端，或直接点仓库右上角 Code → Download ZIP 手动解压。"
+                    : "GitHub timeout: enable TUN / global proxy mode and restart your client, or download the ZIP from GitHub."}
+                </li>
+                <li>
+                  {zh
+                    ? "找不到 .claude / .agents 文件夹：macOS 按 Command + Shift + . 显示隐藏文件；Windows 在文件夹顶部「查看 → 显示 → 隐藏的项目」勾选。"
+                    : "Can't see .claude / .agents folder: press Cmd+Shift+. on macOS or enable Hidden Items in Windows File Explorer."}
+                </li>
+                <li>
+                  {zh
+                    ? "客户端弹出权限提示：点击 Allow / Approve 允许写入技能目录即可。"
+                    : "Client permission prompt: click Allow / Approve to let it mount the skill."}
+                </li>
+              </ul>
+              {onOpenGuide && (
+                <button
+                  type="button"
+                  className="install-troubleshoot-link"
+                  onClick={() => onOpenGuide("network-and-github-basics")}
+                >
+                  {zh
+                    ? "查看《第 0 课：外网与 GitHub 3 分钟入门》›"
+                    : "Read Lesson 0: Network & GitHub Basics ›"}
+                </button>
+              )}
+            </details>
           )}
           {supportHints.needsAgentAccess && (
             <p className="usage-support-tip" data-testid="drawer-recharge-tip">
@@ -605,8 +658,8 @@ export function SkillUsageGuide({
               ? "还没安装 Antigravity / Claude Code / Codex？"
               : "Haven't set up a local AI Agent yet? "}
           </span>
-          <button type="button" onClick={onOpenGuide}>
-            {zh ? "查看 Agent 装机图文教程 ›" : "Read Agent Setup Guides ›"}
+          <button type="button" onClick={() => onOpenGuide()}>
+            {zh ? "查看新手指南与装机图文教程 ›" : "Read Starter Guide & Setup Tutorials ›"}
           </button>
         </p>
       )}

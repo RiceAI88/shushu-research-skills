@@ -522,7 +522,8 @@ for (const gf of guideFiles) {
     if (idx > 0) meta[ln.slice(0, idx).trim()] = ln.slice(idx + 1).trim();
   }
   if (meta.slug && meta.title) {
-    guideEntries.push({ ...meta, order: Number(meta.order) || 99, body: fmMatch[2].trim() });
+    const parsedOrder = Number(meta.order);
+    guideEntries.push({ ...meta, order: Number.isFinite(parsedOrder) ? parsedOrder : 99, body: fmMatch[2].trim() });
   }
 }
 guideEntries.sort((a, b) => a.order - b.order);
@@ -567,16 +568,16 @@ const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash,
 
 await renderGuideSeoPage({
   outSubdir: "guides",
-  pageTitle: "科研 AI Agent 零基础装机与 Skills 教程专栏｜科研鼠鼠导航站",
-  pageDesc: "面向本硕博科研人员，详解 Google Antigravity、Claude Code、OpenAI Codex CLI 与 Cursor 的零基础安装、账号配置与学术 Skills 挂载实战。",
+  pageTitle: "科研 AI 新手指南：外网避坑、GitHub 入门与客户端装机｜科研鼠鼠导航站",
+  pageDesc: "面向本硕博科研人员，详解外网防封与 TUN 代理设置、GitHub 零代码入门，以及 Google Antigravity、Claude Code、Codex 与 Cursor 的装机与 Skills 挂载实战。",
   initialHash: "#section=guides",
-  h1: "科研 AI Agent 零基础装机与 Skills 实战专栏",
+  h1: "科研 AI 新手指南：外网、GitHub 与客户端装机专栏",
   bodyText: guideEntries.map((g) => `${g.title}：${g.summary || ""}`).join("\n"),
 });
 for (const g of guideEntries) {
   await renderGuideSeoPage({
     outSubdir: `guides/${g.slug}`,
-    pageTitle: `${g.title}｜科研鼠鼠 Agent 装机教程`,
+    pageTitle: `${g.title}｜科研鼠鼠新手指南`,
     pageDesc: g.summary || g.title,
     initialHash: `#section=guides&guide=${encodeURIComponent(g.slug)}`,
     h1: g.title,

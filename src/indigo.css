@@ -10153,3 +10153,95 @@ html body .repository-grid > .sponsor-section {
     display: none;
   }
 }
+
+/* 搜索框聚焦痛点快捷词面板（仅聚焦且输入为空时浮出，常态零占位） */
+.search-quick-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.search-quick-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.search-quick-row.is-recent {
+  padding-top: 8px;
+  border-top: 1px solid var(--prs-border);
+}
+.search-quick-row .search-recent-label {
+  flex: 0 0 auto;
+  padding-top: 4px;
+  white-space: nowrap;
+}
+.search-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.search-quick-chip {
+  font-size: 12px;
+}
+
+/* 详情抽屉第 2 步「3 秒排坑自查」轻量折叠条 */
+.install-troubleshoot-fold {
+  margin-top: 10px;
+  border: 1px dashed var(--prs-border);
+  border-radius: 10px;
+  background: var(--prs-surface, var(--prs-tag-bg));
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: var(--prs-muted);
+}
+.install-troubleshoot-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 550;
+  color: var(--prs-body);
+}
+.install-troubleshoot-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.install-troubleshoot-fold[open] > summary .dropdown-caret {
+  transform: rotate(180deg);
+}
+.install-troubleshoot-list {
+  margin: 8px 0 6px;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1.55;
+}
+.install-troubleshoot-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--prs-brand, var(--prs-primary));
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.install-troubleshoot-link:hover {
+  text-decoration: underline;
+}
+
+/* 新手指南顶部 5 张卡片自适应（含第 0 课） */
+@media (min-width: 1080px) {
+  .agent-guides-cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* 手机端保持工具栏两行极简（平台筛选收纳于「筛选」面板内），桌面与平板端外露「全部平台」直选 */
+@media (max-width: 760px) {
+  .agent-dropdown-trigger {
+    display: none !important;
+  }
+}

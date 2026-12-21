@@ -8,6 +8,7 @@ import {
   DisciplineContextNotice,
 } from "./components/DisciplineSelector";
 import { SortDropdown } from "./components/SortDropdown";
+import { AgentDropdown } from "./components/AgentDropdown";
 import { SlidingTaskList } from "./components/SlidingTaskList";
 import { Reveal, useSectionMotion, useSiteReducedMotion } from "./components/SiteMotion";
 import { DailyArrivals } from "./components/DailyArrivals";
@@ -882,7 +883,7 @@ function Dashboard({ state, update, switchLang }) {
                 }}
               >
                 <span>
-                  {state.lang === "zh" ? "Agent 装机教程" : "Agent Setup"}
+                  {state.lang === "zh" ? "新手指南" : "Starter Guide"}
                 </span>
               </Button>
               <Button
@@ -1151,6 +1152,13 @@ function Dashboard({ state, update, switchLang }) {
                   state={state}
                   update={update}
                 />
+                {state.section === "ranking" && (
+                  <AgentDropdown
+                    state={state}
+                    update={update}
+                    platformIds={platformIds}
+                  />
+                )}
                 <span className="filter-bar-divider" aria-hidden="true" />
                 <section className="task-navigation" aria-labelledby="taskHeading">
                   <h2 id="taskHeading" className="sr-only">
@@ -1736,8 +1744,9 @@ function Dashboard({ state, update, switchLang }) {
             }));
             setCompareOpen(true);
           }}
-          onOpenGuide={() => {
-            update((s) => ({ ...s, repo: null, section: "guides" }));
+          onOpenGuide={(slug = "") => {
+            const targetGuide = typeof slug === "string" ? slug : "";
+            update((s) => ({ ...s, repo: null, section: "guides", guide: targetGuide }));
           }}
         />
       )}

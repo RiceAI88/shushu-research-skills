@@ -348,6 +348,19 @@ export function deriveSetupThresholds(
     });
   }
 
+  const zhPaperProbe = `${item?.repo || ""} ${item?.description || ""} ${item?.curated_use_zh || ""} ${(item?.topics || []).join(" ")}`;
+  if (
+    /知网|\bcnki\b|中文论文|中文学术|毕业论文|学位论文|本科毕设|国标|gb\/?t\s*7714|\bwps\b|中文排版/i.test(
+      zhPaperProbe,
+    )
+  ) {
+    badges.push({
+      id: "zh-paper",
+      tone: "easy",
+      label: zh ? "适配中文论文 / 毕设" : "Chinese thesis ready",
+    });
+  }
+
   return badges;
 }
 

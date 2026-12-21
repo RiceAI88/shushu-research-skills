@@ -3,6 +3,31 @@ import { SearchHighlight } from "./SearchHighlight";
 
 const RECENT_QUERIES_KEY = "ars-recent-queries";
 
+// 高频科研痛点直达词：仅在用户点击搜索框且未输入时展开，不占用首页任何视觉留白
+const QUICK_PAIN_QUERIES = {
+  zh: [
+    { label: "去AI味润色", query: "去AI味" },
+    { label: "中文毕设排版", query: "毕业论文" },
+    { label: "知网检索", query: "知网" },
+    { label: "Zotero 文献", query: "Zotero" },
+    { label: "Stata 实证", query: "Stata" },
+    { label: "Meta 分析", query: "Meta" },
+    { label: "顶刊配图", query: "科研绘图" },
+    { label: "答辩 PPT", query: "PPT" },
+    { label: "审稿 Rebuttal", query: "Rebuttal" },
+  ],
+  en: [
+    { label: "De-AI polish", query: "humanizer" },
+    { label: "Zotero workflow", query: "Zotero" },
+    { label: "LaTeX writing", query: "LaTeX" },
+    { label: "Publication figures", query: "figures" },
+    { label: "Stata / Econometrics", query: "Stata" },
+    { label: "Meta-analysis", query: "meta-analysis" },
+    { label: "Peer review & Rebuttal", query: "rebuttal" },
+    { label: "Academic PPT", query: "pptx" },
+  ],
+};
+
 function readRecentQueries() {
   try {
     const parsed = JSON.parse(localStorage.getItem(RECENT_QUERIES_KEY) || "[]");
@@ -92,7 +117,8 @@ export default function SearchSuggestions({
           .map((repo) => (allItems || items).find((it) => it.repo === repo))
           .filter(Boolean)
       : [];
-  const showRecentBar = recentViewedItems.length > 0;
+  const showEmptyGuide = focused && expanded && !q;
+  const quickQueries = QUICK_PAIN_QUERIES[zh ? "zh" : "en"];
   const activeOption = open && options[active];
 
   useEffect(() => {
@@ -157,7 +183,7 @@ export default function SearchSuggestions({
         choose(activeOption);
       } else dismiss();
     } else if (event.key === "Escape") {
-      if (open || showRecentBar) {
+      if (open || showEmptyGuide) {
         event.preventDefault();
         event.stopPropagation();
       }
@@ -229,28 +255,59 @@ export default function SearchSuggestions({
           </div>
         </div>
       )}
-      {showRecentBar && (
+      {showEmptyGuide && (
         <div
-          className="search-popup search-recent-bar"
+          className="search-popup search-recent-bar search-quick-guide"
           data-testid="search-recent-repos"
           onPointerDown={(event) => event.preventDefault()}
         >
-          <span className="search-recent-label">
-            {zh ? "最近浏览" : "Recent"}
-          </span>
-          {recentViewedItems.map((it) => (
-            <button
-              key={it.repo}
-              type="button"
-              className="search-recent-item"
-              onClick={() => {
-                dismiss();
-                update((prev) => ({ ...prev, repo: it.repo }));
-              }}
-            >
-              {it.repo.split("/").pop()}
-            </button>
-          ))}
+          <div className="search-quick-row">
+            <span className="search-recent-label">
+              {zh ? "高频科研需求" : "Popular tasks"}
+            </span>
+            <div className="search-quick-chips">
+              {quickQueries.map((chip) => (
+                <button
+                  key={chip.label}
+                  type="button"
+                  className="search-recent-item search-quick-chip"
+                  data-testid="search-quick-chip"
+                  onClick={() => {
+                    dismiss();
+                    update((prev) => ({
+                      ...prev,
+                      section: "ranking",
+                      query: chip.query,
+                    }));
+                  }}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          {recentViewedItems.length > 0 && (
+            <div className="search-quick-row is-recent">
+              <span className="search-recent-label">
+                {zh ? "最近浏览" : "Recent"}
+              </span>
+              <div className="search-quick-chips">
+                {recentViewedItems.map((it) => (
+                  <button
+                    key={it.repo}
+                    type="button"
+                    className="search-recent-item"
+                    onClick={() => {
+                      dismiss();
+                      update((prev) => ({ ...prev, repo: it.repo }));
+                    }}
+                  >
+                    {it.repo.split("/").pop()}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </>

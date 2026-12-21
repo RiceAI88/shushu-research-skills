@@ -21,7 +21,7 @@ function parseFrontmatter(raw) {
     if (idx <= 0) continue;
     const key = line.slice(0, idx).trim();
     const val = line.slice(idx + 1).trim();
-    meta[key] = key === "order" ? Number(val) || 99 : val;
+    meta[key] = key === "order" ? (Number.isFinite(Number(val)) ? Number(val) : 99) : val;
   }
   return { meta, body: match[2].trim() };
 }
@@ -183,7 +183,7 @@ const ALL_GUIDES = Object.entries(rawGuideModules)
     return { ...meta, body, blocks, toc };
   })
   .filter((g) => g.slug && g.title)
-  .sort((a, b) => (a.order || 99) - (b.order || 99));
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 export default function AgentGuides({
   lang = "zh",
@@ -210,7 +210,7 @@ export default function AgentGuides({
     [],
   );
   const topAgentCards = useMemo(
-    () => ALL_GUIDES.filter((g) => g.card_title).slice(0, 4),
+    () => ALL_GUIDES.filter((g) => g.card_title).slice(0, 5),
     [],
   );
 
@@ -239,13 +239,13 @@ export default function AgentGuides({
           <div>
             <h2 id="agent-guides-heading">
               {zh
-                ? "科研 AI Agent 客户端装机与实战指南"
-                : "Research AI Agent Client Setup & Tutorials"}
+                ? "科研 AI 新手指南：从外网、GitHub 到客户端装机"
+                : "Research AI Starter Guide: Setup & Tutorials"}
             </h2>
             <p>
               {zh
-                ? "告别黑框命令行：挑下方任意一款官方可视化桌面客户端，点鼠标打开论文文件夹、发一句话即可自动挂载 500+ 科研 Skills。"
-                : "Zero terminal setup: pick any visual desktop client below, open your paper folder, and mount 500+ research Skills in one click."}
+                ? "零基础本硕博也能 5 分钟上手：从外网代理避坑、看懂 GitHub，到挑一款可视化桌面客户端挂载 600+ 科研 Skills。"
+                : "Get started in 5 minutes: from GitHub basics to visual desktop AI clients and 600+ verified research Skills."}
             </p>
           </div>
           <button
@@ -478,7 +478,7 @@ export default function AgentGuides({
           )}
 
           <div className="agent-side-box">
-            <strong>鼠鼠推荐 · 会员代充</strong>
+            <strong>鼠鼠推荐 · AI代充</strong>
             <p>GPT / Claude / Gemini 正规直充，稳定安全、拒绝黑充，<b>质保 30 天订阅</b>，支持开发票。</p>
             <a
               href="https://catfk.com/shop/1991"

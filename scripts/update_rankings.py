@@ -1471,7 +1471,7 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
 ## 网站怎么用
 
 - **本周看点 & 三维增长图谱**：首屏点击“本周看点”快速查看近 7 日增速最快的科研 Skills 与精选推荐；点击“增长图谱”可展开可交互三维增长地形 / 环形轨迹视图，直观追踪热门项目趋势。
-- **零门槛上手与 Agent 装机教程**：顶栏内置“Agent 装机教程”与“30 秒看懂 Skill”入门指引，手把手配置 Claude Code、Codex、Cursor、Antigravity 等客户端；没装命令行工具的同学也可复制提示词在网页版 DeepSeek / Kimi / ChatGPT 直接用。
+- **零门槛上手与新手指南**：顶栏内置“新手指南”（含第 0 课外网代理避坑与 GitHub 入门、“30 秒看懂 Skill”与 Antigravity、Claude Code、Codex、Cursor 装机教程）；没装命令行工具的同学也可复制提示词在网页版 DeepSeek / Kimi / ChatGPT 直接用。
 - **按专业、任务与科研路径查找**：按 12 个学科门类、具体专业、8 类科研任务及 10 条“专业路径”快速筛选，支持中文意图词搜索（如“润色”“降重”“画流程图”“跑实验”“计量”），并可按 Stars、下载量、近 7 日增长或最近更新排序。
 - **3 步极简上手详情抽屉**：点击任意卡片打开右侧详情抽屉，按“01 适用 AI Agent 与运行环境 → 02 一键安装（客户端自动装 / 终端命令行 / 国内镜像加速）→ 03 复制双语科研提示词开用”三步落地，同时展示子技能检索、官方文档来源与同场景替代推荐。
 - **筛选适用 AI Agent 与收录范围**：按 Claude Code、Codex、Antigravity、Cursor、OpenClaw、MCP 等适用 AI Agent 筛选，并可在“收录范围”切换是否包含科研相关工具与学习资料。
@@ -1633,7 +1633,7 @@ By default, the directory lists repositories with verified `SKILL.md` evidence. 
 ## How to Use
 
 - **Weekly Highlights & Interactive 3D Growth Atlas**: Open **"Highlights"** on the hero bar to browse this week's top-rising research Skills, or toggle **"Growth atlas"** to explore an animated 3D terrain / orbit visualization of recent community momentum.
-- **Agent Setup Guides & Zero-CLI Fallback**: Follow built-in **Agent Setup** walkthroughs for Claude Code, Codex, Cursor, and Antigravity — or copy zero-CLI `SKILL.md` prompts directly into web chat apps (ChatGPT, Claude.ai, DeepSeek, Kimi).
+- **Starter Guide & Zero-CLI Fallback**: Follow built-in **Starter Guide** walkthroughs covering GitHub basics plus Claude Code, Codex, Cursor, and Antigravity — or copy zero-CLI `SKILL.md` prompts directly into web chat apps (ChatGPT, Claude.ai, DeepSeek, Kimi).
 - **3-Step Quick-Start Detail Drawer**: Click any card to inspect compatible agents and prerequisites, copy one-click AI client / CLI / mirror install commands, search bundled sub-skills, and grab ready-to-paste bilingual research prompts.
 - **Side-by-Side Comparison & Shareable Lab Packs**: Bookmark favorites, compare up to 3 repositories side by side, or generate a shareable `#pack=...` URL for your research group.
 - **Data Insights & Porcelain / Obsidian Themes**: Switch to **Data Insights** for 7-day top growers, discipline coverage heatmaps, and gap analysis; toggle Light / Dark themes and ZH / EN in the floating navigation bar.
