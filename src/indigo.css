@@ -10030,3 +10030,126 @@ html body .repository-grid > .sponsor-section {
   background: color-mix(in srgb, var(--prs-brand) 22%, transparent);
   color: var(--studio-brand-text, var(--prs-brand));
 }
+
+/* 移动端三横杠折叠导航菜单（桌面/平板隐藏按钮，<=760px 收起顶栏为单行 + 下拉面板） */
+.site-nav .nav-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  html body .site-nav,
+  html body .studio .site-nav.container {
+    position: relative;
+    display: flex;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 6px 12px;
+    gap: 8px;
+    overflow: visible;
+    z-index: 45;
+  }
+  html body .site-nav .brand {
+    width: auto;
+    flex: 0 1 auto;
+    padding-right: 0;
+    margin-right: auto;
+  }
+  .site-nav .nav-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--prs-border);
+    border-radius: 9px;
+    background: var(--prs-panel);
+    color: var(--prs-text);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .site-nav .nav-menu-toggle:hover,
+  .site-nav.is-mobile-open .nav-menu-toggle {
+    background: var(--prs-tag-bg);
+    border-color: var(--prs-text);
+  }
+  html body .site-nav .nav-actions {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--prs-border);
+    background: var(--prs-panel);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    overflow: visible;
+  }
+  [data-theme="dark"] html body .site-nav .nav-actions,
+  html[data-theme="dark"] body .site-nav .nav-actions {
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  }
+  html body .site-nav.is-mobile-open .nav-actions {
+    display: flex;
+  }
+  html body .site-nav .nav-primary-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin: 0;
+    order: 0;
+    flex-basis: auto;
+    width: 100%;
+  }
+  html body .site-nav .nav-primary-group .page-tabs {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  html body .site-nav .nav-primary-group > .ant-btn,
+  html body .site-nav .nav-guides-entry.ant-btn {
+    width: 100%;
+    height: 40px;
+    justify-content: flex-start;
+    padding-inline: 12px;
+    border-radius: 9px;
+    font-size: 14px;
+  }
+  html body .site-nav .nav-primary-group > .ant-btn:hover {
+    background: var(--prs-tag-bg);
+  }
+  html body .site-nav .nav-utility-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--prs-border);
+    width: 100%;
+  }
+  html body .site-nav .nav-utility-group .lite-segmented {
+    margin-right: auto;
+  }
+  /* 手机端鼠鼠回归右下角紧凑悬浮球，避免压住顶部三横杠菜单按钮 */
+  html body .prs-page .shushu-mascot-dock:not(.is-open) {
+    position: fixed;
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    align-items: flex-end;
+    transform: none;
+  }
+  html body .prs-page .shushu-mascot-dock .shushu-roam-toggle {
+    display: none;
+  }
+}

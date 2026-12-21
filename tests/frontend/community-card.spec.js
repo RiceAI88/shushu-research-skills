@@ -19,6 +19,10 @@ test("mobile community trigger opens QR dialog without horizontal overflow", asy
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
   await expect(page.locator(".community-card")).toHaveCount(0);
+  const menuToggle = page.getByTestId("mobile-nav-toggle");
+  if (await menuToggle.isVisible()) {
+    await menuToggle.click();
+  }
   const trigger = page.getByRole("button", { name: /加入各专业科研交流群/ });
   await expect(trigger).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

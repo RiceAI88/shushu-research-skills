@@ -95,7 +95,7 @@ html body .studio .hero-toolbar > .hero-search .ant-input-affix-wrapper {
 }
 
 /* Agnos 实体键帽按钮：外描边 + 顶部受光内高光 + Hover 纵向渐变 Overlay */
-.studio-tools {display:flex; gap:12px; margin-top:20px; anchor-name: --studio-tools}
+.studio-tools {display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:20px; anchor-name: --studio-tools}
 .studio-tools button {
   position: relative;
   overflow: hidden;
@@ -131,7 +131,13 @@ html body .studio .hero-toolbar > .hero-search .ant-input-affix-wrapper {
 }
 .studio-tools button:hover::before {opacity: 1}
 .studio-tools button:active {transform: scale(0.98)}
-.studio-tools .week-entry {
+.studio .studio-tools .week-entry {
+  position: relative;
+  top: auto;
+  right: auto;
+  margin: 0;
+  padding: 0 18px;
+  line-height: 1;
   background: var(--prs-brand);
   color: #fff;
   font-size: 14px;
@@ -371,7 +377,8 @@ html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed=fa
   .studio-orbits > div+div {left: 97%}
   html body .studio.atlas-page .hero-live-pill {gap: 3px; margin-bottom: 18px}
   html body .studio.atlas-page .hero.hero-centered .hero-toolbar.hero-search-stage {width: 95%}
-  .studio-tools button {height: 36px; font-size: 13px}
+  .studio-tools button,
+  .studio .studio-tools .week-entry {height: 36px; padding: 0 16px; font-size: 13px}
 }
 
 /* 首页卡片：净白纸面 + 8% 极淡描边 + Agnos 双层柔影悬浮 + 双语灰度分层 */

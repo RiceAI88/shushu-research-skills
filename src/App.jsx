@@ -420,6 +420,8 @@ function Dashboard({ state, update, switchLang }) {
   const message = useFeedback();
   const [recommendRequested, setRecommendRequested] = useState(false);
   const [recommendOpen, setRecommendOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navRef = useRef(null);
   const [botOpen, setBotOpen] = useState(false);
   const [botRequested, setBotRequested] = useState(false);
   const [botInitialQuery, setBotInitialQuery] = useState("");
@@ -736,6 +738,26 @@ function Dashboard({ state, update, switchLang }) {
     dataset.metadata?.generated_at,
   );
   const newcomers = scopeItems.filter((item) => item.new_this_week).length;
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const onPointerDown = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [state.section, state.repo]);
   const [showGraph, setShowGraph] = useState(false);
   const showAtlas = state.section === "ranking" && currentGrowth && Boolean(growth.atlas);
   return (
@@ -759,8 +781,9 @@ function Dashboard({ state, update, switchLang }) {
       <header className="site-header">
         <Reveal
           as="nav"
+          ref={navRef}
           kind="quiet"
-          className="site-nav container"
+          className={`site-nav container${mobileMenuOpen ? " is-mobile-open" : ""}`}
           aria-label="Primary"
         >
           <a className="brand" href={base}>
@@ -774,7 +797,32 @@ function Dashboard({ state, update, switchLang }) {
             </span>
             <span>{state.lang === "zh" ? "科研鼠鼠" : "Research Hamster"}<i> · </i><small>{state.lang === "zh" ? "Skills 导航站" : "Skills Directory"}</small></span>
           </a>
-          <div className="nav-actions">
+          <button
+            type="button"
+            className="nav-menu-toggle"
+            data-testid="mobile-nav-toggle"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="site-nav-menu"
+            aria-label={
+              mobileMenuOpen
+                ? state.lang === "zh"
+                  ? "收起导航菜单"
+                  : "Close navigation menu"
+                : state.lang === "zh"
+                  ? "展开导航菜单"
+                  : "Open navigation menu"
+            }
+            onClick={() => setMobileMenuOpen((v) => !v)}
+          >
+            {mobileMenuOpen ? (
+              <CloseOutlined aria-hidden="true" />
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" />
+              </svg>
+            )}
+          </button>
+          <div id="site-nav-menu" className="nav-actions">
             <div className="nav-primary-group">
               <div
                 className="page-tabs nav-page-tabs"
@@ -843,7 +891,10 @@ function Dashboard({ state, update, switchLang }) {
                 onPointerEnter={preloadCommunityQr}
                 onFocus={preloadCommunityQr}
                 onTouchStart={preloadCommunityQr}
-                onClick={() => openCommunity("nav")}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openCommunity("nav");
+                }}
               >
                 {state.lang === "zh" ? "交流群" : "Community"}
               </Button>
@@ -852,7 +903,10 @@ function Dashboard({ state, update, switchLang }) {
                 href="https://catfk.com/shop/1991"
                 target="_blank"
                 rel="sponsored noopener noreferrer"
-                onClick={() => trackEvent("click_recharge", { slot: "nav" })}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  trackEvent("click_recharge", { slot: "nav" });
+                }}
               >
                 <span>{state.lang === "zh" ? "AI代充" : "AI Top-up"}</span>
                 <span className="nav-recharge-badge" aria-hidden="true">
@@ -866,6 +920,7 @@ function Dashboard({ state, update, switchLang }) {
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
                     e.preventDefault();
+                    setMobileMenuOpen(false);
                     setRecommendRequested(true);
                     setRecommendOpen(true);
                   }
