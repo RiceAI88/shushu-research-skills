@@ -30,8 +30,8 @@ export function SponsorSection({ lang = "zh" }) {
           data-testid="sponsor-card"
           aria-label={
             zh
-              ? "推广：鼠鼠推荐 Gemini 3个月直充 42元，GPT / Claude / Gemini 代充，稳定安全、拒绝黑充、质保30天、支持开发票"
-              : "Sponsored: Recommended Gemini 3-month top-up, GPT / Claude / Gemini top-up, 30-day warranty, invoices available"
+              ? "推广：鼠鼠推荐 GPT / Claude / Gemini 正规代充，稳定安全、拒绝黑充、质保30天、支持开发票"
+              : "Sponsored: Recommended GPT / Claude / Gemini top-up, stable & safe, 30-day warranty, invoices available"
           }
           onClick={() => trackEvent("click_recharge", { slot: "partner_section" })}
         >
@@ -40,8 +40,8 @@ export function SponsorSection({ lang = "zh" }) {
             src={rechargeBanner}
             alt={
               zh
-                ? "鼠鼠推荐：Gemini 3个月直充 42元，GPT / Claude / Gemini 代充，质保30天、拒绝黑充、支持开发票"
-                : "Recommended: Gemini 3-month top-up, GPT / Claude / Gemini top-up, 30-day warranty, invoices available"
+                ? "鼠鼠推荐：GPT / Claude / Gemini 正规代充，稳定安全、拒绝黑充、质保30天、支持开发票"
+                : "Recommended: GPT / Claude / Gemini top-up, stable & safe, 30-day warranty, invoices available"
             }
             width={1024}
             height={124}

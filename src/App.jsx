@@ -854,7 +854,10 @@ function Dashboard({ state, update, switchLang }) {
                 rel="sponsored noopener noreferrer"
                 onClick={() => trackEvent("click_recharge", { slot: "nav" })}
               >
-                {state.lang === "zh" ? "会员代充" : "Top-up"}
+                <span>{state.lang === "zh" ? "AI代充" : "AI Top-up"}</span>
+                <span className="nav-recharge-badge" aria-hidden="true">
+                  {state.lang === "zh" ? "推荐" : "Pick"}
+                </span>
               </Button>
               <Button
                 href={`${REPOSITORY_URL}/issues/new?template=recommend-repo.yml`}

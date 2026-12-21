@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="124" viewBox="0 0 1024 124">
-  <title>鼠鼠推荐：Gemini 3个月直充 42元，GPT / Claude / Gemini 代充，稳定安全、拒绝黑充、质保30天、支持开发票</title>
+  <title>鼠鼠推荐：GPT / Claude / Gemini 正规代充，稳定安全、拒绝黑充、质保30天、支持开发票，立即选购</title>
   <defs>
     <linearGradient id="star" x1="35%" y1="95%" x2="65%" y2="5%">
       <stop stop-color="#0085ff"/>
@@ -13,36 +13,28 @@
     </linearGradient>
     <path id="spark" d="M54 38h2C57 54 66 63 82 65v1C66 68 57 77 56 93h-2C53 77 44 68 28 66v-1C44 63 53 54 54 38"/>
     <g id="tick">
-      <circle r="13" fill="#ff7100"/>
+      <circle r="13" fill="#ff6300"/>
       <path d="M-5.5 0l4.2 4.5L6.7-4" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </defs>
-  <circle cx="55" cy="66" r="45" fill="#fff3e5"/>
+  <circle cx="55" cy="64" r="44" fill="#fff3e5"/>
   <use href="#spark" fill="url(#star)"/>
   <use href="#spark" fill="url(#gold)"/>
-  <path d="M111 29v76M352 85v23M584 85v23" stroke="#c2c2c2" stroke-width="1.5"/>
+  <path d="M111 26v76M296 84v24M566 84v24" stroke="#d4d4d4" stroke-width="1.5"/>
   <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-weight="700" text-rendering="geometricPrecision">
-    <g fill="#060606" stroke="#060606" stroke-width="1.2" stroke-linejoin="round" font-size="49">
-      <text x="125" y="59" textLength="160" lengthAdjust="spacingAndGlyphs">Gemini</text>
-      <text x="298" y="60" font-size="46" textLength="208" lengthAdjust="spacingAndGlyphs">3个月直充</text>
+    <text x="128" y="59" fill="#111111" font-size="40" textLength="512" lengthAdjust="spacingAndGlyphs">GPT · Claude · Gemini 正规代充</text>
+    <rect x="658" y="24" width="136" height="42" rx="21" fill="#ffecd9"/>
+    <text x="677" y="54" fill="#c8470c" font-size="24" textLength="98" lengthAdjust="spacingAndGlyphs">鼠鼠推荐</text>
+    <use href="#tick" x="142" y="96"/>
+    <use href="#tick" x="326" y="96"/>
+    <use href="#tick" x="596" y="96"/>
+    <g font-size="25" fill="#595959">
+      <text x="164" y="106" textLength="108" lengthAdjust="spacingAndGlyphs">稳定安全</text>
+      <text x="348" y="106" textLength="194" lengthAdjust="spacingAndGlyphs">拒绝黑充·质保30天</text>
+      <text x="618" y="106" textLength="126" lengthAdjust="spacingAndGlyphs">支持开发票</text>
     </g>
-    <g fill="#ff6300">
-      <path fill-rule="evenodd" d="M546 14h16l-6 35h8l-2 11h-8l-2 11h-13l2-11h-26l2-11zm-2 35 4-21-18 21z"/>
-      <path d="M564 71l2-11 24-20c5-4 8-7 8-11 0-3-2-5-6-5-5 0-8 3-9 8h-13c2-12 11-19 24-19 11 0 19 6 18 16-1 8-5 13-15 21l-12 10h23l-2 11z"/>
-      <text transform="translate(612 68) skewX(-9)" font-size="46" textLength="48" lengthAdjust="spacingAndGlyphs" stroke="#ff6300" stroke-width="1.3">元</text>
-    </g>
-    <rect x="670" y="26" width="132" height="42" rx="21" fill="#ffecd9"/>
-    <text x="687" y="56" fill="#bb4a0a" font-size="24" textLength="98" lengthAdjust="spacingAndGlyphs">鼠鼠推荐</text>
-    <use href="#tick" x="140" y="96"/>
-    <use href="#tick" x="380" y="96"/>
-    <use href="#tick" x="612" y="96"/>
-    <g font-size="25" fill="#646464">
-      <text x="162" y="106" textLength="176" lengthAdjust="spacingAndGlyphs">GPT/Claude代充</text>
-      <text x="402" y="106" textLength="168" lengthAdjust="spacingAndGlyphs">质保30天·拒黑充</text>
-      <text x="634" y="106" textLength="126" lengthAdjust="spacingAndGlyphs">支持开发票</text>
-    </g>
-    <rect x="821" y="34" width="191" height="61" rx="30.5" fill="#fff" stroke="#c6c6c6" stroke-width="1.6"/>
-    <text x="843" y="74" font-size="28" textLength="114" lengthAdjust="spacingAndGlyphs">立即选购</text>
-    <path d="M970 64h20m-8-8 8 8-8 8" stroke="black" stroke-width="3" fill="none"/>
+    <rect x="821" y="32" width="191" height="60" rx="30" fill="#ffffff" stroke="#c6c6c6" stroke-width="1.6"/>
+    <text x="843" y="72" fill="#111111" font-size="28" textLength="114" lengthAdjust="spacingAndGlyphs">立即选购</text>
+    <path d="M970 62h20m-8-8 8 8-8 8" stroke="#111111" stroke-width="3" fill="none"/>
   </g>
 </svg>

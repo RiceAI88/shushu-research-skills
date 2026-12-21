@@ -9999,3 +9999,34 @@ html body .repository-grid > .sponsor-section {
   .sponsor-section .sponsor-banner-cta {display: none}
   .sponsor-section .sponsor-banner-title {font-size: 12px}
 }
+
+.site-nav .nav-recharge-entry.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.site-nav .nav-recharge-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgb(var(--prs-primary-rgb) / 0.12);
+  color: var(--prs-primary);
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.studio .site-nav .nav-recharge-badge {
+  background: color-mix(in srgb, var(--prs-brand) 12%, transparent);
+  color: var(--prs-brand);
+}
+[data-theme="dark"] .site-nav .nav-recharge-badge {
+  background: rgb(var(--prs-primary-rgb) / 0.22);
+}
+[data-theme="dark"] .studio .site-nav .nav-recharge-badge {
+  background: color-mix(in srgb, var(--prs-brand) 22%, transparent);
+  color: var(--studio-brand-text, var(--prs-brand));
+}
