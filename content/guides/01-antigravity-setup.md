@@ -1,12 +1,13 @@
 ---
 slug: antigravity-setup
 order: 1
-group: 客户端可视化教程
+group: 软件安装
 card_title: Antigravity 客户端
-badge: 新手首选
-card_desc: Google 官方桌面端 · 全程点鼠标零命令行
-title: Google Antigravity 客户端零基础安装与科研 Skills 挂载实操
-summary: 全程图形界面、无需敲黑框命令：手把手带你在 macOS / Windows 装好 Google Antigravity 桌面客户端，打开论文文件夹并一键挂载本站科研 Skills。
+badge: 上手最快
+card_desc: Google 官方桌面端 · 全程点鼠标就能用
+cover: guides/cover-antigravity.jpg
+title: Google Antigravity 安装与配置教程
+summary: 不用敲代码，全程点鼠标就能装好 Google Antigravity 客户端，打开本地论文文件夹，直接把本站的科研 Skill 装进去用。
 reading_time: 5 分钟
 updated: 2026-12-21
 ---

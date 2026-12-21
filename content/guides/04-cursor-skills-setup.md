@@ -1,12 +1,13 @@
 ---
 slug: cursor-skills-setup
 order: 4
-group: 客户端可视化教程
+group: 软件安装
 card_title: Cursor 桌面客户端
-badge: 改稿最直观
-card_desc: 左看论文右对话 · 红绿对比逐句点选接受修改
-title: Cursor 桌面客户端零基础安装与双栏改论文实操指南
-summary: 双击安装即用，通过真实官网下载页与本站抽屉实录图，带你 5 分钟完成 Cursor 桌面端安装、科研 Skill 挂载，以及“左看原稿、右发指令、红绿逐句点选接受”的高效改论文体验。
+badge: 改稿直观
+card_desc: 左边看论文、右边对话，改了哪句一目了然
+cover: guides/cover-cursor.jpg
+title: Cursor 安装教程：左边看论文，右边让 AI 逐句改稿
+summary: 双击安装包就能用，带你 5 分钟装好 Cursor 并加载科研 Skill，修改的地方红绿标出来，点一下才替换，改 LaTeX 和 Markdown 稿子很省心。
 reading_time: 4 分钟
 updated: 2026-12-21
 ---

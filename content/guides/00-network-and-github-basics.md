@@ -1,19 +1,20 @@
 ---
 slug: network-and-github-basics
 order: 0
-group: 零基础前置课
-card_title: 第 0 课：外网与 GitHub
-badge: 纯新手必看
-card_desc: 外网防封、TUN 代理设置、GitHub 实录图解与隐藏文件夹
-title: 第 0 课：外网防封避坑、客户端代理设置与 GitHub 零基础图解
-summary: 专为第一次接触海外 AI 客户端和 GitHub 的本硕博同学编写：手把手讲透外网固定节点防封、解决“网页能开但客户端超时”的 TUN 模式、用真实截图看懂 GitHub 下载与 SKILL.md，以及怎么从本站 3 步跑出第一份科研结果。
+group: 入门准备
+card_title: 外网与 GitHub 入门
+badge: 新手必看
+card_desc: 外网防封、客户端代理设置与 GitHub 怎么用
+cover: guides/cover-network-github.jpg
+title: 新手入门：外网防封设置与 GitHub 怎么用
+summary: 第一次用海外 AI 工具和 GitHub？这篇用真实截图讲清楚：怎么避免账号被封、网页能开但软件连不上怎么设、GitHub 页面看哪几个按钮，以及怎么把本站的 Skill 装进软件里。
 reading_time: 6 分钟
 updated: 2026-12-21
 ---
 
 很多本科生、研究生同学第一次听说科研 AI Skills，兴冲冲装好软件，结果不是**卡在连不上 GitHub**，就是**打开满屏英文的 GitHub 页面不知从哪下手**，或者**装完找不到 `.claude` 文件夹以为没装上**。
 
-这篇第 0 课不讲任何写代码原理，全部用**真实界面截图 + 大白话**，帮你把从准备外网到跑通第一个科研 Skill 的全部前置卡点一次性打通。
+这篇教程不讲写代码原理，全部用**真实界面截图 + 大白话**，帮你把从准备外网到用上第一个科研 Skill 之前会遇到的坑一次性理清楚。
 
 ## 1. 外网环境与防封号 4 条实操经验
 

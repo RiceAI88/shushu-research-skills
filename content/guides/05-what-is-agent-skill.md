@@ -1,12 +1,13 @@
 ---
 slug: what-is-agent-skill
 order: 5
-group: 客户端选型与扫盲
-card_title: 四款客户端怎么选
-badge: 选型对比
-card_desc: 3 分钟按学科挑对最顺手的桌面客户端
-title: 3 分钟选对你的科研 Agent 客户端：Antigravity / Claude Code / Codex / Cursor 对比
-summary: 为什么同样用大模型，师兄师姐装个客户端就能自动精读几十篇 PDF、跑回归表、画顶刊配图？一篇看懂四款主流可视化客户端的区别与选型建议。
+group: 工具怎么选
+card_title: 四款软件怎么选
+badge: 对比推荐
+card_desc: 按你的专业和习惯，直接挑一个最顺手的
+cover: guides/cover-compare-agents.jpg
+title: Antigravity、Claude Code、Codex、Cursor 到底选哪个？
+summary: 同样都是用 AI，装个本地客户端和直接在网页里聊有什么区别？一文讲清楚这四款工具各自擅长什么，按你的专业和习惯直接选一个就行。
 reading_time: 3 分钟
 updated: 2026-11-28
 ---

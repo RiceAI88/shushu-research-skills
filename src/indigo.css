@@ -10468,7 +10468,7 @@ html body .repository-grid > .sponsor-section {
   box-shadow: var(--paper-shadow-hover, var(--prs-shadow-md));
 }
 .guides-featured-cover {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--prs-border);
@@ -10478,7 +10478,7 @@ html body .repository-grid > .sponsor-section {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center;
   display: block;
   transition: transform 320ms ease;
 }
@@ -10531,7 +10531,7 @@ html body .repository-grid > .sponsor-section {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center;
   display: block;
   transition: transform 300ms ease;
 }

@@ -300,17 +300,17 @@ export default function AgentGuides({
           <div className="guides-blog-header-top">
             <div>
               <span className="guides-blog-kicker">
-                {zh ? "RESEARCH PLAYBOOK · 博客专栏" : "RESEARCH PLAYBOOK · BLOG"}
+                {zh ? "使用教程 · 持续更新" : "TUTORIALS · UPDATED REGULARLY"}
               </span>
               <h2 id="agent-guides-heading">
                 {zh
-                  ? "科研 AI 新手指南与实操专栏"
-                  : "Research AI Starter Guide & Tutorials"}
+                  ? "新手指南"
+                  : "Starter Guides"}
               </h2>
               <p>
                 {zh
-                  ? "面向大学生和研究生的保姆级图文手册：从外网代理避坑、看懂 GitHub，到各客户端实录装机与科研工作流实战，持续更新。"
-                  : "Step-by-step illustrated playbooks for students and researchers: GitHub basics, visual desktop AI clients, and research workflows."}
+                  ? "从外网设置、看懂 GitHub 到各款 AI 客户端安装，手把手带你把科研工具用起来。"
+                  : "From network setup and GitHub basics to installing desktop AI clients for your research."}
               </p>
             </div>
             <button

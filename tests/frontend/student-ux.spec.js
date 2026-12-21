@@ -220,7 +220,7 @@ test("static skill SEO page, auto preview for new repos, direct web prompt, and 
   await page.goto("./guides/antigravity-setup/");
   await expect(page).toHaveTitle(/Antigravity/);
   expect(new URL(page.url()).hash).toBe("");
-  await expect(page.getByTestId("agent-guides-module")).toContainText("Google Antigravity 客户端零基础安装");
+  await expect(page.getByTestId("agent-guides-module")).toContainText("Google Antigravity 安装与配置教程");
 
   // 3. 选择“经济学”并点「确定」生效后重新访问首页，展示上次浏览专业提示并支持一键切回
   await page.goto("./");

@@ -1,12 +1,13 @@
 ---
 slug: codex-cli-setup
 order: 3
-group: 客户端可视化教程
+group: 软件安装
 card_title: OpenAI Codex 客户端
-badge: 数理实验强
-card_desc: 桌面端直连 ChatGPT 账号 · 免配环境
-title: OpenAI Codex 客户端（桌面 App & VS Code 扩展）保姆级实战指南
-summary: 告别繁琐命令行与 API Key！直接用你平时的 ChatGPT Plus / Pro 账号登录 OpenAI 官方 Codex 图形扩展或桌面客户端，轻松跑通数理建模、Stata/R/Python 统计回归与实验复现 Skills。
+badge: 跑数据推荐
+card_desc: 直接登 ChatGPT 账号 · 免折腾 API Key
+cover: guides/cover-codex-cli.jpg
+title: OpenAI Codex 客户端安装教程（直接登 ChatGPT 账号）
+summary: 不用折腾 API Key，直接用平时的 ChatGPT Plus / Pro 账号登录 OpenAI Codex 插件或桌面端，就能拿来写代码、跑 Stata/R/Python 回归和画图。
 reading_time: 5 分钟
 updated: 2026-12-21
 ---

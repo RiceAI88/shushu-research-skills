@@ -1,12 +1,13 @@
 ---
 slug: claude-code-setup
 order: 2
-group: 客户端可视化教程
+group: 软件安装
 card_title: Claude Code 客户端
-badge: 写论文最强
-card_desc: Claude 桌面端 & VS Code 图形版 · 免敲黑框命令
-title: Claude Code 客户端（桌面端 & VS Code 图形面板）保姆级实操指南
-summary: 不用打开黑框终端敲 npm 命令！通过真实插件商店与本站抽屉实录图，手把手教你装好 Claude 官方桌面端或 VS Code 图形扩展，可视化完成英文 SCI 润色、文献综述与审稿返修。
+badge: 写论文推荐
+card_desc: 桌面端 & VS Code 插件 · 不用敲命令
+cover: guides/cover-claude-code.jpg
+title: Claude Code 客户端安装教程（不用敲命令）
+summary: 怕黑框命令行？直接装 Claude 桌面端或 VS Code 官方插件，点点鼠标就能用 Claude Code 润色英文论文、整理文献综述和写审稿回复。
 reading_time: 5 分钟
 updated: 2026-12-21
 ---
