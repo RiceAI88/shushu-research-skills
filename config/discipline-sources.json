@@ -5956,5 +5956,221 @@
     "source_sha": "f1c68ef12ed31f79527ca1343a1503c029ae3d47",
     "reviewed_at": "2026-12-20",
     "review_kind": "documentation_only"
+  },
+  "yadnuses/academic-detective": {
+    "use_zh": "跨学科通用科研辅助工作流",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Academic Detective · 学术侦探",
+    "source_url": "https://github.com/yadnuses/Academic-Detective/blob/main/README.md",
+    "source_sha": "7401d523579b3013fc37eb80376d274eb221e1f1",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "xinzezhang/hust-phd-thesis-latex": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "1. 华中科技大学博士、硕士学位论文撰写规定， 校研〔2009〕39号。该文件规定了论文撰写的基本格式，包括题目、摘要和关键词、引言、正文、参考文献等的格式规定。 2. 学位申请相关文档下载。该文档提供了学位申请的相关文档格式规范，其中包括了博士与硕士论文封面及独创性声明页的word模板。 3. 2024研究生手册。该文档是研究生管理的规范性文件，p239~245页具体展示了华中科技大学博士、硕士学位论文撰写规定…",
+    "source_url": "https://github.com/XinzeZhang/HUST-PhD-Thesis-Latex/blob/main/README.md",
+    "source_sha": "7231edb8be7dd61a9866261c0bddb83fa7421adc",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "lamm-mit/scienceclaw": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Paper | Infinite | Slack",
+    "source_url": "https://github.com/lamm-mit/scienceclaw/blob/main/README.md",
+    "source_sha": "802452c0c41478f911aa155c3302a8dc3b7f742f",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "pachterlab/paperpush": {
+    "use_zh": "支持学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Extensive venue-specific manuscript guideline checking including section lengths, reference hallucination, figure resolution, link validation, anonymization, and much, much more — 194 distinct validation check…",
+    "source_url": "https://github.com/pachterlab/paperpush/blob/main/README.md",
+    "source_sha": "3cadb4fb81d632d7a8f99b5d4150f30112dd6d5e",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "ganzoth/zotero-taxonomy-curator": {
+    "use_zh": "支持Zotero 与参考文献管理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Zotero Taxonomy Curator is a domain-configurable workflow for turning Zotero metadata, PDFs, annotations, highlights, and manual tags into structured Obsidian literature notes with a controlled taxonomy.",
+    "source_url": "https://github.com/ganzoth/zotero-taxonomy-curator/blob/main/README.md",
+    "source_sha": "027c5111b4fd8230572b7c4e47ca8151d157ff1a",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "yuema137/pairtex": {
+    "use_zh": "人工智能与深度学习：论文排版与格式处理、学术论文起草与写作技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Lightweight human-agent writing for any local LaTeX project",
+    "source_url": "https://github.com/yuema137/PairTeX/blob/main/README.md",
+    "source_sha": "fdfe3d8363fdafdd87de010ff9a95d111f9dbfbe",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "jameslemon2002/research-idea-explorer": {
+    "use_zh": "跨学科通用科研辅助工作流",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "给 `Codex CLI` 和 `Claude Code` 用的研究想题 skill / command。",
+    "source_url": "https://github.com/jameslemon2002/research-idea-explorer/blob/main/README.md",
+    "source_sha": "d61b12cfbc8f07067349eea5b8c61efe9821d69d",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "junshi-research/research-junshi": {
+    "use_zh": "跨学科通用科研辅助工作流",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Your personalized research strategist — across Claude Code and Codex.**",
+    "source_url": "https://github.com/junshi-research/research-junshi/blob/main/README.md",
+    "source_sha": "64bdd51f77c98830eb9d5c526ab5652e55140bbe",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "quantumbfs/sci-brain": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Research skills for Claude Code, Google Antigravity (`agy`), Codex, OpenCode, and pi. Survey a topic into a verified local knowledge base, brainstorm directions with specialist advisor personas, run validator-…",
+    "source_url": "https://github.com/QuantumBFS/sci-brain/blob/main/README.md",
+    "source_sha": "738535355ea55cde54d595b5856516b2367f11f2",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "meishiwhy/literature-mind": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "学术文献智能处理工具集。覆盖文献从元数据到结构化知识的全流程，帮助科研人员自动完成文献检索、PDF 解析、知识提取、证据检索、Discussion 生成和综述撰写。",
+    "source_url": "https://github.com/meishiwhy/Literature-Mind/blob/main/README.md",
+    "source_sha": "88ddaca8dce999b099f9a8cdbf1fcca2012c3980",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "guojinchuan22-glitch/advisor-writing": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "这会下载整个仓库，包括练习材料。看到选论文的提示后，回复“Zotero”或“先看示例”就能继续，暂时不需要交初稿。",
+    "source_url": "https://github.com/guojinchuan22-glitch/advisor-writing/blob/main/README.md",
+    "source_sha": "b843bf7fc8bd559f4cf41d4fb548edea654dd190",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "intrafere/moto-autonomous-asi": {
+    "use_zh": "面向人工智能与深度学习的科研辅助技能",
+    "use_en": "Mathematics and mathematical modeling",
+    "source_quote": "MOTO is a fully automated invention and research generator. It generates novel and publication-worthy research papers in editable LaTeX code, and it can formalize candidate theorems and lemmas in Lean 4 while…",
+    "source_url": "https://github.com/Intrafere/MOTO-Autonomous-ASI/blob/main/README.md",
+    "source_sha": "777dea9e49686bc23eb821a04ecdee7249ee6aeb",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "jehyunlee/paper-curation": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "| 경로 | 무엇을 | 필요한 것 | 어디에서 | |------|--------|-----------|----------| | **Read** | 생성된 리뷰·검색·타임라인 열람, 공개 기관표·보고서 내보내기 | 키 없음 | 웹 사이트 · Zotero 우클릭 **Review HTML 열기** · 기능 모듈 | | **AI** | PDF 리뷰, 근거 기반 요약·질의·비교…",
+    "source_url": "https://github.com/jehyunlee/paper-curation/blob/master/README.md",
+    "source_sha": "7682d6aee955b01f9ab27150900df4179a78a420",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "genggng/overleaf-git-sync": {
+    "use_zh": "支持论文排版与格式处理的科研技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Map an online Overleaf project to a local Git-backed working repository.",
+    "source_url": "https://github.com/genggng/overleaf-git-sync/blob/main/README.md",
+    "source_sha": "2df13826646f1f728e9d0b13ddc5577427210349",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "lizabethli/markdown-to-wechat-converter": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Free browser-based Markdown formatter for WeChat Official Accounts, Substack, LinkedIn Articles, and X Articles or threads. Preserve local images, LaTeX math, Mermaid diagrams, tables, code highlighting, and a…",
+    "source_url": "https://github.com/LizabethLi/markdown-to-wechat-converter/blob/main/README.md",
+    "source_sha": "1cfac46a61d08f2526fa9ffd54c861030a795394",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "emilmsh/pdf-scholar": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "A PDF reader for research.",
+    "source_url": "https://github.com/emilmsh/pdf-scholar/blob/master/README.md",
+    "source_sha": "63348d14113a210bf2f450a01a8cbaea01de54bf",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "lionsr/texra": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "TeXRA connects frontier models to the tools theoretical research depends on: Wolfram and Python, a live Lean 4 server with Loogle, Zotero, LaTeX compilation with `latexdiff` PDFs, and parallel multi-agent scri…",
+    "source_url": "https://github.com/LionSR/TeXRA/blob/main/README.md",
+    "source_sha": "626a2452472ee55e164723a3eb86521b2cd3d120",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "boan-anbo/cite-non-english": {
+    "use_zh": "支持Zotero 与参考文献管理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Cite Non-English (CNE) is a Zotero extension to provide all-in-one support for non-English citations that just works.",
+    "source_url": "https://github.com/boan-anbo/cite-non-english/blob/main/README.md",
+    "source_sha": "b3ddc88c2a0ac5f9bf49fcbdd14bd11b126fa44b",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "psypeal/knowledge-vault": {
+    "use_zh": "支持Zotero 与参考文献管理、论文精读与研究笔记、前沿论文合集与研读清单的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "A local research knowledge base for Codex and Claude Code. Ingest papers, URLs, notes, and Zotero collections; compile linked summaries and concepts; ask grounded questions; browse the result in Obsidian.",
+    "source_url": "https://github.com/psypeal/knowledge-vault/blob/main/README.md",
+    "source_sha": "1164fd21a26ddbc2d0f5e31f9a6addc1a3fab668",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "blueskyxn/souwen": {
+    "use_zh": "支持学术成果转专利撰写的科研技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "使用单文件 CLI 或 Agent Skill 检索论文、IETF 标准和网页，读取原文并核对来源收录量。 CLI 和 Python 直接调用本地核心，也可以按需启用 MCP 或 HTTP 服务。",
+    "source_url": "https://github.com/BlueSkyXN/SouWen/blob/main/README.md",
+    "source_sha": "81f996c10da11c089e69a99f5155b13c1fea5cea",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "chen-jin-han/math-modeling": {
+    "use_zh": "数学与数学建模、统计建模与推断",
+    "use_en": "Mathematics and mathematical modeling; Statistical modeling and inference",
+    "source_quote": "这是一个面向数学建模学习、竞赛复盘和论文写作的综合资料库，收录个人项目成果、可复现实验代码、历年赛题、优秀论文、常用模型案例、写作模板与理论参考资料。每个顶层目录均配有独立 README，用于说明研究主题、文件结构、运行条件和材料完整度。",
+    "source_url": "https://github.com/Chen-Jin-Han/Math-Modeling/blob/main/README.md",
+    "source_sha": "52c0a8b36fa78f3e84cb52d8f85ac286a8b13119",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "onireimu/ageaf": {
+    "use_zh": "支持论文排版与格式处理的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Ageaf supercharges your academic writing workflow — right inside Overleaf, where your papers already live.",
+    "source_url": "https://github.com/OniReimu/Ageaf/blob/main/README.md",
+    "source_sha": "818b8f4f18d4f65e993dc53322579c66148cd063",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "aborakati/zinc": {
+    "use_zh": "支持Zotero 与参考文献管理的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Zinc is a fast, modern, Zotero-compatible reference manager for Windows, Linux, macOS and the browser. It reads and writes your Zotero library.** Built as a pure-Rust application on Zed's GPUI, it opens in ~0…",
+    "source_url": "https://github.com/ABorakati/zinc/blob/main/README.md",
+    "source_sha": "49d702e7ffc080e6968e4531a1f534a10321d211",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
+  },
+  "underleveledbuilder/awesome-story-skills": {
+    "use_zh": "模拟同行审稿与返修回复",
+    "use_en": "Mock peer review and rebuttal preparation",
+    "source_quote": "这里只收一类项目：故事主要由大模型写出来，项目本身提供的是讲故事的方法或原则，比如怎么先规划再写、怎么让长篇不吃书、怎么让多个 agent 分工审稿、怎么学一部作品的写法、怎么把一条新闻写成有悬念又不编造事实的故事。下载、发布、翻译、通用润色、标题模板这些周边工具不收。",
+    "source_url": "https://github.com/UnderleveledBuilder/awesome-story-skills/blob/main/README.md",
+    "source_sha": "dfff72b0c80ea861f33c537e7f2d85e3cd524609",
+    "reviewed_at": "2026-12-21",
+    "review_kind": "documentation_only"
   }
 }

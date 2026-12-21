@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-20",
+  "reviewed_at": "2026-12-21",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6045,6 +6045,185 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-20",
+      "evidence": true
+    },
+    "yadnuses/academic-detective": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "xinzezhang/hust-phd-thesis-latex": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "lamm-mit/scienceclaw": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "pachterlab/paperpush": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "ganzoth/zotero-taxonomy-curator": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "yuema137/pairtex": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "jameslemon2002/research-idea-explorer": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "junshi-research/research-junshi": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "quantumbfs/sci-brain": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "meishiwhy/literature-mind": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "guojinchuan22-glitch/advisor-writing": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "intrafere/moto-autonomous-asi": {
+      "disciplines": [
+        "science"
+      ],
+      "majors": [
+        "mathematics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "jehyunlee/paper-curation": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "genggng/overleaf-git-sync": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "lizabethli/markdown-to-wechat-converter": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "emilmsh/pdf-scholar": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "lionsr/texra": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "boan-anbo/cite-non-english": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "psypeal/knowledge-vault": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "blueskyxn/souwen": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "chen-jin-han/math-modeling": {
+      "disciplines": [
+        "science",
+        "management"
+      ],
+      "majors": [
+        "mathematics",
+        "statistics",
+        "business"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "onireimu/ageaf": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "aborakati/zinc": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "underleveledbuilder/awesome-story-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-21",
       "evidence": true
     }
   }

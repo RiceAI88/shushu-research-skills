@@ -1,281 +1,6 @@
 [
   {
     "at": "2026-10-27T15:57:47Z",
-    "repo": "crys-chen/ic-guide",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "currytang/amadeus",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "damionrashford/rivalsearchmcp",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "damonwan1/autoscholarloop",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "datawhalechina/happy-figure",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "deepshare-official/ccf-figure",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "dennybritz/deeplearning-papernotes",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "dieselmarble/phd-application",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "dl3dv-10k/dataset",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "dream-rec/dreampaper",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "dsxiangli/decryptprompt",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "du-nlp-lab/llm4sr",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "dwzhu-pku/paperbanana",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "elpsykongloo/paperbanana-pro",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "epsilon617/codex-academic-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "esbatmop/mnbvc",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "espnet/espnet",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "eternity4719/howtolivebetter",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "extreme-assistant/cvpr2024-paper-code-interpretation",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "fangqian616/consensus-pipeline",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "federicodeponte/opendraft",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "fighting41love/funnlp",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "foshmily/ai-paper-system",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "franklee16/academic-research-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "future-scholars/paperlib",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "gaoyuan-0423/biomedical-paper-reader",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "genggng/hermes-arxiv-agent",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "gnekt/my-brain-is-full-crew",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "google-research/paper-orchestra",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "guanyingc/latex_paper_writing_tips",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "gwisk/gradguide",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "haimbeau1o/thesis-optimizer",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "handsome-rich/awesome-auto-research-tools",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "harbor-framework/terminal-bench-science",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "helenahartmann/awesome-phd",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "hilab-git/ssl4mis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "hithesis/hithesis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "huangowen/awesome-llm-compression",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "hzwer/writingaipaper",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "hzysvilla/academic_llm_sec_papers",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "hzysvilla/academic_smart_contract_papers",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "imnmv/clauder",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "internscience/awesome-scientific-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "jamditis/claude-skills-journalism",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "jarrycyx/openlens-ai",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "jmiao24/paper2agent",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "jorgepb96/nodus",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "joshzyj/open-scholar-skill",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "jun-jie-huang/awesome-llm-aiops",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "justlovemaki/cloudflare-ai-insight-daily",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "kaixindelele/chatpaper",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "kedreamix/awesome-talking-head-synthesis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "khoj-ai/openpaper",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "km1994/nlp_paper_study",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "labarba/sciwrite",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
     "repo": "larbare12/paperfactory-from-idea-to-manuscript",
     "action": "added"
   },
@@ -5479,6 +5204,298 @@
   {
     "at": "2026-12-20T14:49:48Z",
     "repo": "uaanchorage/gsoc",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "qinghonglin/paperdoctor",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "research",
+      "paper",
+      "papers",
+      "scientific",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "wapsyed/aesthetic-science",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "agent skill",
+      "science",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "gloriaameng/awesome-agent-harness",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "underleveledbuilder/awesome-story-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "jorgepb96/nodus-research",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "junshi-research/research-junshi",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "intrafere/moto-autonomous-asi",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "psypeal/knowledge-vault",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "shuolucs/awesome-openclaw-research",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "yadnuses/academic-detective",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "jtleek/firstpaper",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "gxl-ai/paperclip",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "xinzezhang/hust-phd-thesis-latex",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "jackieyyang/ntu-dissertation-template",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "lamm-mit/scienceclaw",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "pachterlab/paperpush",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "ganzoth/zotero-taxonomy-curator",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "yuema137/pairtex",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "jameslemon2002/research-idea-explorer",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "jiaotangxq/easypaper",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "yuyaoge/awesome-vibe-coding",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "quantumbfs/sci-brain",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "meishiwhy/literature-mind",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "guojinchuan22-glitch/advisor-writing",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "y3nk0/practical-guides",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "jehyunlee/paper-curation",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "xinyu-pumch/badr",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "angeluriot/papermap",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "jataware/open-coscientist",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "ondes/template-latex-itu-thesis",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "linxiv-dev/linxiv",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "wangjingyao07/meta-learning-papers-with-code",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "genggng/overleaf-git-sync",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "lizabethli/markdown-to-wechat-converter",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "emilmsh/pdf-scholar",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "ml4sustain/rs-paper-hub",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "xuzhougeng/citebox",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "zhaoyang97/papers-with-notes",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "davidmacmillan/deeplearningstudygroup",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "lionsr/texra",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "boan-anbo/cite-non-english",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "hertiedatascience/syllabusandlectures",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "azurerossi/awesome-code-world-model",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "panandicoding/tryce-research",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "taobaoandtmallgroupcareers/taobaoandtmallgroup-research-collection",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "es4er/awesome-rsi",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "mariyatikhonova/research-writing-course",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "blueskyxn/souwen",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "chen-jin-han/math-modeling",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "zlab-princeton-internal/paper-rating",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "onireimu/ageaf",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "aborakati/zinc",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "seek-bio/dogmabench",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "erendexter/researchq",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-21T08:43:12Z",
+    "repo": "xiazhengmi/awesome-diffusion-reviews",
     "action": "added"
   }
 ]
