@@ -29,8 +29,6 @@ updated: 2026-12-21
 - Windows 用户首次开启时如提示“安装服务模式（Service Mode）”或管理员权限，点允许即可；
 - 开启后**重启一下 AI 客户端**，再去发送安装口令，拉取 GitHub 仓库就会立刻通畅。
 
-![未开 TUN 仅浏览器翻墙 vs 开启 TUN 模式全客户端直连 GitHub 对比示意](guides/tun-proxy-flow.svg)
-
 > [!TIP]
 > 如果你用的是学校实验室电脑、不方便开 TUN 模式，也可以直接用下面第 3 节的「浏览器下载 ZIP 手动拖进去」法，完全不依赖客户端联网拉取。
 
@@ -38,7 +36,7 @@ updated: 2026-12-21
 
 点开本站任意一个科研 Skill 的 GitHub 链接，满屏英文和代码文件其实你只需要认准 **2 个地方**：
 
-![GitHub 页面零代码操作标注：认准右上角绿色 Code → Download ZIP 与下方 README 说明书](guides/github-download-zip.svg)
+![GitHub 仓库页面实录：点击右上角绿色 Code 按钮即可看到 Download ZIP，往下滚动就是 README 说明书](guides/github-download-zip.png)
 
 | 你在页面上看到的区域 | 你只需要做什么 |
 | :--- | :--- |
@@ -56,8 +54,6 @@ updated: 2026-12-21
 - **macOS（苹果电脑）**：打开访达（Finder）进入你的论文文件夹，同时按下键盘快捷键 **`Command + Shift + .`（句号键）**，隐藏文件夹会立刻以半透明图标显示出来（再按一次可隐藏回去）。
 - **Windows 11**：打开文件夹顶部菜单，点击 **查看（View）→ 显示（Show）→ 勾选「隐藏的项目」**。
 - **Windows 10**：打开文件夹顶部菜单，点击 **查看（View）→ 勾选右上角「隐藏的项目」**。
-
-![macOS 与 Windows 显示 .claude / .agents 隐藏文件夹操作对照图](guides/hidden-folders.svg)
 
 ---
 

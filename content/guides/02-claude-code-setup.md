@@ -32,8 +32,6 @@ updated: 2026-11-28
 > [!TIP]
 > 图形插件版最大的优势是**可视化逐句对比（Diff View）**：Claude 修改你的论文段落或代码时，左边红底显示原句、右边绿底显示润色后的句子，鼠标点一下 `Accept` 才正式写入文件，永远不怕改乱初稿。
 
-![桌面科研 AI 客户端三栏工作区示意：打开论文目录、红绿逐句对比改稿、右侧一键装 Skill](guides/client-workspace-flow.svg)
-
 ## 2. 零命令行挂载本站科研 Skills
 
 Claude Code 原生支持 `.claude/skills/` 技能标准，在图形客户端里同样**无需手动敲命令**：
