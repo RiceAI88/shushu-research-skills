@@ -69,6 +69,7 @@ test("stage quick-picks, shared toolkit pack banner, and zero-CLI Web AI guide w
   await expect(guidesModule).toContainText("Antigravity");
   await guidesModule.locator('[data-guide-card="claude-code-setup"]').click();
   await expect(guidesModule).toContainText("Claude Code 客户端");
+  await guidesModule.getByTestId("guides-back-to-index").click();
   await guidesModule.locator('[data-guide-card="codex-cli-setup"]').click();
   await expect(guidesModule).toContainText("OpenAI Codex 客户端");
   await guidesModule.getByTestId("guides-back-to-ranking").click();

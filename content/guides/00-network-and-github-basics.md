@@ -93,4 +93,4 @@ Failed to connect to github.com port 443: Connection timed out
 
 ---
 
-接下来，点击上方卡片挑一款最适合你的桌面客户端（**零基础首选 Antigravity，写英文 SCI 论文首选 Claude Code，跑数理统计与实验首选 OpenAI Codex，习惯 LaTeX 双栏对比改稿选 Cursor**），跟着实录步骤 5 分钟配好！
+接下来，点击下方「下一篇」或左上角「全部指南文章」，挑一款最适合你的桌面客户端（**零基础首选 Antigravity，写英文 SCI 论文首选 Claude Code，跑数理统计与实验首选 OpenAI Codex，习惯 LaTeX 双栏对比改稿选 Cursor**），跟着实录步骤 5 分钟配好！

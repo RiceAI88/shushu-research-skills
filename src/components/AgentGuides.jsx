@@ -218,7 +218,11 @@ const ALL_GUIDES = Object.entries(rawGuideModules)
   .map(([, content]) => {
     const { meta, body } = parseFrontmatter(content);
     const { blocks, toc } = parseMarkdownBlocks(body);
-    return { ...meta, body, blocks, toc };
+    const firstImg = blocks.find((b) => b.type === "image");
+    const cover = meta.cover
+      ? resolveGuideImage(meta.cover)
+      : firstImg?.src || "";
+    return { ...meta, body, blocks, toc, cover };
   })
   .filter((g) => g.slug && g.title)
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
@@ -233,28 +237,42 @@ export default function AgentGuides({
   const zh = lang === "zh";
   const message = useFeedback();
   const [copiedIdx, setCopiedIdx] = useState(null);
+  const [activeGroup, setActiveGroup] = useState("all");
 
   const current = useMemo(
-    () => ALL_GUIDES.find((g) => g.slug === activeSlug) || ALL_GUIDES[0],
+    () => (activeSlug ? ALL_GUIDES.find((g) => g.slug === activeSlug) || null : null),
     [activeSlug],
   );
+
+  const groups = useMemo(() => {
+    const seen = new Map();
+    for (const g of ALL_GUIDES) {
+      const grp = g.group || "实用教程";
+      seen.set(grp, (seen.get(grp) || 0) + 1);
+    }
+    return [...seen.entries()];
+  }, []);
+
+  const filteredGuides = useMemo(
+    () =>
+      activeGroup === "all"
+        ? ALL_GUIDES
+        : ALL_GUIDES.filter((g) => (g.group || "实用教程") === activeGroup),
+    [activeGroup],
+  );
+
+  const currentIndex = current
+    ? ALL_GUIDES.findIndex((g) => g.slug === current.slug)
+    : -1;
+  const prevGuide = currentIndex > 0 ? ALL_GUIDES[currentIndex - 1] : null;
+  const nextGuide =
+    currentIndex >= 0 && currentIndex < ALL_GUIDES.length - 1
+      ? ALL_GUIDES[currentIndex + 1]
+      : null;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [current?.slug]);
-
-  const starterGuide = useMemo(
-    () => ALL_GUIDES.find((g) => g.order === 0),
-    [],
-  );
-  const extraGuides = useMemo(
-    () => ALL_GUIDES.filter((g) => !g.card_title),
-    [],
-  );
-  const topAgentCards = useMemo(
-    () => ALL_GUIDES.filter((g) => g.card_title && g.order !== 0).slice(0, 4),
-    [],
-  );
 
   const handleCopyCode = async (idx, code) => {
     try {
@@ -268,122 +286,223 @@ export default function AgentGuides({
     }
   };
 
-  if (!current) return null;
-
-  return (
-    <section
-      className="agent-guides-module"
-      data-testid="agent-guides-module"
-      aria-labelledby="agent-guides-heading"
-    >
-      <div className="agent-guides-hero">
-        <div className="agent-guides-hero-top">
-          <div>
-            <h2 id="agent-guides-heading">
-              {zh
-                ? "科研 AI 新手指南：从外网、GitHub 到客户端装机"
-                : "Research AI Starter Guide: Setup & Tutorials"}
-            </h2>
-            <p>
-              {zh
-                ? "零基础本硕博也能 5 分钟上手：从外网代理避坑、看懂 GitHub，到挑一款可视化桌面客户端挂载 600+ 科研 Skills。"
-                : "Get started in 5 minutes: from GitHub basics to visual desktop AI clients and 600+ verified research Skills."}
-            </p>
-          </div>
-          <button
-            type="button"
-            className="agent-guides-back-btn"
-            data-testid="guides-back-to-ranking"
-            onClick={onBackToRanking}
-          >
-            {zh ? "← 返回 Skills 榜单" : "← Back to Skills"}
-          </button>
-        </div>
-
-        {starterGuide && (
-          <button
-            type="button"
-            className={`agent-guide-starter-banner${current.slug === starterGuide.slug ? " is-active" : ""}`}
-            data-guide-card={starterGuide.slug}
-            aria-current={current.slug === starterGuide.slug ? "page" : undefined}
-            onClick={() => onSelectSlug(starterGuide.slug)}
-          >
-            <div className="agent-starter-main">
-              <span className="agent-starter-pill">
-                {starterGuide.badge || "纯新手必看"}
+  // 视图 1：博客专栏列表页（/guides/ 或 activeSlug 为空）
+  if (!current) {
+    const featured = activeGroup === "all" ? filteredGuides[0] : null;
+    const gridPosts = featured ? filteredGuides.slice(1) : filteredGuides;
+    return (
+      <section
+        className="agent-guides-module is-blog-index"
+        data-testid="agent-guides-module"
+        aria-labelledby="agent-guides-heading"
+      >
+        <header className="guides-blog-header">
+          <div className="guides-blog-header-top">
+            <div>
+              <span className="guides-blog-kicker">
+                {zh ? "RESEARCH PLAYBOOK · 博客专栏" : "RESEARCH PLAYBOOK · BLOG"}
               </span>
-              <strong>{starterGuide.card_title}</strong>
-              <span className="agent-starter-desc">{starterGuide.card_desc}</span>
+              <h2 id="agent-guides-heading">
+                {zh
+                  ? "科研 AI 新手指南与实操专栏"
+                  : "Research AI Starter Guide & Tutorials"}
+              </h2>
+              <p>
+                {zh
+                  ? "面向大学生和研究生的保姆级图文手册：从外网代理避坑、看懂 GitHub，到各客户端实录装机与科研工作流实战，持续更新。"
+                  : "Step-by-step illustrated playbooks for students and researchers: GitHub basics, visual desktop AI clients, and research workflows."}
+              </p>
             </div>
-            <span className="agent-starter-action">
-              {current.slug === starterGuide.slug
-                ? zh
-                  ? "正在阅读"
-                  : "Reading"
-                : zh
-                  ? "先看这课 →"
-                  : "Start here →"}
-            </span>
-          </button>
-        )}
+            <button
+              type="button"
+              className="agent-guides-back-btn"
+              data-testid="guides-back-to-ranking"
+              onClick={onBackToRanking}
+            >
+              {zh ? "← 返回 Skills 榜单" : "← Back to Skills"}
+            </button>
+          </div>
 
-        <div className="agent-guides-cards" role="tablist" aria-label={zh ? "主流科研 Agent 客户端切换" : "Popular AI Agent Clients"}>
-          {topAgentCards.map((g) => {
-            const active = g.slug === current.slug;
-            const cleanTitle = String(g.card_title || "").replace(/^[^\w\u4e00-\u9fa5]+\s*/, "");
-            return (
+          <div
+            className="guides-blog-filters"
+            role="tablist"
+            aria-label={zh ? "文章分类筛选" : "Filter articles by topic"}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeGroup === "all"}
+              className={`guides-filter-pill${activeGroup === "all" ? " is-active" : ""}`}
+              onClick={() => setActiveGroup("all")}
+            >
+              <span>{zh ? "全部文章" : "All posts"}</span>
+              <em>{ALL_GUIDES.length}</em>
+            </button>
+            {groups.map(([grp, count]) => (
               <button
-                key={g.slug}
+                key={grp}
                 type="button"
                 role="tab"
-                aria-selected={active}
-                className={`agent-guide-top-card${active ? " is-active" : ""}`}
-                data-guide-card={g.slug}
-                onClick={() => onSelectSlug(g.slug)}
+                aria-selected={activeGroup === grp}
+                className={`guides-filter-pill${activeGroup === grp ? " is-active" : ""}`}
+                onClick={() => setActiveGroup(grp)}
               >
-                <div className="agent-guide-card-head">
-                  <strong>{cleanTitle}</strong>
-                  {g.badge && <em>{g.badge}</em>}
-                </div>
-                <span>{g.card_desc}</span>
+                <span>{grp}</span>
+                <em>{count}</em>
               </button>
-            );
-          })}
-        </div>
-        {extraGuides.length > 0 && (
-          <div className="agent-guides-extra-row" aria-label={zh ? "选型对比指南" : "Comparison guide"}>
-            <span className="agent-guides-extra-label">
-              {zh ? "选型参考：" : "Overview:"}
-            </span>
-            {extraGuides.map((g) => {
-              const active = g.slug === current.slug;
-              const cleanNavTitle = String(g.title || "").replace(/^[^\w\u4e00-\u9fa5]+\s*/, "");
-              return (
-                <button
-                  key={g.slug}
-                  type="button"
-                  className={`agent-guides-extra-pill${active ? " is-active" : ""}`}
-                  data-guide-card={g.slug}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => onSelectSlug(g.slug)}
-                >
-                  {cleanNavTitle} ›
-                </button>
-              );
-            })}
+            ))}
           </div>
+        </header>
+
+        {featured && (
+          <article
+            className="guides-featured-post"
+            data-guide-card={featured.slug}
+            onClick={() => onSelectSlug(featured.slug)}
+          >
+            {featured.cover && (
+              <div className="guides-featured-cover">
+                <img
+                  src={featured.cover}
+                  alt={featured.title}
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div className="guides-featured-body">
+              <div className="guides-post-tags">
+                <span className="guides-tag-primary">
+                  {featured.badge || (zh ? "置顶必看" : "Featured")}
+                </span>
+                {featured.group && (
+                  <span className="guides-tag-muted">{featured.group}</span>
+                )}
+              </div>
+              <h3>
+                <button
+                  type="button"
+                  className="guides-post-title-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectSlug(featured.slug);
+                  }}
+                >
+                  {featured.title}
+                </button>
+              </h3>
+              <p className="guides-post-summary">{featured.summary}</p>
+              <div className="guides-post-foot">
+                <div className="guides-post-meta">
+                  {featured.updated && <span>{featured.updated}</span>}
+                  {featured.reading_time && <span>· {featured.reading_time}</span>}
+                </div>
+                <span className="guides-read-more">
+                  {zh ? "阅读全文 →" : "Read article →"}
+                </span>
+              </div>
+            </div>
+          </article>
         )}
-      </div>
+
+        <div className="guides-blog-grid" data-testid="guides-blog-grid">
+          {gridPosts.map((post) => (
+            <article
+              key={post.slug}
+              className="guides-blog-card"
+              data-guide-card={post.slug}
+              onClick={() => onSelectSlug(post.slug)}
+            >
+              {post.cover && (
+                <div className="guides-card-cover">
+                  <img
+                    src={post.cover}
+                    alt={post.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
+              <div className="guides-card-body">
+                <div className="guides-post-tags">
+                  {post.group && (
+                    <span className="guides-tag-muted">{post.group}</span>
+                  )}
+                  {post.badge && (
+                    <span className="guides-tag-accent">{post.badge}</span>
+                  )}
+                </div>
+                <h3>
+                  <button
+                    type="button"
+                    className="guides-post-title-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectSlug(post.slug);
+                    }}
+                  >
+                    {post.title}
+                  </button>
+                </h3>
+                <p className="guides-post-summary">{post.summary}</p>
+                <div className="guides-post-foot">
+                  <div className="guides-post-meta">
+                    {post.updated && <span>{post.updated}</span>}
+                    {post.reading_time && <span>· {post.reading_time}</span>}
+                  </div>
+                  <span className="guides-read-more">
+                    {zh ? "阅读 →" : "Read →"}
+                  </span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  // 视图 2：沉浸式博客文章详情页（/guides/<slug>/）
+  return (
+    <section
+      className="agent-guides-module is-blog-article"
+      data-testid="agent-guides-module"
+      aria-labelledby="agent-article-title"
+    >
+      <nav className="guides-article-breadcrumb" aria-label={zh ? "文章路径导航" : "Breadcrumb"}>
+        <button
+          type="button"
+          className="guides-crumb-back"
+          data-testid="guides-back-to-index"
+          onClick={() => onSelectSlug("")}
+        >
+          {zh ? "← 全部指南文章" : "← All articles"}
+        </button>
+        <span className="guides-crumb-sep" aria-hidden="true">/</span>
+        {current.group && (
+          <span className="guides-crumb-group">{current.group}</span>
+        )}
+        <button
+          type="button"
+          className="agent-guides-back-btn guides-crumb-ranking"
+          data-testid="guides-back-to-ranking"
+          onClick={onBackToRanking}
+        >
+          {zh ? "返回 Skills 榜单" : "Back to Skills"}
+        </button>
+      </nav>
 
       <div className="agent-guides-layout">
         <article className="agent-guides-article" key={current.slug}>
           <header className="agent-article-header">
             <div className="agent-article-meta">
+              {current.badge && (
+                <span className="guides-tag-primary">{current.badge}</span>
+              )}
               {current.updated && <span>更新于 {current.updated}</span>}
               {current.reading_time && <span>· 预计阅读 {current.reading_time}</span>}
-              <span>· 零基础本硕博适用</span>
             </div>
-            <h1>{current.title}</h1>
+            <h1 id="agent-article-title">{current.title}</h1>
             {current.summary && <p className="agent-article-lead">{current.summary}</p>}
           </header>
 
@@ -529,6 +648,35 @@ export default function AgentGuides({
               立即选购 →
             </a>
           </div>
+
+          {(prevGuide || nextGuide) && (
+            <nav className="guides-prev-next" aria-label={zh ? "继续阅读" : "Continue reading"}>
+              {prevGuide ? (
+                <button
+                  type="button"
+                  className="guides-pn-card"
+                  onClick={() => onSelectSlug(prevGuide.slug)}
+                >
+                  <span>{zh ? "← 上一篇" : "← Previous"}</span>
+                  <strong>{prevGuide.title}</strong>
+                </button>
+              ) : (
+                <div />
+              )}
+              {nextGuide ? (
+                <button
+                  type="button"
+                  className="guides-pn-card is-next"
+                  onClick={() => onSelectSlug(nextGuide.slug)}
+                >
+                  <span>{zh ? "下一篇 →" : "Next →"}</span>
+                  <strong>{nextGuide.title}</strong>
+                </button>
+              ) : (
+                <div />
+              )}
+            </nav>
+          )}
 
           <div className="agent-finish-card">
             <div>
