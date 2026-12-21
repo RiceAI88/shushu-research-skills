@@ -1,6 +1,6 @@
 ---
 slug: codex-cli-setup
-order: 3
+order: 4
 group: 软件安装
 card_title: OpenAI Codex 客户端
 badge: 跑数据推荐
@@ -51,7 +51,7 @@ macOS 用户也可以直接下载官方 Codex 桌面端，打开后同样点击 
 
 ### 方法二：手动下载 ZIP 拖入目录
 
-如果校园网限制导致拉取超时，可先按《第 0 课》开启代理 **TUN 模式**；或在浏览器打开 GitHub 点绿色 `<> Code → Download ZIP` 解压后，直接把含 `SKILL.md` 的文件夹拖进课题目录下的 `.agents/skills/` 中。
+如果校园网限制导致拉取超时，可先按《外网怎么用不封号》开启代理 **TUN 模式**；或在浏览器打开 GitHub 点绿色 `<> Code → Download ZIP` 解压后，直接把含 `SKILL.md` 的文件夹拖进课题目录下的 `.agents/skills/` 中。
 
 ## 3. 在客户端里跑通数据分析与论文配图
 

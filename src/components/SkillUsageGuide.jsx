@@ -450,15 +450,26 @@ export function SkillUsageGuide({
                 </li>
               </ul>
               {onOpenGuide && (
-                <button
-                  type="button"
-                  className="install-troubleshoot-link"
-                  onClick={() => onOpenGuide("network-and-github-basics")}
-                >
-                  {zh
-                    ? "查看《第 0 课：外网与 GitHub 3 分钟入门》›"
-                    : "Read Lesson 0: Network & GitHub Basics ›"}
-                </button>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+                  <button
+                    type="button"
+                    className="install-troubleshoot-link"
+                    onClick={() => onOpenGuide("network-and-account-safety")}
+                  >
+                    {zh
+                      ? "查看《外网怎么用不封号》›"
+                      : "Read: Network & Account Safety ›"}
+                  </button>
+                  <button
+                    type="button"
+                    className="install-troubleshoot-link"
+                    onClick={() => onOpenGuide("github-beginner-guide")}
+                  >
+                    {zh
+                      ? "查看《GitHub 零基础上手》›"
+                      : "Read: GitHub Beginner Guide ›"}
+                  </button>
+                </div>
               )}
             </details>
           )}

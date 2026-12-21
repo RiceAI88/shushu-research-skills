@@ -1,6 +1,6 @@
 ---
 slug: claude-code-setup
-order: 2
+order: 3
 group: 软件安装
 card_title: Claude Code 客户端
 badge: 写论文推荐
@@ -51,7 +51,7 @@ updated: 2026-12-21
 
 ### 方法二：手动下载 ZIP 拖入 `.claude/skills/`
 
-如果校园网限制导致拉取超时，可先按《第 0 课》开启代理的 **TUN 模式**；或者直接在 GitHub 点绿色 `<> Code → Download ZIP` 解压，把含 `SKILL.md` 的文件夹拖进论文目录下的 `.claude/skills/` 目录（隐藏文件夹显示快捷键见《第 0 课》）。
+如果校园网限制导致拉取超时，可先按《外网怎么用不封号》开启代理的 **TUN 模式**；或者直接在 GitHub 点绿色 `<> Code → Download ZIP` 解压，把含 `SKILL.md` 的文件夹拖进论文目录下的 `.claude/skills/` 目录（隐藏文件夹显示快捷键见《GitHub 零基础上手》）。
 
 ## 3. 在客户端面板里润色论文与写 Rebuttal
 

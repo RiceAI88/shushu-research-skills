@@ -1,6 +1,6 @@
 ---
 slug: cursor-skills-setup
-order: 4
+order: 5
 group: 软件安装
 card_title: Cursor 桌面客户端
 badge: 改稿直观

@@ -1,6 +1,6 @@
 ---
 slug: what-is-agent-skill
-order: 5
+order: 6
 group: 工具怎么选
 card_title: 四款软件怎么选
 badge: 对比推荐
