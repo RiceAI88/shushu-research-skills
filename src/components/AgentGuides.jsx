@@ -309,7 +309,7 @@ export default function AgentGuides({
               </h2>
               <p>
                 {zh
-                  ? "从外网设置、看懂 GitHub 到各款 AI 客户端安装，手把手带你把科研工具用起来。"
+                  ? "涵盖外网代理设置、GitHub 入门以及各款 AI 桌面客户端的安装与配置。"
                   : "From network setup and GitHub basics to installing desktop AI clients for your research."}
               </p>
             </div>

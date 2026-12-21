@@ -7,7 +7,7 @@ badge: 对比推荐
 card_desc: 按你的专业和习惯，直接挑一个最顺手的
 cover: guides/cover-compare-agents.jpg
 title: Antigravity、Claude Code、Codex、Cursor 到底选哪个？
-summary: 同样都是用 AI，装个本地客户端和直接在网页里聊有什么区别？一文讲清楚这四款工具各自擅长什么，按你的专业和习惯直接选一个就行。
+summary: 装本地客户端和直接在网页里聊 AI 有什么区别？对比 Antigravity、Claude Code、Codex、Cursor 四款工具各自擅长的场景，按你的专业和习惯挑一个就行。
 reading_time: 3 分钟
 updated: 2026-11-28
 ---

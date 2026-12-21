@@ -4,17 +4,17 @@ order: 1
 group: 入门准备
 card_title: GitHub 零基础上手
 badge: 图文详解
-card_desc: 用真实截图手把手教你搜项目、看主页、下 ZIP、找 SKILL.md 和查报错
+card_desc: 搜项目、看主页、下 ZIP 和安装包、找 SKILL.md 与查报错
 cover: guides/cover-github-guide.jpg
 title: GitHub 零基础上手：看懂页面、下载文件与找科研 Skill
-summary: 第一次打开满屏英文的 GitHub 不知道点哪？这篇用 8 张真实页面截图，从搜索靠谱项目、看懂仓库主页、下载 ZIP 和安装包，到打开 SKILL.md 复制提示词、在 Issues 查报错，手把手带你一遍走通。
+summary: 第一次打开满屏英文的 GitHub 不知道点哪？从搜索靠谱项目、看懂仓库主页、下载 ZIP 和安装包，到打开 SKILL.md 复制提示词、在 Issues 查报错，按顺序看一遍就能上手。
 reading_time: 7 分钟
 updated: 2026-12-21
 ---
 
-很多同学不是计算机专业，第一次听说“去 GitHub 下个科研工具 / 装个 Skill”，打开网页看到满屏英文代码和文件夹，瞬间就懵了。
+非计算机专业的同学第一次去 GitHub 找科研工具或 Skill，打开网页看到满屏英文代码和文件夹，很容易不知道从哪下手。
 
-其实你完全不需要懂写代码——对大学生和研究生来说，把 GitHub 当成一个**“全网最大的免费科研工具和资料网盘”**就行。下面用真实页面截图，带你把日常最常用的 7 个操作一步步看懂。
+其实不用懂写代码，把 GitHub 当成一个免费存放开源工具和资料的网盘就行。日常用得最多的就是下面这 7 个操作。
 
 ## 1. 怎么在 GitHub 上搜到靠谱的科研项目？
 

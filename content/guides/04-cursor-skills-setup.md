@@ -7,7 +7,7 @@ badge: 改稿直观
 card_desc: 左边看论文、右边对话，改了哪句一目了然
 cover: guides/cover-cursor.jpg
 title: Cursor 安装教程：左边看论文，右边让 AI 逐句改稿
-summary: 双击安装包就能用，带你 5 分钟装好 Cursor 并加载科研 Skill，修改的地方红绿标出来，点一下才替换，改 LaTeX 和 Markdown 稿子很省心。
+summary: 双击安装包就能用。装好 Cursor 并加载科研 Skill 后，AI 修改的地方会用红绿标出来，点一下才替换，改 LaTeX 和 Markdown 稿子很省心。
 reading_time: 4 分钟
 updated: 2026-12-21
 ---
