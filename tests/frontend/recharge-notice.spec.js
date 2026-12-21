@@ -6,7 +6,7 @@ test("entry notice links to the shop and stays quiet for 12 hours after showing"
   await page.goto("./");
   const dialog = page.getByRole("dialog", { name: /正规代充/ });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("可开发票");
+  await expect(dialog).toContainText(/支持开发票|可开发票/);
   await expect(dialog.getByRole("link", { name: /查看代充服务/ })).toHaveAttribute("href", "https://catfk.com/shop/1991");
   await dialog.getByRole("button", { name: "继续浏览" }).click();
   await expect(dialog).not.toBeVisible();

@@ -1,11 +1,11 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CloseOutlined } from "@ant-design/icons";
-import qrImage from "../../assets/research-community-2026-12-20.png";
+import qrImage from "../../assets/research-community-2026-12-28.png";
 import { REPOSITORY_URL, beijingDay } from "../domain";
 
 export const COMMUNITY_EVENT = "ars-open-community";
-export const COMMUNITY_QR_VALID_UNTIL = "2026-12-20";
+export const COMMUNITY_QR_VALID_UNTIL = "2026-12-28";
 
 function resolveQrSrc() {
   if (
@@ -112,8 +112,8 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
           src={qrSrc}
           alt={
             zh
-              ? "AI科研交流群1 微信入群二维码，12月20日前有效"
-              : "WeChat group QR code, valid before December 20"
+              ? "AI科研交流群1 微信入群二维码，12月28日前有效"
+              : "WeChat group QR code, valid before December 28"
           }
           width="360"
           height="547"

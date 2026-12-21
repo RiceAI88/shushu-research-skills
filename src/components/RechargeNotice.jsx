@@ -107,7 +107,7 @@ export function RechargeNotice({ lang, busy = false, immediate = false }) {
         <div className="recharge-notice-top">
           <span className="recharge-notice-badge">
             <span className="recharge-notice-dot" aria-hidden="true" />
-            {zh ? "本站自营服务" : "Our own service"}
+            {zh ? "鼠鼠推荐" : "Recommended"}
           </span>
           <button
             type="button"
@@ -120,21 +120,21 @@ export function RechargeNotice({ lang, busy = false, immediate = false }) {
         </div>
         <div className="recharge-notice-header-row">
           <h2 id="recharge-notice-title" tabIndex={-1} autoFocus>
-            {zh ? "AI 订阅正规代充" : "Official AI top-up"}
+            {zh ? "GPT / Claude / Gemini 代充" : "GPT / Claude / Gemini Top-up"}
           </h2>
           <p className="recharge-notice-invoice">
-            {zh ? "可开发票" : "Invoices available"}
+            {zh ? "支持开发票" : "Invoices available"}
           </p>
         </div>
         <p id="recharge-notice-description">
           {zh
-            ? "自营 ChatGPT / Claude / Gemini / Codex 正规代充服务，有账单、可开发票。需要代充的朋友，可以了解一下，也支持本站持续维护。"
-            : "Self-operated ChatGPT / Claude / Gemini / Codex top-ups with billing records and invoices. Explore the service and support this site's upkeep."}
+            ? "鼠鼠推荐正规代充：稳定安全、拒绝黑充，质保 30 天订阅，支持开发票。"
+            : "Recommended top-up service: stable & safe, no gray cards, 30-day subscription warranty, invoices available."}
         </p>
         <div className="recharge-notice-tags" aria-hidden="true">
-          <span>{zh ? "✓ 正规账单可查" : "✓ Official billing"}</span>
-          <span>{zh ? "✓ 支持科研报销" : "✓ Reimbursement ready"}</span>
-          <span>{zh ? "✓ 维护开源导航" : "✓ Supports this directory"}</span>
+          <span>{zh ? "✓ 稳定安全 · 拒绝黑充" : "✓ Stable & safe"}</span>
+          <span>{zh ? "✓ 质保 30 天订阅" : "✓ 30-day warranty"}</span>
+          <span>{zh ? "✓ 支持开发票" : "✓ Invoices available"}</span>
         </div>
         <div className="recharge-notice-actions">
           <a

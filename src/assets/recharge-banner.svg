@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="124" viewBox="0 0 1024 124">
-  <title>Gemini 3个月直充 42元，自助充值，GPT 代充、Gemini 代充、稳定便捷，立即选购</title>
+  <title>鼠鼠推荐：Gemini 3个月直充 42元，GPT / Claude / Gemini 代充，稳定安全、拒绝黑充、质保30天、支持开发票</title>
   <defs>
     <linearGradient id="star" x1="35%" y1="95%" x2="65%" y2="5%">
       <stop stop-color="#0085ff"/>
@@ -20,7 +20,7 @@
   <circle cx="55" cy="66" r="45" fill="#fff3e5"/>
   <use href="#spark" fill="url(#star)"/>
   <use href="#spark" fill="url(#gold)"/>
-  <path d="M111 29v76M290 85v23M510 85v23" stroke="#c2c2c2" stroke-width="1.5"/>
+  <path d="M111 29v76M352 85v23M584 85v23" stroke="#c2c2c2" stroke-width="1.5"/>
   <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-weight="700" text-rendering="geometricPrecision">
     <g fill="#060606" stroke="#060606" stroke-width="1.2" stroke-linejoin="round" font-size="49">
       <text x="125" y="59" textLength="160" lengthAdjust="spacingAndGlyphs">Gemini</text>
@@ -32,14 +32,14 @@
       <text transform="translate(612 68) skewX(-9)" font-size="46" textLength="48" lengthAdjust="spacingAndGlyphs" stroke="#ff6300" stroke-width="1.3">元</text>
     </g>
     <rect x="670" y="26" width="132" height="42" rx="21" fill="#ffecd9"/>
-    <text x="687" y="56" fill="#bb4a0a" font-size="24" textLength="98" lengthAdjust="spacingAndGlyphs">自助充值</text>
+    <text x="687" y="56" fill="#bb4a0a" font-size="24" textLength="98" lengthAdjust="spacingAndGlyphs">鼠鼠推荐</text>
     <use href="#tick" x="140" y="96"/>
-    <use href="#tick" x="324" y="96"/>
-    <use href="#tick" x="544" y="96"/>
-    <g font-size="26" fill="#646464">
-      <text x="162" y="106" textLength="108" lengthAdjust="spacingAndGlyphs">GPT 代充</text>
-      <text x="346" y="106" textLength="143" lengthAdjust="spacingAndGlyphs">Gemini 代充</text>
-      <text x="568" y="106" textLength="103" lengthAdjust="spacingAndGlyphs">稳定便捷</text>
+    <use href="#tick" x="380" y="96"/>
+    <use href="#tick" x="612" y="96"/>
+    <g font-size="25" fill="#646464">
+      <text x="162" y="106" textLength="176" lengthAdjust="spacingAndGlyphs">GPT/Claude代充</text>
+      <text x="402" y="106" textLength="168" lengthAdjust="spacingAndGlyphs">质保30天·拒黑充</text>
+      <text x="634" y="106" textLength="126" lengthAdjust="spacingAndGlyphs">支持开发票</text>
     </g>
     <rect x="821" y="34" width="191" height="61" rx="30.5" fill="#fff" stroke="#c6c6c6" stroke-width="1.6"/>
     <text x="843" y="74" font-size="28" textLength="114" lengthAdjust="spacingAndGlyphs">立即选购</text>

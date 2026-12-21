@@ -422,11 +422,11 @@ export default function AgentGuides({
           <div className="agent-recharge-card" data-testid="guide-recharge-card">
             <div>
               <strong>
-                没有海外卡或担心封号？本站自营正规 AI 客户端会员代充与订阅
+                鼠鼠推荐 · GPT / Claude / Gemini 代充
               </strong>
               <p>
-                官方渠道支持 Claude / ChatGPT (Codex) / Gemini · 自动发货 ·{" "}
-                <em>可开增值税发票（技术服务费 / 文献检索）走课题组报销</em>
+                稳定安全 · 拒绝黑充 ·{" "}
+                <em>质保 30 天订阅 · 支持开发票</em>
               </p>
             </div>
             <a
@@ -441,7 +441,7 @@ export default function AgentGuides({
                 })
               }
             >
-              前往选购 →
+              立即选购 →
             </a>
           </div>
 
@@ -476,6 +476,24 @@ export default function AgentGuides({
               </nav>
             </div>
           )}
+
+          <div className="agent-side-box">
+            <strong>鼠鼠推荐 · 会员代充</strong>
+            <p>GPT / Claude / Gemini 正规直充，稳定安全、拒绝黑充，<b>质保 30 天订阅</b>，支持开发票。</p>
+            <a
+              href="https://catfk.com/shop/1991"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              onClick={() =>
+                trackEvent("click_recharge", {
+                  slot: "agent_guide_sidebar",
+                  guide: current.slug,
+                })
+              }
+            >
+              前往选购 ↗
+            </a>
+          </div>
 
           {onOpenCommunity && (
             <div className="agent-side-box is-mint">

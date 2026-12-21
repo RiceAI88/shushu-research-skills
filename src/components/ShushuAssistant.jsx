@@ -460,10 +460,10 @@ export default function ShushuAssistant({
           <span className="shushu-bot-promo-dot" aria-hidden="true" />
           <strong>
             {zh
-              ? "本站自营 · GPT / Claude / Gemini / Codex 代充"
-              : "Official GPT / Claude / Gemini / Codex Top-up"}
+              ? "鼠鼠推荐 · GPT / Claude / Gemini 代充"
+              : "Recommended · GPT / Claude / Gemini Top-up"}
           </strong>
-          <em>{zh ? "有账单 · 可开发票报销" : "Invoices available"}</em>
+          <em>{zh ? "拒绝黑充 · 质保30天 · 支持开发票" : "30-day warranty · Invoices"}</em>
         </span>
         <span className="shushu-bot-promo-cta">
           {zh ? "去看看 ↗" : "Details ↗"}

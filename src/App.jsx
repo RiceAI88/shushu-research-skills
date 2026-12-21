@@ -721,12 +721,16 @@ function Dashboard({ state, update, switchLang }) {
       message.error(t("copyFailed"));
     }
   }
-  // 本周看点和推广仅在常规榜单浏览时展示。
+  // 本周看点仅在默认总榜展示；双推广横幅在浏览工具包或宽泛搜索（结果 >= 4）时同样保留
   const showSpotlight =
     state.section === "ranking" &&
     !state.query &&
     !state.pack?.length &&
     !state.todayOnly;
+  const showPartners =
+    state.section === "ranking" &&
+    !state.todayOnly &&
+    (!state.query || visible.length >= 4);
   const recentCount = recentlyUpdatedCount(
     scopeItems,
     dataset.metadata?.generated_at,
@@ -842,6 +846,15 @@ function Dashboard({ state, update, switchLang }) {
                 onClick={() => openCommunity("nav")}
               >
                 {state.lang === "zh" ? "交流群" : "Community"}
+              </Button>
+              <Button
+                className="nav-recharge-entry"
+                href="https://catfk.com/shop/1991"
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                onClick={() => trackEvent("click_recharge", { slot: "nav" })}
+              >
+                {state.lang === "zh" ? "会员代充" : "Top-up"}
               </Button>
               <Button
                 href={`${REPOSITORY_URL}/issues/new?template=recommend-repo.yml`}
@@ -1495,7 +1508,7 @@ function Dashboard({ state, update, switchLang }) {
               <DailyArrivals {...{ items, state, update, t }} />
             )}
             <RepositoryViews
-              partners={showSpotlight && <SponsorSection lang={state.lang} />}
+              partners={showPartners && <SponsorSection lang={state.lang} />}
               {...{
                 items: visible,
                 allItems: items,

@@ -201,30 +201,6 @@ export function SkillUsageGuide({
               </div>
             </details>
           )}
-          {supportHints.needsAgentAccess && (
-            <p className="usage-support-tip" data-testid="drawer-recharge-tip">
-              <span>
-                {zh
-                  ? "还没有 ChatGPT / Claude / Gemini / Codex 额度或海外卡？可查看 "
-                  : "Need GPT / Claude / Gemini / Codex access or an invoice? See "}
-                <a
-                  href="https://catfk.com/shop/1991"
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("click_recharge", {
-                      slot: "drawer_setup",
-                      repo: item?.repo,
-                    })
-                  }
-                >
-                  {zh
-                    ? "本站自营正规代充（支持开发票报销）↗"
-                    : "official top-up (invoices available) ↗"}
-                </a>
-              </span>
-            </p>
-          )}
         </div>
       </EnvironmentStep>
 
@@ -432,6 +408,28 @@ export function SkillUsageGuide({
                 hideExtras
               />
             </>
+          )}
+          {supportHints.needsAgentAccess && (
+            <p className="usage-support-tip" data-testid="drawer-recharge-tip">
+              <span>
+                {zh
+                  ? "鼠鼠推荐 · GPT / Claude / Gemini 代充：稳定安全、拒绝黑充，质保 30 天订阅，支持开发票 · "
+                  : "Recommended · GPT / Claude / Gemini Top-up: stable & safe, 30-day warranty, invoices available · "}
+                <a
+                  href="https://catfk.com/shop/1991"
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("click_recharge", {
+                      slot: "drawer_install",
+                      repo: item?.repo,
+                    })
+                  }
+                >
+                  {zh ? "去看看 ↗" : "View plans ↗"}
+                </a>
+              </span>
+            </p>
           )}
         </div>
       </div>
