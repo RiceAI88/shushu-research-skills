@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" fill="none">
+  <rect width="880" height="300" rx="16" fill="#FAF9F8"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- 左半区：未开 TUN -->
+    <rect x="24" y="24" width="404" height="252" rx="14" fill="#FFFFFF" stroke="#E7E5E2" stroke-width="1.2"/>
+    <rect x="44" y="42" width="112" height="24" rx="12" fill="#FEF2F2"/>
+    <text x="100" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#DC2626">未开 TUN 模式</text>
+    <text x="168" y="58" font-size="13" font-weight="600" fill="#171717">仅浏览器能翻墙，客户端超时</text>
+
+    <!-- 浏览器路径（通） -->
+    <rect x="44" y="88" width="106" height="44" rx="10" fill="#F6F6F5" stroke="#E7E5E2"/>
+    <text x="97" y="114" text-anchor="middle" font-size="13" font-weight="600" fill="#171717">Chrome 浏览器</text>
+    <path d="M150 110 H212" stroke="#16A34A" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="212" y="92" width="66" height="36" rx="8" fill="#F0FDF4" stroke="#86EFAC"/>
+    <text x="245" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="#15803D">代理</text>
+    <path d="M278 110 H314" stroke="#16A34A" stroke-width="2"/>
+    <polygon points="314,105 322,110 314,115" fill="#16A34A"/>
+    <rect x="324" y="88" width="84" height="44" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+    <text x="366" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="#15803D">GitHub</text>
+    <text x="366" y="123" text-anchor="middle" font-size="11" fill="#16A34A">正常打开 ✓</text>
+
+    <!-- 客户端路径（断） -->
+    <rect x="44" y="160" width="106" height="54" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+    <text x="97" y="183" text-anchor="middle" font-size="12.5" font-weight="600" fill="#9A3412">AI 客户端</text>
+    <text x="97" y="201" text-anchor="middle" font-size="10.5" fill="#C2410C">Claude / Codex</text>
+    <path d="M150 187 H232" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="245" cy="187" r="13" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <path d="M240 182 L250 192 M250 182 L240 192" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+    <path d="M258 187 H320" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="324" y="165" width="84" height="44" rx="10" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="366" y="185" text-anchor="middle" font-size="12" font-weight="600" fill="#B91C1C">连接超时</text>
+    <text x="366" y="200" text-anchor="middle" font-size="10.5" fill="#DC2626">timed out ✗</text>
+
+    <text x="44" y="248" font-size="12" fill="#737373">原因：桌面客户端与内置终端默认不走系统浏览器代理</text>
+
+    <!-- 右半区：开启 TUN -->
+    <rect x="452" y="24" width="404" height="252" rx="14" fill="#FFFFFF" stroke="#E85518" stroke-width="1.5"/>
+    <rect x="472" y="42" width="120" height="24" rx="12" fill="#FFF1EB"/>
+    <text x="532" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#E85518">开启 TUN 模式 ✓</text>
+    <text x="604" y="58" font-size="13" font-weight="600" fill="#171717">所有客户端自动直连 GitHub</text>
+
+    <!-- 左侧两个应用 -->
+    <rect x="472" y="88" width="106" height="44" rx="10" fill="#F6F6F5" stroke="#E7E5E2"/>
+    <text x="525" y="114" text-anchor="middle" font-size="13" font-weight="600" fill="#171717">Chrome 浏览器</text>
+    <rect x="472" y="156" width="106" height="54" rx="10" fill="#FFF1EB" stroke="#FDBA74"/>
+    <text x="525" y="179" text-anchor="middle" font-size="12.5" font-weight="600" fill="#9A3412">AI 客户端</text>
+    <text x="525" y="197" text-anchor="middle" font-size="10.5" fill="#C2410C">Antigravity / 终端</text>
+
+    <!-- 汇聚至 TUN 虚拟网卡 -->
+    <path d="M578 110 C602 110, 606 140, 624 146" stroke="#E85518" stroke-width="2" fill="none"/>
+    <path d="M578 183 C602 183, 606 156, 624 150" stroke="#E85518" stroke-width="2" fill="none"/>
+    <rect x="624" y="116" width="90" height="66" rx="12" fill="#171717"/>
+    <text x="669" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">TUN 网卡</text>
+    <rect x="646" y="153" width="46" height="18" rx="9" fill="#E85518"/>
+    <circle cx="683" cy="162" r="6" fill="#FFFFFF"/>
+    <text x="661" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">ON</text>
+
+    <path d="M714 149 H746" stroke="#E85518" stroke-width="2.2"/>
+    <polygon points="746,144 755,149 746,154" fill="#E85518"/>
+
+    <rect x="756" y="118" width="82" height="62" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.4"/>
+    <text x="797" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#15803D">GitHub</text>
+    <text x="797" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="#16A34A">秒装 Skill ✓</text>
+
+    <text x="472" y="248" font-size="12" font-weight="500" fill="#E85518">操作：在代理软件设置里打开 TUN / 虚拟网卡开关并重启客户端</text>
+  </g>
+</svg>

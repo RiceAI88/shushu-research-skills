@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" fill="none">
+  <rect width="880" height="360" rx="16" fill="#FAF9F8"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- 模拟浏览器窗口 -->
+    <rect x="28" y="22" width="824" height="316" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.4"/>
+    <!-- 顶栏 -->
+    <path d="M28 36 A14 14 0 0 1 42 22 H838 A14 14 0 0 1 852 36 V60 H28 Z" fill="#F6F8FA"/>
+    <circle cx="50" cy="41" r="5" fill="#FCA5A5"/>
+    <circle cx="66" cy="41" r="5" fill="#FCD34D"/>
+    <circle cx="82" cy="41" r="5" fill="#86EFAC"/>
+    <rect x="108" y="30" width="320" height="22" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="122" y="45" font-size="11.5" fill="#64748B">github.com/Imbad0202/academic-research-skills</text>
+
+    <!-- 仓库头 -->
+    <text x="54" y="92" font-size="16" font-weight="700" fill="#0969DA">Imbad0202 / academic-research-skills</text>
+    <rect x="372" y="76" width="52" height="20" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="398" y="90" text-anchor="middle" font-size="11" fill="#57606A">Public</text>
+
+    <!-- 绿色 Code 按钮与展开菜单（标号 ①） -->
+    <rect x="656" y="72" width="112" height="32" rx="7" fill="#1F883D"/>
+    <text x="712" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">&lt;&gt; Code ▾</text>
+
+    <!-- 展开的下拉框 -->
+    <rect x="572" y="110" width="212" height="94" rx="10" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+    <text x="588" y="132" font-size="11.5" font-weight="600" fill="#57606A">Clone (HTTPS)</text>
+    <rect x="588" y="140" width="180" height="22" rx="5" fill="#F6F8FA" stroke="#E5E7EB"/>
+    <text x="596" y="155" font-size="10.5" fill="#64748B">https://github.com/...</text>
+    <rect x="582" y="170" width="192" height="28" rx="6" fill="#FFF1EB" stroke="#E85518" stroke-width="1.6"/>
+    <text x="678" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#E85518">Download ZIP（点这里下载）</text>
+
+    <!-- 橙色标号 ① -->
+    <circle cx="806" cy="184" r="14" fill="#E85518"/>
+    <text x="806" y="189" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+
+    <!-- 左侧文件树简影 -->
+    <rect x="54" y="114" width="490" height="68" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
+    <line x1="54" y1="138" x2="544" y2="138" stroke="#E5E7EB"/>
+    <text x="72" y="130" font-size="11.5" fill="#64748B">📁 skills/</text>
+    <text x="72" y="156" font-size="11.5" fill="#64748B">📄 SKILL.md</text>
+    <text x="200" y="156" font-size="11" fill="#94A3B8">← 技能核心规则文件（不用手动改）</text>
+    <text x="72" y="174" font-size="11.5" fill="#64748B">📄 README.md</text>
+
+    <!-- README 区域（标号 ②） -->
+    <rect x="54" y="198" width="490" height="122" rx="10" fill="#FFFFFF" stroke="#E85518" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <rect x="54" y="198" width="490" height="30" rx="10" fill="#FFF7ED"/>
+    <text x="72" y="217" font-size="12" font-weight="700" fill="#9A3412">README.md — 官方图文说明书（往下滚看这里）</text>
+    <text x="72" y="250" font-size="14" font-weight="700" fill="#171717">Academic Research Skills</text>
+    <text x="72" y="272" font-size="12" fill="#525252">• 安装方式、适用客户端列表、包含哪些子技能都在这里写明</text>
+    <text x="72" y="294" font-size="12" fill="#525252">• 标有 MIT / Apache-2.0 许可证的科研 Skill 均可免费用于课题</text>
+
+    <!-- 橙色标号 ② -->
+    <circle cx="566" cy="258" r="14" fill="#E85518"/>
+    <text x="566" y="263" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="590" y="254" font-size="12.5" font-weight="600" fill="#171717">不会命令行也没关系</text>
+    <text x="590" y="274" font-size="11.5" fill="#737373">认准 ① 下载压缩包，② 看说明书即可</text>
+  </g>
+</svg>

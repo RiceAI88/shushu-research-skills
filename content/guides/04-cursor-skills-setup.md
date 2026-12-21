@@ -19,6 +19,8 @@ updated: 2026-11-28
 2. 点击欢迎页中间的 **Open Project（打开项目）**，直接选中你存放论文初稿（`.tex` / `.md` / `.docx`）与图表的文件夹。
 3. 按快捷键 `Cmd + I`（Windows 按 `Ctrl + I`）或点击右上角侧栏开关，确保右侧 **Agent 对话面板**处于打开状态，模式选择默认的 **Agent**。
 
+![桌面科研 AI 客户端三栏工作区示意：左看论文原稿、中看红绿逐句对比、右发口令挂载 Skill](guides/client-workspace-flow.svg)
+
 ## 2. 零命令行挂载本站科研 Skills
 
 Cursor 客户端原生支持 `.cursor/skills/` 与 `.agents/skills/` 目录规范，全程在界面内即可装好：

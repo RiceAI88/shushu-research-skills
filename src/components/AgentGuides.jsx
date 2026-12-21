@@ -11,6 +11,23 @@ const rawGuideModules = import.meta.glob("../../content/guides/*.md", {
   eager: true,
 });
 
+// 自动映射 assets/guides/*.svg|png|webp 教学示意图，兼容根路径与 /guides/<slug>/ 子路由
+const guideAssetModules = import.meta.glob("../../assets/guides/*.{svg,png,webp,jpg}", {
+  import: "default",
+  eager: true,
+});
+const GUIDE_ASSET_MAP = Object.fromEntries(
+  Object.entries(guideAssetModules).map(([path, url]) => [
+    path.split("/").pop(),
+    url,
+  ]),
+);
+function resolveGuideImage(src = "") {
+  const clean = String(src || "").trim();
+  const fileName = clean.split("/").pop();
+  return GUIDE_ASSET_MAP[fileName] || clean;
+}
+
 function parseFrontmatter(raw) {
   const text = String(raw || "").replace(/\r\n/g, "\n");
   const match = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -144,6 +161,25 @@ function parseMarkdownBlocks(body) {
       continue;
     }
 
+    // 独立图片块 ![alt](src)
+    const imgMatch = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      blocks.push({
+        type: "image",
+        alt: imgMatch[1].trim(),
+        src: resolveGuideImage(imgMatch[2].trim()),
+      });
+      i += 1;
+      continue;
+    }
+
+    // 水平分割线 ---
+    if (/^-{3,}$/.test(line.trim())) {
+      blocks.push({ type: "hr" });
+      i += 1;
+      continue;
+    }
+
     // 无序或有序列表
     if (/^\s*(?:[-*]|\d+\.)\s+/.test(line)) {
       const ordered = /^\s*\d+\.\s+/.test(line);
@@ -164,6 +200,8 @@ function parseMarkdownBlocks(body) {
       !lines[i].trim().startsWith("```") &&
       !/^#{2,3}\s+/.test(lines[i]) &&
       !lines[i].trim().startsWith(">") &&
+      !/^!\[[^\]]*\]\([^)]+\)$/.test(lines[i].trim()) &&
+      !/^-{3,}$/.test(lines[i].trim()) &&
       !/^\s*(?:[-*]|\d+\.)\s+/.test(lines[i])
     ) {
       para.push(lines[i].trim());
@@ -205,12 +243,16 @@ export default function AgentGuides({
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [current?.slug]);
 
+  const starterGuide = useMemo(
+    () => ALL_GUIDES.find((g) => g.order === 0),
+    [],
+  );
   const extraGuides = useMemo(
     () => ALL_GUIDES.filter((g) => !g.card_title),
     [],
   );
   const topAgentCards = useMemo(
-    () => ALL_GUIDES.filter((g) => g.card_title).slice(0, 5),
+    () => ALL_GUIDES.filter((g) => g.card_title && g.order !== 0).slice(0, 4),
     [],
   );
 
@@ -257,6 +299,33 @@ export default function AgentGuides({
             {zh ? "← 返回 Skills 榜单" : "← Back to Skills"}
           </button>
         </div>
+
+        {starterGuide && (
+          <button
+            type="button"
+            className={`agent-guide-starter-banner${current.slug === starterGuide.slug ? " is-active" : ""}`}
+            data-guide-card={starterGuide.slug}
+            aria-current={current.slug === starterGuide.slug ? "page" : undefined}
+            onClick={() => onSelectSlug(starterGuide.slug)}
+          >
+            <div className="agent-starter-main">
+              <span className="agent-starter-pill">
+                {starterGuide.badge || "纯新手必看"}
+              </span>
+              <strong>{starterGuide.card_title}</strong>
+              <span className="agent-starter-desc">{starterGuide.card_desc}</span>
+            </div>
+            <span className="agent-starter-action">
+              {current.slug === starterGuide.slug
+                ? zh
+                  ? "正在阅读"
+                  : "Reading"
+                : zh
+                  ? "先看这课 →"
+                  : "Start here →"}
+            </span>
+          </button>
+        )}
 
         <div className="agent-guides-cards" role="tablist" aria-label={zh ? "主流科研 Agent 客户端切换" : "Popular AI Agent Clients"}>
           {topAgentCards.map((g) => {
@@ -397,6 +466,22 @@ export default function AgentGuides({
                     </table>
                   </div>
                 );
+              }
+              if (b.type === "image") {
+                return (
+                  <figure key={idx} className="agent-guide-figure">
+                    <img
+                      src={b.src}
+                      alt={b.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    {b.alt && <figcaption>{b.alt}</figcaption>}
+                  </figure>
+                );
+              }
+              if (b.type === "hr") {
+                return <hr key={idx} className="agent-md-hr" />;
               }
               if (b.type === "callout") {
                 return (

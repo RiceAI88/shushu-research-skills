@@ -10232,10 +10232,136 @@ html body .repository-grid > .sponsor-section {
   text-decoration: underline;
 }
 
-/* 新手指南顶部 5 张卡片自适应（含第 0 课） */
-@media (min-width: 1080px) {
+/* 新手指南重构排版：独立第 0 课横幅 + 舒展 4 列客户端卡 + 图文配图卡片与章节层级 */
+.agent-guide-starter-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 24%, var(--prs-border));
+  background: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 6%, var(--prs-panel));
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.agent-guide-starter-banner:hover,
+.agent-guide-starter-banner.is-active {
+  border-color: var(--prs-brand, var(--prs-primary));
+  background: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 10%, var(--prs-panel));
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 10%, transparent);
+}
+.agent-starter-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+}
+.agent-starter-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--prs-brand, var(--prs-primary));
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.agent-starter-main strong {
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--prs-text);
+  white-space: nowrap;
+}
+.agent-starter-desc {
+  font-size: 13px;
+  color: var(--prs-muted);
+}
+.agent-starter-action {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--prs-brand, var(--prs-primary));
+  white-space: nowrap;
+}
+.agent-guides-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.agent-guide-card-head strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agent-article-header h1 {
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.agent-article-body h2 {
+  margin: 30px 0 12px;
+  padding-left: 11px;
+  border-left: 3px solid var(--prs-brand, var(--prs-primary));
+  font-size: 17px;
+  font-weight: 620;
+  line-height: 1.4;
+}
+.agent-guide-figure {
+  margin: 18px 0 22px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-bg);
+}
+.agent-guide-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.agent-guide-figure figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--prs-muted);
+}
+.agent-md-hr {
+  border: 0;
+  border-top: 1px solid var(--prs-border);
+  margin: 24px 0;
+}
+@media (max-width: 960px) {
   .agent-guides-cards {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .agent-guide-starter-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  .agent-guides-cards {
+    grid-template-columns: 1fr;
+  }
+  .agent-guides-article {
+    padding: 20px 18px;
+  }
+  .agent-article-header h1 {
+    font-size: 20px;
+  }
+  .agent-guide-figure {
+    padding: 6px;
+    margin: 14px 0 18px;
   }
 }
 
