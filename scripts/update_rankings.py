@@ -2705,11 +2705,151 @@ def write_seo_assets(data: dict[str, Any], window_snapshot: dict[str, Any] | Non
             png_path.write_bytes(png_bytes)
 
 
+def republish_from_local(config: dict[str, Any]) -> int:
+    """按当前最新黑名单、准入规则与渲染模板离线净化并重新生成全站派生资产（零 GitHub API 请求）。"""
+    excluded = {
+        str(r).strip().lower()
+        for r in config.get("exclude_repositories", DEFAULT_EXCLUDED_REPOSITORIES)
+        if str(r).strip()
+    }
+    data = load_json(DATA_PATH, {})
+    raw_items = data.get("items", []) if isinstance(data, dict) else []
+    kept_items: list[dict[str, Any]] = []
+    purged = set(excluded)
+    for item in raw_items:
+        if not isinstance(item, dict):
+            continue
+        repo = str(item.get("repo") or "").strip()
+        repo_lower = repo.lower()
+        text_probe = f"{repo} {item.get('description') or ''}"
+        if not repo or repo_lower in excluded or discovery.NONRESEARCH_PURPOSE.search(text_probe):
+            if repo_lower:
+                purged.add(repo_lower)
+            continue
+        kept_items.append(item)
+
+    for index, item in enumerate(kept_items, start=1):
+        item["rank"] = index
+    meta = data.setdefault("metadata", {})
+    meta["total"] = len(kept_items)
+    meta.setdefault("min_stars", int(config.get("min_stars", DEFAULT_MIN_STARS)))
+    data["items"] = kept_items
+
+    generated_at = str(data["metadata"].get("generated_at") or "")
+    now_dt = parse_datetime(generated_at) or utc_now()
+
+    # 同步清理历史快照中的拉黑条目，避免污染趋势曲线与月报
+    if HISTORY_DIR.is_dir():
+        for snap_path in sorted(HISTORY_DIR.glob("*.json")):
+            snap = load_json(snap_path, {})
+            snap_items = snap.get("items") if isinstance(snap, dict) else None
+            if not isinstance(snap_items, list):
+                continue
+            filtered_snap = [
+                it for it in snap_items
+                if isinstance(it, dict) and str(it.get("repo") or "").lower() not in purged
+            ]
+            if len(filtered_snap) != len(snap_items):
+                for idx, it in enumerate(filtered_snap, start=1):
+                    it["rank"] = idx
+                snap["items"] = filtered_snap
+                if isinstance(snap.get("metadata"), dict):
+                    snap["metadata"]["total"] = len(filtered_snap)
+                snap_path.write_text(
+                    json.dumps(snap, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+
+    # 同步清理 first-seen 与持久化候选目录中的显式排除项
+    if FIRST_SEEN_PATH.is_file():
+        first_seen = load_json(FIRST_SEEN_PATH, {})
+        repos_map = first_seen.get("repositories") if isinstance(first_seen, dict) else None
+        if isinstance(repos_map, dict):
+            removed_keys = [k for k in repos_map if k.lower() in purged]
+            if removed_keys:
+                for k in removed_keys:
+                    del repos_map[k]
+                FIRST_SEEN_PATH.write_text(
+                    json.dumps(first_seen, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+
+    if CATALOG_PATH.is_file():
+        catalog = load_json(CATALOG_PATH, {})
+        cat_repos = catalog.get("repositories") if isinstance(catalog, dict) else None
+        if isinstance(cat_repos, dict):
+            cat_changed = False
+            stamp = generated_at or now_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+            for k, entry in list(cat_repos.items()):
+                if k.lower() in purged and isinstance(entry, dict) and entry.get("eligible"):
+                    cat_repos[k] = {
+                        "eligible": False,
+                        "status": "excluded",
+                        "reasons": ["explicit_exclusion"],
+                        "last_attempt_at": stamp,
+                    }
+                    cat_changed = True
+            if cat_changed:
+                CATALOG_PATH.write_text(
+                    json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n",
+                    encoding="utf-8",
+                )
+
+    # 同步剥离学科档案、来源摘录与子技能目录中已拉黑的孤儿条目
+    disc_path = ROOT / "config" / "disciplines.json"
+    if disc_path.is_file():
+        disc_cfg = load_json(disc_path, {})
+        profiles = disc_cfg.get("profiles") if isinstance(disc_cfg, dict) else None
+        if isinstance(profiles, dict):
+            rm_disc = [k for k in profiles if k.lower() in purged]
+            if rm_disc:
+                for k in rm_disc:
+                    del profiles[k]
+                disc_path.write_text(
+                    json.dumps(disc_cfg, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+
+    src_path = ROOT / "config" / "discipline-sources.json"
+    if src_path.is_file():
+        src_cfg = load_json(src_path, {})
+        if isinstance(src_cfg, dict):
+            rm_src = [k for k in src_cfg if k.lower() in purged]
+            if rm_src:
+                for k in rm_src:
+                    del src_cfg[k]
+                src_path.write_text(
+                    json.dumps(src_cfg, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+
+    sub_path = ROOT / "config" / "subskills-catalog.json"
+    if sub_path.is_file():
+        sub_cfg = load_json(sub_path, {})
+        sub_repos = sub_cfg.get("repos") if isinstance(sub_cfg, dict) else None
+        if isinstance(sub_repos, dict):
+            rm_sub = [k for k in sub_repos if k.lower() in purged]
+            if rm_sub:
+                for k in rm_sub:
+                    del sub_repos[k]
+                sub_path.write_text(
+                    json.dumps(sub_cfg, ensure_ascii=False, separators=(",", ":")) + "\n",
+                    encoding="utf-8",
+                )
+
+    history = load_history_snapshots()
+    window_snapshot = find_window_snapshot(history, now_dt, DELTA_WINDOW_DAYS)
+    write_outputs(data, window_snapshot=window_snapshot)
+    print(f"republished {len(kept_items)} repositories from local snapshot ({generated_at})")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Update academic research skill rankings")
     parser.add_argument("--config", default=str(CONFIG_PATH), help="Path to ranking config JSON")
     parser.add_argument("--offline-fixture", help="Use a local JSON list of repository objects instead of GitHub API")
     parser.add_argument("--backfill-first-seen", action="store_true", help="Annotate existing rankings from local history only (no API or other outputs)")
+    parser.add_argument("--republish-local", action="store_true", help="Filter and re-render all outputs from local rankings.json using current exclusions and templates")
     args = parser.parse_args()
 
     if args.backfill_first_seen:
@@ -2717,6 +2857,8 @@ def main() -> int:
         return 0
 
     config = load_config(Path(args.config))
+    if args.republish_local:
+        return republish_from_local(config)
     if args.offline_fixture:
         repos = load_json(Path(args.offline_fixture), [])
         data, window_snapshot = build_dataset(config, repos, enrich_skills=False)

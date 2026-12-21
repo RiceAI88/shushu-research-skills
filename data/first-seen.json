@@ -547,11 +547,6 @@
       "first_seen_at": "2026-11-15T03:41:23Z",
       "first_seen_is_baseline": false
     },
-    "battam1111/omniseek": {
-      "first_seen_date": "2026-12-20",
-      "first_seen_at": "2026-12-20T15:28:45Z",
-      "first_seen_is_baseline": false
-    },
     "beckyglobal/paidtostudyabroad": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
@@ -1570,16 +1565,6 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
-    "firecrawl/firecrawl": {
-      "first_seen_date": "2026-12-03",
-      "first_seen_at": "2026-12-03T00:53:55Z",
-      "first_seen_is_baseline": false
-    },
-    "firecrawl/firecrawl-claude-plugin": {
-      "first_seen_date": "2026-12-20",
-      "first_seen_at": "2026-12-20T15:28:45Z",
-      "first_seen_is_baseline": false
-    },
     "firefly-hefeng/scientific-figures": {
       "first_seen_date": "2026-12-15",
       "first_seen_at": "2026-12-15T22:06:03Z",
@@ -1591,11 +1576,6 @@
       "first_seen_is_baseline": false
     },
     "fkguo/zotero-inspire": {
-      "first_seen_date": "2026-12-20",
-      "first_seen_at": "2026-12-20T15:28:45Z",
-      "first_seen_is_baseline": false
-    },
-    "flamingotom/auto-cv": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
@@ -2162,11 +2142,6 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
-    "iamgio/quarkdown": {
-      "first_seen_date": "2026-12-20",
-      "first_seen_at": "2026-12-20T15:28:45Z",
-      "first_seen_is_baseline": false
-    },
     "icip-cas/pptagent": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -2506,10 +2481,6 @@
     "k-dense-ai/scientific-agents": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
-      "first_seen_is_baseline": false
-    },
-    "kael-odin/awesome-academic-research-skills": {
-      "first_seen_date": "2026-09-22",
       "first_seen_is_baseline": false
     },
     "kaixindelele/chatpaper": {
@@ -3099,11 +3070,6 @@
     "mingfenghong/css-research-skills": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
-      "first_seen_is_baseline": false
-    },
-    "minglink/dsh-jailbreak-workflow": {
-      "first_seen_date": "2026-12-08",
-      "first_seen_at": "2026-12-08T13:39:09Z",
       "first_seen_is_baseline": false
     },
     "minhaoxiong/awesome-automated-research": {
@@ -4029,16 +3995,6 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
-    "scrapeatlas/social-media-agent-skills": {
-      "first_seen_date": "2026-11-25",
-      "first_seen_at": "2026-11-25T11:44:10Z",
-      "first_seen_is_baseline": false
-    },
-    "scrapecreators/social-media-research-skills": {
-      "first_seen_date": "2026-10-28",
-      "first_seen_at": "2026-10-28T05:55:35Z",
-      "first_seen_is_baseline": false
-    },
     "scutan90/deeplearning-500-questions": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -4570,11 +4526,6 @@
       "first_seen_at": "2026-11-02T03:20:20Z",
       "first_seen_is_baseline": false
     },
-    "tyche-mkr/scientific-agent-skills": {
-      "first_seen_date": "2026-11-22",
-      "first_seen_at": "2026-11-22T07:41:21Z",
-      "first_seen_is_baseline": false
-    },
     "u9401066/pubmed-search-mcp": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
@@ -4713,11 +4664,6 @@
       "first_seen_at": "2026-10-28T05:55:35Z",
       "first_seen_is_baseline": false
     },
-    "weavon/weavon": {
-      "first_seen_date": "2026-12-20",
-      "first_seen_at": "2026-12-20T15:28:45Z",
-      "first_seen_is_baseline": false
-    },
     "webioinfo01/awesome-ai-meets-biology": {
       "first_seen_date": "2026-11-27",
       "first_seen_at": "2026-11-27T06:39:35Z",
@@ -4830,11 +4776,6 @@
     "wuxiaolang/visual_slam_related_research": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
-      "first_seen_is_baseline": false
-    },
-    "wuyoscar/aisafetyhot": {
-      "first_seen_date": "2026-11-20",
-      "first_seen_at": "2026-11-20T10:32:13Z",
       "first_seen_is_baseline": false
     },
     "wxyhgk/retain-pdf": {

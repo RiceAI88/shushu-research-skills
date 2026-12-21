@@ -760,19 +760,6 @@
       "reviewed_at": "2026-11-20",
       "evidence": true
     },
-    "scrapecreators/social-media-research-skills": {
-      "disciplines": [
-        "management",
-        "law"
-      ],
-      "majors": [
-        "business",
-        "sociology"
-      ],
-      "common": false,
-      "reviewed_at": "2026-11-20",
-      "evidence": true
-    },
     "mlnlp-world/paper-writing-tips": {
       "disciplines": [],
       "majors": [
@@ -4530,17 +4517,6 @@
       "reviewed_at": "2026-11-28",
       "evidence": true
     },
-    "scrapeatlas/social-media-agent-skills": {
-      "disciplines": [
-        "management"
-      ],
-      "majors": [
-        "information-management"
-      ],
-      "common": false,
-      "reviewed_at": "2026-11-28",
-      "evidence": true
-    },
     "ddxyy189/zhengdabei-survey-report-skill": {
       "disciplines": [
         "science"
@@ -4942,13 +4918,6 @@
       "reviewed_at": "2026-12-01",
       "evidence": true
     },
-    "firecrawl/firecrawl": {
-      "disciplines": [],
-      "majors": [],
-      "common": true,
-      "reviewed_at": "2026-12-03",
-      "evidence": true
-    },
     "papersgpt/papersgpt-for-zotero": {
       "disciplines": [],
       "majors": [],
@@ -5086,17 +5055,6 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-07",
-      "evidence": true
-    },
-    "minglink/dsh-jailbreak-workflow": {
-      "disciplines": [
-        "engineering"
-      ],
-      "majors": [
-        "ai"
-      ],
-      "common": false,
-      "reviewed_at": "2026-12-08",
       "evidence": true
     },
     "o0000-code/meta-analysis-skill": {
@@ -5408,13 +5366,6 @@
       "reviewed_at": "2026-12-20",
       "evidence": true
     },
-    "iamgio/quarkdown": {
-      "disciplines": [],
-      "majors": [],
-      "common": true,
-      "reviewed_at": "2026-12-20",
-      "evidence": true
-    },
     "learningcircuit/local-deep-research": {
       "disciplines": [],
       "majors": [],
@@ -5437,13 +5388,6 @@
       "evidence": true
     },
     "gabberflast/academic-pptx-skill": {
-      "disciplines": [],
-      "majors": [],
-      "common": true,
-      "reviewed_at": "2026-12-20",
-      "evidence": true
-    },
-    "weavon/weavon": {
       "disciplines": [],
       "majors": [],
       "common": true,
@@ -5560,13 +5504,6 @@
       "reviewed_at": "2026-12-20",
       "evidence": true
     },
-    "firecrawl/firecrawl-claude-plugin": {
-      "disciplines": [],
-      "majors": [],
-      "common": true,
-      "reviewed_at": "2026-12-20",
-      "evidence": true
-    },
     "rimagination/easyslides": {
       "disciplines": [],
       "majors": [],
@@ -5600,13 +5537,6 @@
       "evidence": true
     },
     "agents365-ai/zotero-cli-ai": {
-      "disciplines": [],
-      "majors": [],
-      "common": true,
-      "reviewed_at": "2026-12-20",
-      "evidence": true
-    },
-    "flamingotom/auto-cv": {
       "disciplines": [],
       "majors": [],
       "common": true,
@@ -5756,13 +5686,6 @@
       "evidence": true
     },
     "xuzhougeng/wispstudy": {
-      "disciplines": [],
-      "majors": [],
-      "common": true,
-      "reviewed_at": "2026-12-20",
-      "evidence": true
-    },
-    "battam1111/omniseek": {
       "disciplines": [],
       "majors": [],
       "common": true,

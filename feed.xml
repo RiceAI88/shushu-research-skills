@@ -8,14 +8,6 @@
     <lastBuildDate>Sun, 20 Dec 2026 15:28:45 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>iamgio/quarkdown (16,439★, +0/7d)</title>
-      <link>https://github.com/iamgio/quarkdown</link>
-      <guid isPermaLink="false">https://riceai985.cc/#iamgio/quarkdown</guid>
-      <description>🪐 Markdown with superpowers: from ideas to papers, presentations, websites, books, and knowledge bases.</description>
-      <category>Deep Research</category>
-      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
-    </item>
-    <item>
       <title>RUCAIBox/LLMSurvey (12,235★, +0/7d)</title>
       <link>https://github.com/RUCAIBox/LLMSurvey</link>
       <guid isPermaLink="false">https://riceai985.cc/#RUCAIBox/LLMSurvey</guid>
@@ -69,6 +61,14 @@
       <guid isPermaLink="false">https://riceai985.cc/#dvanoni/notero</guid>
       <description>A Zotero plugin for syncing items and notes into Notion</description>
       <category>Literature Review</category>
+      <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
+    </item>
+    <item>
+      <title>zjunlp/LLMAgentPapers (3,153★, +0/7d)</title>
+      <link>https://github.com/zjunlp/LLMAgentPapers</link>
+      <guid isPermaLink="false">https://riceai985.cc/#zjunlp/LLMAgentPapers</guid>
+      <description>Must-read Papers on LLM Agents.</description>
+      <category>Discipline Specific</category>
       <pubDate>Sun, 20 Dec 2026 15:28:45 +0000</pubDate>
     </item>
   </channel>

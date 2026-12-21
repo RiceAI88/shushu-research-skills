@@ -458,15 +458,6 @@
     "reviewed_at": "2026-11-20",
     "review_kind": "documentation_only"
   },
-  "scrapecreators/social-media-research-skills": {
-    "use_zh": "社交媒体数据挖掘、评论分析与商业传播研究",
-    "use_en": "Social media research, comment mining, and competitive/communication analysis",
-    "source_quote": "Practical AI agent skills for social media research. These skills help agents find outlier posts, mine comments, summarize transcripts, tear down competitors, analyze ad libraries, and turn public social data into useful business artifacts.",
-    "source_url": "https://github.com/ScrapeCreators/social-media-research-skills/blob/main/README.md",
-    "source_sha": "e091165b832ec255f978aed55884ad2e34ac7f0c",
-    "reviewed_at": "2026-11-20",
-    "review_kind": "documentation_only"
-  },
   "mlnlp-world/paper-writing-tips": {
     "use_zh": "机器学习/NLP 论文写作规范、LaTeX 排版与终稿核查",
     "use_en": "ML/NLP paper writing checklist, LaTeX formatting and pre-submission checks",
@@ -4247,15 +4238,6 @@
     "reviewed_at": "2026-11-28",
     "review_kind": "documentation_only"
   },
-  "scrapeatlas/social-media-agent-skills": {
-    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
-    "use_en": "Information management and bibliometrics",
-    "source_quote": "Social media research skills for AI agents, powered by ScrapeAtlas. Give Claude Code, Codex, Cursor, Gemini CLI or any agent that reads `SKILL.md` files complete research workflows: find outlier posts, mine co…",
-    "source_url": "https://github.com/ScrapeAtlas/social-media-agent-skills/blob/main/README.md",
-    "source_sha": "9345daff659eca7ae0b55c487dc905dd51d66c92",
-    "reviewed_at": "2026-11-28",
-    "review_kind": "documentation_only"
-  },
   "ddxyy189/zhengdabei-survey-report-skill": {
     "use_zh": "统计建模与推断",
     "use_en": "Statistical modeling and inference",
@@ -4697,15 +4679,6 @@
     "reviewed_at": "2026-12-01",
     "review_kind": "documentation_only"
   },
-  "firecrawl/firecrawl": {
-    "use_zh": "面向人工智能与深度学习的科研辅助技能",
-    "use_en": "Cross-disciplinary academic research workflow",
-    "source_quote": "<img src=\"https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/firecrawl_logo.png\" height=\"200\"",
-    "source_url": "https://github.com/firecrawl/firecrawl/blob/main/README.md",
-    "source_sha": "fbf0dbe521fa0fb14fe36277224f146efd33f5b6",
-    "reviewed_at": "2026-12-03",
-    "review_kind": "documentation_only"
-  },
   "papersgpt/papersgpt-for-zotero": {
     "use_zh": "人工智能与深度学习：Zotero 与参考文献管理、系统性文献综述技能",
     "use_en": "Literature search, citation verification and synthesis",
@@ -4848,15 +4821,6 @@
     "source_url": "https://github.com/hannesill/m4/blob/main/README.md",
     "source_sha": "c11c6194b7f12d5f9fbf2a85285944c8ee4ae7db",
     "reviewed_at": "2026-12-07",
-    "review_kind": "documentation_only"
-  },
-  "minglink/dsh-jailbreak-workflow": {
-    "use_zh": "人工智能与机器学习研究",
-    "use_en": "AI and machine learning research",
-    "source_quote": "画布 → 执行破甲词制作 → 任意 AI 破甲 跨 AI 宿主的通用可视化软工作流基础设施 & 多架构破甲词研究引擎 全平台支持 DeepSeek Harness · Google Antigravity (反重力) · Claude Code · OpenAI Codex · Grok 破甲词配方 · 判分口径 · 模型边界实测 · 跨宿主玩法 · 90+ arXiv 论文复现 · 最新 `.wflite.zip…",
-    "source_url": "https://github.com/Minglink/dsh-jailbreak-workflow/blob/master/README.md",
-    "source_sha": "9a57c1323c5a93a7d9d219a265341c403808425e",
-    "reviewed_at": "2026-12-08",
     "review_kind": "documentation_only"
   },
   "o0000-code/meta-analysis-skill": {
@@ -5192,15 +5156,6 @@
     "reviewed_at": "2026-12-20",
     "review_kind": "documentation_only"
   },
-  "iamgio/quarkdown": {
-    "use_zh": "支持学术汇报 PPT 制作、前沿论文合集与研读清单的科研技能",
-    "use_en": "Publication figures, diagrams and presentation slides",
-    "source_quote": "Quarkdown on the cloud • Get early access now at quarkdown.com/studio",
-    "source_url": "https://github.com/iamgio/quarkdown/blob/main/README.md",
-    "source_sha": "2c381d41480236b2184ddf43a725d008736a9044",
-    "reviewed_at": "2026-12-20",
-    "review_kind": "documentation_only"
-  },
   "learningcircuit/local-deep-research": {
     "use_zh": "临床与生物医学：多源文献检索与追踪技能",
     "use_en": "Literature search, citation verification and synthesis",
@@ -5234,15 +5189,6 @@
     "source_quote": "Write every slide title as a **complete sentence stating the takeaway** (\"action title\"), not a topic label Structure the deck as a **logical argument** (situation → complication → resolution), not a collectio…",
     "source_url": "https://github.com/Gabberflast/academic-pptx-skill/blob/main/README.md",
     "source_sha": "0ae6648153aae53e8b4117fd9e513904cf28fcde",
-    "reviewed_at": "2026-12-20",
-    "review_kind": "documentation_only"
-  },
-  "weavon/weavon": {
-    "use_zh": "人工智能与深度学习：文献精准问答与原文溯源、论文排版与格式处理技能",
-    "use_en": "Academic writing, polishing and manuscript formatting",
-    "source_quote": "Weavon is a fast, single-binary document converter and publishing tool written in Rust. It turns Markdown, Word, HTML, LaTeX, PDF, and dozens of other formats into each other, and it works as a drop-in replace…",
-    "source_url": "https://github.com/weavon/weavon/blob/main/README.md",
-    "source_sha": "6d3a805188d83d90704e6c21d01ce6dfd00d8ceb",
     "reviewed_at": "2026-12-20",
     "review_kind": "documentation_only"
   },
@@ -5372,15 +5318,6 @@
     "reviewed_at": "2026-12-20",
     "review_kind": "documentation_only"
   },
-  "firecrawl/firecrawl-claude-plugin": {
-    "use_zh": "支持前沿论文合集与研读清单的科研技能",
-    "use_en": "Cross-disciplinary research, data analysis and reproducibility",
-    "source_quote": "This plugin includes twenty-one skills: the core `firecrawl` skill, plus workflows for brand assets, business contacts, website design, professional enrichment, lead discovery, fantasy sports, deep research, j…",
-    "source_url": "https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/README.md",
-    "source_sha": "b332fb07b5441f2ed1ed9302470432f2ac06e093",
-    "reviewed_at": "2026-12-20",
-    "review_kind": "documentation_only"
-  },
   "rimagination/easyslides": {
     "use_zh": "学术论文写作、润色与格式排版",
     "use_en": "Academic writing, polishing and manuscript formatting",
@@ -5423,15 +5360,6 @@
     "source_quote": "zot — A Zotero CLI for Any AI Agent",
     "source_url": "https://github.com/Agents365-ai/zotero-cli-ai/blob/main/README.md",
     "source_sha": "8d761ee3ffb95e16bef375462a7fe82ece0cfd91",
-    "reviewed_at": "2026-12-20",
-    "review_kind": "documentation_only"
-  },
-  "flamingotom/auto-cv": {
-    "use_zh": "学术论文写作、润色与格式排版",
-    "use_en": "Academic writing, polishing and manuscript formatting",
-    "source_quote": "一个基于 LaTeX 的中文简历模板，配合 Claude Code 的 `/Auto-CV` 对话式技能，实现**自然语言描述、生成简历 PDF**。",
-    "source_url": "https://github.com/flamingoTOM/Auto-CV/blob/main/README.md",
-    "source_sha": "a2ca557962d94ece9a97720f2775a6e9604e4a14",
     "reviewed_at": "2026-12-20",
     "review_kind": "documentation_only"
   },
@@ -5603,15 +5531,6 @@
     "source_quote": "Home page · Install · Features · FAQ · Tutorials · Zotero import · Command line and MCP · Data and privacy · Development",
     "source_url": "https://github.com/xuzhougeng/WispStudy/blob/main/README.md",
     "source_sha": "6ce92b7390aecea57169847c4059cab47bc6f1f7",
-    "reviewed_at": "2026-12-20",
-    "review_kind": "documentation_only"
-  },
-  "battam1111/omniseek": {
-    "use_zh": "人工智能与深度学习：多源文献检索与追踪、前沿论文合集与研读清单技能",
-    "use_en": "Literature search, citation verification and synthesis",
-    "source_quote": "Give your AI agent the parts of the internet web search doesn't reach.**",
-    "source_url": "https://github.com/Battam1111/omniseek/blob/main/README.md",
-    "source_sha": "b63f9341ca447d94fd779afc90c0d24aa695c915",
     "reviewed_at": "2026-12-20",
     "review_kind": "documentation_only"
   },

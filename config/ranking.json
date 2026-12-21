@@ -8,9 +8,14 @@
     "wuyoscar/AISafetyHot",
     "Tyche-MKR/scientific-agent-skills",
     "firecrawl/firecrawl",
+    "firecrawl/firecrawl-claude-plugin",
     "ScrapeCreators/social-media-research-skills",
     "ScrapeAtlas/social-media-agent-skills",
-    "Minglink/dsh-jailbreak-workflow"
+    "Minglink/dsh-jailbreak-workflow",
+    "iamgio/quarkdown",
+    "weavon/weavon",
+    "flamingoTOM/Auto-CV",
+    "Battam1111/omniseek"
   ],
   "seed_repositories": [
     "LAMDA-NeSy/Research-Starter-Kit",

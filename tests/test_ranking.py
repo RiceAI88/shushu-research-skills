@@ -715,6 +715,73 @@ class SharingAssetsTest(unittest.TestCase):
         self.assertNotIn("related/leader",svg)
         self.assertNotIn("pending/entry",svg)
 
+    def test_republish_from_local_purges_excluded_and_nonresearch_entries(self):
+        import json
+        from pathlib import Path
+        import tempfile
+        from unittest import mock
+        import scripts.update_rankings as ur
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data" / "history").mkdir(parents=True)
+            (root / "config").mkdir(parents=True)
+            (root / "reports").mkdir(parents=True)
+            (root / "assets").mkdir(parents=True)
+            base = {
+                "star_delta_1d": 1,
+                "star_delta_7d": 10,
+                "star_delta_30d": 20,
+                "trend_score": 15.0,
+                "trend": {"id": "rising", "zh": "持续增长", "en": "Rising"},
+                "category": {"id": "general-research", "zh": "综合研究", "en": "General Research"},
+                "last_push_date": "2026-12-20",
+                "url": "https://github.com/Imbad0202/academic-research-skills",
+            }
+            sample = {
+                "metadata": {"generated_at": "2026-12-20T15:31:09Z", "total": 3},
+                "items": [
+                    {**base, "rank": 1, "repo": "firecrawl/firecrawl", "stars": 222201, "repository_kind": "skill", "description": "Web scraper"},
+                    {**base, "rank": 2, "repo": "Imbad0202/academic-research-skills", "stars": 61276, "repository_kind": "skill", "description": "Academic Research Skills"},
+                    {**base, "rank": 3, "repo": "flamingoTOM/Auto-CV", "stars": 195, "repository_kind": "skill", "description": "一个基于 LaTeX 的中文简历模板，支持导入简历"},
+                ],
+            }
+            (root / "data" / "rankings.json").write_text(json.dumps(sample), encoding="utf-8")
+            (root / "data" / "history" / "2026-12-20.json").write_text(json.dumps(sample), encoding="utf-8")
+            (root / "config" / "disciplines.json").write_text(
+                json.dumps({"disciplines": [], "profiles": {"firecrawl/firecrawl": {"common": True}, "imbad0202/academic-research-skills": {"common": True}}}),
+                encoding="utf-8",
+            )
+            with mock.patch.multiple(
+                ur,
+                ROOT=root,
+                DATA_PATH=root / "data" / "rankings.json",
+                DATA_JS_PATH=root / "data" / "rankings.js",
+                HISTORY_JS_PATH=root / "data" / "history.js",
+                CSV_PATH=root / "data" / "rankings.csv",
+                README_PATH=root / "README.md",
+                README_EN_PATH=root / "README_EN.md",
+                HISTORY_DIR=root / "data" / "history",
+                FIRST_SEEN_PATH=root / "data" / "first-seen.json",
+                CATALOG_PATH=root / "data" / "repository-catalog.json",
+                REPORTS_DIR=root / "reports",
+                SITEMAP_PATH=root / "sitemap.xml",
+                FEED_PATH=root / "feed.xml",
+                OG_COVER_PATH=root / "assets" / "og-cover.svg",
+                OG_COVER_PNG_PATH=root / "assets" / "og-cover.png",
+            ):
+                rc = ur.republish_from_local({"exclude_repositories": ["firecrawl/firecrawl"]})
+                self.assertEqual(rc, 0)
+                cleaned = json.loads((root / "data" / "rankings.json").read_text(encoding="utf-8"))
+                self.assertEqual([it["repo"] for it in cleaned["items"]], ["Imbad0202/academic-research-skills"])
+                self.assertEqual(cleaned["items"][0]["rank"], 1)
+                self.assertEqual(cleaned["metadata"]["total"], 1)
+                snap = json.loads((root / "data" / "history" / "2026-12-20.json").read_text(encoding="utf-8"))
+                self.assertEqual([it["repo"] for it in snap["items"]], ["Imbad0202/academic-research-skills"])
+                disc = json.loads((root / "config" / "disciplines.json").read_text(encoding="utf-8"))
+                self.assertNotIn("firecrawl/firecrawl", disc["profiles"])
+                self.assertIn("#E85518", (root / "assets" / "og-cover.svg").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

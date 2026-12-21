@@ -48,6 +48,7 @@ NONRESEARCH_PURPOSE = re.compile(
     r'phd admission|phd(?:,?\s*mres)?(?:,?\s*mphil)?\s+applications?|graduate school applications?|留学申请|scholarships?|'
     r'youtube research\.\s*outlier videos|social media research[\s.,:-]*outlier posts|outlier posts,\s*comment mining|competitor teardowns?|'
     r'图文轮播\s*skill|小红书(?:爆款|起号|运营)|短视频(?:起号|带货)|破甲制作|jailbreak[- ]workflow|'
+    r'firecrawl\s+is\s+the\s+knowledge\s+infrastructure|firecrawl\s+plugin\s+for\s+claude\s+code|drop-in\s+pandoc\b[^.\n]*replacement|中文简历模板|导入简历|'
     r'水论文\s*skill\s*一句话出论文|恋爱军师|\bmirror of\b|\(auto[ -]generated\)',
     re.I,
 )

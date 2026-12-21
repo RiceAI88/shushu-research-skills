@@ -286,5 +286,29 @@
     "prompt_en": "Search arXiv, PubMed, and Semantic Scholar via paper-search-mcp for recent papers (last 3 years) on [multimodal clinical prognosis], summarizing datasets, methods, and metrics in a comparison table.",
     "output_zh": "输出跨库去重后的文献清单、元数据链接与方法指标对比表。",
     "output_en": "Delivers deduplicated cross-database paper lists, metadata links, and structured comparison tables."
+  },
+  "LearningCircuit/local-deep-research": {
+    "scenario_zh": "本地私有模型多轮文献深挖与带引文调研报告",
+    "scenario_en": "Local-LLM multi-hop literature synthesis with citations",
+    "prompt_zh": "请调用 local-deep-research 围绕【研究课题，如：图神经网络在药物相互作用预测中的可解释性】执行多轮学术检索与交叉查证，梳理技术演进脉络、主流基准数据集与未解瓶颈，并附可核验文献出处。",
+    "prompt_en": "Run local-deep-research on [research topic, e.g., explainable GNNs for drug-drug interaction prediction] with multi-hop academic search and cross-verification, summarizing method evolution, benchmarks, open bottlenecks, and verifiable citations.",
+    "output_zh": "输出多轮迭代查证后的结构化文献调研报告与逐条原始引文链接。",
+    "output_en": "Produces an iterative, cross-verified research synthesis report with source-linked citations."
+  },
+  "54yyyu/zotero-mcp": {
+    "scenario_zh": "连接本地 Zotero 文献库进行语义检索与批注综合",
+    "scenario_en": "Semantic search & annotation synthesis over local Zotero",
+    "prompt_zh": "请通过 zotero-mcp 在我的 Zotero 文献库【收藏夹名称】中检索与【核心假设/方法】相关的论文 PDF 全文与高亮批注，对比各篇实验设置差异并整理为可直接写入 Related Work 的综述草稿。",
+    "prompt_en": "Use zotero-mcp to search full-text PDFs and highlighted annotations in my Zotero collection [collection name] on [hypothesis/method], compare experimental setups, and draft a synthesis for Related Work.",
+    "output_zh": "直接基于个人 Zotero 馆藏全文与阅读批注输出零编造引文的对比综述。",
+    "output_en": "Synthesizes personal Zotero full texts and highlights into grounded literature comparisons."
+  },
+  "mikubaka88/CCFA-Skills": {
+    "scenario_zh": "CCF-A 顶会论文故事线打磨与贡献点凝练",
+    "scenario_en": "CCF-A conference paper storyline & contribution framing",
+    "prompt_zh": "请使用 CCFA-Skills 审视我们当前课题【方法核心机制与实验结果】，按 CCF-A 顶会审稿视角重构摘要与引言的“痛点切入 → 现有局限 → 核心洞见 → 实验验证”故事线，并指出最易被审稿人质疑的薄弱环节。",
+    "prompt_en": "Apply CCFA-Skills to frame our [core mechanism and experimental results] into a CCF-A conference storyline (motivation -> prior limits -> key insight -> validation) for the Abstract and Introduction, highlighting likely reviewer pushbacks.",
+    "output_zh": "输出符合 CCF-A 顶会论证节奏的引言故事线框架、贡献点列表与审稿风险预判。",
+    "output_en": "Delivers a crisp CCF-A narrative arc, sharpened contribution bullets, and reviewer risk checks."
   }
 }
