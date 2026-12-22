@@ -30,7 +30,7 @@ test('slow agent guides module renders a skeleton first, permits returning, then
   await page.goto('./');await page.getByTestId('nav-agent-guides').click();
   const panel=page.getByTestId('panel-guides');
   await expect(panel).toBeVisible();await expect(panel.locator('.ant-skeleton')).not.toHaveCount(0);await expect(panel.locator('[aria-busy="true"]')).toBeVisible();
-  await page.getByTestId('nav-agent-guides').click();
+  await page.getByRole('tab',{name:'今日榜单',exact:true}).click();
   await expect(panel).toHaveCount(0);
   release();
   await page.getByTestId('nav-agent-guides').click();

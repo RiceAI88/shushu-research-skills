@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { CheckOutlined, CopyOutlined } from "@ant-design/icons";
+import { CheckOutlined, CloseOutlined, CopyOutlined, SearchOutlined } from "@ant-design/icons";
 import { copyText } from "../clipboard";
 import { useFeedback } from "./FeedbackProvider";
 import { trackEvent } from "../analytics";
@@ -90,6 +90,22 @@ function renderInline(text, handlers = {}) {
             onClick={(e) => {
               e.preventDefault();
               handlers.onOpenCommunity("agent_guide_inline");
+            }}
+          >
+            {label}
+          </a>
+        );
+      }
+      if (href.startsWith("#guide/") && handlers.onSelectSlug) {
+        const targetSlug = href.slice("#guide/".length);
+        return (
+          <a
+            key={i}
+            href={`/guides/${targetSlug}/`}
+            className="guide-inline-action"
+            onClick={(e) => {
+              e.preventDefault();
+              handlers.onSelectSlug(targetSlug);
             }}
           >
             {label}
@@ -273,10 +289,13 @@ export default function AgentGuides({
   const message = useFeedback();
   const [copiedIdx, setCopiedIdx] = useState(null);
   const [activeGroup, setActiveGroup] = useState("all");
+  const [guideQuery, setGuideQuery] = useState("");
+  const [lightboxImg, setLightboxImg] = useState(null);
   const [isFiltering, setIsFiltering] = useState(false);
   const [isArticleLoading, setIsArticleLoading] = useState(false);
   const filterTimerRef = useRef(null);
   const articleTimerRef = useRef(null);
+  const mobileTocRef = useRef(null);
   const prevSlugRef = useRef(activeSlug);
 
   const prefersReducedMotion = () =>
@@ -331,13 +350,18 @@ export default function AgentGuides({
     return [...seen.entries()];
   }, []);
 
-  const filteredGuides = useMemo(
-    () =>
+  const filteredGuides = useMemo(() => {
+    const byGroup =
       activeGroup === "all"
         ? ALL_GUIDES
-        : ALL_GUIDES.filter((g) => (g.group || "实用教程") === activeGroup),
-    [activeGroup],
-  );
+        : ALL_GUIDES.filter((g) => (g.group || "实用教程") === activeGroup);
+    const q = guideQuery.trim().toLowerCase();
+    if (!q) return byGroup;
+    return byGroup.filter((g) => {
+      const hay = `${g.title || ""} ${g.summary || ""} ${g.badge || ""} ${g.group || ""} ${g.body || ""}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [activeGroup, guideQuery]);
 
   const currentIndex = current
     ? ALL_GUIDES.findIndex((g) => g.slug === current.slug)
@@ -350,7 +374,23 @@ export default function AgentGuides({
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    setLightboxImg(null);
+    if (mobileTocRef.current) mobileTocRef.current.open = false;
   }, [current?.slug]);
+
+  useEffect(() => {
+    if (!lightboxImg) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setLightboxImg(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightboxImg]);
 
   const handleCopyCode = async (idx, code) => {
     try {
@@ -366,7 +406,8 @@ export default function AgentGuides({
 
   // 视图 1：博客专栏列表页（/guides/ 或 activeSlug 为空）
   if (!current) {
-    const featured = activeGroup === "all" ? filteredGuides[0] : null;
+    const hasQuery = guideQuery.trim().length > 0;
+    const featured = activeGroup === "all" && !hasQuery ? filteredGuides[0] : null;
     const gridPosts = featured ? filteredGuides.slice(1) : filteredGuides;
     return (
       <section
@@ -401,48 +442,71 @@ export default function AgentGuides({
             </button>
           </div>
 
-          <div
-            className="guides-blog-filters"
-            role="tablist"
-            aria-label={zh ? "文章分类筛选" : "Filter articles by topic"}
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeGroup === "all"}
-              className={`guides-filter-pill${activeGroup === "all" ? " is-active" : ""}`}
-              onClick={() => handleSelectGroup("all")}
+          <div className="guides-blog-toolbar">
+            <div
+              className="guides-blog-filters"
+              role="tablist"
+              aria-label={zh ? "文章分类筛选" : "Filter articles by topic"}
             >
-              {activeGroup === "all" && (
-                <motion.span
-                  layoutId="guides-filter-pill-bg"
-                  className="guides-filter-pill-bg"
-                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                />
-              )}
-              <span className="guides-filter-pill-label">{zh ? "全部文章" : "All posts"}</span>
-              <em className="guides-filter-pill-count">{ALL_GUIDES.length}</em>
-            </button>
-            {groups.map(([grp, count]) => (
               <button
-                key={grp}
                 type="button"
                 role="tab"
-                aria-selected={activeGroup === grp}
-                className={`guides-filter-pill${activeGroup === grp ? " is-active" : ""}`}
-                onClick={() => handleSelectGroup(grp)}
+                aria-selected={activeGroup === "all"}
+                className={`guides-filter-pill${activeGroup === "all" ? " is-active" : ""}`}
+                onClick={() => handleSelectGroup("all")}
               >
-                {activeGroup === grp && (
+                {activeGroup === "all" && (
                   <motion.span
                     layoutId="guides-filter-pill-bg"
                     className="guides-filter-pill-bg"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
-                <span className="guides-filter-pill-label">{grp}</span>
-                <em className="guides-filter-pill-count">{count}</em>
+                <span className="guides-filter-pill-label">{zh ? "全部文章" : "All posts"}</span>
+                <em className="guides-filter-pill-count">{ALL_GUIDES.length}</em>
               </button>
-            ))}
+              {groups.map(([grp, count]) => (
+                <button
+                  key={grp}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeGroup === grp}
+                  className={`guides-filter-pill${activeGroup === grp ? " is-active" : ""}`}
+                  onClick={() => handleSelectGroup(grp)}
+                >
+                  {activeGroup === grp && (
+                    <motion.span
+                      layoutId="guides-filter-pill-bg"
+                      className="guides-filter-pill-bg"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="guides-filter-pill-label">{grp}</span>
+                  <em className="guides-filter-pill-count">{count}</em>
+                </button>
+              ))}
+            </div>
+            <div className="guides-search-box">
+              <SearchOutlined className="guides-search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                value={guideQuery}
+                onChange={(e) => setGuideQuery(e.target.value)}
+                placeholder={zh ? "搜关键词：Verify / OTP / TUN / 400..." : "Search guides: Verify, OTP, TUN..."}
+                aria-label={zh ? "搜索新手指南文章" : "Search starter guides"}
+                data-testid="guides-search-input"
+              />
+              {hasQuery && (
+                <button
+                  type="button"
+                  className="guides-search-clear"
+                  onClick={() => setGuideQuery("")}
+                  aria-label={zh ? "清空搜索" : "Clear search"}
+                >
+                  <CloseOutlined aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
         </header>
 
@@ -526,6 +590,25 @@ export default function AgentGuides({
           </article>
         )}
 
+        {filteredGuides.length === 0 ? (
+          <div className="guides-search-empty" data-testid="guides-search-empty">
+            <p>
+              {zh
+                ? `没有找到包含「${guideQuery.trim()}」的教程文章`
+                : `No guide articles matched "${guideQuery.trim()}"`}
+            </p>
+            <button
+              type="button"
+              className="agent-guides-back-btn"
+              onClick={() => {
+                setGuideQuery("");
+                setActiveGroup("all");
+              }}
+            >
+              {zh ? "查看全部教程" : "Show all guides"}
+            </button>
+          </div>
+        ) : (
         <div className="guides-blog-grid" data-testid="guides-blog-grid">
           {gridPosts.map((post) => (
             <article
@@ -579,11 +662,67 @@ export default function AgentGuides({
             </article>
           ))}
         </div>
+        )}
           </div>
         )}
+
+        <div className="guides-index-cta-strip" data-testid="guides-index-cta">
+          <div className="agent-recharge-card is-index">
+            <div className="agent-recharge-main">
+              <div className="agent-recharge-head">
+                <span className="agent-recharge-pill">
+                  <span className="agent-recharge-dot" aria-hidden="true" />
+                  鼠鼠推荐
+                </span>
+                <strong>GPT / Claude / Gemini 正规代充</strong>
+              </div>
+              <div className="agent-recharge-perks">
+                <span>稳定安全</span>
+                <span>拒绝黑充</span>
+                <span className="is-highlight">质保 30 天订阅</span>
+                <span className="is-highlight">支持开发票</span>
+              </div>
+            </div>
+            <a
+              href="https://catfk.com/shop/1991"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              className="agent-recharge-cta"
+              onClick={() =>
+                trackEvent("click_recharge", {
+                  slot: "agent_guide_index",
+                })
+              }
+            >
+              <span>前往选购</span>
+              <span className="agent-recharge-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          {onOpenCommunity && (
+            <div className="guides-index-community-card">
+              <div>
+                <strong>装机或验证卡住了？</strong>
+                <p>扫码加入科研鼠鼠交流群，同专业师兄师姐在线协助看报错截图。</p>
+              </div>
+              <button
+                type="button"
+                className="guides-index-community-btn"
+                onClick={() => onOpenCommunity("agent_guide_index")}
+              >
+                扫码加入交流群
+              </button>
+            </div>
+          )}
+        </div>
       </section>
     );
   }
+
+  const inlineHandlers = {
+    onOpenCommunity,
+    onSelectSlug,
+    slug: current.slug,
+  };
 
   // 视图 2：沉浸式博客文章详情页（/guides/<slug>/）
   return (
@@ -641,16 +780,44 @@ export default function AgentGuides({
             {current.summary && <p className="agent-article-lead">{current.summary}</p>}
           </header>
 
+          {current.toc.length > 0 && (
+            <details
+              ref={mobileTocRef}
+              className="agent-mobile-toc"
+              data-testid="agent-mobile-toc"
+            >
+              <summary>
+                <span>{zh ? `本篇目录（共 ${current.toc.length} 节）` : `On this page (${current.toc.length})`}</span>
+                <span className="agent-mobile-toc-caret" aria-hidden="true">▾</span>
+              </summary>
+              <nav className="agent-mobile-toc-links" aria-label={zh ? "文章章节快速跳转" : "Article sections"}>
+                {current.toc.map((tItem) => (
+                  <a
+                    key={tItem.id}
+                    href={`#${tItem.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (mobileTocRef.current) mobileTocRef.current.open = false;
+                      document.getElementById(tItem.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                  >
+                    {tItem.text}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          )}
+
           <div className="agent-article-body">
             {current.blocks.map((b, idx) => {
               if (b.type === "heading") {
                 return b.level === 2 ? (
                   <h2 key={idx} id={b.id}>
-                    {renderInline(b.text, { onOpenCommunity, slug: current.slug })}
+                    {renderInline(b.text, inlineHandlers)}
                   </h2>
                 ) : (
                   <h3 key={idx} id={b.id}>
-                    {renderInline(b.text, { onOpenCommunity, slug: current.slug })}
+                    {renderInline(b.text, inlineHandlers)}
                   </h3>
                 );
               }
@@ -688,7 +855,7 @@ export default function AgentGuides({
                       <thead>
                         <tr>
                           {b.headers.map((h, hi) => (
-                            <th key={hi}>{renderInline(h, { onOpenCommunity, slug: current.slug })}</th>
+                            <th key={hi}>{renderInline(h, inlineHandlers)}</th>
                           ))}
                         </tr>
                       </thead>
@@ -711,7 +878,7 @@ export default function AgentGuides({
                                     : undefined
                                 }
                               >
-                                {cell.includes("<br/>") ? null : renderInline(cell, { onOpenCommunity, slug: current.slug })}
+                                {cell.includes("<br/>") ? null : renderInline(cell, inlineHandlers)}
                               </td>
                             ))}
                           </tr>
@@ -724,12 +891,23 @@ export default function AgentGuides({
               if (b.type === "image") {
                 return (
                   <figure key={idx} className="agent-guide-figure">
-                    <img
-                      src={b.src}
-                      alt={b.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <button
+                      type="button"
+                      className="agent-figure-zoom-btn"
+                      onClick={() => setLightboxImg({ src: b.src, alt: b.alt })}
+                      aria-label={zh ? `放大查看图片：${b.alt || "实录截图"}` : `Zoom image: ${b.alt || "screenshot"}`}
+                      title={zh ? "点击放大查看原图" : "Click to zoom"}
+                    >
+                      <img
+                        src={b.src}
+                        alt={b.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="agent-figure-zoom-hint" aria-hidden="true">
+                        {zh ? "点击放大" : "Zoom"}
+                      </span>
+                    </button>
                     {b.alt && <figcaption>{b.alt}</figcaption>}
                   </figure>
                 );
@@ -740,7 +918,7 @@ export default function AgentGuides({
               if (b.type === "callout") {
                 return (
                   <div key={idx} className="agent-callout">
-                    {renderInline(b.text, { onOpenCommunity, slug: current.slug })}
+                    {renderInline(b.text, inlineHandlers)}
                   </div>
                 );
               }
@@ -749,12 +927,12 @@ export default function AgentGuides({
                 return (
                   <ListTag key={idx} className="agent-md-list">
                     {b.items.map((it, li) => (
-                      <li key={li}>{renderInline(it, { onOpenCommunity, slug: current.slug })}</li>
+                      <li key={li}>{renderInline(it, inlineHandlers)}</li>
                     ))}
                   </ListTag>
                 );
               }
-              return <p key={idx}>{renderInline(b.text, { onOpenCommunity, slug: current.slug })}</p>;
+              return <p key={idx}>{renderInline(b.text, inlineHandlers)}</p>;
             })}
           </div>
 
@@ -830,7 +1008,7 @@ export default function AgentGuides({
               className="agent-finish-btn"
               onClick={onBackToRanking}
             >
-              浏览 500+ 科研 Skills →
+              浏览 600+ 科研 Skills →
             </button>
           </div>
         </article>
@@ -903,6 +1081,30 @@ export default function AgentGuides({
           </div>
         </aside>
       </div>
+
+      {lightboxImg && (
+        <div
+          className="guides-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImg.alt || (zh ? "放大查看图片" : "Image preview")}
+          data-testid="guide-lightbox"
+          onClick={() => setLightboxImg(null)}
+        >
+          <button
+            type="button"
+            className="guides-lightbox-close"
+            onClick={() => setLightboxImg(null)}
+            aria-label={zh ? "关闭大图预览" : "Close image preview"}
+          >
+            <CloseOutlined aria-hidden="true" />
+          </button>
+          <div className="guides-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <img src={lightboxImg.src} alt={lightboxImg.alt || ""} />
+            {lightboxImg.alt && <p className="guides-lightbox-caption">{lightboxImg.alt}</p>}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures.js";
+import { test, expect, openMobileNavIfNeeded } from "./fixtures.js";
 import { readFileSync } from "node:fs";
 import { filterItems, restoreState } from "../../src/domain.js";
 const items = JSON.parse(
@@ -62,6 +62,7 @@ test("offscreen charts defer download, then load once with the latest selection"
   await page.waitForTimeout(400);
   expect(requests).toHaveLength(0);
   await page.getByRole("searchbox").fill("Imbad0202/academic-research-skills");
+  await openMobileNavIfNeeded(page);
   await page.getByRole("tab", {name:"数据洞察",exact:true}).click();
   await expect(page.getByTestId("insight-count")).toHaveText(narrowCount);
   await expect(

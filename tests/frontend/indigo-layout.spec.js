@@ -147,11 +147,12 @@ test("phone advisor clears the content and dark copy actions are readable", asyn
   const dock = page.locator(".shushu-mascot-dock");
   const header = await page.locator(".site-nav").boundingBox();
   const advisor = await dock.boundingBox();
-  expect(advisor.y + advisor.height).toBeLessThanOrEqual(header.height);
+  // 手机端鼠鼠位于右下角紧凑悬浮球，不压住顶栏三横杠菜单按钮且不溢出屏幕右侧
+  expect(advisor.y).toBeGreaterThanOrEqual(header.y + header.height);
+  expect(advisor.x + advisor.width).toBeLessThanOrEqual(390);
   const first = page.getByTestId("repo-card").first();
   expect((await first.boundingBox()).y).toBeLessThan(900);
   await first.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
-  await expect(dock).not.toBeInViewport();
   await first.locator(".repo-title").click();
   const copy = page.locator(".usage-copy-prompt-btn").first();
   await expect(copy).toHaveCSS("color", cssRgb(THEME_TOKENS.dark.primary));

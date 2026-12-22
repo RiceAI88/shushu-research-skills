@@ -1,4 +1,4 @@
-import {test,expect} from './fixtures.js';
+import {test,expect,openMobileNavIfNeeded} from './fixtures.js';
 test('explicit Stars ordering agrees with the table header inside a discipline',async({page})=>{
  await page.goto('./#discipline=science&sort=stars&view=table');
  await expect(page.locator('.ant-table-row').first()).toBeVisible();
@@ -24,6 +24,7 @@ for(const width of [1280,390,320])test(`brand, useful card and agent guides entr
  await page.setViewportSize({width,height:950});
  await page.goto('./');
  await expect(page.locator('.brand')).toContainText('科研鼠鼠 · Skills 导航站');
+ await openMobileNavIfNeeded(page);
  const guidesBtn=page.getByTestId('nav-agent-guides');
  await expect(guidesBtn).toBeVisible();
  await guidesBtn.click();

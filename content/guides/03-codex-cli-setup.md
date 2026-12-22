@@ -9,7 +9,7 @@ cover: guides/cover-codex-cli.jpg
 title: OpenAI Codex 客户端安装教程（直接登 ChatGPT 账号）
 summary: 不用折腾 API Key，直接用平时的 ChatGPT Plus / Pro 账号登录 OpenAI Codex 插件或桌面端，就能拿来写代码、跑 Stata/R/Python 回归和画图。
 reading_time: 5 分钟
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 **OpenAI Codex** 在数学推导、Stata/R/Python 实证统计回归、消融实验代码复现与顶刊数据绘图上表现非常稳。很多人以为用 Codex 必须配命令行和按量收费的 API Key——其实 **OpenAI 官方已经提供免费的可视化 VS Code 扩展与桌面客户端，直接用你的 ChatGPT Plus / Pro / Team 账号网页一键登录就能用**。
@@ -23,7 +23,7 @@ updated: 2026-12-21
 
 ![VS Code 官方扩展商店实录：认准 OpenAI 蓝标认证的 Codex 扩展，支持直接使用 ChatGPT Plus / Pro 账号登录](guides/vscode-codex-extension.png)
 
-3. 安装完成后点击左侧栏出现的 **Codex 图标**呼出聊天侧栏，点击 **Sign in with ChatGPT** 在弹出的浏览器里授权登录，**无需填写任何 API Key**。
+3. 安装完成后点击左侧栏出现的 **Codex 图标**呼出聊天侧栏，点击 **Sign in with ChatGPT** 在弹出的浏览器里授权登录，**无需填写任何 API Key**（若登录时提示「电话号码是必填项」或想开启 OTP 防止频繁二次验证，可直接看 [《Codex 登录卡在「电话号码是必填项」怎么办？》](#guide/codex-phone-verification-and-otp)）。
 4. 点击顶部 **File → Open Folder** 打开你的实验数据或论文文件夹。
 
 ### 方式二：安装 OpenAI Codex 独立桌面客户端
@@ -57,7 +57,7 @@ macOS / Windows 用户也可以在 OpenAI 官方文档页查看并下载 Codex �
 
 ### 方法二：手动下载 ZIP 拖入目录
 
-如果校园网限制导致拉取超时，可先按《外网怎么用不封号》开启代理 **TUN 模式**；或在浏览器打开 GitHub 点绿色 `<> Code → Download ZIP` 解压后，直接把含 `SKILL.md` 的文件夹拖进课题目录下的 `.agents/skills/` 中：
+如果校园网限制导致拉取超时，可先按 [《外网怎么用不封号》](#guide/network-and-account-safety) 开启代理 **TUN 模式**；或在浏览器打开 GitHub 点绿色 `<> Code → Download ZIP` 解压后，直接把含 `SKILL.md` 的文件夹拖进课题目录下的 `.agents/skills/` 中：
 
 ![GitHub 下载实录：点绿色 Code → Download ZIP 下载压缩包，解压后将含 SKILL.md 的文件夹拖入 .agents/skills/](guides/github-download-zip.png)
 

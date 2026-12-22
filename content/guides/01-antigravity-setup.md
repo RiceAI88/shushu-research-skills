@@ -9,7 +9,7 @@ cover: guides/cover-antigravity.jpg
 title: Google Antigravity 安装与配置教程
 summary: 不用敲代码，全程点鼠标就能装好 Google Antigravity 客户端，打开本地论文文件夹，直接把本站的科研 Skill 装进去用。
 reading_time: 5 分钟
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 对于第一次使用科研 AI Agent 的本硕博同学，**Google Antigravity 桌面客户端**是最容易上手的起点：左侧是直观的论文文件夹树，中间实时预览文档与生成的科研配图，右侧是中文对话框，**全程点鼠标就能把文献精读、论文润色、画图和数据分析跑通，不需要学黑框命令行**。
@@ -19,7 +19,7 @@ updated: 2026-12-21
 1. 前往 **Google Antigravity 官方网站**（[antigravity.google](https://antigravity.google/)）点击右上角 **Download** 下载对应系统的桌面安装包（macOS 支持 Apple Silicon 与 Intel 芯片 `.dmg`，Windows 支持 Win10/11 `.exe` 安装程序），像装微信或 WPS 一样双击完成安装：
 
 ![Google Antigravity 官网实录：点击右上角 Download 按钮下载对应 macOS 或 Windows 桌面安装包](guides/antigravity-official-site.png)
-2. 打开客户端并登录你的 Google 账号（请确保代理节点已切到美国/日本/新加坡等支持地区，且已按《外网怎么用不封号》开启 TUN 模式）。
+2. 打开客户端并登录你的 Google 账号（请确保代理节点已切到美国/日本/新加坡等支持地区，且已按 [《外网怎么用不封号》](#guide/network-and-account-safety) 开启 TUN 模式；如果登录时弹出 `Verify` 扫码/扫脸验证或 Google 扫码验证，可直接查看 [《被 Antigravity 弹 Verify 扫码/扫脸卡疯了？》](#guide/antigravity-qr-verification) 与 [《登录 Google 账号提示扫码验证怎么解决？》](#guide/google-login-qr-verification)）。
 3. 在电脑桌面新建一个专门存放当前课题的文件夹（例如 `毕业论文-2026`），把要读的 PDF 文献、实验数据 `.csv` 或 Word/LaTeX 初稿放进去。
 4. 点击客户端左上角的 **File → Open Folder（打开文件夹）** 选中这个目录。
 
@@ -68,6 +68,6 @@ updated: 2026-12-21
 
 ## 4. 新手高频问题 3 秒排查
 
-- **发完口令一直转圈或报 `Connection timed out`**：代理软件未开启 **TUN / 虚拟网卡模式**，打开后彻底重启 Antigravity 即可（详见《外网怎么用不封号》）。
+- **发完口令一直转圈或报 `Connection timed out`**：代理软件未开启 **TUN / 虚拟网卡模式**，打开后彻底重启 Antigravity 即可（详见 [《外网怎么用不封号》](#guide/network-and-account-safety)）。
 - **不知道装没装成功**：直接在右侧聊天框问一句“当前工作区已经加载了哪些 skills？”，AI 会把所有可用技能名列给你看。
 - **想看改稿细节怕改坏原稿**：可以在指令末尾加一句“先不要覆盖原文件，把修改后的版本另存为 `draft_v2.md`”，安全无风险。

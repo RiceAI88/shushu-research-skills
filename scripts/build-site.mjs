@@ -605,16 +605,24 @@ const top50Lines = seoSkillItems
   })
   .join("\n");
 
+const guideLines = guideEntries
+  .map((g) => `- [${g.title}](${SITE_ORIGIN}/guides/${g.slug}/): ${g.summary || ""}`)
+  .join("\n");
+
 const llmsTxt = `# 科研鼠鼠 · Skills 导航站 (Research Hamster · Academic AI Skills Directory)
 
 > 面向本科生、研究生与科研人员，收录并每日更新 ${seoSkillItems.length} 个经过核验的 GitHub 开源学术科研 AI Skills（支持 Claude Code、Codex、Gemini CLI、Cursor、OpenCode 及免命令行网页版 AI），覆盖 12 大学科门类与文献检索、论文精读、学术写作润色、科研绘图、数据分析、科学计算、实验复现、投稿审稿全流程。数据快照日期：${generatedDay}。
 
 ## 核心入口与结构化数据
 - [中文总榜首页](${SITE_ORIGIN}/): 按 12 大学科、8 大科研任务与论文阶段筛选全部科研 Skills
+- [新手指南与排错专栏](${SITE_ORIGIN}/guides/): 外网防封、GitHub 零基础上手、客户端安装与账号验证实战
 - [English Directory](${SITE_ORIGIN}/en/): Bilingual directory of verified open-source academic research AI Skills
 - [完整大模型索引 (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt): 全部 ${seoSkillItems.length} 个已验证科研 Skills 的完整说明、星标、适用平台与专属教程页链接
 - [JSON 榜单数据接口](${SITE_ORIGIN}/data/rankings.json): 每日自动更新的结构化仓库元数据
 - [RSS 订阅源](${SITE_ORIGIN}/feed.xml): 新收录科研 Skills 动态订阅
+
+## 新手指南与实操文章
+${guideLines}
 
 ## 按 12 大学科门类查找
 ${disciplineLines}
@@ -720,6 +728,10 @@ const notFoundHtml = `<!doctype html>
       (function () {
         try {
           var p = location.pathname.replace(/\\/+$/, "");
+          if (/^\\/guides\\/network-and-github-basics$/i.test(p)) {
+            location.replace("/guides/network-and-account-safety/");
+            return;
+          }
           var skillMatch = p.match(/^\\/skills\\/([A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+)$/i);
           if (skillMatch) {
             location.replace("/#repo=" + encodeURIComponent(skillMatch[1]));

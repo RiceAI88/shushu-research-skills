@@ -1,4 +1,4 @@
-import { test, expect, openScope, openDisciplines } from './fixtures.js';
+import { test, expect, openScope, openDisciplines, openMobileNavIfNeeded } from './fixtures.js';
 import { readFileSync } from 'node:fs';
 import { filterItems, restoreState } from '../../src/domain.js';
 const data=JSON.parse(readFileSync(new URL('../../data/rankings.json',import.meta.url),'utf8'));
@@ -74,6 +74,7 @@ test('mobile professional selection and heatmap do not overflow the page',async(
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  const first=page.locator('.discipline-matrix tbody button').first();
  await first.click();
+ await openMobileNavIfNeeded(page);
  await expect(page.getByRole('tab',{name:'今日榜单',exact:true})).toHaveAttribute('aria-selected','true');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

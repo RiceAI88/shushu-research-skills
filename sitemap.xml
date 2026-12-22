@@ -31,7 +31,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://riceai985.cc/guides/network-and-github-basics/</loc>
+    <loc>https://riceai985.cc/guides/network-and-account-safety/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://riceai985.cc/guides/github-beginner-guide/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -62,6 +68,24 @@
   </url>
   <url>
     <loc>https://riceai985.cc/guides/what-is-agent-skill/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://riceai985.cc/guides/google-login-qr-verification/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://riceai985.cc/guides/antigravity-qr-verification/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://riceai985.cc/guides/codex-phone-verification-and-otp/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

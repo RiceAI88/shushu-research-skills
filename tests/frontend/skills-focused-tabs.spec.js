@@ -1,4 +1,4 @@
-import { test, expect, openScope } from "./fixtures.js";
+import { test, expect, openScope, openMobileNavIfNeeded } from "./fixtures.js";
 import { readFileSync } from "node:fs";
 const data = JSON.parse(
   readFileSync(new URL("../../data/rankings.json", import.meta.url), "utf8"),
@@ -170,6 +170,7 @@ for (const lang of ["zh", "en"])
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320);
     await page.evaluate(() => scrollTo(0, 0));
+    await openMobileNavIfNeeded(page);
     await page.locator(".page-tabs").getByRole("tab").nth(1).click();
     await expect(page.getByTestId("insights")).toBeVisible();
     expect(

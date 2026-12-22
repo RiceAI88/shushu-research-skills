@@ -52,3 +52,14 @@ export async function chooseSort(page, label) {
  if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
  await page.locator('.sort-dropdown-menu').getByRole('button',{name:label,exact:true}).click();
 }
+
+// 手机端顶栏导航收纳在三横杠菜单内，窄屏测试点击顶栏 tab 或入口前先按需展开
+export async function openMobileNavIfNeeded(page) {
+ const toggle=page.getByTestId('mobile-nav-toggle');
+ if(await toggle.isVisible().catch(()=>false)){
+  if(await toggle.getAttribute('aria-expanded')!=='true'){
+   await toggle.click();
+   await expect(toggle).toHaveAttribute('aria-expanded','true');
+  }
+ }
+}

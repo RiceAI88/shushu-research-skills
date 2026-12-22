@@ -1,4 +1,4 @@
-import { test, expect, openScope } from "./fixtures.js";
+import { test, expect, openScope, openMobileNavIfNeeded } from "./fixtures.js";
 
 test("desktop section headings and actions share a compact aligned row", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -28,6 +28,7 @@ test("section controls fit a narrow screen and retain scope switching", async ({
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
+  await openMobileNavIfNeeded(page);
   await page.getByRole("tab", { name: "数据洞察", exact: true }).click();
   await expect(page.getByTestId("insights")).toBeVisible();
   await openScope(page);

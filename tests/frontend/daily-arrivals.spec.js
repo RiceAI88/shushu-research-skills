@@ -1,4 +1,4 @@
-import {test,expect} from './fixtures.js';
+import {test,expect,openMobileNavIfNeeded} from './fixtures.js';
 // 今日新增区块已移出首屏主路径，只在「最新收录」排序或今日筛选下出现
 import {readFileSync} from 'node:fs';
 const data=JSON.parse(readFileSync(new URL('../../data/rankings.json',import.meta.url),'utf8'));
@@ -33,6 +33,7 @@ test('empty today state is truthful and compact on mobile in both languages',asy
  const section=page.getByTestId('daily-arrivals');
  await expect(section).toContainText('今日暂无新增 Skills');
  await expect(section.getByTestId('today-skills-filter')).toBeDisabled();
+ await openMobileNavIfNeeded(page);
  await page.getByText('EN',{exact:true}).click();
  await expect(section).toContainText('No new Skills today');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

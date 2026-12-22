@@ -6,16 +6,17 @@ const { items: allItems, metadata } = JSON.parse(
   readFileSync(new URL("../../data/rankings.json", import.meta.url), "utf8"),
 );
 const items = allItems.filter((item) => ["skill", "related"].includes(item.repository_kind));
+const fmt = (n) => Number(n).toLocaleString("en-US");
 const expected = [
-  String(items.length),
-  String(
+  fmt(items.length),
+  fmt(
     items.filter((item) => isNewThisWeek(item, metadata.generated_at)).length,
   ),
   "+" +
-    items
-      .reduce((sum, item) => sum + (weeklyDelta(item.repo, metadata.generated_at) ?? 0), 0)
-      .toLocaleString("en-US"),
-  `${recentlyUpdatedCount(items, metadata.generated_at)} / ${items.length}`,
+    fmt(
+      items.reduce((sum, item) => sum + (weeklyDelta(item.repo, metadata.generated_at) ?? 0), 0),
+    ),
+  `${fmt(recentlyUpdatedCount(items, metadata.generated_at))} / ${fmt(items.length)}`,
 ];
 for (const motion of ["reduce", "no-preference"])
   test(`compact statistics retain global totals with ${motion} motion`, async ({

@@ -1,6 +1,7 @@
 import {Modal} from 'antd';
 import React, { useEffect, useRef, useState } from "react";
 import { CloseOutlined, ArrowUpOutlined } from "@ant-design/icons";
+import { trackEvent } from "../analytics";
 
 export const NOTICE_STORAGE_KEY = "prs-recharge-notice-shown-v2";
 export const NOTICE_INTERVAL_MS = 12 * 60 * 60 * 1000;
@@ -141,7 +142,10 @@ export function RechargeNotice({ lang, busy = false, immediate = false }) {
             href="https://catfk.com/shop/1991"
             target="_blank"
             rel="sponsored noopener noreferrer"
-            onClick={close}
+            onClick={() => {
+              trackEvent("click_recharge", { slot: "entry_notice" });
+              close();
+            }}
           >
             {zh ? "查看代充服务" : "View top-up service"}{" "}
             <ArrowUpOutlined rotate={45} aria-hidden="true" />

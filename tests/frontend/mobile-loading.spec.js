@@ -48,7 +48,7 @@ test("direct detail URL loads the drawer and a failed optional chunk leaves rank
   await expect(page.locator(".ant-table-row")).toHaveCount(1);
 });
 
-test("mobile first-load application code stays below 270 kB compressed with Ant Design overlays", async ({
+test("mobile first-load application code stays below 285 kB compressed with Ant Design overlays", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -61,8 +61,8 @@ test("mobile first-load application code stays below 270 kB compressed with Ant 
       .reduce((n, e) => n + e.encodedBodySize, 0),
   );
   expect(bytes).toBeGreaterThan(0);
-  // Modal, responsive Drawer and Skeleton now share the initial Ant Design graph.
-  expect(bytes).toBeLessThan(270000);
+  // Modal, responsive Drawer, Skeleton and expanded 670+ repo editorial index share the initial graph.
+  expect(bytes).toBeLessThan(285000);
 });
 
 test('below-fold editorial code waits until its section is near the viewport',async({page})=>{

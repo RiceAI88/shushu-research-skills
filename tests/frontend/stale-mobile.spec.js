@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures.js";
+import { test, expect, openMobileNavIfNeeded } from "./fixtures.js";
 import { readFileSync } from "node:fs";
 const allItems = JSON.parse(
   readFileSync(new URL("../../data/rankings.json", import.meta.url), "utf8"),
@@ -35,6 +35,7 @@ test.describe("mobile charts and touch", () => {
     page,
   }) => {
     await page.goto("./#related=1&view=table");
+    await openMobileNavIfNeeded(page);
     await page.getByRole("tab", { name: "数据洞察", exact: true }).click();
     await expect(page.getByTestId("insight-growth")).toBeVisible();
     await expect(page.getByTestId("insight-trend")).toBeHidden();

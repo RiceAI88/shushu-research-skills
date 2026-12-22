@@ -9,7 +9,7 @@ cover: guides/cover-claude-code.jpg
 title: Claude Code 客户端安装教程（不用敲命令）
 summary: 怕黑框命令行？直接装 Claude 桌面端或 VS Code 官方插件，点点鼠标就能用 Claude Code 润色英文论文、整理文献综述和写审稿回复。
 reading_time: 5 分钟
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 **Claude Code** 在英文 SCI 论文写作、长篇文献综述逻辑梳理、去除 AI 腔以及审稿意见逐条返修（Rebuttal）上表现极强。很多同学一看到命令行就被劝退——其实**完全不需要敲终端命令**，直接装 **Claude 官方桌面端** 或 **VS Code 官方图形扩展**，纯点鼠标就能用上完整能力。
@@ -58,7 +58,7 @@ updated: 2026-12-21
 
 ### 方法二：手动下载 ZIP 拖入 `.claude/skills/`
 
-如果校园网限制导致拉取超时，可先按《外网怎么用不封号》开启代理的 **TUN 模式**；或者直接在 GitHub 点绿色 `<> Code → Download ZIP` 解压，把含 `SKILL.md` 的文件夹拖进论文目录下的 `.claude/skills/` 目录（隐藏文件夹显示快捷键见《GitHub 零基础上手》）：
+如果校园网限制导致拉取超时，可先按 [《外网怎么用不封号》](#guide/network-and-account-safety) 开启代理的 **TUN 模式**；或者直接在 GitHub 点绿色 `<> Code → Download ZIP` 解压，把含 `SKILL.md` 的文件夹拖进论文目录下的 `.claude/skills/` 目录（隐藏文件夹显示快捷键见 [《GitHub 零基础上手》](#guide/github-basics)）：
 
 ![GitHub 下载实录：点击绿色 Code → Download ZIP 下载压缩包，解压后拖入 .claude/skills/ 即可](guides/github-download-zip.png)
 
