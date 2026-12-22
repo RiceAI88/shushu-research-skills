@@ -51,15 +51,20 @@ function slugifyHeading(text, idx) {
   return `sec-${idx}-${clean.slice(0, 18).replace(/\s+/g, "-")}`;
 }
 
-// 解析行内 **加粗**、`代码` 与 [链接](url)
-function renderInline(text) {
+// 解析行内 **加粗**、`代码` 与 [链接](url)（支持加粗链接、#community 弹出交流群二维码与代充跳转埋点）
+function renderInline(text, handlers = {}) {
   const parts = String(text || "").split(
     /(\*\*[^*]+\*\*|``[^`]+``|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*(?!\s)[^*]+\*)/g,
   );
   return parts.map((tok, i) => {
     if (!tok) return null;
     if (tok.startsWith("**") && tok.endsWith("**")) {
-      return <strong key={i}>{tok.slice(2, -2)}</strong>;
+      const inner = tok.slice(2, -2);
+      return (
+        <strong key={i}>
+          {inner.includes("](") ? renderInline(inner, handlers) : inner}
+        </strong>
+      );
     }
     if (tok.startsWith("``") && tok.endsWith("``")) {
       return <code key={i}>{tok.slice(2, -2).trim()}</code>;
@@ -72,14 +77,41 @@ function renderInline(text) {
     }
     const linkMatch = tok.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {
+      const label = linkMatch[1];
+      const href = linkMatch[2];
+      if (href === "#community" && handlers.onOpenCommunity) {
+        return (
+          <a
+            key={i}
+            href="#community"
+            className="guide-inline-action"
+            onClick={(e) => {
+              e.preventDefault();
+              handlers.onOpenCommunity("agent_guide_inline");
+            }}
+          >
+            {label}
+          </a>
+        );
+      }
+      const isRecharge = href.includes("catfk.com");
       return (
         <a
           key={i}
-          href={linkMatch[2]}
+          href={href}
           target="_blank"
-          rel="noopener noreferrer"
+          rel={isRecharge ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+          onClick={
+            isRecharge
+              ? () =>
+                  trackEvent("click_recharge", {
+                    slot: "agent_guide_inline",
+                    guide: handlers.slug,
+                  })
+              : undefined
+          }
         >
-          {linkMatch[1]}
+          {label}
         </a>
       );
     }
@@ -612,11 +644,11 @@ export default function AgentGuides({
               if (b.type === "heading") {
                 return b.level === 2 ? (
                   <h2 key={idx} id={b.id}>
-                    {renderInline(b.text)}
+                    {renderInline(b.text, { onOpenCommunity, slug: current.slug })}
                   </h2>
                 ) : (
                   <h3 key={idx} id={b.id}>
-                    {renderInline(b.text)}
+                    {renderInline(b.text, { onOpenCommunity, slug: current.slug })}
                   </h3>
                 );
               }
@@ -654,7 +686,7 @@ export default function AgentGuides({
                       <thead>
                         <tr>
                           {b.headers.map((h, hi) => (
-                            <th key={hi}>{renderInline(h)}</th>
+                            <th key={hi}>{renderInline(h, { onOpenCommunity, slug: current.slug })}</th>
                           ))}
                         </tr>
                       </thead>
@@ -677,7 +709,7 @@ export default function AgentGuides({
                                     : undefined
                                 }
                               >
-                                {cell.includes("<br/>") ? null : renderInline(cell)}
+                                {cell.includes("<br/>") ? null : renderInline(cell, { onOpenCommunity, slug: current.slug })}
                               </td>
                             ))}
                           </tr>
@@ -706,7 +738,7 @@ export default function AgentGuides({
               if (b.type === "callout") {
                 return (
                   <div key={idx} className="agent-callout">
-                    {renderInline(b.text)}
+                    {renderInline(b.text, { onOpenCommunity, slug: current.slug })}
                   </div>
                 );
               }
@@ -715,12 +747,12 @@ export default function AgentGuides({
                 return (
                   <ListTag key={idx} className="agent-md-list">
                     {b.items.map((it, li) => (
-                      <li key={li}>{renderInline(it)}</li>
+                      <li key={li}>{renderInline(it, { onOpenCommunity, slug: current.slug })}</li>
                     ))}
                   </ListTag>
                 );
               }
-              return <p key={idx}>{renderInline(b.text)}</p>;
+              return <p key={idx}>{renderInline(b.text, { onOpenCommunity, slug: current.slug })}</p>;
             })}
           </div>
 
