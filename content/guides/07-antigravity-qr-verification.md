@@ -14,7 +14,7 @@ updated: 2026-12-22
 
 很多同学装好 **Google Antigravity（反重力）** 后，刚点登录就被弹窗 **`Verify`（`Verification required` / `Verify your account`）** 拦在外面：页面丢给你一个二维码，要求手机扫码验证，或者让你用手机做**自拍扫脸（Live Selfie）**，不通过根本进不去工作区。
 
-![Antigravity 登录弹出 Verify 扫码/扫脸身份验证界面示意图：保持电脑端此窗口打开，按下方对应手机类型操作](guides/antigravity-verify-problem.png)
+![Google / Antigravity 登录触发的扫码验证界面实录：保持电脑端此窗口打开，按下方对应手机类型操作](guides/google-qr-problem.png)
 
 ## 1. 为什么会弹 Verify？扫脸安全吗？
 
@@ -36,9 +36,7 @@ updated: 2026-12-22
 
 ![App Store 下载 YouTube 官方 App：装好放在桌面即可，全程不需要登录账号](guides/ios-youtube-appstore.png)
 
-3. **打开 iPhone 原相机对准电脑二维码（别用微信扫）**：电脑端 Verify 二维码页面保持打开别关，用苹果自带相机对准二维码，画面下方会自动弹出黄色的 **YouTube** 快捷跳转按钮，点一下跳转过去：
-
-![iPhone 原相机扫码实拍：对准电脑上的 Verify 二维码后，画面下方会自动弹出黄色 YouTube 快捷跳转按钮](guides/ios-camera-scan-yt.jpg)
+3. **打开 iPhone 原相机对准电脑二维码（别用微信扫）**：电脑端 Verify 二维码页面保持打开别关，用苹果自带相机对准二维码，画面下方会自动弹出黄色的 **YouTube** 快捷跳转按钮，点一下跳转过去；
 
 4. **按页面提示完成确认或发短信验证**：跳转后会直接拉起 Google 官方验证流程（如果拉起国际短信界面，确认手机卡已开国际漫游且收信号码带 `+886` / `+69` 等国际区号直接发送），几秒后电脑端 Antigravity 自动放行。
 

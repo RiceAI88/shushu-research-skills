@@ -56,10 +56,7 @@ updated: 2026-12-22
 
 1. 浏览器打开 `chatgpt.com` 登录你的账号；
 2. 点击页面左下角头像 → **`Settings（设置）`**；
-3. 在左侧菜单点 **`Security（安全）`**，找到 **`Multi-factor authentication（多重身份验证）`**，点右侧的 **`Enable（开启）`**：
-
-![ChatGPT 设置界面示意图：依次进入「设置 → 安全」，点击「多重身份验证（Multi-factor authentication）」右侧的开启按钮](guides/chatgpt-security-mfa.png)
-
+3. 在左侧菜单点 **`Security（安全）`**，找到 **`Multi-factor authentication（多重身份验证）`**，点右侧的 **`Enable（开启）`**；
 4. 页面弹出绑定二维码后：
    - 电脑端直接点 Chrome「身份验证器」右上角扫描图标框选二维码（手机端打开 2FAS / Google Authenticator 点 `+` 扫码）；
    - 把验证器里跳出的 **6 位动态数字**填回网页输入框，点 **`Continue（继续）`** 完成绑定；
