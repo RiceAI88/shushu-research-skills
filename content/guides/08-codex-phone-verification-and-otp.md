@@ -16,20 +16,26 @@ updated: 2026-12-22
 
 ![OpenAI auth.openai.com/add-phone 实拍报错界面：提示「电话号码是必填项」，要求输入海外手机号接收一次性验证码](guides/codex-add-phone-problem.jpg)
 
-哪怕你网页版 ChatGPT 平时能正常聊天、甚至已经是 Plus 会员，登 Codex 时也可能被这个页面拦住。而且国内 `+86` 手机号、Google Voice 虚拟号都过不了这一关。
+哪怕你网页版 ChatGPT 平时能正常聊天、甚至已经是 Plus 会员，在 VS Code 装好插件点 **`Sign in with ChatGPT`** 授权时，也很容易被这个页面拦住：
+
+![VS Code 官方 Codex 扩展实录：认准 OpenAI 蓝标认证插件，安装后点击 Sign in with ChatGPT 授权登录](guides/vscode-codex-extension.png)
 
 ## 1. 为什么会跳出「电话号码是必填项」？
 
 这是 OpenAI 针对 Codex 授权和新设备登录设置的**独立防滥用手机核验**：
 
 - 只要当前代理 IP 质量差（机房 IP、万人共享节点、香港节点），或者账号从未绑定过有效验证方式，首次登录 Codex 就非常容易触发 `add-phone` 拦截；
-- 该页面明确不支持国内 `+86` 号段和大部分 VoIP 虚拟号。
+- 该页面明确不支持国内 `+86` 号段和大部分 VoIP 虚拟号（如 Google Voice）。
 
 ## 2. 卡在「电话号码是必填项」怎么解决？
 
-1. **先换一条干净节点重试**：如果在香港/澳门节点或廉价共享节点下触发的，先在 Clash Verge 切到一条干净的**美国、日本或新加坡**节点，关掉报错标签页重新点一次登录：
+1. **先换一条干净节点并开启虚拟网卡模式重试**：如果在香港/澳门节点或廉价共享节点下触发的，先在 Clash Verge 代理分组里切到一条干净的**美国、日本或新加坡**节点：
 
 ![Clash Verge 代理分组实录：将 ChatGPT / AI 平台分组固定在干净的美国、日本或新加坡节点](guides/clash-verge-overview.png)
+
+同时回到 Clash Verge 首页开启 **「虚拟网卡模式（TUN）」**，确保 VS Code 插件和浏览器走同一条干净通道，关掉报错标签页重新点一次登录：
+
+![Clash Verge 首页网络设置实录：开启虚拟网卡模式，让 VS Code 与浏览器保持同一网络出口](guides/clash-verge-settings-tun.png)
 
 2. **用海外实体 SIM 卡或国外亲友的手机号验证**：如果手头有海外实体 SIM 卡，或者有在国外的亲友，直接借用他们的海外手机号填上去收一条一次性短信验证码，填完就能立刻解锁；
 3. **没有海外手机号怎么处理？（千万别碰免费公开接码网）**：网上一搜就出来的免费公开接码号早就被刷烂拉黑了，填进去要么提示「该号码已达绑定上限」，要么勉强过了过两天直接封号。如果手头没有海外手机号，可以直接 **[点击这里扫码进交流群联系我协助处理](#community)**，或者直接前往 **[鼠鼠推荐 · AI代充（catfk.com/shop/1991）](https://catfk.com/shop/1991)**（正规稳定渠道，质保 30 天订阅，支持开发票），省得反复折腾接码把号弄废。
@@ -48,9 +54,13 @@ updated: 2026-12-22
 
 ![Chrome 应用商店「身份验证器」扩展实录：安装后点浏览器右上角即可直接扫描网页二维码并生成 6 位 OTP 动态码](guides/chrome-authenticator-ext.png)
 
-- **手机端**：在 App Store 或应用商店下载免费开源的 **`2FAS Auth`** 或 **`Google Authenticator`**：
+- **手机端方案 A（推荐 2FAS Auth）**：在手机应用商店搜索安装免费开源的 **2FA Authenticator (2FAS)**，支持离线生成 6 位动态码和云备份：
 
-![2FAS Auth 官网实录：免费开源的手机端 2FA 验证器，支持离线生成 6 位 OTP 动态口令](guides/authenticator-2fas.png)
+![手机端 App Store 下载 2FAS Auth 实录：免费开源的两步验证器，支持离线生成 6 位 OTP 动态码](guides/mobile-ios-2fas.png)
+
+- **手机端方案 B（Google Authenticator）**：也可以直接在手机应用商店下载官方的 **Google Authenticator**：
+
+![手机端 App Store 下载 Google Authenticator 实录：扫码绑定后每 30 秒刷新一次 6 位动态验证码](guides/mobile-ios-google-auth.png)
 
 ### 第 2 步：在 ChatGPT 后台开启多重身份验证（OTP）
 
@@ -58,7 +68,7 @@ updated: 2026-12-22
 2. 点击页面左下角头像 → **`Settings（设置）`**；
 3. 在左侧菜单点 **`Security（安全）`**，找到 **`Multi-factor authentication（多重身份验证）`**，点右侧的 **`Enable（开启）`**；
 4. 页面弹出绑定二维码后：
-   - 电脑端直接点 Chrome「身份验证器」右上角扫描图标框选二维码（手机端打开 2FAS / Google Authenticator 点 `+` 扫码）；
+   - 电脑端直接点 Chrome「身份验证器」右上角扫描图标框选二维码（手机端打开 2FAS 或 Google Authenticator 点 `+` 扫码）；
    - 把验证器里跳出的 **6 位动态数字**填回网页输入框，点 **`Continue（继续）`** 完成绑定；
 5. **务必保存恢复码（Recovery Code）**：绑定成功后页面会显示一串恢复码，立刻复制到备忘录或截屏存好（同时也建议把二维码下方的手动密钥记下来）。万一以后换电脑或丢了手机，靠恢复码才能解绑。
 
