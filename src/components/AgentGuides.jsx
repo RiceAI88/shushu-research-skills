@@ -62,7 +62,9 @@ function renderInline(text, handlers = {}) {
       const inner = tok.slice(2, -2);
       return (
         <strong key={i}>
-          {inner.includes("](") ? renderInline(inner, handlers) : inner}
+          {inner.includes("](") || inner.includes("`")
+            ? renderInline(inner, handlers)
+            : inner}
         </strong>
       );
     }

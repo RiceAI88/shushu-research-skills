@@ -32,7 +32,7 @@ updated: 2026-12-22
 
 打开手机的 App Store，搜索并下载官方的 **YouTube** App：
 
-![App Store 下载 YouTube 官方 App：装好放在桌面即可，全程不需要在里面登录账号](guides/ios-youtube-appstore.png)
+![iPhone 手机端 App Store 下载 YouTube 官方 App：装好放在桌面即可，全程不需要在里面登录账号](guides/mobile-ios-youtube.png)
 
 > [!IMPORTANT]
 > 下载安装完放在手机里就行，**全程不需要打开 YouTube 登录任何账号**。它在这里只是用来帮系统正常接管并跳转谷歌验证链接的。
