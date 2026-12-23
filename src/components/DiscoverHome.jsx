@@ -267,16 +267,18 @@ export function DiscoverHome({
           </form>
         </div>
 
-        {/* 右侧极简学术鼠鼠矢量插画（100% 复用原站 CSS 色系，深浅主题自适应） */}
+        {/* 右侧极简学术鼠鼠动态矢量插画（100% 复用原站 CSS 色系，深浅主题自适应） */}
         <div className="discover-hero-art discover-stagger" style={{ "--stagger": 1 }} aria-hidden="true">
           <svg viewBox="0 0 420 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22 174C82 118 202 60 394 92" stroke="var(--prs-brand, var(--prs-primary))" strokeOpacity="0.34" strokeWidth="1.4" />
-            <path d="M44 216C128 190 262 184 384 150" stroke="var(--prs-text)" strokeOpacity="0.14" strokeWidth="1.2" strokeDasharray="4 4" />
-            <circle cx="52" cy="152" r="4" fill="var(--prs-brand, var(--prs-primary))" />
-            <circle cx="368" cy="89" r="3.5" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.7" />
-            <circle cx="132" cy="52" r="2.5" fill="var(--prs-text)" fillOpacity="0.24" />
+            {/* 背景轨道线与漂浮星点 */}
+            <path className="hero-art-orbit" d="M22 174C82 118 202 60 394 92" stroke="var(--prs-brand, var(--prs-primary))" strokeOpacity="0.34" strokeWidth="1.4" />
+            <path className="hero-art-orbit-dash" d="M44 216C128 190 262 184 384 150" stroke="var(--prs-text)" strokeOpacity="0.18" strokeWidth="1.2" strokeDasharray="5 5" />
+            <circle className="hero-art-spark is-1" cx="52" cy="152" r="4" fill="var(--prs-brand, var(--prs-primary))" />
+            <circle className="hero-art-spark is-2" cx="368" cy="89" r="3.5" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.78" />
+            <circle className="hero-art-spark is-3" cx="132" cy="52" r="2.8" fill="var(--prs-text)" fillOpacity="0.28" />
 
-            <g transform="translate(216, 164)">
+            {/* 底部两本学术书 */}
+            <g className="hero-art-books" transform="translate(216, 164)">
               <rect x="6" y="34" width="154" height="28" rx="6" fill="var(--prs-brand, var(--prs-primary))" stroke="var(--prs-text)" strokeWidth="1.6" />
               <text x="83" y="52" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="700">
                 {zh ? "科研工具与实践" : "Research Skills"}
@@ -287,34 +289,57 @@ export function DiscoverHome({
               </text>
             </g>
 
+            {/* 左侧论文图表卡：错相悬浮 + 折线动态描边 + 峰值脉冲 */}
             <g transform="translate(74, 96) rotate(-5)">
-              <rect width="124" height="104" rx="10" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.7" />
-              <line x1="16" y1="20" x2="72" y2="20" stroke="var(--prs-muted)" strokeWidth="2" strokeLinecap="round" />
-              <line x1="16" y1="30" x2="104" y2="30" stroke="var(--prs-border)" strokeWidth="1.6" strokeLinecap="round" />
-              <line x1="16" y1="86" x2="108" y2="86" stroke="var(--prs-text)" strokeOpacity="0.35" strokeWidth="1.4" />
-              <line x1="16" y1="42" x2="16" y2="86" stroke="var(--prs-text)" strokeOpacity="0.35" strokeWidth="1.4" />
-              <polyline points="20,76 42,64 64,69 86,50 104,43" stroke="var(--prs-brand, var(--prs-primary))" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="42" cy="64" r="3" fill="var(--prs-brand, var(--prs-primary))" />
-              <circle cx="86" cy="50" r="3" fill="var(--prs-brand, var(--prs-primary))" />
-              <circle cx="104" cy="43" r="3.5" fill="var(--prs-brand, var(--prs-primary))" />
+              <g className="hero-art-chart">
+                <rect width="124" height="104" rx="10" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.7" />
+                <line x1="16" y1="20" x2="72" y2="20" stroke="var(--prs-muted)" strokeWidth="2" strokeLinecap="round" />
+                <line x1="16" y1="30" x2="104" y2="30" stroke="var(--prs-border)" strokeWidth="1.6" strokeLinecap="round" />
+                <line x1="16" y1="86" x2="108" y2="86" stroke="var(--prs-text)" strokeOpacity="0.35" strokeWidth="1.4" />
+                <line x1="16" y1="42" x2="16" y2="86" stroke="var(--prs-text)" strokeOpacity="0.35" strokeWidth="1.4" />
+                <polyline
+                  className="hero-art-line"
+                  points="20,76 42,64 64,69 86,50 104,43"
+                  stroke="var(--prs-brand, var(--prs-primary))"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle className="hero-art-dot is-a" cx="42" cy="64" r="3" fill="var(--prs-brand, var(--prs-primary))" />
+                <circle className="hero-art-dot is-b" cx="86" cy="50" r="3" fill="var(--prs-brand, var(--prs-primary))" />
+                <circle className="hero-art-dot-pulse" cx="104" cy="43" r="6" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.24" />
+                <circle className="hero-art-dot is-c" cx="104" cy="43" r="3.5" fill="var(--prs-brand, var(--prs-primary))" />
+              </g>
             </g>
 
+            {/* 科研鼠鼠本体：轻柔呼吸浮动 + 抖耳 + 自然眨眼/看图表 + 放大镜巡检 */}
             <g transform="translate(216, 40)">
-              <circle cx="24" cy="24" r="18" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
-              <circle cx="24" cy="24" r="10" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.18" />
-              <circle cx="88" cy="22" r="18" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
-              <circle cx="88" cy="22" r="10" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.18" />
-              <path d="M16 74C16 40 34 22 60 22C86 22 104 42 104 78C104 108 92 128 60 128C28 128 16 108 16 74Z" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
-              <circle cx="44" cy="62" r="12" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
-              <circle cx="74" cy="62" r="12" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
-              <line x1="56" y1="62" x2="62" y2="62" stroke="var(--prs-text)" strokeWidth="1.9" />
-              <circle cx="45" cy="62" r="2.8" fill="var(--prs-text)" />
-              <circle cx="73" cy="62" r="2.8" fill="var(--prs-text)" />
-              <ellipse cx="59" cy="74" rx="4" ry="2.8" fill="var(--prs-brand, var(--prs-primary))" />
-              <path d="M53 81C56 85 62 85 65 81" stroke="var(--prs-text)" strokeWidth="1.8" strokeLinecap="round" />
-              <g transform="translate(-38, 56)">
-                <circle cx="24" cy="24" r="19" fill="color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 12%, transparent)" stroke="var(--prs-text)" strokeWidth="2.1" />
-                <line x1="38" y1="38" x2="54" y2="54" stroke="var(--prs-text)" strokeWidth="4" strokeLinecap="round" />
+              <g className="hero-art-hamster">
+                <g className="hero-art-ear hero-art-ear-l">
+                  <circle cx="24" cy="24" r="18" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+                  <circle cx="24" cy="24" r="10" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.18" />
+                </g>
+                <g className="hero-art-ear hero-art-ear-r">
+                  <circle cx="88" cy="22" r="18" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+                  <circle cx="88" cy="22" r="10" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.18" />
+                </g>
+                <path d="M16 74C16 40 34 22 60 22C86 22 104 42 104 78C104 108 92 128 60 128C28 128 16 108 16 74Z" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+                <circle cx="44" cy="62" r="12" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+                <circle cx="74" cy="62" r="12" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+                <line x1="56" y1="62" x2="62" y2="62" stroke="var(--prs-text)" strokeWidth="1.9" />
+                <g className="hero-art-eyes">
+                  <circle className="hero-art-pupil" cx="45" cy="62" r="2.8" fill="var(--prs-text)" />
+                  <circle className="hero-art-pupil" cx="73" cy="62" r="2.8" fill="var(--prs-text)" />
+                </g>
+                <ellipse cx="59" cy="74" rx="4" ry="2.8" fill="var(--prs-brand, var(--prs-primary))" />
+                <path d="M53 81C56 85 62 85 65 81" stroke="var(--prs-text)" strokeWidth="1.8" strokeLinecap="round" />
+                <g transform="translate(-38, 56)">
+                  <g className="hero-art-magnifier">
+                    <circle cx="24" cy="24" r="19" fill="color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 13%, transparent)" stroke="var(--prs-text)" strokeWidth="2.1" />
+                    <path className="hero-art-lens-glint" d="M15 17C18 12.5 23 11 28 12.5" stroke="#ffffff" strokeOpacity="0.78" strokeWidth="2.2" strokeLinecap="round" />
+                    <line x1="38" y1="38" x2="54" y2="54" stroke="var(--prs-text)" strokeWidth="4" strokeLinecap="round" />
+                  </g>
+                </g>
               </g>
             </g>
           </svg>
