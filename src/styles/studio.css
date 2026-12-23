@@ -580,6 +580,18 @@ html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):acti
   background: transparent !important;
   border-color: transparent !important;
 }
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):hover,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):active,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"],
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):hover,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):active {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  line-height: 1 !important;
+}
 html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):hover,
 html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):hover * {
   color: var(--prs-text) !important;
@@ -595,7 +607,7 @@ html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true
   transform: none !important;
 }
 
-/* 修复 2：圆弧轨道背景精确锚定在发现 Skills 主页首屏两侧（top: 0, height: 540px），绝不掉到下面 */
+/* 修复 2：圆弧轨道背景优雅环抱发现页首屏最外侧边缘，绝不撞进左侧标题或压住 8 大任务图标 */
 html body .studio .site-header {
   position: relative;
 }
@@ -609,8 +621,16 @@ html body .studio .studio-orbits {
   left: 0;
   right: 0;
   bottom: auto;
-  height: 540px;
+  height: 440px;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  opacity: 0.72;
+}
+html body .studio .studio-orbits > div {
+  right: 85%;
+}
+html body .studio .studio-orbits > div + div {
+  left: 85%;
+  right: auto;
 }

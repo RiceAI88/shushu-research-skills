@@ -105,7 +105,6 @@ const QUICK_HINTS = {
     { label: "Stata 三线表", query: "三线表" },
     { label: "论文级绘图", query: "科研绘图" },
     { label: "知网检索", query: "知网" },
-    { label: "审稿 Rebuttal", query: "Rebuttal" },
   ],
   en: [
     { label: "Literature matrix", query: "literature review" },
@@ -113,7 +112,6 @@ const QUICK_HINTS = {
     { label: "Stata tables", query: "Stata" },
     { label: "Publication figures", query: "figures" },
     { label: "Zotero workflow", query: "Zotero" },
-    { label: "Rebuttal", query: "rebuttal" },
   ],
 };
 
