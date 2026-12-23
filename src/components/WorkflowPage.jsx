@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { motion } from "motion/react";
 import { RESEARCH_WORKFLOWS } from "../discoverData";
 import { trackEvent } from "../analytics";
 
@@ -55,60 +56,73 @@ export default function WorkflowPage({
       </header>
 
       <div className="workflow-tab-strip" role="tablist" aria-label={zh ? "论文场景选择" : "Workflow tracks"}>
-        {RESEARCH_WORKFLOWS.map((wf) => (
-          <button
-            key={wf.id}
-            type="button"
-            role="tab"
-            aria-selected={wf.id === current.id}
-            className={`workflow-pill${wf.id === current.id ? " is-active" : ""}`}
-            onClick={() => {
-              setActiveId(wf.id);
-              trackEvent("switch_workflow_track", { track: wf.id });
-            }}
-          >
-            {zh ? wf.name_zh : wf.name_en}
-          </button>
-        ))}
-      </div>
-
-      <p className="workflow-tagline">{zh ? current.tagline_zh : current.tagline_en}</p>
-
-      <div className="workflow-steps-grid">
-        {current.steps.map((st) => {
-          const live = repoMap.get(st.repo.toLowerCase());
-          const stars = live?.stars ? `★ ${live.stars >= 1000 ? `${(live.stars / 1000).toFixed(1)}k` : live.stars}` : "";
+        {RESEARCH_WORKFLOWS.map((wf) => {
+          const isActive = wf.id === current.id;
           return (
-            <article
-              key={st.repo + st.stage_zh}
-              className="workflow-step-card"
+            <button
+              key={wf.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`workflow-pill${isActive ? " is-active" : ""}`}
               onClick={() => {
-                trackEvent("open_workflow_skill", { track: current.id, repo: st.repo });
-                onOpenRepo(st.repo);
+                setActiveId(wf.id);
+                trackEvent("switch_workflow_track", { track: wf.id });
               }}
             >
-              <span className="workflow-step-stage">
-                {zh ? st.stage_zh : st.stage_en}
-              </span>
-              <h3>{zh ? st.title_zh : st.title_en}</h3>
-              <p>{zh ? st.action_zh : st.action_en}</p>
-              <div className="workflow-step-repo">
-                <code>{st.repo}</code>
-                {stars && <span>{stars}</span>}
-              </div>
-              <button
-                type="button"
-                className="workflow-step-cta"
-                onClick={(e) => {
-                  e.stopPropagation();
+              {isActive && (
+                <motion.span
+                  layoutId="workflow-pill-bg"
+                  className="workflow-pill-bg"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              )}
+              <span className="workflow-pill-label">{zh ? wf.name_zh : wf.name_en}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="guides-blog-fade" key={current.id}>
+        <p className="workflow-tagline">{zh ? current.tagline_zh : current.tagline_en}</p>
+
+        <div className="workflow-steps-grid">
+          {current.steps.map((st, idx) => {
+            const live = repoMap.get(st.repo.toLowerCase());
+            const stars = live?.stars ? `★ ${live.stars >= 1000 ? `${(live.stars / 1000).toFixed(1)}k` : live.stars}` : "";
+            return (
+              <article
+                key={st.repo + st.stage_zh}
+                className="workflow-step-card discover-stagger"
+                style={{ "--stagger": idx }}
+                onClick={() => {
+                  trackEvent("open_workflow_skill", { track: current.id, repo: st.repo });
                   onOpenRepo(st.repo);
                 }}
               >
-                {zh ? "看效果 & 复制安装口令 →" : "Preview & install →"}
-              </button>
-            </article>
-          );
-        })}
+                <span className="workflow-step-stage">
+                  {zh ? st.stage_zh : st.stage_en}
+                </span>
+                <h3>{zh ? st.title_zh : st.title_en}</h3>
+                <p>{zh ? st.action_zh : st.action_en}</p>
+                <div className="workflow-step-repo">
+                  <code>{st.repo}</code>
+                  {stars && <span>{stars}</span>}
+                </div>
+                <button
+                  type="button"
+                  className="workflow-step-cta"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenRepo(st.repo);
+                  }}
+                >
+                  {zh ? "看效果 & 复制安装口令 →" : "Preview & install →"}
+                </button>
+              </article>
+            );
+          })}
+        </div>
       </div>
 
       <div className="workflow-bottom-banner">

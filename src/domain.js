@@ -473,7 +473,7 @@ export function restoreState(storage, hash = "", defaults = {}, items = []) {
       p.get("new") === "1" ||
       p.get("today") ||
       p.get("sort") ||
-      p.get("view") ||
+      p.get("view") === "table" ||
       p.get("repo"),
   );
   const defaultSection = hasExplicitFilter ? "ranking" : defaults.section || "ranking";
@@ -547,15 +547,15 @@ export function restoreState(storage, hash = "", defaults = {}, items = []) {
     repo: repoByLower.get(String(p.get("repo") || "").toLowerCase()) || null,
   };
 }
-export function serializeState(state) {
+export function serializeState(state, defaultSection = "ranking") {
   const p = new URLSearchParams();
   if (state.query) p.set("q", state.query);
   for (const [key, param, fallback] of [
-    ["section", "section", "ranking"],
+    ["section", "section", defaultSection],
     ["task", "task", "all"],
     ["agent", "agent", "all"],
     ["sort", "sort", "rank"],
-    ["view", "view", null],
+    ["view", "view", state.section === "discover" && defaultSection === "discover" ? state.view : null],
     ["lang", "lang", "zh"],
     ["theme", "theme", "light"],
   ])

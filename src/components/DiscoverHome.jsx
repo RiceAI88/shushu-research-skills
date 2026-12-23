@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from "react";
 import { StarFilled, StarOutlined } from "@ant-design/icons";
-import { DISCIPLINES } from "../disciplines";
 import {
   DISCOVER_TASKS,
   FEATURED_DISCOVER_SKILLS,
@@ -9,58 +8,94 @@ import {
 import { SkillPreviewVisual } from "./SkillPreviewVisual";
 import { trackEvent } from "../analytics";
 
-const TASK_ICONS = {
-  find: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="11" cy="11" r="7.5" />
-      <path d="m20 20-4-4" />
-    </svg>
-  ),
-  read: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5v-13Z" />
-      <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5v-13Z" />
-    </svg>
-  ),
-  write: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 20h9" />
-      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-    </svg>
-  ),
-  figures: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <circle cx="8.5" cy="9.5" r="1.5" />
-      <path d="m21 16-5-5-4 4-2.5-2.5L3 19" />
-    </svg>
-  ),
-  analyze: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 20h18" />
-      <rect x="5" y="12" width="3" height="8" rx="1" />
-      <rect x="10.5" y="7" width="3" height="13" rx="1" />
-      <rect x="16" y="4" width="3" height="16" rx="1" />
-    </svg>
-  ),
-  reproduce: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M10 3v6l-5.5 9.2A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.8L14 9V3" />
-      <path d="M8.5 3h7" />
-    </svg>
-  ),
-  review: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-      <path d="m9 15 2 2 4-4" />
-    </svg>
-  ),
-  slides: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="12" rx="2" />
-      <path d="M12 16v5M8 21h8M8 12v-2M12 12V8M16 12v-3" />
-    </svg>
-  ),
+// 双色调精绘 8 大科研任务图标：柔和低饱和色块层 + 1.65px 精雕描边层，适配浅色瓷白与深色曜石
+const TASK_VISUALS = {
+  find: {
+    accent: "#ea580c",
+    svg: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <circle cx="10.5" cy="10.5" r="6.5" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="1.75" />
+        <path d="M8.5 8.5a3 3 0 0 1 3.8-.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+        <path d="m15.5 15.5 4.2 4.2" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  read: {
+    accent: "#2563eb",
+    svg: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 21.5V5.5Z" fill="currentColor" fillOpacity="0.14" />
+        <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 1.5V5.5Z" fill="currentColor" fillOpacity="0.06" />
+        <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 21.5V5.5ZM21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 1.5V5.5Z" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" />
+        <path d="M6.2 7.5h3.2M6.2 11h3.2M14.6 7.5h3.2M14.6 11h2.4" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" opacity="0.7" />
+      </svg>
+    ),
+  },
+  write: {
+    accent: "#d97706",
+    svg: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="4" y="3" width="13" height="18" rx="2.5" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.65" />
+        <path d="M7.5 8h6M7.5 11.5h4.5M7.5 15h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.65" />
+        <path d="m14.2 18.8 5.6-5.6a1.6 1.6 0 0 0-2.3-2.3l-5.6 5.6-.7 3 3-.7Z" fill="var(--prs-panel)" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  figures: {
+    accent: "#7c3aed",
+    svg: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="4" width="18" height="16" rx="3" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.65" />
+        <circle cx="8.5" cy="9.2" r="1.6" fill="currentColor" />
+        <path d="m4.2 17.6 5.1-5.1a1 1 0 0 1 1.4 0l2.1 2.1a1 1 0 0 0 1.4 0l2.4-2.4a1 1 0 0 1 1.4 0l2.8 2.8" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  analyze: {
+    accent: "#059669",
+    svg: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="4.5" y="12.5" width="3.6" height="7" rx="1.2" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.55" />
+        <rect x="10.2" y="8" width="3.6" height="11.5" rx="1.2" fill="currentColor" fillOpacity="0.32" stroke="currentColor" strokeWidth="1.55" />
+        <rect x="15.9" y="4.5" width="3.6" height="15" rx="1.2" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.55" />
+        <path d="M3 19.5h18" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  reproduce: {
+    accent: "#0891b2",
+    svg: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M9.5 3.5v5.6L5.1 17a2.2 2.2 0 0 0 1.9 3.3h10a2.2 2.2 0 0 0 1.9-3.3l-4.4-7.9V3.5" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" />
+        <path d="M7.2 14.5h9.6l1.7 3a1.4 1.4 0 0 1-1.2 2.1H6.7a1.4 1.4 0 0 1-1.2-2.1l1.7-3Z" fill="currentColor" fillOpacity="0.22" />
+        <path d="M8.2 3.5h7.6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+        <circle cx="10.5" cy="17.2" r="1" fill="currentColor" />
+        <circle cx="13.8" cy="16.2" r="0.85" fill="currentColor" />
+      </svg>
+    ),
+  },
+  review: {
+    accent: "#e11d48",
+    svg: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M6 3.5h8.2L19 8.3v11.2a1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8V5.3A1.8 1.8 0 0 1 6 3.5Z" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" />
+        <path d="M14 3.5V8.5h5" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
+        <path d="m8.6 14.4 2.1 2.1 4.6-4.6" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  slides: {
+    accent: "#4f46e5",
+    svg: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="4" width="18" height="12.5" rx="2.5" fill="currentColor" fillOpacity="0.13" stroke="currentColor" strokeWidth="1.65" />
+        <path d="M12 16.5v4M8 20.5h8" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" />
+        <path d="M7.5 12.2 10.5 9.2l2.2 2.2 3.8-3.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M14.2 7.6h2.3v2.3" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
 };
 
 const QUICK_HINTS = {
@@ -130,25 +165,23 @@ export function DiscoverHome({
 }) {
   const zh = state.lang === "zh";
   const [draftQuery, setDraftQuery] = useState("");
-  const [platformFilter, setPlatformFilter] = useState("all");
 
   const repoMap = useMemo(
     () => new Map(items.map((it) => [it.repo.toLowerCase(), it])),
     [items],
   );
 
-  const featuredCards = useMemo(() => {
-    return FEATURED_DISCOVER_SKILLS.map((card) => {
-      const live = repoMap.get(card.repo.toLowerCase());
-      return {
-        ...card,
-        stars: live?.stars || 0,
-      };
-    }).filter((card) => {
-      if (platformFilter === "all") return true;
-      return card.platform.toLowerCase().includes(platformFilter.toLowerCase());
-    });
-  }, [repoMap, platformFilter]);
+  const featuredCards = useMemo(
+    () =>
+      FEATURED_DISCOVER_SKILLS.map((card) => {
+        const live = repoMap.get(card.repo.toLowerCase());
+        return {
+          ...card,
+          stars: live?.stars || 0,
+        };
+      }),
+    [repoMap],
+  );
 
   const handleSubmitSearch = (e) => {
     e?.preventDefault?.();
@@ -181,7 +214,7 @@ export function DiscoverHome({
     <div className="discover-home" data-testid="discover-home">
       {/* 1. Hero 首屏：左文右插画，沿用原站极净瓷白/深色曜石色系 */}
       <section className="discover-hero">
-        <div className="discover-hero-copy">
+        <div className="discover-hero-copy discover-stagger" style={{ "--stagger": 0 }}>
           <h1 className="discover-hero-title">
             {zh ? (
               <>
@@ -238,7 +271,7 @@ export function DiscoverHome({
         </div>
 
         {/* 右侧极简学术鼠鼠矢量插画（100% 复用原站 CSS 色系，深浅主题自适应） */}
-        <div className="discover-hero-art" aria-hidden="true">
+        <div className="discover-hero-art discover-stagger" style={{ "--stagger": 1 }} aria-hidden="true">
           <svg viewBox="0 0 420 256" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 174C82 118 202 60 394 92" stroke="var(--prs-brand, var(--prs-primary))" strokeOpacity="0.34" strokeWidth="1.4" />
             <path d="M44 216C128 190 262 184 384 150" stroke="var(--prs-text)" strokeOpacity="0.14" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -291,25 +324,29 @@ export function DiscoverHome({
         </div>
       </section>
 
-      {/* 2. 8 大科研任务图标金刚区（点击直接跳入分类搜索页并自动带入该任务） */}
+      {/* 2. 8 大科研任务双色调微立体图标金刚区 */}
       <section className="discover-tasks-bar" aria-label={zh ? "按科研任务查找" : "Browse by research task"}>
-        {DISCOVER_TASKS.map((task) => (
-          <button
-            key={task.id}
-            type="button"
-            className="discover-task-tile"
-            data-testid={`discover-task-${task.id}`}
-            onClick={() => handleClickTask(task)}
-          >
-            <span className="discover-task-icon" aria-hidden="true">
-              {TASK_ICONS[task.id]}
-            </span>
-            <span className="discover-task-label">{zh ? task.zh : task.en}</span>
-          </button>
-        ))}
+        {DISCOVER_TASKS.map((task, idx) => {
+          const vis = TASK_VISUALS[task.id] || TASK_VISUALS.find;
+          return (
+            <button
+              key={task.id}
+              type="button"
+              className="discover-task-tile discover-stagger"
+              style={{ "--task-accent": vis.accent, "--stagger": idx + 1 }}
+              data-testid={`discover-task-${task.id}`}
+              onClick={() => handleClickTask(task)}
+            >
+              <span className="discover-task-icon" aria-hidden="true">
+                {vis.svg}
+              </span>
+              <span className="discover-task-label">{zh ? task.zh : task.en}</span>
+            </button>
+          );
+        })}
       </section>
 
-      {/* 3. 精选 Skills（先看真实产出效果） */}
+      {/* 3. 精选 Skills（去掉多余下拉，只留精致查看全部） */}
       <section className="discover-featured-section" aria-labelledby="discover-featured-heading">
         <div className="discover-section-head">
           <div className="discover-section-title">
@@ -321,52 +358,26 @@ export function DiscoverHome({
             </span>
           </div>
           <div className="discover-section-controls">
-            <select
-              className="discover-select"
-              aria-label={zh ? "按学科跳转分类搜索" : "Filter by discipline"}
-              value="all"
-              onChange={(e) => {
-                if (e.target.value !== "all") {
-                  onOpenCatalog({ discipline: e.target.value, sort: "fit" });
-                }
-              }}
-            >
-              <option value="all">{zh ? "全部学科" : "All Disciplines"}</option>
-              {DISCIPLINES.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {zh ? d.zh : d.en}
-                </option>
-              ))}
-            </select>
-            <select
-              className="discover-select"
-              aria-label={zh ? "按平台筛选精选" : "Filter featured by platform"}
-              value={platformFilter}
-              onChange={(e) => setPlatformFilter(e.target.value)}
-            >
-              <option value="all">{zh ? "全部平台" : "All Platforms"}</option>
-              <option value="Claude Code">Claude Code</option>
-              <option value="Codex">Codex</option>
-              <option value="Antigravity">Antigravity</option>
-            </select>
             <button
               type="button"
               className="discover-view-all"
               data-testid="discover-view-all"
               onClick={() => onOpenCatalog({})}
             >
-              {zh ? `查看全部 ${totalSkillsCount} 款 →` : `View all ${totalSkillsCount} →`}
+              <span>{zh ? `查看全部 ${totalSkillsCount} 款` : `View all ${totalSkillsCount}`}</span>
+              <span className="discover-arrow" aria-hidden="true">→</span>
             </button>
           </div>
         </div>
 
         <div className="discover-skills-grid">
-          {featuredCards.map((card) => {
+          {featuredCards.map((card, idx) => {
             const saved = state.favorites.includes(card.repo);
             return (
               <article
                 key={card.repo}
-                className="discover-skill-card"
+                className="discover-skill-card discover-stagger"
+                style={{ "--stagger": Math.min(idx, 6) + 2 }}
                 data-testid="discover-skill-card"
                 onClick={() => {
                   trackEvent("discover_open_skill", { repo: card.repo });
@@ -374,10 +385,9 @@ export function DiscoverHome({
                 }}
               >
                 <div className="discover-card-preview">
-                  <SkillPreviewVisual type={card.previewType} lang={state.lang} />
-                  <span className="discover-preview-badge">
-                    {zh ? "效果预览" : "Preview"}
-                  </span>
+                  <div className="discover-preview-canvas">
+                    <SkillPreviewVisual type={card.previewType} lang={state.lang} />
+                  </div>
                 </div>
                 <div className="discover-card-body">
                   <div className="discover-card-head">
@@ -417,7 +427,8 @@ export function DiscoverHome({
                       )}
                     </div>
                     <span className="discover-card-cta">
-                      {zh ? "查看教程 →" : "View guide →"}
+                      <span>{zh ? "查看教程" : "View guide"}</span>
+                      <span className="discover-arrow" aria-hidden="true">→</span>
                     </span>
                   </div>
                 </div>
@@ -427,7 +438,7 @@ export function DiscoverHome({
         </div>
       </section>
 
-      {/* 4. 中段承接钩子：热门论文工作流预览（照顾只往下滑不点顶栏的新访客） */}
+      {/* 4. 中段承接钩子：热门论文工作流预览 */}
       <section className="discover-strip-section" aria-labelledby="discover-wf-heading">
         <div className="discover-section-head">
           <div className="discover-section-title">
@@ -439,7 +450,8 @@ export function DiscoverHome({
             className="discover-view-all"
             onClick={() => onOpenWorkflow()}
           >
-            {zh ? "查看全部工作流 →" : "All workflows →"}
+            <span>{zh ? "查看全部工作流" : "All workflows"}</span>
+            <span className="discover-arrow" aria-hidden="true">→</span>
           </button>
         </div>
         <div className="discover-wf-grid">
@@ -460,7 +472,7 @@ export function DiscoverHome({
         </div>
       </section>
 
-      {/* 5. 底部新手兜底：装机与验证排错必看（接住手机端与纯新手流量） */}
+      {/* 5. 底部新手兜底：装机与验证排错必看 */}
       <section className="discover-strip-section" aria-labelledby="discover-guides-heading">
         <div className="discover-section-head">
           <div className="discover-section-title">
@@ -472,7 +484,8 @@ export function DiscoverHome({
             className="discover-view-all"
             onClick={() => onOpenGuide("")}
           >
-            {zh ? "查看全部 10 篇指南 →" : "All 10 guides →"}
+            <span>{zh ? "查看全部 10 篇指南" : "All 10 guides"}</span>
+            <span className="discover-arrow" aria-hidden="true">→</span>
           </button>
         </div>
         <div className="discover-guides-grid">

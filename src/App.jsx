@@ -256,14 +256,13 @@ export default function App() {
         .querySelector('meta[property="og:url"]')
         ?.setAttribute("content", targetCanonical);
     }
-    const hash = serializeState(state);
+    const defaultSec = studioPreview ? "discover" : "ranking";
+    const hash = serializeState(state, defaultSec);
     const seedSerialized = matchesLanding
-      ? serializeState(restoreState(storage, landingHash, defaults, items))
+      ? serializeState(restoreState(storage, landingHash, defaults, items), defaultSec)
       : "";
-    const cleanHash =
-      studioPreview && hash === "#section=discover" ? "" : hash;
     const nextHash =
-      matchesLanding && !location.hash && hash === seedSerialized ? "" : cleanHash;
+      matchesLanding && !location.hash && hash === seedSerialized ? "" : hash;
     if (location.pathname !== nextPathname || location.hash !== nextHash)
       window.history.replaceState(
         null,
@@ -429,8 +428,26 @@ function Dashboard({ state, update, switchLang }) {
   const [recommendRequested, setRecommendRequested] = useState(false);
   const [recommendOpen, setRecommendOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [workflowTrack, setWorkflowTrack] = useState("");
   const navRef = useRef(null);
+  const langMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!langMenuOpen) return undefined;
+    const onOutside = (e) => {
+      if (!langMenuRef.current?.contains(e.target)) setLangMenuOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setLangMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [langMenuOpen]);
 
   // 统一收口跳转至「分类搜索页（677 款全量库）」，承接首页搜索、8 大任务、学科直达与排行榜查看全部
   const openCatalog = useCallback(
@@ -1005,15 +1022,67 @@ function Dashboard({ state, update, switchLang }) {
               </Button>
             </div>
             <div className="nav-utility-group">
-              <Segmented
-                aria-label="Language"
-                value={state.lang}
-                options={[
-                  { label: "中文", value: "zh" },
-                  { label: "EN", value: "en" },
-                ]}
-                onChange={(lang) => switchLang(lang)}
-              />
+              {studioPreview ? (
+                <div className="nav-lang-dropdown" ref={langMenuRef}>
+                  <button
+                    type="button"
+                    className={`nav-lang-trigger${langMenuOpen ? " is-open" : ""}`}
+                    aria-label="Language"
+                    aria-haspopup="menu"
+                    aria-expanded={langMenuOpen}
+                    onClick={() => setLangMenuOpen((v) => !v)}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9.5" />
+                      <path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19" />
+                    </svg>
+                    <span>{state.lang === "zh" ? "中文" : "EN"}</span>
+                    <svg className="nav-lang-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M2.5 4.5L6 8l3.5-3.5" />
+                    </svg>
+                  </button>
+                  {langMenuOpen && (
+                    <div className="nav-lang-menu" role="menu" aria-label="Language options">
+                      <button
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={state.lang === "zh"}
+                        className={`nav-lang-option${state.lang === "zh" ? " is-active" : ""}`}
+                        onClick={() => {
+                          setLangMenuOpen(false);
+                          switchLang("zh");
+                        }}
+                      >
+                        <span>简体中文</span>
+                        {state.lang === "zh" && <span className="nav-lang-check" aria-hidden="true">✓</span>}
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={state.lang === "en"}
+                        className={`nav-lang-option${state.lang === "en" ? " is-active" : ""}`}
+                        onClick={() => {
+                          setLangMenuOpen(false);
+                          switchLang("en");
+                        }}
+                      >
+                        <span>English</span>
+                        {state.lang === "en" && <span className="nav-lang-check" aria-hidden="true">✓</span>}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Segmented
+                  aria-label="Language"
+                  value={state.lang}
+                  options={[
+                    { label: "中文", value: "zh" },
+                    { label: "EN", value: "en" },
+                  ]}
+                  onChange={(lang) => switchLang(lang)}
+                />
+              )}
               <Tooltip title={state.lang === "zh" ? "切换主题" : "Toggle theme"}>
                 <Button
                   aria-label="Toggle theme"
@@ -1586,7 +1655,7 @@ function Dashboard({ state, update, switchLang }) {
           </>
         )}
         {state.section === "discover" && (
-          <div id="panel-discover" data-testid="panel-discover">
+          <div id="panel-discover" className="section-stage-enter" data-testid="panel-discover">
             <DiscoverHome
               items={items}
               totalSkillsCount={scopeItems.length}
@@ -1606,7 +1675,7 @@ function Dashboard({ state, update, switchLang }) {
           </div>
         )}
         {state.section === "workflow" && (
-          <div id="panel-workflow" data-testid="panel-workflow">
+          <div id="panel-workflow" className="section-stage-enter" data-testid="panel-workflow">
             <DeferredFeature
               t={t}
               loadingFallback={<OverlaySkeleton lang={state.lang} />}
@@ -1625,7 +1694,7 @@ function Dashboard({ state, update, switchLang }) {
           </div>
         )}
         {state.section === "leaderboard" && (
-          <div id="panel-leaderboard" data-testid="panel-leaderboard">
+          <div id="panel-leaderboard" className="section-stage-enter" data-testid="panel-leaderboard">
             <DeferredFeature
               t={t}
               loadingFallback={<OverlaySkeleton lang={state.lang} />}
@@ -1640,7 +1709,7 @@ function Dashboard({ state, update, switchLang }) {
           </div>
         )}
         {state.section === "guides" && (
-          <div id="panel-guides" data-testid="panel-guides">
+          <div id="panel-guides" className="section-stage-enter" data-testid="panel-guides">
             <DeferredFeature
               t={t}
               loadingFallback={<OverlaySkeleton lang={state.lang} />}

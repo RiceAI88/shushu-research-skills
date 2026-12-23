@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { motion } from "motion/react";
 import { trackEvent } from "../analytics";
 
 function fmtNum(n) {
@@ -91,9 +92,7 @@ export default function LeaderboardPage({
           type="button"
           className="agent-finish-btn"
           data-testid="leaderboard-view-all"
-          onClick={() =>
-            onOpenCatalog({ sort: activeBoard.sortKey })
-          }
+          onClick={() => onOpenCatalog({ sort: activeBoard.sortKey })}
         >
           {zh
             ? `查看全部 ${skillsOnly.length} 款（按分类筛选）→`
@@ -102,30 +101,41 @@ export default function LeaderboardPage({
       </header>
 
       <div className="workflow-tab-strip" role="tablist" aria-label={zh ? "榜单维度切换" : "Leaderboard tabs"}>
-        {Object.values(boards).map((b) => (
-          <button
-            key={b.id}
-            type="button"
-            role="tab"
-            aria-selected={board === b.id}
-            className={`workflow-pill${board === b.id ? " is-active" : ""}`}
-            onClick={() => {
-              setBoard(b.id);
-              trackEvent("switch_leaderboard_tab", { board: b.id });
-            }}
-          >
-            {zh ? b.label_zh : b.label_en}
-          </button>
-        ))}
+        {Object.values(boards).map((b) => {
+          const isActive = board === b.id;
+          return (
+            <button
+              key={b.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`workflow-pill${isActive ? " is-active" : ""}`}
+              onClick={() => {
+                setBoard(b.id);
+                trackEvent("switch_leaderboard_tab", { board: b.id });
+              }}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="leaderboard-pill-bg"
+                  className="workflow-pill-bg"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              )}
+              <span className="workflow-pill-label">{zh ? b.label_zh : b.label_en}</span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="leaderboard-list">
+      <div className="leaderboard-list guides-blog-fade" key={board}>
         {activeBoard.list.map((item, idx) => {
           const rank = idx + 1;
           return (
             <article
               key={item.repo}
-              className="leaderboard-row"
+              className="leaderboard-row discover-stagger"
+              style={{ "--stagger": Math.min(idx, 8) }}
               onClick={() => {
                 trackEvent("open_leaderboard_skill", { board, repo: item.repo, rank });
                 onOpenRepo(item.repo);
