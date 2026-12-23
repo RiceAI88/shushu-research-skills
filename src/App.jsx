@@ -840,6 +840,7 @@ function Dashboard({ state, update, switchLang }) {
   return (
     <div
       ref={pageRef}
+      data-active-section={state.section}
       className={`prs-page${studioPreview ? " studio" : ""}${showAtlas ? " atlas-page" : ""}${stickySearchVisible ? " sticky-search-active" : ""}`}
     >
       {!studioPreview && <AmbientParticles theme={state.theme} />}
@@ -924,15 +925,16 @@ function Dashboard({ state, update, switchLang }) {
                   const order = studioPreview
                     ? ["discover", "workflow", "leaderboard", "guides"]
                     : ["ranking", "insights", "guides"];
-                  const isSelected =
-                    state.section === section ||
-                    (studioPreview && section === "discover" && state.section === "ranking");
+                  const isCatalogSubpage =
+                    studioPreview && section === "discover" && state.section === "ranking";
+                  const isSelected = state.section === section || isCatalogSubpage;
                   return (
                     <Button
                       key={section}
                       role="tab"
                       id={`tab-${section}`}
                       data-testid={isGuides ? "nav-agent-guides" : `tab-${section}`}
+                      data-subpage={isCatalogSubpage ? "catalog" : undefined}
                       href={isGuides ? localFile("guides/") : undefined}
                       aria-selected={isSelected}
                       aria-controls={`panel-${section}`}
@@ -1143,19 +1145,30 @@ function Dashboard({ state, update, switchLang }) {
               <div className="catalog-compact-left">
                 <button
                   type="button"
-                  className="guides-crumb-back"
+                  className="guides-crumb-back catalog-back-pill"
                   onClick={backToDiscover}
                 >
-                  {state.lang === "zh" ? "← 返回发现首页" : "← Back to Discover"}
+                  {state.lang === "zh" ? "← 返回发现" : "← Discover"}
                 </button>
                 <div className="catalog-compact-title-wrap">
                   <h1 tabIndex={-1} className="catalog-compact-title">
                     {state.lang === "zh" ? "全量科研 Skills" : "All Research Skills"}
                   </h1>
                   <span className="catalog-compact-stats">
-                    {state.lang === "zh"
-                      ? `共 ${fmt(scopeItems.length)} 款 · 近期活跃 ${fmt(recentCount)}${newcomers > 0 ? ` · 本周 +${fmt(newcomers)}` : ""}`
-                      : `${fmt(scopeItems.length)} total · ${fmt(recentCount)} active`}
+                    {state.lang === "zh" ? (
+                      <>
+                        共 <b>{fmt(scopeItems.length)}</b> 款 · 近期活跃 <b>{fmt(recentCount)}</b>
+                        {newcomers > 0 && (
+                          <>
+                            {" "}· 本周 <strong>+{fmt(newcomers)}</strong>
+                          </>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <b>{fmt(scopeItems.length)}</b> total · <b>{fmt(recentCount)}</b> active
+                      </>
+                    )}
                   </span>
                 </div>
               </div>

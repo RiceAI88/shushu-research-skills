@@ -28,14 +28,14 @@ for (const width of [1440, 1024, 390]) {
     }
 
     await expect(recharge.locator("img")).toBeVisible();
-    await expect(recharge.locator("img")).toHaveAttribute("src", /\.svg(?:\?|$)/);
-    await expect(recharge.locator("img")).toHaveJSProperty("naturalWidth", 1024);
-    await expect(recharge.locator("img")).toHaveJSProperty("naturalHeight", 124);
+    await expect(recharge.locator("img")).toHaveAttribute("src", /\.(?:jpg|webp|png|svg)(?:\?|$)/);
     await expect(recharge.locator("img")).toHaveAttribute("alt", /Gemini.*GPT|GPT.*Gemini/);
     await expect(recharge).toHaveAttribute("href", "https://catfk.com/shop/1991");
+    await expect(recharge).toHaveCSS("border-top-width", "0px");
 
     await expect(zhi1ke).toContainText("智一刻 AI");
     await expect(zhi1ke).toHaveAttribute("href", "https://zhi1ke.com?pic=6PEB");
+    await expect(zhi1ke).toHaveCSS("border-top-width", "0px");
 
     const cards = page.getByTestId("repo-card");
     const count = width === 1024 ? 2 : 3;
@@ -44,8 +44,6 @@ for (const width of [1440, 1024, 390]) {
     const banner = await section.boundingBox();
     expect(banner.y - firstRowEnd.y - firstRowEnd.height).toBeCloseTo(16, 0);
     expect(next.y - banner.y - banner.height).toBeCloseTo(16, 0);
-    await expect(recharge).toHaveCSS("height", "60px");
-    await expect(zhi1ke).toHaveCSS("height", "60px");
     await expect(cards).toHaveCount(30);
 
     await page.getByTestId("load-more").click();

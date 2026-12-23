@@ -634,3 +634,152 @@ html body .studio .studio-orbits > div + div {
   left: 85%;
   right: auto;
 }
+
+/* ==========================================================================
+ * 3. 与正文同宽对齐的三段式顶部导航 + 二级全量检索页一体化双层工作台
+ * ========================================================================== */
+@media (min-width: 901px) {
+  html body .studio .site-header {
+    padding-top: 18px;
+  }
+  html body .studio .site-nav.container {
+    width: min(1220px, calc(100% - 64px));
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 7px 14px 7px 16px;
+    border-radius: 13px;
+  }
+  html body .studio .site-nav .nav-actions {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+  }
+  html body .studio .site-nav .nav-primary-group {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    min-width: 0;
+  }
+  html body .studio .site-nav .nav-page-tabs.is-four-tabs {
+    margin-inline: auto;
+  }
+  html body .studio .site-nav .nav-primary-group > .nav-sep-line {
+    display: none;
+  }
+}
+
+/* 二级全量检索页：顶栏「发现 Skills」附轻量信号橙归属圆点 */
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn[data-subpage="catalog"]::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--prs-brand);
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+/* 一体化双层检索工作台：将上层标题搜索与下层筛选条零缝隙融合为一张清爽瓷白卡片 */
+html body .studio .hero.hero-centered.is-catalog-compact,
+html body .studio.atlas-page .hero.hero-centered.is-catalog-compact {
+  min-height: 0 !important;
+  padding: 16px 0 0 !important;
+  margin-bottom: 0 !important;
+  text-align: left;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+html body .studio .site-header:has(.is-catalog-compact) {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+html body .studio .catalog-compact-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  padding: 15px 18px 13px;
+  border-radius: 16px 16px 0 0;
+  border: 1px solid var(--paper-edge);
+  border-bottom: 1px solid var(--studio-rule);
+  background: var(--prs-panel);
+  box-shadow: none;
+}
+html body .studio .catalog-back-pill {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--paper-edge);
+  background: var(--studio-surface-inset);
+  color: var(--prs-body);
+  font-size: 12.5px;
+  font-weight: 530;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+html body .studio .catalog-back-pill:hover {
+  border-color: color-mix(in srgb, var(--prs-text) 16%, transparent);
+  background: var(--prs-panel);
+  color: var(--prs-text);
+}
+html body .studio .catalog-compact-search {
+  width: min(410px, 100%);
+  max-width: 420px;
+  flex: 0 1 410px;
+}
+html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar {
+  margin: 0 0 20px !important;
+  padding: 10px 18px !important;
+  gap: 8px !important;
+  background: var(--prs-panel) !important;
+  border: 1px solid var(--paper-edge) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 16px 16px !important;
+  box-shadow: var(--paper-shadow) !important;
+  backdrop-filter: none;
+}
+@media (min-width: 1120px) {
+  html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar .filter-bar-left {
+    gap: 6px;
+  }
+  html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar .filter-bar-right {
+    gap: 6px;
+  }
+  html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar .task-list {
+    gap: 2px;
+  }
+  html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar .task-list .ant-btn {
+    padding: 0 7px !important;
+    font-size: 12.5px;
+  }
+  html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar :is(.discipline-trigger, .toolbar-btn, .popover-trigger) {
+    padding: 0 9.5px !important;
+  }
+}
+@media (min-width: 901px) {
+  html body .studio[data-active-section="ranking"]:not(.sticky-search-active) .filters.single-filter-bar .toolbar-result-count {
+    display: none !important;
+  }
+}
+@media (max-width: 760px) {
+  html body .studio .catalog-compact-head {
+    padding: 12px 14px;
+  }
+  html body .studio .catalog-compact-search {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+  html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar {
+    padding: 8px 14px !important;
+  }
+}

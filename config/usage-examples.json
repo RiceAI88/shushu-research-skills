@@ -310,5 +310,13 @@
     "prompt_en": "Apply CCFA-Skills to frame our [core mechanism and experimental results] into a CCF-A conference storyline (motivation -> prior limits -> key insight -> validation) for the Abstract and Introduction, highlighting likely reviewer pushbacks.",
     "output_zh": "输出符合 CCF-A 顶会论证节奏的引言故事线框架、贡献点列表与审稿风险预判。",
     "output_en": "Delivers a crisp CCF-A narrative arc, sharpened contribution bullets, and reviewer risk checks."
+  },
+  "asgeirtj/system_prompts_leaks": {
+    "scenario_zh": "主流 AI Agent 系统提示词结构对比与科研智能体评测",
+    "scenario_en": "System prompt comparative analysis for LLM & Agent research",
+    "prompt_zh": "请结合 system_prompts_leaks 语料库中主流编程与科研智能体（如【Claude Code / Codex / Antigravity】）的系统提示词样本，归纳其在工具调用约束、上下文管理与安全边界上的指令设计模式，输出用于论文实验章节的结构化对比表。",
+    "prompt_en": "Using the system prompt archive in system_prompts_leaks for [Claude Code / Codex / Antigravity], compare their tool-calling constraints, context policies, and safety instructions in a structured table for our LLM agent study.",
+    "output_zh": "输出跨模型系统指令架构对比矩阵与科研 Agent 提示词设计参考。",
+    "output_en": "Produces a cross-agent system prompt comparison matrix and prompt-design taxonomy."
   }
 }

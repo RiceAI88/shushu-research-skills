@@ -9312,6 +9312,20 @@ html body .discipline-popover-body .discipline-heading-meta {
     justify-self: end;
     gap: 4px !important;
   }
+}
+@media (max-width: 640px) {
+  html body .filters.single-filter-bar,
+  html body .filters.single-filter-bar:has(.sticky-search-slot) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  html body .filters.single-filter-bar .agent-dropdown-trigger {
+    display: none !important;
+  }
+  html body .filters.single-filter-bar .filter-bar-right {
+    grid-column: 2;
+  }
+}
+@media (max-width: 760px) {
   html body .filters.single-filter-bar .task-navigation {
     grid-column: 1 / -1 !important;
     grid-row: 2;
@@ -14209,5 +14223,271 @@ html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-c
   .discover-home .discover-guide-card {
     min-width: 0;
     overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+ * 7. 无边框 Nano Banana 3 极简工业画报双推广横幅 & 搜索框层级/极细边修复
+ * ========================================================================== */
+
+/* 7.1 修复二级页搜索下拉浮层被下方筛选栏/卡片遮挡，以及 hover/focus 粗黑边框 */
+html body .site-header {
+  position: relative;
+  z-index: 90;
+}
+html body .filters.single-filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+}
+html body .sticky-search-active .filters.single-filter-bar {
+  z-index: 95;
+}
+html body .hero-search {
+  position: relative;
+}
+html body .hero-search .search-popup,
+html body .hero-search .search-suggestions {
+  z-index: 520 !important;
+}
+
+html body .catalog-compact-search .ant-input-affix-wrapper,
+html body .sticky-search-slot .hero-search .ant-input-affix-wrapper {
+  min-height: 38px !important;
+  padding: 2px 13px !important;
+  border-radius: 10px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: var(--paper-edge, rgba(23, 23, 23, 0.085)) !important;
+  background: var(--studio-surface-inset, var(--prs-tag-bg)) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease !important;
+}
+html[data-theme="dark"] body .catalog-compact-search .ant-input-affix-wrapper,
+html[data-theme="dark"] body .sticky-search-slot .hero-search .ant-input-affix-wrapper {
+  border-color: rgba(255, 250, 245, 0.09) !important;
+}
+html body .catalog-compact-search .ant-input-affix-wrapper:hover:not(.ant-input-affix-wrapper-focused),
+html body .sticky-search-slot .hero-search .ant-input-affix-wrapper:hover:not(.ant-input-affix-wrapper-focused) {
+  background: var(--prs-panel) !important;
+  border-width: 1px !important;
+  border-color: color-mix(in srgb, var(--prs-text) 16%, transparent) !important;
+  box-shadow: none !important;
+}
+html body .catalog-compact-search .ant-input-affix-wrapper.ant-input-affix-wrapper-focused,
+html body .catalog-compact-search .ant-input-affix-wrapper:focus-within,
+html body .sticky-search-slot .hero-search .ant-input-affix-wrapper.ant-input-affix-wrapper-focused,
+html body .sticky-search-slot .hero-search .ant-input-affix-wrapper:focus-within {
+  background: var(--prs-panel) !important;
+  border-width: 1px !important;
+  border-color: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 52%, transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 10%, transparent) !important;
+  outline: none !important;
+}
+html body .catalog-compact-search .ant-input {
+  background: transparent !important;
+  font-size: 13.5px !important;
+}
+.catalog-compact-stats b {
+  color: var(--prs-text);
+  font-weight: 600;
+}
+.catalog-compact-stats strong {
+  color: var(--studio-brand-text, var(--prs-brand, var(--prs-primary)));
+  font-weight: 600;
+}
+
+/* 7.2 无边框 Nano Banana 3 极简工业画报双推广横幅（零边框线、深浅主题原生融合） */
+.sponsor-section-grid.is-banana-editorial {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+html body .sponsor-section .sponsor-banner-card.is-banana-card,
+html[data-theme="dark"] body .sponsor-section .sponsor-banner-card.is-banana-card {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  height: 98px;
+  min-height: 98px;
+  padding: 14px 18px 14px 20px;
+  border: 0 !important;
+  outline: none;
+  border-radius: 16px;
+  background: #f4f3ef;
+  box-shadow: 0 4px 16px -8px rgba(23, 23, 23, 0.07);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--prs-text);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background-color 180ms ease;
+}
+html[data-theme="dark"] body .sponsor-section .sponsor-banner-card.is-banana-card {
+  background: #181715;
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.65);
+}
+html body .sponsor-section .sponsor-banner-card.is-banana-card:hover {
+  transform: translateY(-2px);
+  border: 0 !important;
+  background: #f0efe9;
+  box-shadow: 0 10px 26px -10px rgba(23, 23, 23, 0.12);
+}
+html[data-theme="dark"] body .sponsor-section .sponsor-banner-card.is-banana-card:hover {
+  background: #1d1c19;
+  box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.8);
+}
+html body .sponsor-section .sponsor-banner-card.is-banana-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--prs-brand, var(--prs-primary));
+}
+
+.banana-ad-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+  pointer-events: none;
+  overflow: hidden;
+  border: 0 !important;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, #000 44%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, #000 44%);
+}
+html[data-theme="dark"] .banana-ad-art {
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  width: 26%;
+  border-radius: 11px;
+  border: 0 !important;
+  background: #f5f4f1;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.banana-ad-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 86% center;
+  display: block;
+  mix-blend-mode: multiply;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .banana-ad-art img {
+  mix-blend-mode: normal;
+  object-position: 88% center;
+}
+.sponsor-banner-card.is-banana-card:hover .banana-ad-art img {
+  transform: scale(1.05);
+}
+
+.banana-ad-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 64%;
+  min-width: 0;
+}
+.banana-ad-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.banana-ad-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  background: rgba(232, 85, 24, 0.13);
+  color: var(--studio-brand-text, #c94712);
+}
+html[data-theme="dark"] .banana-ad-badge {
+  background: rgba(249, 115, 22, 0.18);
+  color: #ff945e;
+}
+.banana-ad-badge.is-jade {
+  background: rgba(13, 159, 110, 0.13);
+  color: #0b875d;
+}
+html[data-theme="dark"] .banana-ad-badge.is-jade {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+.banana-ad-tag {
+  font-size: 10px;
+  color: var(--prs-muted);
+  opacity: 0.72;
+}
+.banana-ad-cta-inline {
+  margin-left: 2px;
+  font-size: 11.5px;
+  font-weight: 640;
+  color: var(--studio-brand-text, #c94712);
+  white-space: nowrap;
+}
+html[data-theme="dark"] .banana-ad-cta-inline {
+  color: #ff945e;
+}
+.banana-ad-cta-inline.is-jade {
+  color: #0b875d;
+}
+html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
+  color: #34d399;
+}
+.banana-ad-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--prs-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.banana-ad-perks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--prs-muted);
+}
+
+@media (max-width: 900px) {
+  .sponsor-section-grid.is-banana-editorial {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+@media (max-width: 560px) {
+  html body .sponsor-section .sponsor-banner-card.is-banana-card,
+  html[data-theme="dark"] body .sponsor-section .sponsor-banner-card.is-banana-card {
+    height: auto;
+    min-height: 88px;
+    padding: 12px 14px;
+  }
+  .banana-ad-copy {
+    max-width: 70%;
+  }
+  .banana-ad-title {
+    font-size: 13.5px;
+  }
+  .banana-ad-perks {
+    font-size: 11px;
+    gap: 2px 8px;
+  }
+  .banana-ad-art {
+    width: 38%;
+  }
+  html[data-theme="dark"] .banana-ad-art {
+    width: 26%;
   }
 }
