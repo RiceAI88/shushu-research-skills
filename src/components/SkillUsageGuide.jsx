@@ -132,22 +132,20 @@ export function SkillUsageGuide({
       data-testid="skill-usage-guide"
       aria-label={zh ? "快速上手指南" : "Quick start guide"}
     >
-      {/* 第 0 步（第一眼先看效果）：有可视化产出预览的优先展示高清预览，再附典型产出示意 */}
-      {featuredVisual && (
-        <div className="usage-step drawer-module-card drawer-visual-preview-card" data-testid="drawer-visual-preview">
-          <div className="usage-step-header">
-            <span className="usage-step-num" aria-hidden="true">
-              ★
-            </span>
-            <h3>{zh ? "装前先看效果：典型产出预览" : "Preview Before Installing"}</h3>
-            <span className="usage-scenario-tag">{zh ? "所见即所得" : "Output Preview"}</span>
+      {/* 第一眼先看效果：有专属可视化画布时展示高清预览（避免与下方抽象流程图重复堆叠），否则展示标准产出预览卡 */}
+      {featuredVisual ? (
+        <div className="drawer-module-card drawer-visual-preview-card" data-testid="drawer-visual-preview">
+          <div className="drawer-visual-head">
+            <strong>{zh ? "典型产出效果预览" : "Output Preview"}</strong>
+            <span className="usage-scenario-tag">{zh ? "装前先看效果" : "Visual Preview"}</span>
           </div>
           <div className="drawer-visual-stage">
             <SkillPreviewVisual type={featuredVisual.previewType} lang={lang} />
           </div>
         </div>
+      ) : (
+        <OutputPreviewCard item={item} lang={lang} />
       )}
-      <OutputPreviewCard item={item} lang={lang} />
 
       {/* 第 1 步：准备 AI Agent 与运行环境 */}
       <EnvironmentStep className="usage-step drawer-module-card">

@@ -449,6 +449,31 @@ function Dashboard({ state, update, switchLang }) {
     };
   }, [langMenuOpen]);
 
+  // 返回纯净的「发现 Skills」主页，彻底清空二级分类页残留筛选条件
+  const backToDiscover = useCallback(() => {
+    setMobileMenuOpen(false);
+    update((s) => ({
+      ...s,
+      section: "discover",
+      query: "",
+      task: "all",
+      category: "all",
+      stage: "",
+      discipline: "all",
+      major: "all",
+      agent: "all",
+      sort: "rank",
+      favOnly: false,
+      pack: [],
+      packTitle: "",
+      todayOnly: "",
+      newOnly: false,
+      repo: null,
+      guide: "",
+    }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [update]);
+
   // 统一收口跳转至「分类搜索页（677 款全量库）」，承接首页搜索、8 大任务、学科直达与排行榜查看全部
   const openCatalog = useCallback(
     (overrides = {}) => {
@@ -844,14 +869,7 @@ function Dashboard({ state, update, switchLang }) {
             onClick={(e) => {
               if (studioPreview && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
                 e.preventDefault();
-                setMobileMenuOpen(false);
-                update((s) => ({
-                  ...s,
-                  section: "discover",
-                  repo: null,
-                  guide: "",
-                }));
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                backToDiscover();
               }
             }}
           >
@@ -948,6 +966,10 @@ function Dashboard({ state, update, switchLang }) {
                           trackEvent("open_agent_guides", {
                             from: state.section,
                           });
+                        }
+                        if (section === "discover") {
+                          backToDiscover();
+                          return;
                         }
                         setMobileMenuOpen(false);
                         update((s) => ({ ...s, section }));
@@ -1122,7 +1144,7 @@ function Dashboard({ state, update, switchLang }) {
                 <button
                   type="button"
                   className="guides-crumb-back"
-                  onClick={() => update((s) => ({ ...s, section: "discover" }))}
+                  onClick={backToDiscover}
                 >
                   {state.lang === "zh" ? "← 返回发现首页" : "← Back to Discover"}
                 </button>

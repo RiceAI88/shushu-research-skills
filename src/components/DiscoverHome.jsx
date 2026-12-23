@@ -111,7 +111,6 @@ const QUICK_HINTS = {
     { label: "De-AI polish", query: "humanizer" },
     { label: "Stata tables", query: "Stata" },
     { label: "Publication figures", query: "figures" },
-    { label: "Zotero workflow", query: "Zotero" },
   ],
 };
 
@@ -356,6 +355,15 @@ export function DiscoverHome({
             </span>
           </div>
           <div className="discover-section-controls">
+            {state.favorites.length > 0 && (
+              <button
+                type="button"
+                className="guides-crumb-back"
+                onClick={() => onOpenCatalog({ favOnly: true })}
+              >
+                ★ {zh ? `我的收藏 (${state.favorites.length})` : `Saved (${state.favorites.length})`}
+              </button>
+            )}
             <button
               type="button"
               className="discover-view-all"

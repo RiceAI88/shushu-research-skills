@@ -11322,6 +11322,21 @@ html body .repository-grid > .sponsor-section {
 .spv-code-card .is-accent { color: var(--prs-brand, var(--prs-primary)); font-weight: 700; }
 
 /* 详情抽屉前置高清预览舞台 */
+.drawer-visual-preview-card {
+  padding: 14px 16px;
+}
+.drawer-visual-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.drawer-visual-head strong {
+  font-size: 14px;
+  font-weight: 680;
+  color: var(--prs-text);
+}
 .drawer-visual-stage {
   padding: 12px;
   border-radius: 11px;
@@ -11523,14 +11538,21 @@ html body .repository-grid > .sponsor-section {
   gap: 8px;
   font-size: 11.5px;
   color: var(--prs-muted);
+  min-width: 0;
 }
 .workflow-step-repo code {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 11px;
   padding: 2px 6px;
   border-radius: 5px;
   background: var(--prs-tag-bg);
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workflow-step-repo span {
+  flex-shrink: 0;
   white-space: nowrap;
 }
 .workflow-step-cta {
@@ -12519,42 +12541,56 @@ html body .repository-grid > .sponsor-section {
    精修层：顶栏精准对齐、紧凑语言下拉、双色调 8 大图标、精致预览画布与全站过渡动效
    ========================================================================== */
 
-/* 1. 顶栏全元素垂直水平绝对对齐 + 紧凑呼吸感 */
-html body .site-nav {
-  align-items: center;
+/* 1. 桌面端顶栏全元素垂直水平绝对对齐（仅 >= 761px 生效，绝不覆盖手机端三横杠默认收起逻辑！） */
+@media (min-width: 761px) {
+  html body .site-nav {
+    align-items: center;
+  }
+  html body .site-nav .nav-actions,
+  html body .site-nav .nav-primary-group,
+  html body .site-nav .nav-utility-group {
+    display: flex;
+    align-items: center;
+  }
+  html body .site-nav .nav-actions {
+    gap: 10px;
+  }
+  html body .site-nav .nav-primary-group {
+    gap: 6px;
+  }
+  html body .site-nav .nav-utility-group {
+    gap: 6px;
+  }
+  html body .site-nav .nav-primary-group > .ant-btn,
+  html body .site-nav .nav-utility-group > .ant-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 11px;
+    line-height: 1;
+    white-space: nowrap;
+  }
 }
-html body .site-nav .nav-actions,
-html body .site-nav .nav-primary-group,
-html body .site-nav .nav-utility-group {
-  display: flex;
-  align-items: center;
-}
-html body .site-nav .nav-actions {
-  gap: 10px;
-}
-html body .site-nav .nav-primary-group {
-  gap: 6px;
-}
-html body .site-nav .nav-utility-group {
-  gap: 6px;
-}
-html body .site-nav .nav-primary-group > .ant-btn,
-html body .site-nav .nav-utility-group > .ant-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  min-height: 32px;
-  padding: 0 11px;
-  line-height: 1;
-  white-space: nowrap;
-}
+/* 严格 4 等宽列，确保滑动胶囊 ::before 在第 1~4 个 Tab 与中英文下 100% 精准对齐无偏移 */
 html body .site-nav .nav-page-tabs.is-four-tabs {
   display: inline-grid;
-  grid-template-columns: repeat(4, minmax(84px, auto));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 368px;
   align-items: center;
   padding: 3px;
   gap: 0;
+}
+@media (max-width: 760px) {
+  html body .site-nav .nav-page-tabs.is-four-tabs {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+  }
+  html body .site-nav:not(.is-mobile-open) .nav-actions {
+    display: none !important;
+  }
 }
 html body .site-nav .nav-page-tabs.is-four-tabs::before {
   top: 3px;
