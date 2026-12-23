@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-21",
+  "reviewed_at": "2026-12-23",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6224,6 +6224,110 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-21",
+      "evidence": true
+    },
+    "asgeirtj/system_prompts_leaks": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "jadense-ai/jadense-in-zotero": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "daydayup-xq/cns-skills": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "neflibata-feng/myarxiv-agent": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "sepinetam/cnki-mcp": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "opendfm/xcientist": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "regulatory-genomics/precellar": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "chagmgang/dinov2-remote-sensing": {
+      "disciplines": [
+        "science"
+      ],
+      "majors": [
+        "geoscience"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "geek96/paper-research-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "deathcats4/scientific-project-viewer": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "noam-marom/academic-students": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "naturezhanghn/acl_autoresearch_skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-23",
       "evidence": true
     }
   }

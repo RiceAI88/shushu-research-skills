@@ -5,71 +5,71 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 21 Dec 2026 09:24:55 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:21:40 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>RUCAIBox/LLMSurvey (12,235★, +0/7d)</title>
+      <title>asgeirtj/system_prompts_leaks (75,067★, +0/7d)</title>
+      <link>https://github.com/asgeirtj/system_prompts_leaks</link>
+      <guid isPermaLink="false">https://riceai985.cc/#asgeirtj/system_prompts_leaks</guid>
+      <description>Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of every popular chatbot, in full, every version since May 2025. Also Anthropic Claude Code, OpenAI Codex, Google A…</description>
+      <category>Deep Research</category>
+      <pubDate>Wed, 23 Dec 2026 09:21:40 +0000</pubDate>
+    </item>
+    <item>
+      <title>RUCAIBox/LLMSurvey (12,236★, +1/7d)</title>
       <link>https://github.com/RUCAIBox/LLMSurvey</link>
       <guid isPermaLink="false">https://riceai985.cc/#RUCAIBox/LLMSurvey</guid>
       <description>The official GitHub page for the survey paper &quot;A Survey of Large Language Models&quot;.</description>
       <category>Deep Research</category>
-      <pubDate>Mon, 21 Dec 2026 09:24:55 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 09:21:40 +0000</pubDate>
     </item>
     <item>
-      <title>LearningCircuit/local-deep-research (9,853★, +12/7d)</title>
+      <title>LearningCircuit/local-deep-research (9,870★, +17/7d)</title>
       <link>https://github.com/LearningCircuit/local-deep-research</link>
       <guid isPermaLink="false">https://riceai985.cc/#LearningCircuit/local-deep-research</guid>
       <description>~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local &amp; Encry…</description>
       <category>General Research</category>
-      <pubDate>Mon, 21 Dec 2026 09:24:55 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 09:21:40 +0000</pubDate>
     </item>
     <item>
-      <title>guaguastandup/zotero-pdf2zh (8,964★, +6/7d)</title>
+      <title>guaguastandup/zotero-pdf2zh (8,991★, +27/7d)</title>
       <link>https://github.com/guaguastandup/zotero-pdf2zh</link>
       <guid isPermaLink="false">https://riceai985.cc/#guaguastandup/zotero-pdf2zh</guid>
       <description>PDF2zh for Zotero | Zotero PDF多语言翻译插件</description>
       <category>Literature Review</category>
-      <pubDate>Mon, 21 Dec 2026 09:24:55 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 09:21:40 +0000</pubDate>
     </item>
     <item>
-      <title>54yyyu/zotero-mcp (6,505★, +4/7d)</title>
-      <link>https://github.com/54yyyu/zotero-mcp</link>
-      <guid isPermaLink="false">https://riceai985.cc/#54yyyu/zotero-mcp</guid>
-      <description>Zotero MCP: Connects your Zotero research library with Claude and other AI assistants via the Model Context Protocol to discuss papers, get summaries, analyze citations, and more.</description>
-      <category>Literature Review</category>
-      <pubDate>Mon, 21 Dec 2026 09:24:55 +0000</pubDate>
-    </item>
-    <item>
-      <title>mikubaka88/CCFA-Skills (5,421★, +46/7d)</title>
+      <title>mikubaka88/CCFA-Skills (5,558★, +137/7d)</title>
       <link>https://github.com/mikubaka88/CCFA-Skills</link>
       <guid isPermaLink="false">https://riceai985.cc/#mikubaka88/CCFA-Skills</guid>
       <description>A skill family for shaping the research storyline of CCF-A papers.</description>
       <category>General Research</category>
-      <pubDate>Mon, 21 Dec 2026 09:24:55 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 09:21:40 +0000</pubDate>
     </item>
     <item>
-      <title>dvanoni/notero (3,283★, +0/7d)</title>
+      <title>dvanoni/notero (3,284★, +1/7d)</title>
       <link>https://github.com/dvanoni/notero</link>
       <guid isPermaLink="false">https://riceai985.cc/#dvanoni/notero</guid>
       <description>A Zotero plugin for syncing items and notes into Notion</description>
       <category>Literature Review</category>
-      <pubDate>Mon, 21 Dec 2026 09:24:55 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 09:21:40 +0000</pubDate>
     </item>
     <item>
-      <title>zjunlp/LLMAgentPapers (3,153★, +0/7d)</title>
+      <title>zjunlp/LLMAgentPapers (3,154★, +1/7d)</title>
       <link>https://github.com/zjunlp/LLMAgentPapers</link>
       <guid isPermaLink="false">https://riceai985.cc/#zjunlp/LLMAgentPapers</guid>
       <description>Must-read Papers on LLM Agents.</description>
       <category>Discipline Specific</category>
-      <pubDate>Mon, 21 Dec 2026 09:24:55 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 09:21:40 +0000</pubDate>
     </item>
     <item>
-      <title>ayaka-notes/ayakaleaf-pro (1,998★, +3/7d)</title>
+      <title>ayaka-notes/ayakaleaf-pro (2,006★, +8/7d)</title>
       <link>https://github.com/ayaka-notes/ayakaleaf-pro</link>
       <guid isPermaLink="false">https://riceai985.cc/#ayaka-notes/ayakaleaf-pro</guid>
       <description>The ultimate open-source Overleaf extension and alternative: a free, self-hosted, drop-in replacement for Overleaf Community Edition with nearly all Pro feature—SSO, AI Assistant, Git(Hub/Lab）/ Dropb…</description>
       <category>Paper Writing</category>
-      <pubDate>Mon, 21 Dec 2026 09:24:55 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 09:21:40 +0000</pubDate>
     </item>
   </channel>
 </rss>

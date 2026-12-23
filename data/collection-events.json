@@ -1,86 +1,6 @@
 [
   {
     "at": "2026-10-27T15:57:47Z",
-    "repo": "larbare12/paperfactory-from-idea-to-manuscript",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "lcpmgh/colors",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "limouren2000/llms-dev-study",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "lingzhi227/agent-research-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "liubenyuan/nudtpaper",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "liwg1995/yudubid",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "lmeszinc/azurlaneautoscript",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "locowiki/locowiki",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "ltjed/freephdlabor",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "massimoaria/bibliometrix",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "mli/paper-reading",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "mlnlp-world/myarxiv",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "mlnlp-world/paper-rebuttal-tips",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "mlnlp-world/paper-writing-tips",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "moonlarry/codex-paper-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "n-allpass/modex-mh-agent",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
     "repo": "neflibata-feng/myarxiv-agent",
     "action": "added"
   },
@@ -5496,6 +5416,111 @@
   {
     "at": "2026-12-21T08:43:12Z",
     "repo": "xiazhengmi/awesome-diffusion-reviews",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "54yyyu/zotero-mcp",
+    "action": "removed",
+    "reasons": [
+      "mcp",
+      "plugin",
+      "assistant",
+      "research",
+      "paper",
+      "papers",
+      "citation",
+      "trusted_seed",
+      "nonresearch_primary_purpose"
+    ]
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "neflibata-feng/myarxiv-agent",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "pytorchconnectomics/pytorch_connectomics",
+    "action": "removed",
+    "reasons": [
+      "science",
+      "missing_skill_signal",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "socialpranker/deepdive",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "claude code",
+      "research",
+      "citation",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "devnorsai/devnors-data-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "daydayup-xq/cns-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "sepinetam/cnki-mcp",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "geek96/paper-research-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "naturezhanghn/acl_autoresearch_skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "deathcats4/scientific-project-viewer",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "noam-marom/academic-students",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "alonemo-nnqc/folio",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "opendfm/xcientist",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "regulatory-genomics/precellar",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "chagmgang/dinov2-remote-sensing",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-23T08:39:32Z",
+    "repo": "asgeirtj/system_prompts_leaks",
     "action": "added"
   }
 ]
