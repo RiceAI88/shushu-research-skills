@@ -564,3 +564,53 @@ html body .repository-drawer.studio-detail .usage-step .usage-copy-prompt-btn:ac
   html body .studio-detail .drawer-repo-name {font-size: 18px}
   html body .studio-detail .usage-step-header h3 {font-size: 14px}
 }
+
+/* 修复 1：4 Tab 浅灰轨道槽 + 纯白悬浮胶囊，锁死子元素文字颜色与零 hover 抖动 */
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn *,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):hover,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):hover *,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):active,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):active * {
+  color: var(--prs-muted) !important;
+  font-weight: 560 !important;
+  transform: none !important;
+  transition: color 150ms ease !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):hover,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):hover * {
+  color: var(--prs-text) !important;
+}
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"],
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"] *,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):hover,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):hover *,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):active,
+html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):active * {
+  color: var(--prs-text) !important;
+  font-weight: 560 !important;
+  transform: none !important;
+}
+
+/* 修复 2：圆弧轨道背景精确锚定在发现 Skills 主页首屏两侧（top: 0, height: 540px），绝不掉到下面 */
+html body .studio .site-header {
+  position: relative;
+}
+html body .studio .site-nav {
+  position: relative;
+  z-index: 20;
+}
+html body .studio .studio-orbits {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  height: 540px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
