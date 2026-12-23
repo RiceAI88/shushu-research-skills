@@ -134,7 +134,7 @@ export function DiscoveryHero({
   const focused = available && selected && week?.rows.some((row) => row.repo === selected);
   return (
     <>
-      {studioPreview && state.section === "ranking" && (
+      {studioPreview && state.section === "discover" && (
         <div
           className={`studio-orbits${hasAtlas ? " is-receded" : ""}`}
           aria-hidden="true"

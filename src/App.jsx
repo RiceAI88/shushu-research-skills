@@ -977,6 +977,7 @@ function Dashboard({ state, update, switchLang }) {
                   );
                 })}
               </div>
+              <span className="nav-sep-line" aria-hidden="true" />
               <Button
                 className="nav-community-entry"
                 aria-label={state.lang === "zh" ? "加入各专业科研交流群" : "Join research community"}
@@ -1021,6 +1022,7 @@ function Dashboard({ state, update, switchLang }) {
                 {state.lang === "zh" ? "推荐 Skill" : "Suggest a Skill"}
               </Button>
             </div>
+            <span className="nav-sep-line" aria-hidden="true" />
             <div className="nav-utility-group">
               {studioPreview ? (
                 <div className="nav-lang-dropdown" ref={langMenuRef}>
@@ -1110,10 +1112,47 @@ function Dashboard({ state, update, switchLang }) {
           {...{ items, state, update, t, fmt, showSpotlight }}
           atlas={showAtlas && (!studioPreview || showGraph) ? growth.atlas : null}
           generatedAt={dataset.metadata?.generated_at}
-          className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}`}
+          className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}${studioPreview && state.section === "ranking" ? " is-catalog-compact" : ""}`}
           hidden={!["ranking", "insights"].includes(state.section)}
         >
           {(weeklyEntry) => (<>
+          {studioPreview && state.section === "ranking" ? (
+            <div className="catalog-compact-head">
+              <div className="catalog-compact-left">
+                <button
+                  type="button"
+                  className="guides-crumb-back"
+                  onClick={() => update((s) => ({ ...s, section: "discover" }))}
+                >
+                  {state.lang === "zh" ? "← 返回发现首页" : "← Back to Discover"}
+                </button>
+                <div className="catalog-compact-title-wrap">
+                  <h1 tabIndex={-1} className="catalog-compact-title">
+                    {state.lang === "zh" ? "全量科研 Skills" : "All Research Skills"}
+                  </h1>
+                  <span className="catalog-compact-stats">
+                    {state.lang === "zh"
+                      ? `共 ${fmt(scopeItems.length)} 款 · 近期活跃 ${fmt(recentCount)}${newcomers > 0 ? ` · 本周 +${fmt(newcomers)}` : ""}`
+                      : `${fmt(scopeItems.length)} total · ${fmt(recentCount)} active`}
+                  </span>
+                </div>
+              </div>
+              <div className="catalog-compact-search">
+                <SearchBox
+                  inactive={stickySearchVisible}
+                  inputRef={search}
+                  state={state}
+                  update={update}
+                  items={visible}
+                  allItems={items}
+                  taskOptions={taskOptions}
+                  t={t}
+                  compact
+                />
+              </div>
+            </div>
+          ) : (
+          <>
           {studioPreview && state.section === "ranking" && (
             <span className="studio-kicker" aria-hidden="true">RESEARCH SKILLS</span>
           )}
@@ -1256,6 +1295,8 @@ function Dashboard({ state, update, switchLang }) {
               )}
             </div>
           )}
+          </>
+          )}
           </>)}
         </DiscoveryHero>
       </header>
@@ -1269,22 +1310,6 @@ function Dashboard({ state, update, switchLang }) {
       >
         {["ranking", "insights"].includes(state.section) && (
           <>
-            {studioPreview && state.section === "ranking" && (
-              <div className="catalog-return-bar">
-                <button
-                  type="button"
-                  className="guides-crumb-back"
-                  onClick={() => update((s) => ({ ...s, section: "discover" }))}
-                >
-                  {state.lang === "zh" ? "← 返回发现 Skills 首页" : "← Back to Discover"}
-                </button>
-                <span className="catalog-return-meta">
-                  {state.lang === "zh"
-                    ? `全量分类检索库 · 共收录 ${fmt(scopeItems.length)} 款科研 Skills`
-                    : `Full Catalog · ${fmt(scopeItems.length)} Research Skills`}
-                </span>
-              </div>
-            )}
             <section
               ref={filterRef}
               className="filters single-filter-bar"

@@ -13074,3 +13074,190 @@ html body .site-nav .nav-page-tabs.is-four-tabs .ant-btn {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   顶栏高级感精修（像素级垂直居中、零 hover 抖动、三段式微凹轨道槽 + 光学竖线）
+   & 二级分类搜索页紧凑页头
+   ========================================================================== */
+html body .studio .site-nav.container {
+  gap: 16px;
+  padding: 6px 10px 6px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--prs-panel) 90%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--prs-text) 9%, transparent);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 28px -12px rgba(15, 23, 42, 0.11);
+}
+[data-theme="dark"] html body .studio .site-nav.container,
+html[data-theme="dark"] body .studio .site-nav.container {
+  background: color-mix(in srgb, var(--prs-panel) 88%, transparent);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* 1. 科研鼠鼠 Logo 与文字像素级垂直居中 */
+html body .site-nav .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  line-height: 1;
+  padding: 0 2px;
+}
+html body .site-nav .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+}
+html body .site-nav .brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+html body .site-nav .brand > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  font-size: 15.5px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  transform: translateY(-0.5px);
+}
+
+/* 2. 顶栏微凹主导航轨道槽 + 零 hover 抖动 */
+html body .studio .site-nav .nav-page-tabs.is-four-tabs {
+  background: color-mix(in srgb, var(--prs-text) 4.5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--prs-text) 6%, transparent);
+  border-radius: 10px;
+  padding: 3px;
+}
+html[data-theme="dark"] body .studio .site-nav .nav-page-tabs.is-four-tabs {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+html body .studio .site-nav .nav-page-tabs.is-four-tabs::before {
+  background: var(--prs-panel) !important;
+  border-radius: 7.5px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.08),
+    0 2px 6px -2px rgba(15, 23, 42, 0.06);
+}
+html[data-theme="dark"] body .studio .site-nav .nav-page-tabs.is-four-tabs::before {
+  background: rgba(255, 255, 255, 0.13) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn,
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:hover,
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:active,
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:focus-visible {
+  font-weight: 560 !important;
+  transform: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--prs-muted) !important;
+  transition: color 150ms ease !important;
+}
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:hover {
+  color: var(--prs-text) !important;
+}
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn[aria-selected="true"],
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:hover {
+  color: var(--prs-text) !important;
+  font-weight: 560 !important;
+}
+
+/* 3. 顶栏极细 1px 光学竖分隔线 */
+.nav-sep-line {
+  width: 1px;
+  height: 16px;
+  background: var(--prs-border);
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+@media (max-width: 760px) {
+  .nav-sep-line {
+    display: none;
+  }
+}
+
+/* 4. 发现主页保留轨道圆弧背景层次，确保前景内容清晰置顶 */
+.discover-home {
+  position: relative;
+  z-index: 2;
+}
+
+/* 5. 二级分类搜索页紧凑高效首屏 */
+html body .studio.atlas-page .hero.hero-centered.is-catalog-compact {
+  min-height: 0 !important;
+  padding: 14px 0 8px !important;
+  text-align: left;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.catalog-compact-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+}
+.catalog-compact-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+.catalog-compact-title-wrap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-compact-title {
+  margin: 0 !important;
+  font-size: 19px !important;
+  font-weight: 720 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+  color: var(--prs-text);
+}
+.catalog-compact-stats {
+  font-size: 12.5px;
+  color: var(--prs-muted);
+}
+.catalog-compact-search {
+  width: min(360px, 100%);
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+.catalog-compact-search .hero-search {
+  margin: 0 !important;
+  width: 100% !important;
+}
+.catalog-compact-search .ant-input-affix-wrapper {
+  min-height: 36px !important;
+  border-radius: 9px !important;
+}
+@media (max-width: 760px) {
+  .catalog-compact-head {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .catalog-compact-search {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+}
