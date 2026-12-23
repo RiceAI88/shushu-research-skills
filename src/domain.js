@@ -456,13 +456,40 @@ export function restoreState(storage, hash = "", defaults = {}, items = []) {
     items.map((i) => [String(i.repo || "").toLowerCase(), i.repo]),
   );
   const pack = parsePackRepos(p.get("pack"), items);
+  const hasExplicitFilter = Boolean(
+    p.get("q") ||
+      p.get("task") ||
+      p.get("cat") ||
+      p.get("discipline") ||
+      p.get("major") ||
+      p.get("agent") ||
+      p.get("stage") ||
+      pack.length ||
+      p.get("related") === "1" ||
+      p.get("fav") === "1" ||
+      p.get("recent") === "1" ||
+      p.get("active") === "1" ||
+      p.get("web") === "1" ||
+      p.get("new") === "1" ||
+      p.get("today") ||
+      p.get("sort") ||
+      p.get("view") ||
+      p.get("repo"),
+  );
+  const defaultSection = hasExplicitFilter ? "ranking" : defaults.section || "ranking";
+  const discipline = valid(p.get("discipline"), DISCIPLINES.map((d) => d.id), "all");
+  const defaultSort = discipline !== "all" ? "fit" : "rank";
   return {
     query: p.get("q") || "",
     includeRelated: p.get("related") === "1" || p.get("today") === "related",
-    section: valid(p.get("section"), ["ranking", "guides", "insights"], "ranking"),
+    section: valid(
+      p.get("section"),
+      ["discover", "workflow", "leaderboard", "ranking", "guides", "insights"],
+      defaultSection,
+    ),
     guide: String(p.get("guide") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 48),
     category: "all",
-    discipline: valid(p.get("discipline"), DISCIPLINES.map(d => d.id), "all"),
+    discipline,
     major: valid(p.get("major"), DISCIPLINES.find(d => d.id === p.get("discipline"))?.majors.map(m => m.id) || [], "all"),
     includeCommon: p.get("common") !== "0",
     stage: valid(p.get("stage"), RESEARCH_STAGES.map((s) => s.id), ""),
@@ -487,7 +514,7 @@ export function restoreState(storage, hash = "", defaults = {}, items = []) {
     sort: valid(
       p.get("sort") === "fit" && !DISCIPLINES.some(d => d.id === p.get("discipline")) ? "rank" : p.get("sort"),
       ["rank", "installs", "trend", "stars", "updated", "delta30", "delta7", "newest", "fit"],
-      "rank",
+      defaultSort,
     ),
     lang: valid(
       p.get("lang"),

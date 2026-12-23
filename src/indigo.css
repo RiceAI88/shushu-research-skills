@@ -10647,6 +10647,1063 @@ html body .repository-grid > .sponsor-section {
 }
 
 /* ==========================================================================
+   方案 A 新架构样式：发现 Skills 首页、科研工作流、三榜排行榜、效果预览与二级细分
+   严格复用原站 --prs-* 双主题变量，不改动全局背景与色系
+   ========================================================================== */
+.site-nav .nav-page-tabs.is-four-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.site-nav .nav-page-tabs.is-four-tabs::before {
+  width: calc(100% / 4);
+}
+.site-nav .nav-page-tabs.is-four-tabs[data-section="discover"]::before,
+.site-nav .nav-page-tabs.is-four-tabs[data-section="ranking"]::before {
+  transform: translateX(0%);
+}
+.site-nav .nav-page-tabs.is-four-tabs[data-section="workflow"]::before {
+  transform: translateX(100%);
+}
+.site-nav .nav-page-tabs.is-four-tabs[data-section="leaderboard"]::before {
+  transform: translateX(200%);
+}
+.site-nav .nav-page-tabs.is-four-tabs[data-section="guides"]::before {
+  transform: translateX(300%);
+}
+
+/* 分类搜索页顶部返回发现首页面包屑 */
+.catalog-return-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 0 10px;
+}
+.catalog-return-meta {
+  font-size: 12.5px;
+  color: var(--prs-muted);
+}
+
+/* 分类搜索页按大任务展开的二级细分小场景胶囊 */
+.task-subfilters-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: -4px 0 14px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+}
+.task-subfilters-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--prs-muted);
+  margin-right: 2px;
+}
+.task-subfilter-pill {
+  height: 27px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-bg);
+  color: var(--prs-body);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+.task-subfilter-pill:hover {
+  border-color: var(--prs-brand, var(--prs-primary));
+  color: var(--prs-brand, var(--prs-primary));
+}
+.task-subfilter-pill.is-active {
+  border-color: var(--prs-brand, var(--prs-primary));
+  background: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 12%, transparent);
+  color: var(--prs-brand, var(--prs-primary));
+  font-weight: 650;
+}
+
+/* 发现 Skills 首页 Hero（左文右鼠鼠插画） */
+.discover-home {
+  padding-top: 8px;
+}
+.discover-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
+  align-items: center;
+  gap: 28px;
+  padding: 28px 0 24px;
+}
+.discover-hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--prs-text);
+}
+.discover-hero-title em {
+  font-style: normal;
+  color: var(--prs-brand, var(--prs-primary));
+}
+.discover-hero-sub {
+  margin: 0 0 22px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--prs-muted);
+}
+.discover-search-form {
+  max-width: 600px;
+}
+.discover-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 15px;
+  border-radius: 13px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.discover-search-box:focus-within {
+  border-color: var(--prs-brand, var(--prs-primary));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 14%, transparent);
+}
+.discover-search-box svg {
+  color: var(--prs-muted);
+  flex-shrink: 0;
+}
+.discover-search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--prs-text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.discover-search-box input::placeholder {
+  color: var(--prs-muted);
+}
+.discover-search-submit {
+  height: 38px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--prs-brand, var(--prs-primary));
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 620;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 140ms ease;
+}
+.discover-search-submit:hover {
+  opacity: 0.9;
+}
+.discover-quick-hints {
+  margin-top: 11px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--prs-muted);
+}
+.discover-quick-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  color: var(--prs-body);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+.discover-quick-chip:hover {
+  border-color: var(--prs-brand, var(--prs-primary));
+  color: var(--prs-brand, var(--prs-primary));
+}
+.discover-hero-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.discover-hero-art svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+}
+
+/* 8 大科研任务图标金刚区 */
+.discover-tasks-bar {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px 0 28px;
+  border-top: 1px solid var(--prs-border);
+}
+.discover-task-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--prs-text);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+.discover-task-tile:hover {
+  transform: translateY(-2px);
+}
+.discover-task-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--prs-tag-bg);
+  border: 1px solid var(--prs-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--prs-text);
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.discover-task-tile:hover .discover-task-icon {
+  border-color: var(--prs-brand, var(--prs-primary));
+  color: var(--prs-brand, var(--prs-primary));
+  background: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 9%, transparent);
+}
+.discover-task-label {
+  font-size: 13px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+/* 精选 Skills 区块标题与控件 */
+.discover-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.discover-section-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.discover-section-title h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  color: var(--prs-text);
+}
+.discover-section-title span {
+  font-size: 13px;
+  color: var(--prs-muted);
+}
+.discover-section-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.discover-select {
+  height: 34px;
+  padding: 0 26px 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  color: var(--prs-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.discover-view-all {
+  height: 34px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--prs-brand, var(--prs-primary));
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 620;
+  cursor: pointer;
+}
+.discover-view-all:hover {
+  text-decoration: underline;
+}
+
+/* 精选 Skills 3 列效果大图卡片 */
+.discover-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.discover-skill-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.discover-skill-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--prs-text) 20%, transparent);
+  box-shadow: var(--paper-shadow-hover, var(--prs-shadow-md));
+}
+.discover-card-preview {
+  position: relative;
+  height: 192px;
+  padding: 13px;
+  background: var(--prs-bg);
+  border-bottom: 1px solid var(--prs-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.discover-preview-badge {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--prs-border);
+  background: color-mix(in srgb, var(--prs-panel) 92%, transparent);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--prs-muted);
+}
+.discover-card-body {
+  padding: 15px 17px 17px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+.discover-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.discover-card-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 680;
+  line-height: 1.35;
+  color: var(--prs-text);
+}
+.discover-save-btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--prs-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.discover-save-btn:hover {
+  background: var(--prs-tag-bg);
+  color: var(--prs-text);
+}
+.discover-save-btn.is-saved {
+  color: var(--prs-brand, var(--prs-primary));
+}
+.discover-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--prs-muted);
+}
+.discover-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.discover-mini-tag {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--prs-tag-bg);
+  color: var(--prs-body);
+  font-size: 11px;
+  font-weight: 540;
+}
+.discover-mini-tag.is-cn {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+[data-theme="dark"] .discover-mini-tag.is-cn {
+  color: #34d399;
+}
+.discover-card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.discover-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.discover-platform-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-tag-bg);
+  color: var(--prs-body);
+  font-size: 11.5px;
+  font-weight: 560;
+}
+.discover-stars-mini {
+  font-size: 11.5px;
+  color: var(--prs-muted);
+  font-variant-numeric: tabular-nums;
+}
+.discover-card-cta {
+  font-size: 12.5px;
+  font-weight: 620;
+  color: var(--prs-brand, var(--prs-primary));
+  white-space: nowrap;
+}
+
+/* 可视化预览内部微型组件（卡片与抽屉共用） */
+.spv-table-wrap {
+  width: 100%;
+  background: var(--prs-panel);
+  border-radius: 9px;
+  border: 1px solid var(--prs-border);
+  overflow: hidden;
+  font-size: 10.5px;
+}
+.spv-arch-pad {
+  padding: 12px 10px;
+}
+.spv-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.spv-table th {
+  background: #334155;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  padding: 5.5px 8px;
+  font-size: 10px;
+}
+.spv-table td {
+  padding: 5px 8px;
+  border-top: 1px solid var(--prs-border);
+  color: var(--prs-body);
+  line-height: 1.35;
+}
+.spv-paper {
+  width: 100%;
+  height: 100%;
+  background: var(--prs-panel);
+  border-radius: 9px;
+  border: 1px solid var(--prs-border);
+  padding: 10px 11px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr;
+  gap: 8px;
+  align-items: center;
+}
+.spv-paper-text h5 {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  color: var(--prs-text);
+}
+.spv-paper-text p {
+  margin: 0 0 5px;
+  font-size: 9px;
+  line-height: 1.45;
+  color: var(--prs-muted);
+}
+.spv-ppt-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+}
+.spv-slide-back {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 60%;
+  height: 82%;
+  border-radius: 8px;
+  background: var(--prs-panel);
+  border: 1px solid var(--prs-border);
+  padding: 9px;
+}
+.spv-slide-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--prs-muted);
+  margin-bottom: 8px;
+}
+.spv-slide-bar {
+  height: 18px;
+  border-radius: 4px;
+  background: var(--prs-tag-bg);
+}
+.spv-slide-bar.is-accent {
+  background: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 16%, transparent);
+}
+.spv-slide-arrow {
+  text-align: center;
+  font-size: 10px;
+  color: var(--prs-muted);
+  margin: 4px 0;
+}
+.spv-slide-front {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 72%;
+  height: 82%;
+  border-radius: 9px;
+  background: var(--prs-panel);
+  border: 1px solid var(--prs-border);
+  padding: 11px 13px;
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+}
+.spv-slide-front h5 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--prs-text);
+  border-bottom: 2px solid var(--prs-brand, var(--prs-primary));
+  padding-bottom: 3px;
+  display: inline-block;
+}
+.spv-slide-front ul {
+  margin: 4px 0 0;
+  padding-left: 14px;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--prs-body);
+}
+.spv-diff {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.spv-diff-box {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--prs-border);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.spv-diff-box p {
+  margin: 2px 0 0;
+  color: var(--prs-body);
+}
+.spv-diff-box.is-before {
+  background: rgba(239, 68, 68, 0.07);
+  border-color: rgba(239, 68, 68, 0.22);
+}
+.spv-diff-box.is-after {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+.spv-diff-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.spv-diff-box.is-before .spv-diff-tag { color: #dc2626; }
+.spv-diff-box.is-after .spv-diff-tag { color: #059669; }
+.spv-threeline {
+  width: 100%;
+  background: var(--prs-panel);
+  border-radius: 9px;
+  border: 1px solid var(--prs-border);
+  padding: 9px 11px;
+  font-size: 10px;
+}
+.spv-tl-title {
+  font-weight: 700;
+  margin-bottom: 5px;
+  text-align: center;
+  color: var(--prs-text);
+}
+.spv-threeline table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.6px solid var(--prs-text);
+  border-bottom: 1.6px solid var(--prs-text);
+}
+.spv-threeline th {
+  border-bottom: 1px solid var(--prs-text);
+  padding: 3.5px 4px;
+  text-align: right;
+  font-weight: 650;
+}
+.spv-threeline th:first-child,
+.spv-threeline td:first-child { text-align: left; }
+.spv-threeline td {
+  padding: 3px 4px;
+  text-align: right;
+  color: var(--prs-body);
+}
+.spv-threeline .is-sig {
+  color: var(--prs-brand, var(--prs-primary));
+  font-weight: 700;
+}
+.spv-bilingual {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--prs-panel);
+  border-radius: 9px;
+  border: 1px solid var(--prs-border);
+  padding: 10px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.spv-bilingual > div:first-child {
+  border-right: 1px dashed var(--prs-border);
+  padding-right: 8px;
+  color: var(--prs-muted);
+}
+.spv-bilingual p { margin: 4px 0; }
+.spv-bilingual mark {
+  background: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 16%, transparent);
+  color: var(--prs-text);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+.spv-bilingual .is-accent { color: var(--prs-brand, var(--prs-primary)); }
+.spv-note-ok { color: #059669; font-weight: 600; font-size: 9.5px; }
+.spv-code-card {
+  width: 100%;
+  background: var(--prs-panel);
+  border-radius: 9px;
+  border: 1px solid var(--prs-border);
+  padding: 11px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--prs-body);
+}
+.spv-code-card .is-ok { color: #059669; font-weight: 700; }
+.spv-code-card .is-accent { color: var(--prs-brand, var(--prs-primary)); font-weight: 700; }
+
+/* 详情抽屉前置高清预览舞台 */
+.drawer-visual-stage {
+  padding: 12px;
+  border-radius: 11px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-bg);
+}
+
+/* 发现首页中下段：工作流钩子 + 新手必看钩子 */
+.discover-strip-section {
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid var(--prs-border);
+}
+.discover-wf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.discover-wf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+.discover-wf-card:hover {
+  border-color: var(--prs-brand, var(--prs-primary));
+  transform: translateY(-2px);
+}
+.discover-wf-card strong {
+  font-size: 15px;
+  font-weight: 680;
+  color: var(--prs-text);
+}
+.discover-wf-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--prs-muted);
+}
+.discover-wf-steps-count {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--prs-brand, var(--prs-primary));
+}
+.discover-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.discover-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+.discover-guide-card:hover {
+  border-color: var(--prs-brand, var(--prs-primary));
+  transform: translateY(-2px);
+}
+.discover-guide-tag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 11%, transparent);
+  color: var(--prs-brand, var(--prs-primary));
+  font-size: 11px;
+  font-weight: 620;
+}
+.discover-guide-card strong {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--prs-text);
+}
+.discover-guide-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--prs-muted);
+}
+
+/* 科研工作流专页 & 方案 A 三榜排行榜专页 */
+.workflow-page,
+.leaderboard-page {
+  padding: 12px 0 40px;
+}
+.workflow-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.workflow-page-header h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+  color: var(--prs-text);
+}
+.workflow-page-header p {
+  margin: 0;
+  max-width: 680px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--prs-muted);
+}
+.workflow-tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.workflow-pill {
+  height: 35px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  color: var(--prs-body);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.workflow-pill:hover {
+  border-color: var(--prs-brand, var(--prs-primary));
+  color: var(--prs-text);
+}
+.workflow-pill.is-active {
+  background: var(--prs-selected, var(--prs-text));
+  border-color: var(--prs-selected, var(--prs-text));
+  color: var(--prs-on-selected, #ffffff);
+}
+.workflow-tagline {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--prs-muted);
+}
+.workflow-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.workflow-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 15px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+.workflow-step-card:hover {
+  border-color: var(--prs-brand, var(--prs-primary));
+  transform: translateY(-2px);
+}
+.workflow-step-stage {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--prs-brand, var(--prs-primary));
+}
+.workflow-step-card h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 680;
+  color: var(--prs-text);
+}
+.workflow-step-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--prs-muted);
+}
+.workflow-step-repo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--prs-muted);
+}
+.workflow-step-repo code {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--prs-tag-bg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workflow-step-cta {
+  margin-top: auto;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-bg);
+  color: var(--prs-text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.workflow-step-card:hover .workflow-step-cta {
+  border-color: var(--prs-brand, var(--prs-primary));
+  color: var(--prs-brand, var(--prs-primary));
+}
+.workflow-bottom-banner {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.workflow-bottom-banner strong {
+  display: block;
+  font-size: 15.5px;
+  color: var(--prs-text);
+  margin-bottom: 4px;
+}
+.workflow-bottom-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--prs-muted);
+}
+
+/* 三榜排行榜列表 */
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 150px 84px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 13px;
+  border: 1px solid var(--prs-border);
+  background: var(--prs-panel);
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.leaderboard-row:hover {
+  border-color: var(--prs-brand, var(--prs-primary));
+  transform: translateY(-1px);
+}
+.leaderboard-rank {
+  font-size: 16px;
+  font-weight: 760;
+  color: var(--prs-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.leaderboard-rank.is-top {
+  color: var(--prs-brand, var(--prs-primary));
+}
+.leaderboard-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.leaderboard-title-line strong {
+  font-size: 15px;
+  color: var(--prs-text);
+}
+.leaderboard-owner {
+  font-size: 12px;
+  color: var(--prs-muted);
+}
+.leaderboard-main p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--prs-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leaderboard-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.leaderboard-stars {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--prs-text);
+}
+.leaderboard-delta {
+  font-size: 11.5px;
+  font-weight: 620;
+  color: var(--prs-brand, var(--prs-primary));
+}
+.leaderboard-cta {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--prs-brand, var(--prs-primary));
+  text-align: right;
+  white-space: nowrap;
+}
+.leaderboard-foot {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .discover-hero {
+    grid-template-columns: 1fr;
+    padding: 18px 0 16px;
+  }
+  .discover-hero-art {
+    display: none;
+  }
+  .discover-tasks-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 0 20px;
+  }
+  .discover-skills-grid,
+  .discover-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .discover-wf-grid,
+  .workflow-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .discover-task-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .discover-task-label {
+    font-size: 12px;
+  }
+  .discover-skills-grid,
+  .discover-wf-grid,
+  .discover-guides-grid,
+  .workflow-steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .leaderboard-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    padding: 12px 14px;
+  }
+  .leaderboard-cta {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    新手指南 · 博客专栏列表页 + 沉浸式文章详情页
    ========================================================================== */
 .guides-blog-header {

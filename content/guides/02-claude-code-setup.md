@@ -58,7 +58,7 @@ updated: 2026-12-22
 
 ### 方法二：手动下载 ZIP 拖入 `.claude/skills/`
 
-如果校园网限制导致拉取超时，可先按 [《外网怎么用不封号》](#guide/network-and-account-safety) 开启代理的 **TUN 模式**；或者直接在 GitHub 点绿色 `<> Code → Download ZIP` 解压，把含 `SKILL.md` 的文件夹拖进论文目录下的 `.claude/skills/` 目录（隐藏文件夹显示快捷键见 [《GitHub 零基础上手》](#guide/github-basics)）：
+如果校园网限制导致拉取超时，可先按 [《外网怎么用不封号》](#guide/network-and-account-safety) 开启代理的 **TUN 模式**；或者直接在 GitHub 点绿色 `<> Code → Download ZIP` 解压，把含 `SKILL.md` 的文件夹拖进论文目录下的 `.claude/skills/` 目录（隐藏文件夹显示快捷键见 [《GitHub 零基础上手》](#guide/github-beginner-guide)）：
 
 ![GitHub 下载实录：点击绿色 Code → Download ZIP 下载压缩包，解压后拖入 .claude/skills/ 即可](guides/github-download-zip.png)
 

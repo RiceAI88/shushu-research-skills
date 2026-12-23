@@ -16,6 +16,8 @@ import { trackEvent } from "../analytics";
 import { PlatformTags, InstallationMode } from "./PracticalInfo";
 import { InstallationActions } from "./InstallationActions";
 import { OutputPreviewCard } from "./OutputPreviewCard";
+import { SkillPreviewVisual } from "./SkillPreviewVisual";
+import { FEATURED_DISCOVER_SKILLS } from "../discoverData";
 import { useFeedback } from "./FeedbackProvider";
 import { copyText } from "../clipboard";
 
@@ -120,12 +122,33 @@ export function SkillUsageGuide({
     }
   };
 
+  const featuredVisual = FEATURED_DISCOVER_SKILLS.find(
+    (f) => f.repo.toLowerCase() === String(item?.repo || "").toLowerCase(),
+  );
+
   return (
     <section
       className="usage-guide-flow"
       data-testid="skill-usage-guide"
       aria-label={zh ? "快速上手指南" : "Quick start guide"}
     >
+      {/* 第 0 步（第一眼先看效果）：有可视化产出预览的优先展示高清预览，再附典型产出示意 */}
+      {featuredVisual && (
+        <div className="usage-step drawer-module-card drawer-visual-preview-card" data-testid="drawer-visual-preview">
+          <div className="usage-step-header">
+            <span className="usage-step-num" aria-hidden="true">
+              ★
+            </span>
+            <h3>{zh ? "装前先看效果：典型产出预览" : "Preview Before Installing"}</h3>
+            <span className="usage-scenario-tag">{zh ? "所见即所得" : "Output Preview"}</span>
+          </div>
+          <div className="drawer-visual-stage">
+            <SkillPreviewVisual type={featuredVisual.previewType} lang={lang} />
+          </div>
+        </div>
+      )}
+      <OutputPreviewCard item={item} lang={lang} />
+
       {/* 第 1 步：准备 AI Agent 与运行环境 */}
       <EnvironmentStep className="usage-step drawer-module-card">
         <EnvironmentHeading className="usage-step-header">
@@ -661,7 +684,6 @@ export function SkillUsageGuide({
         </div>
       )}
 
-      <OutputPreviewCard item={item} lang={lang} />
       {onOpenGuide && (
         <p className="drawer-guide-footnote">
           <span>

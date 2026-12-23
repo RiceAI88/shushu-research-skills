@@ -1,0 +1,495 @@
+import React, { useMemo, useState } from "react";
+import { StarFilled, StarOutlined } from "@ant-design/icons";
+import { DISCIPLINES } from "../disciplines";
+import {
+  DISCOVER_TASKS,
+  FEATURED_DISCOVER_SKILLS,
+  RESEARCH_WORKFLOWS,
+} from "../discoverData";
+import { SkillPreviewVisual } from "./SkillPreviewVisual";
+import { trackEvent } from "../analytics";
+
+const TASK_ICONS = {
+  find: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="11" cy="11" r="7.5" />
+      <path d="m20 20-4-4" />
+    </svg>
+  ),
+  read: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5v-13Z" />
+      <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5v-13Z" />
+    </svg>
+  ),
+  write: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
+  ),
+  figures: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="8.5" cy="9.5" r="1.5" />
+      <path d="m21 16-5-5-4 4-2.5-2.5L3 19" />
+    </svg>
+  ),
+  analyze: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 20h18" />
+      <rect x="5" y="12" width="3" height="8" rx="1" />
+      <rect x="10.5" y="7" width="3" height="13" rx="1" />
+      <rect x="16" y="4" width="3" height="16" rx="1" />
+    </svg>
+  ),
+  reproduce: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10 3v6l-5.5 9.2A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.8L14 9V3" />
+      <path d="M8.5 3h7" />
+    </svg>
+  ),
+  review: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+      <path d="m9 15 2 2 4-4" />
+    </svg>
+  ),
+  slides: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M12 16v5M8 21h8M8 12v-2M12 12V8M16 12v-3" />
+    </svg>
+  ),
+};
+
+const QUICK_HINTS = {
+  zh: [
+    { label: "文献综述矩阵", query: "文献综述" },
+    { label: "去AI味润色", query: "去AI味" },
+    { label: "Stata 三线表", query: "三线表" },
+    { label: "论文级绘图", query: "科研绘图" },
+    { label: "知网检索", query: "知网" },
+    { label: "审稿 Rebuttal", query: "Rebuttal" },
+  ],
+  en: [
+    { label: "Literature matrix", query: "literature review" },
+    { label: "De-AI polish", query: "humanizer" },
+    { label: "Stata tables", query: "Stata" },
+    { label: "Publication figures", query: "figures" },
+    { label: "Zotero workflow", query: "Zotero" },
+    { label: "Rebuttal", query: "rebuttal" },
+  ],
+};
+
+const STARTER_GUIDES_HOOK = [
+  {
+    slug: "network-and-account-safety",
+    tag_zh: "入门准备 · 必看",
+    tag_en: "Setup · Essential",
+    title_zh: "外网怎么用不封号？以 Clash Verge 为例讲透代理与防封设置",
+    title_en: "Network & Anti-Ban Setup Guide (Clash Verge)",
+    desc_zh: "配实录截图讲透 TUN 虚拟网卡、固定节点与桌面客户端连不上排查。",
+    desc_en: "Step-by-step TUN mode and stable-node setup with real screenshots.",
+  },
+  {
+    slug: "antigravity-qr-verification",
+    tag_zh: "账号验证 · 实测有效",
+    tag_en: "Verification · Tested",
+    title_zh: "被 Antigravity 弹 Verify 扫码/扫脸卡疯了？苹果/安卓亲测通关法",
+    title_en: "Fix Antigravity Verify QR & Live Selfie Checks",
+    desc_zh: "iPhone / 安卓实拍步骤与扫脸报 400 解决办法，零废话直通工作区。",
+    desc_en: "Verified iOS and Android steps plus 400 error troubleshooting.",
+  },
+  {
+    slug: "codex-phone-verification-and-otp",
+    tag_zh: "账号验证 · 附 OTP 教程",
+    tag_en: "Codex · OTP Guide",
+    title_zh: "Codex 登录卡在「电话号码是必填项」？顺手开启 OTP 防二次验证",
+    title_en: "Bypass Codex Phone Loop & Enable OTP 2FA",
+    desc_zh: "解决强制绑手机提示，并配实录图开启身份验证器彻底稳住账号。",
+    desc_en: "Resolve forced phone checks and lock in authenticator 2FA.",
+  },
+];
+
+function formatCompactStars(n) {
+  if (!Number.isFinite(n)) return "";
+  if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+  return String(n);
+}
+
+export function DiscoverHome({
+  items,
+  totalSkillsCount,
+  state,
+  update,
+  onOpenRepo,
+  onOpenGuide,
+  onOpenCatalog,
+  onOpenWorkflow,
+}) {
+  const zh = state.lang === "zh";
+  const [draftQuery, setDraftQuery] = useState("");
+  const [platformFilter, setPlatformFilter] = useState("all");
+
+  const repoMap = useMemo(
+    () => new Map(items.map((it) => [it.repo.toLowerCase(), it])),
+    [items],
+  );
+
+  const featuredCards = useMemo(() => {
+    return FEATURED_DISCOVER_SKILLS.map((card) => {
+      const live = repoMap.get(card.repo.toLowerCase());
+      return {
+        ...card,
+        stars: live?.stars || 0,
+      };
+    }).filter((card) => {
+      if (platformFilter === "all") return true;
+      return card.platform.toLowerCase().includes(platformFilter.toLowerCase());
+    });
+  }, [repoMap, platformFilter]);
+
+  const handleSubmitSearch = (e) => {
+    e?.preventDefault?.();
+    const q = draftQuery.trim();
+    trackEvent("discover_search_submit", { query: q || "(all)" });
+    onOpenCatalog({ query: q });
+  };
+
+  const handleClickTask = (task) => {
+    trackEvent("discover_click_task", { task: task.id });
+    if (task.mode === "stage") {
+      onOpenCatalog({ stage: task.id, task: "all" });
+    } else {
+      onOpenCatalog({ task: task.id, stage: "" });
+    }
+  };
+
+  const handleToggleFavorite = (e, repo) => {
+    e.stopPropagation();
+    const exists = state.favorites.includes(repo);
+    update((s) => ({
+      ...s,
+      favorites: exists
+        ? s.favorites.filter((r) => r !== repo)
+        : [...s.favorites, repo],
+    }));
+  };
+
+  return (
+    <div className="discover-home" data-testid="discover-home">
+      {/* 1. Hero 首屏：左文右插画，沿用原站极净瓷白/深色曜石色系 */}
+      <section className="discover-hero">
+        <div className="discover-hero-copy">
+          <h1 className="discover-hero-title">
+            {zh ? (
+              <>
+                你想解决什么<em>科研问题</em>？
+              </>
+            ) : (
+              <>
+                What <em>research task</em> are you solving?
+              </>
+            )}
+          </h1>
+          <p className="discover-hero-sub">
+            {zh
+              ? "按任务找 AI Skills，先看真实效果，再一键装进客户端上手。"
+              : "Pick AI Skills by research task, preview real outputs, and install in one click."}
+          </p>
+
+          <form className="discover-search-form" onSubmit={handleSubmitSearch}>
+            <div className="discover-search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5" />
+                <path d="m20 20-4-4" />
+              </svg>
+              <input
+                type="search"
+                value={draftQuery}
+                onChange={(e) => setDraftQuery(e.target.value)}
+                placeholder={
+                  zh
+                    ? "试试「把多篇论文整理成文献对比表」或搜 去AI味 / 三线表 / 知网"
+                    : 'Try "literature review matrix", "Stata", "figures", or "humanizer"'
+                }
+                aria-label={zh ? "搜索科研 Skills" : "Search research Skills"}
+                data-testid="discover-search-input"
+              />
+              <button type="submit" className="discover-search-submit" data-testid="discover-search-submit">
+                {zh ? "搜索" : "Search"}
+              </button>
+            </div>
+            <div className="discover-quick-hints">
+              <span>{zh ? "大家常搜：" : "Popular:"}</span>
+              {(QUICK_HINTS[zh ? "zh" : "en"]).map((chip) => (
+                <button
+                  key={chip.query}
+                  type="button"
+                  className="discover-quick-chip"
+                  onClick={() => onOpenCatalog({ query: chip.query })}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          </form>
+        </div>
+
+        {/* 右侧极简学术鼠鼠矢量插画（100% 复用原站 CSS 色系，深浅主题自适应） */}
+        <div className="discover-hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 174C82 118 202 60 394 92" stroke="var(--prs-brand, var(--prs-primary))" strokeOpacity="0.34" strokeWidth="1.4" />
+            <path d="M44 216C128 190 262 184 384 150" stroke="var(--prs-text)" strokeOpacity="0.14" strokeWidth="1.2" strokeDasharray="4 4" />
+            <circle cx="52" cy="152" r="4" fill="var(--prs-brand, var(--prs-primary))" />
+            <circle cx="368" cy="89" r="3.5" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.7" />
+            <circle cx="132" cy="52" r="2.5" fill="var(--prs-text)" fillOpacity="0.24" />
+
+            <g transform="translate(216, 164)">
+              <rect x="6" y="34" width="154" height="28" rx="6" fill="var(--prs-brand, var(--prs-primary))" stroke="var(--prs-text)" strokeWidth="1.6" />
+              <text x="83" y="52" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="700">
+                {zh ? "科研工具与实践" : "Research Skills"}
+              </text>
+              <rect x="0" y="6" width="150" height="28" rx="6" fill="#475569" stroke="var(--prs-text)" strokeWidth="1.6" />
+              <text x="75" y="24" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="700">
+                {zh ? "学术研究方法" : "Methodology"}
+              </text>
+            </g>
+
+            <g transform="translate(74, 96) rotate(-5)">
+              <rect width="124" height="104" rx="10" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.7" />
+              <line x1="16" y1="20" x2="72" y2="20" stroke="var(--prs-muted)" strokeWidth="2" strokeLinecap="round" />
+              <line x1="16" y1="30" x2="104" y2="30" stroke="var(--prs-border)" strokeWidth="1.6" strokeLinecap="round" />
+              <line x1="16" y1="86" x2="108" y2="86" stroke="var(--prs-text)" strokeOpacity="0.35" strokeWidth="1.4" />
+              <line x1="16" y1="42" x2="16" y2="86" stroke="var(--prs-text)" strokeOpacity="0.35" strokeWidth="1.4" />
+              <polyline points="20,76 42,64 64,69 86,50 104,43" stroke="var(--prs-brand, var(--prs-primary))" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="42" cy="64" r="3" fill="var(--prs-brand, var(--prs-primary))" />
+              <circle cx="86" cy="50" r="3" fill="var(--prs-brand, var(--prs-primary))" />
+              <circle cx="104" cy="43" r="3.5" fill="var(--prs-brand, var(--prs-primary))" />
+            </g>
+
+            <g transform="translate(216, 40)">
+              <circle cx="24" cy="24" r="18" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+              <circle cx="24" cy="24" r="10" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.18" />
+              <circle cx="88" cy="22" r="18" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+              <circle cx="88" cy="22" r="10" fill="var(--prs-brand, var(--prs-primary))" fillOpacity="0.18" />
+              <path d="M16 74C16 40 34 22 60 22C86 22 104 42 104 78C104 108 92 128 60 128C28 128 16 108 16 74Z" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+              <circle cx="44" cy="62" r="12" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+              <circle cx="74" cy="62" r="12" fill="var(--prs-panel)" stroke="var(--prs-text)" strokeWidth="1.9" />
+              <line x1="56" y1="62" x2="62" y2="62" stroke="var(--prs-text)" strokeWidth="1.9" />
+              <circle cx="45" cy="62" r="2.8" fill="var(--prs-text)" />
+              <circle cx="73" cy="62" r="2.8" fill="var(--prs-text)" />
+              <ellipse cx="59" cy="74" rx="4" ry="2.8" fill="var(--prs-brand, var(--prs-primary))" />
+              <path d="M53 81C56 85 62 85 65 81" stroke="var(--prs-text)" strokeWidth="1.8" strokeLinecap="round" />
+              <g transform="translate(-38, 56)">
+                <circle cx="24" cy="24" r="19" fill="color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 12%, transparent)" stroke="var(--prs-text)" strokeWidth="2.1" />
+                <line x1="38" y1="38" x2="54" y2="54" stroke="var(--prs-text)" strokeWidth="4" strokeLinecap="round" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      {/* 2. 8 大科研任务图标金刚区（点击直接跳入分类搜索页并自动带入该任务） */}
+      <section className="discover-tasks-bar" aria-label={zh ? "按科研任务查找" : "Browse by research task"}>
+        {DISCOVER_TASKS.map((task) => (
+          <button
+            key={task.id}
+            type="button"
+            className="discover-task-tile"
+            data-testid={`discover-task-${task.id}`}
+            onClick={() => handleClickTask(task)}
+          >
+            <span className="discover-task-icon" aria-hidden="true">
+              {TASK_ICONS[task.id]}
+            </span>
+            <span className="discover-task-label">{zh ? task.zh : task.en}</span>
+          </button>
+        ))}
+      </section>
+
+      {/* 3. 精选 Skills（先看真实产出效果） */}
+      <section className="discover-featured-section" aria-labelledby="discover-featured-heading">
+        <div className="discover-section-head">
+          <div className="discover-section-title">
+            <h2 id="discover-featured-heading">{zh ? "精选 Skills" : "Featured Skills"}</h2>
+            <span>
+              {zh
+                ? `实测精选 ${featuredCards.length} 款 · 先看效果再装`
+                : `${featuredCards.length} curated picks with visual output previews`}
+            </span>
+          </div>
+          <div className="discover-section-controls">
+            <select
+              className="discover-select"
+              aria-label={zh ? "按学科跳转分类搜索" : "Filter by discipline"}
+              value="all"
+              onChange={(e) => {
+                if (e.target.value !== "all") {
+                  onOpenCatalog({ discipline: e.target.value, sort: "fit" });
+                }
+              }}
+            >
+              <option value="all">{zh ? "全部学科" : "All Disciplines"}</option>
+              {DISCIPLINES.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {zh ? d.zh : d.en}
+                </option>
+              ))}
+            </select>
+            <select
+              className="discover-select"
+              aria-label={zh ? "按平台筛选精选" : "Filter featured by platform"}
+              value={platformFilter}
+              onChange={(e) => setPlatformFilter(e.target.value)}
+            >
+              <option value="all">{zh ? "全部平台" : "All Platforms"}</option>
+              <option value="Claude Code">Claude Code</option>
+              <option value="Codex">Codex</option>
+              <option value="Antigravity">Antigravity</option>
+            </select>
+            <button
+              type="button"
+              className="discover-view-all"
+              data-testid="discover-view-all"
+              onClick={() => onOpenCatalog({})}
+            >
+              {zh ? `查看全部 ${totalSkillsCount} 款 →` : `View all ${totalSkillsCount} →`}
+            </button>
+          </div>
+        </div>
+
+        <div className="discover-skills-grid">
+          {featuredCards.map((card) => {
+            const saved = state.favorites.includes(card.repo);
+            return (
+              <article
+                key={card.repo}
+                className="discover-skill-card"
+                data-testid="discover-skill-card"
+                onClick={() => {
+                  trackEvent("discover_open_skill", { repo: card.repo });
+                  onOpenRepo(card.repo);
+                }}
+              >
+                <div className="discover-card-preview">
+                  <SkillPreviewVisual type={card.previewType} lang={state.lang} />
+                  <span className="discover-preview-badge">
+                    {zh ? "效果预览" : "Preview"}
+                  </span>
+                </div>
+                <div className="discover-card-body">
+                  <div className="discover-card-head">
+                    <h3>{zh ? card.title_zh : card.title_en}</h3>
+                    <button
+                      type="button"
+                      className={`discover-save-btn${saved ? " is-saved" : ""}`}
+                      aria-label={zh ? "收藏" : "Save"}
+                      aria-pressed={saved}
+                      onClick={(e) => handleToggleFavorite(e, card.repo)}
+                    >
+                      {saved ? <StarFilled /> : <StarOutlined />}
+                    </button>
+                  </div>
+                  <p className="discover-card-desc">
+                    {zh ? card.desc_zh : card.desc_en}
+                  </p>
+                  <div className="discover-card-tags">
+                    {card.cnFriendly ? (
+                      <span className="discover-mini-tag is-cn">
+                        {zh ? "中文论文友好" : "CN Friendly"}
+                      </span>
+                    ) : (
+                      <span className="discover-mini-tag">
+                        {zh ? "英文 SCI" : "English SCI"}
+                      </span>
+                    )}
+                    <span className="discover-mini-tag">
+                      {zh ? card.threshold_zh : card.threshold_en}
+                    </span>
+                  </div>
+                  <div className="discover-card-foot">
+                    <div className="discover-card-meta">
+                      <span className="discover-platform-pill">{card.platform}</span>
+                      {card.stars > 0 && (
+                        <span className="discover-stars-mini">★ {formatCompactStars(card.stars)}</span>
+                      )}
+                    </div>
+                    <span className="discover-card-cta">
+                      {zh ? "查看教程 →" : "View guide →"}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. 中段承接钩子：热门论文工作流预览（照顾只往下滑不点顶栏的新访客） */}
+      <section className="discover-strip-section" aria-labelledby="discover-wf-heading">
+        <div className="discover-section-head">
+          <div className="discover-section-title">
+            <h2 id="discover-wf-heading">{zh ? "按写论文工序配齐一套" : "End-to-End Paper Workflows"}</h2>
+            <span>{zh ? "不知道每一步配哪款？按科研阶段跟着走" : "Step-by-step Skill recipes for your paper"}</span>
+          </div>
+          <button
+            type="button"
+            className="discover-view-all"
+            onClick={() => onOpenWorkflow()}
+          >
+            {zh ? "查看全部工作流 →" : "All workflows →"}
+          </button>
+        </div>
+        <div className="discover-wf-grid">
+          {RESEARCH_WORKFLOWS.map((wf) => (
+            <button
+              key={wf.id}
+              type="button"
+              className="discover-wf-card"
+              onClick={() => onOpenWorkflow(wf.id)}
+            >
+              <strong>{zh ? wf.name_zh : wf.name_en}</strong>
+              <p>{zh ? wf.tagline_zh : wf.tagline_en}</p>
+              <span className="discover-wf-steps-count">
+                {zh ? `${wf.steps.length} 步配齐 · 进入工作流 →` : `${wf.steps.length} steps →`}
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. 底部新手兜底：装机与验证排错必看（接住手机端与纯新手流量） */}
+      <section className="discover-strip-section" aria-labelledby="discover-guides-heading">
+        <div className="discover-section-head">
+          <div className="discover-section-title">
+            <h2 id="discover-guides-heading">{zh ? "第一次用？先看装机与验证排错" : "New Here? Setup & Verification Guides"}</h2>
+            <span>{zh ? "真实界面实录截图，解决外网、装客户端与扫码验证卡点" : "Real screenshot tutorials for proxy, setup, and login checks"}</span>
+          </div>
+          <button
+            type="button"
+            className="discover-view-all"
+            onClick={() => onOpenGuide("")}
+          >
+            {zh ? "查看全部 10 篇指南 →" : "All 10 guides →"}
+          </button>
+        </div>
+        <div className="discover-guides-grid">
+          {STARTER_GUIDES_HOOK.map((g) => (
+            <button
+              key={g.slug}
+              type="button"
+              className="discover-guide-card"
+              onClick={() => onOpenGuide(g.slug)}
+            >
+              <span className="discover-guide-tag">{zh ? g.tag_zh : g.tag_en}</span>
+              <strong>{zh ? g.title_zh : g.title_en}</strong>
+              <p>{zh ? g.desc_zh : g.desc_en}</p>
+            </button>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

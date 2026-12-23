@@ -1,0 +1,133 @@
+import React, { useMemo, useState } from "react";
+import { RESEARCH_WORKFLOWS } from "../discoverData";
+import { trackEvent } from "../analytics";
+
+export default function WorkflowPage({
+  items,
+  lang = "zh",
+  initialWorkflowId = "",
+  onOpenRepo,
+  onOpenCatalog,
+  onOpenGuide,
+}) {
+  const zh = lang === "zh";
+  const [activeId, setActiveId] = useState(
+    RESEARCH_WORKFLOWS.some((w) => w.id === initialWorkflowId)
+      ? initialWorkflowId
+      : RESEARCH_WORKFLOWS[0].id,
+  );
+
+  const repoMap = useMemo(
+    () => new Map(items.map((it) => [it.repo.toLowerCase(), it])),
+    [items],
+  );
+
+  const current =
+    RESEARCH_WORKFLOWS.find((w) => w.id === activeId) || RESEARCH_WORKFLOWS[0];
+
+  return (
+    <section
+      className="workflow-page"
+      data-testid="workflow-page"
+      aria-labelledby="workflow-page-heading"
+    >
+      <header className="workflow-page-header">
+        <div>
+          <span className="guides-blog-kicker">
+            {zh ? "科研工作流 · 按工序配齐" : "RESEARCH WORKFLOWS"}
+          </span>
+          <h2 id="workflow-page-heading">
+            {zh ? "写一篇论文，每一步该用哪款 Skill？" : "Step-by-Step Skill Recipes for Your Paper"}
+          </h2>
+          <p>
+            {zh
+              ? "挑选你当前所处的论文场景，按步骤点开任意工具即可先看效果预览、一键复制安装口令与提示词。"
+              : "Choose your paper track below. Click any step to preview outputs and copy setup prompts."}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="agent-guides-back-btn"
+          onClick={() => onOpenCatalog({})}
+        >
+          {zh ? "去分类搜索全部 677 款 →" : "Browse all Skills →"}
+        </button>
+      </header>
+
+      <div className="workflow-tab-strip" role="tablist" aria-label={zh ? "论文场景选择" : "Workflow tracks"}>
+        {RESEARCH_WORKFLOWS.map((wf) => (
+          <button
+            key={wf.id}
+            type="button"
+            role="tab"
+            aria-selected={wf.id === current.id}
+            className={`workflow-pill${wf.id === current.id ? " is-active" : ""}`}
+            onClick={() => {
+              setActiveId(wf.id);
+              trackEvent("switch_workflow_track", { track: wf.id });
+            }}
+          >
+            {zh ? wf.name_zh : wf.name_en}
+          </button>
+        ))}
+      </div>
+
+      <p className="workflow-tagline">{zh ? current.tagline_zh : current.tagline_en}</p>
+
+      <div className="workflow-steps-grid">
+        {current.steps.map((st) => {
+          const live = repoMap.get(st.repo.toLowerCase());
+          const stars = live?.stars ? `★ ${live.stars >= 1000 ? `${(live.stars / 1000).toFixed(1)}k` : live.stars}` : "";
+          return (
+            <article
+              key={st.repo + st.stage_zh}
+              className="workflow-step-card"
+              onClick={() => {
+                trackEvent("open_workflow_skill", { track: current.id, repo: st.repo });
+                onOpenRepo(st.repo);
+              }}
+            >
+              <span className="workflow-step-stage">
+                {zh ? st.stage_zh : st.stage_en}
+              </span>
+              <h3>{zh ? st.title_zh : st.title_en}</h3>
+              <p>{zh ? st.action_zh : st.action_en}</p>
+              <div className="workflow-step-repo">
+                <code>{st.repo}</code>
+                {stars && <span>{stars}</span>}
+              </div>
+              <button
+                type="button"
+                className="workflow-step-cta"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenRepo(st.repo);
+                }}
+              >
+                {zh ? "看效果 & 复制安装口令 →" : "Preview & install →"}
+              </button>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="workflow-bottom-banner">
+        <div>
+          <strong>{zh ? "还没装好本地 AI 客户端？" : "Haven't installed a local AI client yet?"}</strong>
+          <p>
+            {zh
+              ? "先看新手指南，5 分钟用鼠标装好 Antigravity / Claude Code / Codex，无需敲命令。"
+              : "Follow our visual setup guides to install Antigravity, Claude Code, or Codex in 5 minutes."}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="agent-finish-btn"
+          onClick={() => onOpenGuide("")}
+        >
+          {zh ? "查看新手装机指南 →" : "Open Starter Guides →"}
+        </button>
+      </div>
+    </section>
+  );
+}

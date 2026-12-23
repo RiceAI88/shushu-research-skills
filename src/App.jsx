@@ -81,6 +81,10 @@ import {
   RepositoryDrawerDialog,
   preloadRepositoryDrawer,
 } from "./components/RepositoryDrawerDialog";
+import { DiscoverHome } from "./components/DiscoverHome";
+import { TASK_SUBFILTERS } from "./discoverData";
+const WorkflowPage = lazy(() => import("./components/WorkflowPage"));
+const LeaderboardPage = lazy(() => import("./components/LeaderboardPage"));
 const CommunityDialog = lazy(() => import("./components/CommunityCard"));
 const preloadCommunityQr = () => {
   import("./components/CommunityCard").then((m) => m.preloadCommunityQr?.());
@@ -168,6 +172,7 @@ const defaults = {
   lang: window.ARS_DEFAULT_LANG || "zh",
   theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
   view: "card",
+  section: studioPreview ? "discover" : "ranking",
 };
 const base = import.meta.env.BASE_URL;
 const taskLabels = {
@@ -255,8 +260,10 @@ export default function App() {
     const seedSerialized = matchesLanding
       ? serializeState(restoreState(storage, landingHash, defaults, items))
       : "";
+    const cleanHash =
+      studioPreview && hash === "#section=discover" ? "" : hash;
     const nextHash =
-      matchesLanding && !location.hash && hash === seedSerialized ? "" : hash;
+      matchesLanding && !location.hash && hash === seedSerialized ? "" : cleanHash;
     if (location.pathname !== nextPathname || location.hash !== nextHash)
       window.history.replaceState(
         null,
@@ -422,7 +429,34 @@ function Dashboard({ state, update, switchLang }) {
   const [recommendRequested, setRecommendRequested] = useState(false);
   const [recommendOpen, setRecommendOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [workflowTrack, setWorkflowTrack] = useState("");
   const navRef = useRef(null);
+
+  // 统一收口跳转至「分类搜索页（677 款全量库）」，承接首页搜索、8 大任务、学科直达与排行榜查看全部
+  const openCatalog = useCallback(
+    (overrides = {}) => {
+      setMobileMenuOpen(false);
+      update((s) => ({
+        ...s,
+        section: "ranking",
+        query: overrides.query !== undefined ? overrides.query : "",
+        task: overrides.task !== undefined ? overrides.task : "all",
+        category: "all",
+        stage: overrides.stage !== undefined ? overrides.stage : "",
+        discipline: overrides.discipline !== undefined ? overrides.discipline : "all",
+        major: overrides.major !== undefined ? overrides.major : "all",
+        agent: overrides.agent !== undefined ? overrides.agent : "all",
+        sort: overrides.sort !== undefined ? overrides.sort : overrides.discipline && overrides.discipline !== "all" ? "fit" : "rank",
+        favOnly: overrides.favOnly !== undefined ? overrides.favOnly : false,
+        pack: [],
+        packTitle: "",
+        todayOnly: "",
+        newOnly: false,
+      }));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    [update],
+  );
   const [botOpen, setBotOpen] = useState(false);
   const [botRequested, setBotRequested] = useState(false);
   const [botInitialQuery, setBotInitialQuery] = useState("");
@@ -787,7 +821,23 @@ function Dashboard({ state, update, switchLang }) {
           className={`site-nav container${mobileMenuOpen ? " is-mobile-open" : ""}`}
           aria-label="Primary"
         >
-          <a className="brand" href={base}>
+          <a
+            className="brand"
+            href={base}
+            onClick={(e) => {
+              if (studioPreview && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                update((s) => ({
+                  ...s,
+                  section: "discover",
+                  repo: null,
+                  guide: "",
+                }));
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+          >
             <span className="brand-mark">
               <img
                 src={localFile("assets/hamster-logo.png")}
@@ -826,23 +876,32 @@ function Dashboard({ state, update, switchLang }) {
           <div id="site-nav-menu" className="nav-actions">
             <div className="nav-primary-group">
               <div
-                className="page-tabs nav-page-tabs"
+                className={`page-tabs nav-page-tabs${studioPreview ? " is-four-tabs" : ""}`}
                 data-section={state.section}
                 role="tablist"
                 aria-label={t("pageViews")}
               >
-                {["ranking", "insights", "guides"].map((section) => {
+                {(studioPreview
+                  ? ["discover", "workflow", "leaderboard", "guides"]
+                  : ["ranking", "insights", "guides"]
+                ).map((section) => {
                   const isGuides = section === "guides";
+                  const order = studioPreview
+                    ? ["discover", "workflow", "leaderboard", "guides"]
+                    : ["ranking", "insights", "guides"];
+                  const isSelected =
+                    state.section === section ||
+                    (studioPreview && section === "discover" && state.section === "ranking");
                   return (
                     <Button
                       key={section}
                       role="tab"
                       id={`tab-${section}`}
-                      data-testid={isGuides ? "nav-agent-guides" : undefined}
+                      data-testid={isGuides ? "nav-agent-guides" : `tab-${section}`}
                       href={isGuides ? localFile("guides/") : undefined}
-                      aria-selected={state.section === section}
+                      aria-selected={isSelected}
                       aria-controls={`panel-${section}`}
-                      tabIndex={state.section === section ? 0 : -1}
+                      tabIndex={isSelected ? 0 : -1}
                       onKeyDown={(event) => {
                         if (
                           ["ArrowLeft", "ArrowRight", "Home", "End"].includes(
@@ -850,13 +909,12 @@ function Dashboard({ state, update, switchLang }) {
                           )
                         ) {
                           event.preventDefault();
-                          const order = ["ranking", "insights", "guides"];
                           const idx = order.indexOf(section);
                           const next =
                             event.key === "Home"
-                              ? "ranking"
+                              ? order[0]
                               : event.key === "End"
-                                ? "guides"
+                                ? order[order.length - 1]
                                 : event.key === "ArrowRight"
                                   ? order[(idx + 1) % order.length]
                                   : order[(idx - 1 + order.length) % order.length];
@@ -876,15 +934,28 @@ function Dashboard({ state, update, switchLang }) {
                         }
                         setMobileMenuOpen(false);
                         update((s) => ({ ...s, section }));
+                        window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                     >
-                      {section === "ranking"
-                        ? t("tableTitle")
-                        : section === "insights"
-                          ? t("insightsTitle")
-                          : state.lang === "zh"
-                            ? "新手指南"
-                            : "Starter Guide"}
+                      {section === "discover"
+                        ? state.lang === "zh"
+                          ? "发现 Skills"
+                          : "Discover"
+                        : section === "workflow"
+                          ? state.lang === "zh"
+                            ? "科研工作流"
+                            : "Workflows"
+                          : section === "leaderboard"
+                            ? state.lang === "zh"
+                              ? "排行榜"
+                              : "Leaderboard"
+                            : section === "ranking"
+                              ? t("tableTitle")
+                              : section === "insights"
+                                ? t("insightsTitle")
+                                : state.lang === "zh"
+                                  ? "新手指南"
+                                  : "Starter Guide"}
                     </Button>
                   );
                 })}
@@ -971,7 +1042,7 @@ function Dashboard({ state, update, switchLang }) {
           atlas={showAtlas && (!studioPreview || showGraph) ? growth.atlas : null}
           generatedAt={dataset.metadata?.generated_at}
           className={`hero hero-centered container${state.section === "insights" ? " is-insights-compact" : ""}`}
-          hidden={state.section === "guides"}
+          hidden={!["ranking", "insights"].includes(state.section)}
         >
           {(weeklyEntry) => (<>
           {studioPreview && state.section === "ranking" && (
@@ -1127,8 +1198,24 @@ function Dashboard({ state, update, switchLang }) {
           "--ranking-filter-height": `${filterHeight + (stickySearchVisible ? 48 : 0)}px`,
         }}
       >
-        {state.section !== "guides" && (
+        {["ranking", "insights"].includes(state.section) && (
           <>
+            {studioPreview && state.section === "ranking" && (
+              <div className="catalog-return-bar">
+                <button
+                  type="button"
+                  className="guides-crumb-back"
+                  onClick={() => update((s) => ({ ...s, section: "discover" }))}
+                >
+                  {state.lang === "zh" ? "← 返回发现 Skills 首页" : "← Back to Discover"}
+                </button>
+                <span className="catalog-return-meta">
+                  {state.lang === "zh"
+                    ? `全量分类检索库 · 共收录 ${fmt(scopeItems.length)} 款科研 Skills`
+                    : `Full Catalog · ${fmt(scopeItems.length)} Research Skills`}
+                </span>
+              </div>
+            )}
             <section
               ref={filterRef}
               className="filters single-filter-bar"
@@ -1446,6 +1533,46 @@ function Dashboard({ state, update, switchLang }) {
               state={state}
               update={update}
             />
+            {studioPreview &&
+              state.section === "ranking" &&
+              state.task !== "all" &&
+              TASK_SUBFILTERS[state.task] && (
+                <div
+                  className="task-subfilters-bar"
+                  data-testid="task-subfilters-bar"
+                  role="group"
+                  aria-label={state.lang === "zh" ? "细分科研场景" : "Refined sub-scenarios"}
+                >
+                  <span className="task-subfilters-label">
+                    {state.lang === "zh" ? "细分场景：" : "Focus:"}
+                  </span>
+                  <button
+                    type="button"
+                    className={`task-subfilter-pill${!state.query?.trim() ? " is-active" : ""}`}
+                    onClick={() => update((s) => ({ ...s, query: "" }))}
+                  >
+                    {state.lang === "zh" ? "全部" : "All"}
+                  </button>
+                  {TASK_SUBFILTERS[state.task].map((sub) => {
+                    const active = state.query?.trim().toLowerCase() === sub.query.toLowerCase();
+                    return (
+                      <button
+                        key={sub.query}
+                        type="button"
+                        className={`task-subfilter-pill${active ? " is-active" : ""}`}
+                        onClick={() =>
+                          update((s) => ({
+                            ...s,
+                            query: active ? "" : sub.query,
+                          }))
+                        }
+                      >
+                        {state.lang === "zh" ? sub.label_zh : sub.label_en}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
         <ActiveFilters
           {...{ state, update, t }}
@@ -1457,6 +1584,60 @@ function Dashboard({ state, update, switchLang }) {
                 }
               />
           </>
+        )}
+        {state.section === "discover" && (
+          <div id="panel-discover" data-testid="panel-discover">
+            <DiscoverHome
+              items={items}
+              totalSkillsCount={scopeItems.length}
+              state={state}
+              update={update}
+              onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}
+              onOpenGuide={(slug) =>
+                update((s) => ({ ...s, section: "guides", guide: slug || "" }))
+              }
+              onOpenCatalog={openCatalog}
+              onOpenWorkflow={(trackId) => {
+                setWorkflowTrack(trackId || "");
+                update((s) => ({ ...s, section: "workflow" }));
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
+          </div>
+        )}
+        {state.section === "workflow" && (
+          <div id="panel-workflow" data-testid="panel-workflow">
+            <DeferredFeature
+              t={t}
+              loadingFallback={<OverlaySkeleton lang={state.lang} />}
+            >
+              <WorkflowPage
+                items={items}
+                lang={state.lang}
+                initialWorkflowId={workflowTrack}
+                onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}
+                onOpenCatalog={openCatalog}
+                onOpenGuide={(slug) =>
+                  update((s) => ({ ...s, section: "guides", guide: slug || "" }))
+                }
+              />
+            </DeferredFeature>
+          </div>
+        )}
+        {state.section === "leaderboard" && (
+          <div id="panel-leaderboard" data-testid="panel-leaderboard">
+            <DeferredFeature
+              t={t}
+              loadingFallback={<OverlaySkeleton lang={state.lang} />}
+            >
+              <LeaderboardPage
+                items={items}
+                lang={state.lang}
+                onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}
+                onOpenCatalog={openCatalog}
+              />
+            </DeferredFeature>
+          </div>
         )}
         {state.section === "guides" && (
           <div id="panel-guides" data-testid="panel-guides">

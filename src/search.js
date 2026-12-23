@@ -146,6 +146,26 @@ const groups = [
   },
   {
     task: "find",
+    queries: ["万方", "维普", "中文文献", "中文检索", "知网检索"],
+    terms: ["知网", "cnki", "文献检索", "literature search", "academic-search", "中文"],
+  },
+  {
+    task: "find",
+    queries: ["noteexpress", "endnote", "引文导出", "参考文献格式"],
+    terms: ["endnote", "zotero", "reference management", "参考文献", "citation"],
+  },
+  {
+    task: "analyze",
+    queries: ["三线表", "回归表", "基准回归", "稳健性检验"],
+    terms: ["三线表", "stata", "econometrics", "regression", "实证", "计量"],
+  },
+  {
+    task: "analyze",
+    queries: ["spss", "问卷统计", "问卷分析"],
+    terms: ["spss", "survey", "questionnaire", "统计分析", "statistical", "实证"],
+  },
+  {
+    task: "find",
     queries: [
       "文献管理",
       "参考文献管理",
