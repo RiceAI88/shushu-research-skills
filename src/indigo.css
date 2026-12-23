@@ -13408,7 +13408,7 @@ html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn,
 html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:hover,
 html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:active,
 html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:focus-visible {
-  font-weight: 560 !important;
+  font-weight: 400 !important;
   transform: none !important;
   box-shadow: none !important;
   border: 0 !important;
@@ -13422,7 +13422,7 @@ html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:hover {
 html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn[aria-selected="true"],
 html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:hover {
   color: var(--prs-text) !important;
-  font-weight: 560 !important;
+  font-weight: 400 !important;
 }
 
 /* 3. 顶栏极细 1px 光学竖分隔线 */

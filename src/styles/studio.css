@@ -42,7 +42,7 @@ html body .studio .site-nav .brand :is(i, small) {display: none}
 html body .studio .site-nav .brand-mark {width: 29px; height: 29px}
 html body .studio .site-nav .page-tabs::before {background: var(--prs-selected) !important; border-radius: 6px}
 html body .studio .site-nav .page-tabs .ant-btn,
-html body .studio .site-nav .page-tabs .ant-btn:hover {font-weight: 500}
+html body .studio .site-nav .page-tabs .ant-btn:hover {font-weight: 400}
 html body .studio.atlas-page .hero.hero-centered {
   align-items: center;
   justify-content: center;
@@ -573,7 +573,7 @@ html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):hove
 html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):active,
 html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):active * {
   color: var(--prs-muted) !important;
-  font-weight: 560 !important;
+  font-weight: 400 !important;
   transform: none !important;
   transition: color 150ms ease !important;
   box-shadow: none !important;
@@ -603,7 +603,7 @@ html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true
 html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):active,
 html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):active * {
   color: var(--prs-text) !important;
-  font-weight: 560 !important;
+  font-weight: 400 !important;
   transform: none !important;
 }
 
