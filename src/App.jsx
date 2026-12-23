@@ -1706,6 +1706,9 @@ function Dashboard({ state, update, switchLang }) {
             <DiscoverHome
               items={items}
               totalSkillsCount={scopeItems.length}
+              recentCount={recentCount}
+              newWeekCount={newcomers}
+              taskCounts={taskCounts}
               state={state}
               update={update}
               onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}

@@ -13499,3 +13499,715 @@ html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-c
     flex-basis: 100%;
   }
 }
+
+/* ==========================================================================
+ * 6. 纯正原站 Studio 极简「发现 Skills」主页 + Nano Banana 3 工业质感任务图标
+ * 严格遵循极净瓷白 / 深色曜石 + 炭墨冷静灰 + 唯一焦点信号橙，零漫画贴纸感
+ * ========================================================================== */
+.discover-home {
+  position: relative;
+  z-index: 2;
+  padding-top: 8px;
+}
+
+/* 6.1 首屏居中极简排版（与原站 Studio 基因一脉相承） */
+.discover-hero-studio {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 38px;
+  padding: 20px 0 4px;
+}
+.discover-hero-studio .discover-hero-title {
+  margin: 18px 0 14px;
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 620;
+  letter-spacing: -0.05em;
+  line-height: 1.16;
+  color: var(--prs-text);
+}
+.discover-hero-studio .discover-hero-title em {
+  font-style: normal;
+  color: var(--prs-brand, var(--prs-primary));
+  font-weight: 600;
+  margin-inline: 0.04em;
+}
+[data-theme="dark"] .discover-hero-studio .discover-hero-title em {
+  color: var(--studio-brand-text, #ff884d);
+}
+.discover-live-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 13px;
+  color: var(--prs-muted);
+  margin-bottom: 24px;
+}
+.discover-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--prs-brand, var(--prs-primary));
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.discover-live-row b {
+  color: var(--prs-text);
+  font-weight: 600;
+}
+.discover-live-row strong {
+  color: var(--studio-brand-text, var(--prs-brand, var(--prs-primary)));
+  font-weight: 600;
+}
+.discover-hero-studio .discover-search-form {
+  max-width: 580px;
+  margin: 0 auto;
+}
+.discover-hero-studio .discover-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 15px;
+  background: var(--prs-panel);
+  border: 1px solid var(--paper-edge, var(--prs-border));
+  border-radius: 10px;
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+}
+.discover-hero-studio .discover-search-box:focus-within {
+  border-color: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 55%, var(--prs-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 12%, transparent), var(--paper-shadow, var(--prs-shadow-sm));
+}
+.discover-hero-studio .discover-search-submit {
+  height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--prs-brand, var(--prs-primary));
+  color: #ffffff;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow:
+    0 0 0 1px #c44410,
+    inset 0 1.2px 1px rgba(255, 255, 255, 0.18),
+    0 2px 5px rgba(232, 85, 24, 0.24);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+.discover-hero-studio .discover-search-submit:hover {
+  filter: brightness(1.06);
+  opacity: 1;
+}
+.discover-hero-studio .discover-search-submit:active {
+  transform: scale(0.98);
+}
+.discover-hero-studio .discover-quick-hints {
+  margin-top: 13px;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--prs-muted);
+}
+.discover-hero-studio .discover-quick-chip {
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 0;
+  background: var(--studio-tag-bg, var(--prs-tag-bg));
+  color: var(--prs-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+.discover-hero-studio .discover-quick-chip:hover {
+  color: var(--prs-text);
+  background: color-mix(in srgb, var(--prs-text) 8%, var(--studio-tag-bg, var(--prs-tag-bg)));
+}
+
+/* 6.2 8 大科研任务极简矩阵（Nano Banana 3 工业质感 3D 图标 + 实时收录数） */
+.discover-home .discover-tasks-bar {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 44px;
+  border-top: 0;
+}
+.discover-home .discover-task-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 13px 12px;
+  background: var(--prs-panel);
+  border: 1px solid var(--paper-edge, var(--prs-border));
+  border-radius: 12px;
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+  color: var(--prs-text);
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+.discover-home .discover-task-tile:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--prs-text) 16%, transparent);
+  box-shadow: var(--paper-shadow-hover, var(--prs-shadow-md));
+}
+.discover-task-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.discover-home .discover-task-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--studio-icon-bg, var(--prs-tag-bg));
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .discover-home .discover-task-icon {
+  background: #f3f2ee;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.discover-home .discover-task-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  mix-blend-mode: multiply;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] .discover-home .discover-task-icon img {
+  mix-blend-mode: normal;
+}
+.discover-home .discover-task-tile:hover .discover-task-icon {
+  border-color: transparent;
+  background: var(--studio-icon-bg, var(--prs-tag-bg));
+  box-shadow: none;
+}
+[data-theme="dark"] .discover-home .discover-task-tile:hover .discover-task-icon {
+  background: #f3f2ee;
+}
+.discover-home .discover-task-tile:hover .discover-task-icon img {
+  transform: scale(1.06);
+}
+.discover-task-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: var(--prs-muted);
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+.discover-home .discover-task-label {
+  font-size: 13.5px;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+  color: var(--prs-text);
+}
+.discover-home .discover-task-tile:hover .discover-task-label {
+  color: var(--studio-brand-text, var(--prs-brand, var(--prs-primary)));
+}
+
+/* 6.3 区块头部（克制编辑排版，字重 600） */
+.discover-home .discover-section-head {
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+.discover-home .discover-section-title h2 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.discover-home .discover-section-title span {
+  font-size: 12.5px;
+  color: var(--prs-muted);
+}
+.discover-home .discover-view-all {
+  height: auto;
+  padding: 0;
+  color: var(--prs-muted);
+  font-size: 12.5px;
+  font-weight: 520;
+}
+.discover-home .discover-view-all:hover {
+  color: var(--studio-brand-text, var(--prs-brand, var(--prs-primary)));
+  text-decoration: none;
+}
+
+/* 6.4 精选科研 Skills 卡片（100% 同源原站 .repository-card 极简质感） */
+.discover-home .discover-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.discover-home .discover-skill-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--paper-edge, var(--prs-border));
+  background: var(--prs-panel);
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+  overflow: visible;
+  cursor: pointer;
+  transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+.discover-home .discover-skill-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--prs-text) 16%, transparent);
+  box-shadow: var(--paper-shadow-hover, var(--prs-shadow-md));
+}
+.discover-card-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+.discover-project-glyph {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--studio-icon-bg, var(--prs-tag-bg));
+  color: color-mix(in srgb, var(--prs-text) 74%, var(--prs-muted));
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.discover-card-heading {
+  min-width: 0;
+  flex: 1;
+}
+.discover-card-heading h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--prs-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 180ms ease;
+}
+.discover-home .discover-skill-card:hover .discover-card-heading h3 {
+  color: var(--studio-brand-text, var(--prs-brand, var(--prs-primary)));
+}
+.discover-card-repo {
+  margin-top: 1px;
+  font-size: 11.5px;
+  color: var(--prs-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.discover-spec-wrap {
+  margin-bottom: 13px;
+}
+.discover-home .discover-card-desc {
+  margin: 0 0 12px;
+  font-size: 13.2px;
+  font-weight: 460;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--prs-text) 86%, var(--prs-muted));
+}
+.discover-home .discover-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--studio-rule, var(--prs-border));
+}
+.discover-home .discover-mini-tag {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--studio-tag-bg, var(--prs-tag-bg));
+  color: var(--prs-muted);
+  font-size: 11.5px;
+  font-weight: 420;
+}
+.discover-home .discover-card-foot {
+  margin-top: 0;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--prs-muted);
+  font-variant-numeric: tabular-nums;
+}
+.discover-card-metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.discover-growth-delta {
+  font-size: 11.5px;
+  color: var(--prs-muted);
+}
+.discover-growth-delta strong {
+  color: var(--studio-brand-text, var(--prs-brand, var(--prs-primary)));
+  font-weight: 600;
+}
+
+/* 6.5 瑞士精密微缩规格预览槽（卡片与详情抽屉共用） */
+.micro-spec {
+  min-height: 126px;
+  border-radius: 10px;
+  background: var(--studio-surface-inset, var(--prs-bg));
+  border: 1px solid var(--studio-rule, var(--prs-border));
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--prs-body);
+  overflow: hidden;
+}
+.micro-spec.is-terminal {
+  background: #141413;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #d4d4d0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.spec-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  color: var(--prs-muted);
+  opacity: 0.85;
+  letter-spacing: 0.015em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--studio-rule, var(--prs-border));
+}
+.micro-spec.is-terminal .spec-cap {
+  color: #8c8881;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+.spec-accent {
+  color: var(--studio-brand-text, var(--prs-brand, #e85518));
+  font-weight: 600;
+}
+.micro-spec.is-terminal .spec-accent {
+  color: #ff884d;
+}
+.spec-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+.spec-grid-table.is-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.6px;
+}
+.spec-grid-table th {
+  text-align: left;
+  font-weight: 560;
+  color: var(--prs-muted);
+  padding: 2.5px 4px;
+  border-bottom: 1px solid var(--studio-rule, var(--prs-border));
+}
+.spec-grid-table td {
+  padding: 3.5px 4px;
+  color: var(--prs-body);
+  border-bottom: 1px solid color-mix(in srgb, var(--prs-text) 4%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.spec-grid-table tr:last-child td {
+  border-bottom: 0;
+}
+.spec-grid-table tr.is-muted-row td {
+  color: var(--prs-muted);
+  opacity: 0.78;
+}
+.spec-svg {
+  display: block;
+  margin-top: 2px;
+  color: var(--prs-text);
+}
+.spec-ppt-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 8px;
+  align-items: center;
+  padding-top: 2px;
+}
+.spec-ppt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 9.8px;
+  color: var(--prs-muted);
+  line-height: 1.45;
+}
+.spec-ppt-text strong {
+  font-size: 10.8px;
+  font-weight: 600;
+  color: var(--prs-text);
+  margin-bottom: 2px;
+}
+.spec-formula-box {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: var(--prs-panel);
+  border: 1px solid var(--studio-rule, var(--prs-border));
+  color: var(--prs-muted);
+}
+.spec-diff-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 10px;
+  line-height: 1.5;
+  padding-top: 2px;
+}
+.spec-line-del {
+  color: var(--prs-muted);
+  opacity: 0.75;
+  text-decoration: line-through;
+}
+.spec-line-add {
+  color: var(--prs-text);
+}
+.spec-bilingual-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 9.8px;
+  line-height: 1.5;
+  padding-top: 2px;
+}
+.spec-bi-en {
+  color: var(--prs-muted);
+  padding-right: 8px;
+  border-right: 1px dashed var(--studio-rule, var(--prs-border));
+}
+.spec-bi-zh {
+  color: var(--prs-text);
+}
+.spec-term-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 9.8px;
+  line-height: 1.55;
+}
+
+/* 详情抽屉内复用 .micro-spec 时去掉冗余外框 */
+.drawer-visual-stage {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* 6.6 底部工作流（瑞士冷静灰 01-04）与真实封面图指南专栏 */
+.discover-home .discover-strip-section {
+  margin-top: 52px;
+  padding-top: 0;
+  border-top: 0;
+}
+.discover-home .discover-wf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.discover-home .discover-wf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--paper-edge, var(--prs-border));
+  background: var(--prs-panel);
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+  text-align: left;
+  transition: box-shadow 200ms ease, transform 200ms ease, border-color 180ms ease;
+}
+.discover-home .discover-wf-card:hover {
+  border-color: color-mix(in srgb, var(--prs-text) 16%, transparent);
+  box-shadow: var(--paper-shadow-hover, var(--prs-shadow-md));
+  transform: translateY(-2px);
+}
+.discover-wf-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.discover-swiss-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--studio-tag-bg, var(--prs-tag-bg));
+  color: var(--prs-muted);
+}
+.discover-wf-count {
+  font-size: 11.5px;
+  color: var(--prs-muted);
+  opacity: 0.78;
+}
+.discover-home .discover-wf-card strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--prs-text);
+}
+.discover-home .discover-wf-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--prs-muted);
+}
+.discover-wf-mono {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--studio-rule, var(--prs-border));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: var(--prs-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discover-home .discover-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.discover-home .discover-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid var(--paper-edge, var(--prs-border));
+  background: var(--prs-panel);
+  box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
+  overflow: hidden;
+  text-align: left;
+  transition: box-shadow 200ms ease, transform 200ms ease, border-color 180ms ease;
+}
+.discover-home .discover-guide-card:hover {
+  border-color: color-mix(in srgb, var(--prs-text) 16%, transparent);
+  box-shadow: var(--paper-shadow-hover, var(--prs-shadow-md));
+  transform: translateY(-2px);
+}
+.discover-guide-thumb {
+  width: 100%;
+  height: 144px;
+  background: var(--studio-surface-inset, var(--prs-bg));
+  border-bottom: 1px solid var(--studio-rule, var(--prs-border));
+  overflow: hidden;
+}
+.discover-guide-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.discover-home .discover-guide-card:hover .discover-guide-thumb img {
+  transform: scale(1.03);
+}
+.discover-guide-content {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.discover-guide-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--prs-muted);
+}
+.discover-home .discover-guide-tag {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--studio-tag-bg, var(--prs-tag-bg));
+  color: var(--prs-body);
+  font-size: 11px;
+  font-weight: 500;
+}
+.discover-guide-content strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--prs-text);
+}
+.discover-guide-content p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--prs-muted);
+}
+
+/* 6.7 发现页平板与手机端响应式适配 */
+@media (max-width: 1024px) {
+  .discover-home .discover-tasks-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .discover-home .discover-skills-grid,
+  .discover-home .discover-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .discover-home .discover-wf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .discover-home {
+    overflow-x: clip;
+  }
+  .discover-hero-studio {
+    padding: 10px 0 0;
+    margin-bottom: 26px;
+  }
+  .discover-hero-studio .discover-hero-title {
+    font-size: clamp(28px, 8.2vw, 36px);
+  }
+  .discover-home .discover-tasks-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .discover-home .discover-task-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .discover-home .discover-skills-grid,
+  .discover-home .discover-wf-grid,
+  .discover-home .discover-guides-grid {
+    grid-template-columns: 1fr;
+  }
+  .discover-home .discover-skill-card,
+  .discover-home .discover-wf-card,
+  .discover-home .discover-guide-card {
+    min-width: 0;
+    overflow: hidden;
+  }
+}
