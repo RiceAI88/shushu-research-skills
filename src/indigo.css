@@ -7957,7 +7957,74 @@ body:has(.back-to-top) .shushu-mascot-dock {
   border-radius: 8px;
   flex-shrink: 0;
 }
-.usage-support-tip,
+/* 详情抽屉按平台定制的代充卡片条（暖橙微强调，深浅双主题自适配） */
+.usage-support-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--prs-primary) 26%, var(--prs-border));
+  background: color-mix(in srgb, var(--prs-primary) 5%, var(--prs-panel));
+  color: var(--prs-text);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.usage-support-tip-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.usage-support-tip-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--prs-primary);
+  background: color-mix(in srgb, var(--prs-primary) 13%, transparent);
+}
+.usage-support-tip-main strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--prs-text);
+}
+.usage-support-tip-main > span:last-child {
+  font-size: 12px;
+  color: var(--prs-muted);
+}
+.usage-support-tip-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--prs-primary) 42%, var(--prs-border));
+  background: var(--prs-panel);
+  color: var(--prs-primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.usage-support-tip-cta:hover {
+  background: var(--prs-primary);
+  border-color: var(--prs-primary);
+  color: #ffffff;
+  text-decoration: none;
+}
+@media (max-width: 560px) {
+  .usage-support-tip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 .usage-zhi1ke-tip {
   padding: 6px 0 0;
   margin-top: 8px;
@@ -7968,7 +8035,6 @@ body:has(.back-to-top) .shushu-mascot-dock {
   color: var(--prs-muted);
   font-size: 12px;
 }
-.usage-support-tip a,
 .usage-zhi1ke-tip a {
   font-weight: 500;
 }

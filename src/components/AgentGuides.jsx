@@ -4,6 +4,7 @@ import { CheckOutlined, CloseOutlined, CopyOutlined, SearchOutlined } from "@ant
 import { copyText } from "../clipboard";
 import { useFeedback } from "./FeedbackProvider";
 import { trackEvent } from "../analytics";
+import { emitRechargeIntent } from "../usageGuide";
 
 // 自动扫描 content/guides/*.md：后续新增或修改教程仅需往该目录放入 Markdown 文件即可自动上线
 const rawGuideModules = import.meta.glob("../../content/guides/*.md", {
@@ -376,6 +377,32 @@ export default function AgentGuides({
     window.scrollTo({ top: 0, behavior: "instant" });
     setLightboxImg(null);
     if (mobileTocRef.current) mobileTocRef.current.open = false;
+  }, [current?.slug]);
+
+  // 教程正文阅读过半（>= 55%）时派发高意图信号，温和触达有账号/订阅需求的读者
+  useEffect(() => {
+    if (!current?.slug) return undefined;
+    let fired = false;
+    const slug = String(current.slug).toLowerCase();
+    const platform = slug.includes("claude")
+      ? "claude-code"
+      : slug.includes("codex")
+        ? "codex"
+        : slug.includes("antigravity") || slug.includes("google")
+          ? "gemini"
+          : "general";
+    const onScroll = () => {
+      if (fired) return;
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable < 360) return;
+      if (window.scrollY / scrollable >= 0.55) {
+        fired = true;
+        emitRechargeIntent({ reason: "guide_read", platform, slug: current.slug });
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [current?.slug]);
 
   useEffect(() => {

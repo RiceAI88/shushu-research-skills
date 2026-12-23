@@ -7,7 +7,9 @@ import {
   applyPromptPlaceholders,
   classifyInstallLocation,
   deriveSetupThresholds,
+  drawerRechargePitchFor,
   drawerSupportHintsFor,
+  emitRechargeIntent,
   extractEditablePlaceholders,
   usagePromptFor,
 } from "../usageGuide";
@@ -80,6 +82,7 @@ export function SkillUsageGuide({
   const location = classifyInstallLocation(installation, lang);
   const thresholds = deriveSetupThresholds(item, installation, detailsInfo, lang);
   const supportHints = drawerSupportHintsFor(item, installation, thresholds);
+  const rechargePitch = drawerRechargePitchFor(item, preferredAgent, lang);
   const baseExample = usagePromptFor(item, lang);
   const example = activeSubskill
     ? {
@@ -307,6 +310,11 @@ export function SkillUsageGuide({
                     data-install={item?.repo}
                     onClick={() => {
                       trackEvent("copy_client_auto_install", { repo: item?.repo });
+                      emitRechargeIntent({
+                        reason: "copy_install",
+                        platform: rechargePitch.platform,
+                        repo: item?.repo,
+                      });
                       handleCopy(
                         "client-install",
                         clientAutoInstallPrompt,
@@ -354,13 +362,18 @@ export function SkillUsageGuide({
                           <CopyOutlined aria-hidden="true" />
                         )
                       }
-                      onClick={() =>
+                      onClick={() => {
+                        emitRechargeIntent({
+                          reason: "copy_install",
+                          platform: rechargePitch.platform,
+                          repo: item?.repo,
+                        });
                         handleCopy(
                           "mirror-cmd",
                           mirrorCmd,
                           zh ? "已复制国内镜像源加速命令" : "Mirror command copied",
-                        )
-                      }
+                        );
+                      }}
                     >
                       {copiedKey === "mirror-cmd"
                         ? zh
@@ -397,6 +410,11 @@ export function SkillUsageGuide({
                     data-testid="copy-client-install"
                     onClick={() => {
                       trackEvent("copy_client_auto_install", { repo: item?.repo });
+                      emitRechargeIntent({
+                        reason: "copy_install",
+                        platform: rechargePitch.platform,
+                        repo: item?.repo,
+                      });
                       handleCopy(
                         "client-install",
                         clientAutoInstallPrompt,
@@ -495,26 +513,32 @@ export function SkillUsageGuide({
             </details>
           )}
           {supportHints.needsAgentAccess && (
-            <p className="usage-support-tip" data-testid="drawer-recharge-tip">
-              <span>
-                {zh
-                  ? "鼠鼠推荐 · GPT / Claude / Gemini 代充：稳定安全、拒绝黑充，质保 30 天订阅，支持开发票 · "
-                  : "Recommended · GPT / Claude / Gemini Top-up: stable & safe, 30-day warranty, invoices available · "}
-                <a
-                  href="https://catfk.com/shop/1991"
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("click_recharge", {
-                      slot: "drawer_install",
-                      repo: item?.repo,
-                    })
-                  }
-                >
-                  {zh ? "去看看 ↗" : "View plans ↗"}
-                </a>
-              </span>
-            </p>
+            <div
+              className="usage-support-tip"
+              data-testid="drawer-recharge-tip"
+              data-platform={rechargePitch.platform}
+            >
+              <div className="usage-support-tip-main">
+                <span className="usage-support-tip-badge">{rechargePitch.badge}</span>
+                <strong>{rechargePitch.title}</strong>
+                <span>{rechargePitch.body}</span>
+              </div>
+              <a
+                className="usage-support-tip-cta"
+                href="https://catfk.com/shop/1991"
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                onClick={() =>
+                  trackEvent("click_recharge", {
+                    slot: "drawer_install",
+                    platform: rechargePitch.platform,
+                    repo: item?.repo,
+                  })
+                }
+              >
+                {rechargePitch.cta}
+              </a>
+            </div>
           )}
         </div>
       </div>

@@ -22,18 +22,57 @@ export function claimNoticeSlot(storage, now = Date.now()) {
 
 export const NOTICE_DELAY_MS = 12000;
 
-export function RechargeNotice({ lang, busy = false, immediate = false }) {
+function noticeCopyFor(platform, reason, zh) {
+  const titles = {
+    "claude-code": zh ? "Claude Pro / Max 稳定代充" : "Claude Pro / Max Top-up",
+    codex: zh ? "ChatGPT Plus / Codex 代充" : "ChatGPT Plus / Codex Top-up",
+    gemini: zh ? "Gemini / Antigravity 稳定代充" : "Gemini / Antigravity Top-up",
+    general: zh ? "GPT / Claude / Gemini 代充" : "GPT / Claude / Gemini Top-up",
+  };
+  const title = titles[platform] || titles.general;
+  if (reason === "copy_install") {
+    return {
+      title,
+      desc: zh
+        ? "安装口令已复制好！若还没配好稳定订阅或担心封号，鼠鼠推荐正规代充：稳定安全、拒绝黑充，质保 30 天订阅。"
+        : "Install command copied! Need a stable subscription? Recommended safe top-up with 30-day warranty & invoices.",
+    };
+  }
+  if (reason === "guide_read") {
+    return {
+      title,
+      desc: zh
+        ? "装机和验证流程都看完了？需要稳定高配账号直接开干，鼠鼠推荐正规代充：拒绝黑充、质保 30 天订阅。"
+        : "Finished the setup guide? Get a stable subscription with 30-day warranty and invoices available.",
+    };
+  }
+  return {
+    title,
+    desc: zh
+      ? "鼠鼠推荐正规代充：稳定安全、拒绝黑充，质保 30 天订阅，支持开发票。"
+      : "Recommended top-up service: stable & safe, no gray cards, 30-day subscription warranty, invoices available.",
+  };
+}
+
+export function RechargeNotice({
+  lang,
+  busy = false,
+  immediate = false,
+  platform = "general",
+  reason = "entry_notice",
+}) {
   const [open,setOpen] = useState(false);
   const [ready,setReady] = useState(false);
   const busyRef = useRef(busy);
   busyRef.current = busy;
   const zh = lang === "zh";
+  const allowOverDrawer = reason === "copy_install";
   const canShowNow = () => {
-    if (busyRef.current) return false;
+    if (busyRef.current && !allowOverDrawer) return false;
     const active = document.activeElement;
     if (active && active.closest?.('input,textarea,select,[contenteditable="true"]'))
       return false;
-    if (document.querySelector("dialog[open]")) return false;
+    if (!allowOverDrawer && document.querySelector("dialog[open]")) return false;
     return true;
   };
   const tryOpen = () => {
@@ -43,7 +82,10 @@ export function RechargeNotice({ lang, busy = false, immediate = false }) {
     } catch {
       storage = null;
     }
-    if (claimNoticeSlot(storage)) setOpen(true);
+    if (claimNoticeSlot(storage)) {
+      setOpen(true);
+      trackEvent("show_recharge_notice", { reason, platform });
+    }
   };
   useEffect(() => {
     const delay = immediate
@@ -82,6 +124,7 @@ export function RechargeNotice({ lang, busy = false, immediate = false }) {
     };
   }, [ready, open, busy]);
   const close = () => setOpen(false);
+  const copy = noticeCopyFor(platform, reason, zh);
   return (
     <Modal
       open={open}
@@ -121,17 +164,13 @@ export function RechargeNotice({ lang, busy = false, immediate = false }) {
         </div>
         <div className="recharge-notice-header-row">
           <h2 id="recharge-notice-title" tabIndex={-1} autoFocus>
-            {zh ? "GPT / Claude / Gemini 代充" : "GPT / Claude / Gemini Top-up"}
+            {copy.title}
           </h2>
           <p className="recharge-notice-invoice">
             {zh ? "支持开发票" : "Invoices available"}
           </p>
         </div>
-        <p id="recharge-notice-description">
-          {zh
-            ? "鼠鼠推荐正规代充：稳定安全、拒绝黑充，质保 30 天订阅，支持开发票。"
-            : "Recommended top-up service: stable & safe, no gray cards, 30-day subscription warranty, invoices available."}
-        </p>
+        <p id="recharge-notice-description">{copy.desc}</p>
         <div className="recharge-notice-tags" aria-hidden="true">
           <span>{zh ? "✓ 稳定安全 · 拒绝黑充" : "✓ Stable & safe"}</span>
           <span>{zh ? "✓ 质保 30 天订阅" : "✓ 30-day warranty"}</span>
@@ -143,7 +182,7 @@ export function RechargeNotice({ lang, busy = false, immediate = false }) {
             target="_blank"
             rel="sponsored noopener noreferrer"
             onClick={() => {
-              trackEvent("click_recharge", { slot: "entry_notice" });
+              trackEvent("click_recharge", { slot: "intent_notice", reason, platform });
               close();
             }}
           >

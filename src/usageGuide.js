@@ -487,6 +487,119 @@ export function directWebPromptFor(item, lang = "zh") {
   return `Act as a specialized academic research assistant modeled on the open-source skill "${shortName}" (focus: ${summary}). Follow these execution rules strictly:\n${numbered}\n\n---\nMy research task (deliver structured academic output or runnable code directly):\n${example.prompt}`;
 }
 
+export const RECHARGE_INTENT_EVENT = "ars-recharge-intent";
+
+/**
+ * 派发高意图代充触发信号（复制安装口令 / 深度浏览多个 Skill / 阅读装机排错教程过半）
+ * 放在无 UI 依赖的纯工具模块中，确保 RechargeNotice 弹窗仍保持按需懒加载
+ */
+export function emitRechargeIntent(detail = {}) {
+  if (typeof window === "undefined") return;
+  try {
+    window.dispatchEvent(new CustomEvent(RECHARGE_INTENT_EVENT, { detail }));
+  } catch {
+    /* ignore */
+  }
+}
+
+/**
+ * 识别当前 Skill 最匹配的 AI 订阅平台，用于详情抽屉与高意图弹窗的精准代充引导
+ */
+export function detectPrimaryRechargePlatform(item, preferredAgent = "all") {
+  const pref = String(preferredAgent || "").toLowerCase();
+  if (["claude-code", "codex", "antigravity", "gemini"].includes(pref)) {
+    return pref === "antigravity" ? "gemini" : pref;
+  }
+  const agents = Array.isArray(item?.agents) ? item.agents.map((a) => String(a).toLowerCase()) : [];
+  const probe = `${item?.repo || ""} ${item?.description || ""} ${item?.curated_use_zh || ""}`.toLowerCase();
+  const hasClaude = agents.includes("claude-code") || /\bclaude[\s-]?code\b/.test(probe);
+  const hasCodex = agents.includes("codex") || /\bcodex\b|\bchatgpt\b/.test(probe);
+  const hasGemini =
+    agents.includes("gemini") ||
+    agents.includes("antigravity") ||
+    /\bgemini\b|\bantigravity\b/.test(probe);
+
+  // 仅当平台倾向明确（单一主平台或仓库名直接点名）时返回专属平台，多平台通用则返回 general
+  if (/\bcodex\b/.test(String(item?.repo || "").toLowerCase())) return "codex";
+  if (/\bclaude\b/.test(String(item?.repo || "").toLowerCase())) return "claude-code";
+  if (/\bgemini\b|\bantigravity\b/.test(String(item?.repo || "").toLowerCase())) return "gemini";
+
+  const matched = [hasClaude && "claude-code", hasCodex && "codex", hasGemini && "gemini"].filter(Boolean);
+  if (matched.length === 1) return matched[0];
+  return "general";
+}
+
+/**
+ * 按平台返回详情抽屉专属的代充引导文案（保留 30 天质保 / 拒绝黑充 / 支持开发票核心承诺）
+ */
+export function drawerRechargePitchFor(item, preferredAgent = "all", lang = "zh") {
+  const zh = lang === "zh";
+  const platform = detectPrimaryRechargePlatform(item, preferredAgent);
+  const map = {
+    "claude-code": zh
+      ? {
+          platform: "claude-code",
+          badge: "鼠鼠推荐 · Claude 专属",
+          title: "跑 Claude Code 需要稳定订阅？",
+          body: "Claude Pro / Max 正规代充，稳定安全、拒绝黑充，质保 30 天订阅，支持开发票。",
+          cta: "查看 Claude 代充 ↗",
+        }
+      : {
+          platform: "claude-code",
+          badge: "Recommended · Claude",
+          title: "Need a stable Claude Code subscription?",
+          body: "Claude Pro / Max top-up: stable & safe, 30-day subscription warranty, invoices available.",
+          cta: "Claude top-up ↗",
+        },
+    codex: zh
+      ? {
+          platform: "codex",
+          badge: "鼠鼠推荐 · Codex / GPT",
+          title: "用 Codex 需要稳定 ChatGPT 会员？",
+          body: "ChatGPT Plus / Pro 正规代充，稳定安全、拒绝黑充，质保 30 天订阅，支持开发票。",
+          cta: "查看 GPT 代充 ↗",
+        }
+      : {
+          platform: "codex",
+          badge: "Recommended · Codex / GPT",
+          title: "Need a stable ChatGPT plan for Codex?",
+          body: "ChatGPT Plus / Pro top-up: stable & safe, 30-day subscription warranty, invoices available.",
+          cta: "GPT top-up ↗",
+        },
+    gemini: zh
+      ? {
+          platform: "gemini",
+          badge: "鼠鼠推荐 · Gemini / 反重力",
+          title: "用 Antigravity / Gemini 缺稳定高配账号？",
+          body: "Gemini 订阅正规代充，稳定安全、拒绝黑充，质保 30 天订阅，支持开发票。",
+          cta: "查看 Gemini 代充 ↗",
+        }
+      : {
+          platform: "gemini",
+          badge: "Recommended · Gemini",
+          title: "Need a stable Gemini / Antigravity plan?",
+          body: "Gemini subscription top-up: stable & safe, 30-day warranty, invoices available.",
+          cta: "Gemini top-up ↗",
+        },
+    general: zh
+      ? {
+          platform: "general",
+          badge: "鼠鼠推荐 · AI 代充",
+          title: "需要 GPT / Claude / Gemini 稳定订阅？",
+          body: "正规稳定渠道，拒绝黑充、质保 30 天订阅，支持开发票。",
+          cta: "查看代充服务 ↗",
+        }
+      : {
+          platform: "general",
+          badge: "Recommended · AI Top-up",
+          title: "Need a stable GPT / Claude / Gemini plan?",
+          body: "Stable & safe top-up, 30-day subscription warranty, invoices available.",
+          cta: "View plans ↗",
+        },
+  };
+  return map[platform] || map.general;
+}
+
 /**
  * 判断详情抽屉中是否展示温和的场景化帮扶入口（Codex/GPT 环境准备 & 论文提纲免折腾备选）
  */

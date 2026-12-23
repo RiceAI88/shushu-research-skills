@@ -2087,7 +2087,8 @@ function Dashboard({ state, update, switchLang }) {
       )}
       <DeferredRechargeNotice
         lang={state.lang}
-        busy={Boolean(state.repo || compareOpen || state.section === "guides" || botOpen)}
+        repo={state.repo}
+        busy={Boolean(state.repo || compareOpen || botOpen)}
       />
       {!state.repo && (
         <div
@@ -2245,30 +2246,96 @@ function Dashboard({ state, update, switchLang }) {
   );
 }
 
-// 默认隐藏进站代充弹窗（仅在显式注入 window.__ARS_NOTICE_DELAY_MS 时启用，便于随时恢复）
-function DeferredRechargeNotice({ lang, busy }) {
+// 高意图触发代充弹窗：放弃进站 12 秒盲弹，改为「复制安装口令后 / 浏览第 2 个 Skill 后 / 阅读装机排错教程过半」时温和触达
+// 同时保留 window.__ARS_NOTICE_DELAY_MS 显式定时注入以兼容自动化测试
+function DeferredRechargeNotice({ lang, busy, repo }) {
   const explicitDelay =
     typeof window !== "undefined" && Number.isFinite(window.__ARS_NOTICE_DELAY_MS)
       ? window.__ARS_NOTICE_DELAY_MS
       : null;
-  const [ready, setReady] = useState(() => explicitDelay === 0);
-  useEffect(() => {
-    if (explicitDelay === null) return undefined;
+  const [trigger, setTrigger] = useState(() =>
+    explicitDelay === 0 ? { reason: "entry_notice", platform: "general" } : null,
+  );
+  const viewedReposRef = useRef(new Set());
+  const pendingSecondSkillRef = useRef(false);
+  const copyTimerRef = useRef(null);
+
+  const isWithinCooldown = () => {
     try {
       const last = Number(localStorage.getItem("prs-recharge-notice-shown-v2"));
-      if (Number.isFinite(last) && last > 0 && Date.now() - last >= 0 && Date.now() - last < 12 * 3600000)
-        return undefined;
+      return (
+        Number.isFinite(last) &&
+        last > 0 &&
+        Date.now() - last >= 0 &&
+        Date.now() - last < 12 * 3600000
+      );
     } catch {
-      /* storage blocked */
+      return false;
     }
-    if (ready) return undefined;
-    const timer = setTimeout(() => setReady(true), explicitDelay);
+  };
+
+  // 测试环境显式注入延迟时，保留定时触发行为
+  useEffect(() => {
+    if (explicitDelay === null || trigger) return undefined;
+    if (isWithinCooldown()) return undefined;
+    const timer = setTimeout(
+      () => setTrigger({ reason: "entry_notice", platform: "general" }),
+      explicitDelay,
+    );
     return () => clearTimeout(timer);
-  }, [ready, explicitDelay]);
-  if (!ready || explicitDelay === null) return null;
+  }, [trigger, explicitDelay]);
+
+  // 监听高意图事件（复制安装口令 / 阅读教程过半）
+  useEffect(() => {
+    if (explicitDelay !== null || trigger) return undefined;
+    const onIntent = (e) => {
+      if (isWithinCooldown()) return;
+      const detail = e?.detail || {};
+      const reason = detail.reason || "intent";
+      const platform = detail.platform || "general";
+      if (reason === "copy_install") {
+        // 复制成功后等 1.6 秒，让用户先看到“已复制”提示，再温和弹出
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = setTimeout(() => {
+          setTrigger((prev) => prev || { reason, platform });
+        }, 1600);
+        return;
+      }
+      setTrigger((prev) => prev || { reason, platform });
+    };
+    window.addEventListener("ars-recharge-intent", onIntent);
+    return () => {
+      window.removeEventListener("ars-recharge-intent", onIntent);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, [explicitDelay, trigger]);
+
+  // 统计本次会话查看的不同 Skill 数量：打开第 2 个不同 Skill 并在关闭抽屉回到列表时温和触达
+  useEffect(() => {
+    if (explicitDelay !== null || trigger) return;
+    if (repo) {
+      viewedReposRef.current.add(repo);
+      if (viewedReposRef.current.size >= 2) {
+        pendingSecondSkillRef.current = true;
+      }
+    } else if (pendingSecondSkillRef.current && !busy) {
+      pendingSecondSkillRef.current = false;
+      if (!isWithinCooldown()) {
+        setTrigger({ reason: "second_skill", platform: "general" });
+      }
+    }
+  }, [repo, busy, explicitDelay, trigger]);
+
+  if (!trigger) return null;
   return (
     <React.Suspense fallback={null}>
-      <RechargeNotice lang={lang} busy={busy} immediate />
+      <RechargeNotice
+        lang={lang}
+        busy={busy}
+        reason={trigger.reason}
+        platform={trigger.platform}
+        immediate
+      />
     </React.Suspense>
   );
 }
