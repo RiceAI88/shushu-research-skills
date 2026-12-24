@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "repos": {
     "k-dense-ai/scientific-agent-skills": [
       325150,
@@ -213,12 +213,20 @@
       2935,
       "skills_cli"
     ],
+    "boom5426/nature-paper-skills": [
+      2635,
+      "skills_cli"
+    ],
     "imbad0202/academic-research-skills-codex": [
       2248,
       "skills_cli"
     ],
     "pedrohcgs/claude-code-my-workflow": [
       2226,
+      "skills_cli"
+    ],
+    "jimmc414/kosmos": [
+      2010,
       "skills_cli"
     ],
     "larashero3-dotcom/lieflat-charts": [
@@ -337,6 +345,10 @@
       657,
       "github_releases"
     ],
+    "ligphidonk/oh-my--paper": [
+      638,
+      "skills_cli"
+    ],
     "huangkiki/dailypaper-skills": [
       610,
       "skills_cli"
@@ -369,9 +381,17 @@
       479,
       "skills_cli"
     ],
+    "lzwei196/kiss-knowledge-infrastructure-for-scientific-simulation": [
+      477,
+      "github_releases"
+    ],
     "brycewang-stanford/awesome-journal-skills": [
       476,
       "skills_cli"
+    ],
+    "wilbert-md-phd/medical-illustration": [
+      438,
+      "github_releases"
     ],
     "light0305/light-science": [
       436,
@@ -417,6 +437,14 @@
       354,
       "github_releases"
     ],
+    "zyhsechub/chinese-thesis-workbench-skill": [
+      353,
+      "skills_cli"
+    ],
+    "drcathicks/informed-patient": [
+      346,
+      "github_releases"
+    ],
     "hanlulong/econ-writing-skill": [
       342,
       "skills_cli"
@@ -445,6 +473,10 @@
       260,
       "skills_cli"
     ],
+    "calix-l/awesome-latex-skills": [
+      253,
+      "github_releases"
+    ],
     "paperdebugger/paperdebugger": [
       240,
       "github_releases"
@@ -456,6 +488,10 @@
     "isaac-sim/isaaclab": [
       237,
       "skills_cli"
+    ],
+    "koloyaaa/academic-translation-toolkit": [
+      214,
+      "github_releases"
     ],
     "xiaofenggan01/aigc-reduce": [
       210,
@@ -473,6 +509,10 @@
       189,
       "github_releases"
     ],
+    "dr-dumpling/papersearch": [
+      189,
+      "skills_cli"
+    ],
     "ycc-lover/research-starter-skills": [
       186,
       "github_releases"
@@ -484,6 +524,10 @@
     "afishinlake/wordformat": [
       180,
       "pypi_30d"
+    ],
+    "claesbackman/ai-research-feedback": [
+      176,
+      "skills_cli"
     ],
     "federicodeponte/opendraft": [
       175,
@@ -497,6 +541,10 @@
       165,
       "pypi_30d"
     ],
+    "cyanheads/pubmed-mcp-server": [
+      165,
+      "github_releases"
+    ],
     "trae1oung/paper-plot-skills": [
       156,
       "skills_cli"
@@ -509,8 +557,16 @@
       129,
       "skills_cli"
     ],
+    "cheneternity/zotero-analytical-workflow-skills": [
+      123,
+      "skills_cli"
+    ],
     "xiejhhhhhh/draftpaper_loop": [
       121,
+      "github_releases"
+    ],
+    "yila-ai/awesome-research-skills": [
+      114,
       "github_releases"
     ],
     "zimoliao/scholaraio": [
@@ -521,9 +577,25 @@
       112,
       "github_releases"
     ],
+    "ustc-ai4science/academic-search": [
+      112,
+      "skills_cli"
+    ],
+    "doryoku1223/lunwen-skill": [
+      104,
+      "skills_cli"
+    ],
+    "haoxilin/cumcm-live-workflow-skill": [
+      103,
+      "github_releases"
+    ],
     "jlsteenwyk/iris": [
       95,
       "github_releases"
+    ],
+    "wantongc/journal-adapt-writing-skill": [
+      95,
+      "skills_cli"
     ],
     "ruc-nlpir/arbor": [
       87,
@@ -533,13 +605,25 @@
       87,
       "github_releases"
     ],
+    "alfonso0512/research-writing-skill": [
+      76,
+      "skills_cli"
+    ],
     "tizzy916/humanities-writing-companion": [
       72,
       "github_releases"
     ],
+    "fakerqwq/social-science-paper-writing-skill": [
+      67,
+      "skills_cli"
+    ],
     "hang-jin/editaplot": [
       63,
       "skills_cli"
+    ],
+    "htlin222/meta-pipe": [
+      63,
+      "github_releases"
     ],
     "pangenomeai/academic-skills-food-nutrition": [
       62,
@@ -548,6 +632,14 @@
     "spark-to-paper-skills/spark-to-paper-skills": [
       61,
       "skills_cli"
+    ],
+    "trahloff/aldine": [
+      57,
+      "npm_30d"
+    ],
+    "0xe1337/thesis-figure-skill": [
+      55,
+      "github_releases"
     ],
     "54yyyu/zotero-mcp": [
       51,
@@ -581,6 +673,10 @@
       34,
       "skills_cli"
     ],
+    "qjhwc/paperforge": [
+      34,
+      "skills_cli"
+    ],
     "lawrenceriver/figfox-gen-skill": [
       31,
       "skills_cli"
@@ -593,7 +689,19 @@
       28,
       "github_releases"
     ],
+    "7tocr/paper2patent": [
+      27,
+      "skills_cli"
+    ],
+    "adkid-zephyr/oral-paper-skill": [
+      27,
+      "skills_cli"
+    ],
     "icip-cas/pptagent": [
+      25,
+      "skills_cli"
+    ],
+    "xjtulyc/medgeclaw": [
       25,
       "skills_cli"
     ],
@@ -601,13 +709,29 @@
       23,
       "skills_cli"
     ],
+    "siriusfzh/novaforge": [
+      22,
+      "skills_cli"
+    ],
+    "m1n-n9/paper-lifecycle": [
+      22,
+      "skills_cli"
+    ],
     "yunshenwuchuxun/latex-paper-skills": [
       21,
       "github_releases"
     ],
+    "ethanweber/posterskill": [
+      20,
+      "skills_cli"
+    ],
     "dwzhu-pku/paperbanana": [
       19,
       "skills_cli"
+    ],
+    "renaissance-mind/drawai": [
+      18,
+      "github_releases"
     ],
     "duyunzhoudyz/dyz-med-paper-skills": [
       17,
@@ -661,6 +785,10 @@
       8,
       "skills_cli"
     ],
+    "andrehuang/research-companion": [
+      8,
+      "skills_cli"
+    ],
     "yzy1996/english-writing": [
       7,
       "skills_cli"
@@ -682,6 +810,10 @@
       "skills_cli"
     ],
     "spark-to-paper-skills/paperjury": [
+      5,
+      "github_releases"
+    ],
+    "z-liu-xiugou/research-workbench-assistant": [
       5,
       "github_releases"
     ],

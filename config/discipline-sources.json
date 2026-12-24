@@ -6280,5 +6280,50 @@
     "source_sha": "5ad4b3ab8e34a21cfaa2e5768e7ac88024afe722",
     "reviewed_at": "2026-12-23",
     "review_kind": "documentation_only"
+  },
+  "myzhao0114-del/automatic-word": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "在你**正开着的 Word 或 WPS** 里，先让 AI 认出每一段是什么（题目、各级标题、正文、图表题、参考文献、落款……）和每张表是什么（数据表还是封面信息栏），再按格式规范**一步一步**改。所有改动都是**修订**，可以逐条接受或拒绝；每一步是一个撤销单元（Ctrl+Z 整步回退）；每步还附一条批注，写明这一步改了什么。工具不会替你保存。",
+    "source_url": "https://github.com/myzhao0114-del/automatic-word/blob/main/README.md",
+    "source_sha": "0be6b473be9fa20daf9e4f70d9c9f2cb275014b0",
+    "reviewed_at": "2026-12-24",
+    "review_kind": "documentation_only"
+  },
+  "caogongce02/insight-research-skills": {
+    "use_zh": "人工智能与机器学习研究",
+    "use_en": "AI and machine learning research",
+    "source_quote": "这一年多，我和合作者在 AAAI、EACL、ICLR 和 AAMAS 一共中了九篇。这里把我平时用的七个 Skills 整理出来，取名「见地」。",
+    "source_url": "https://github.com/CaoGongce02/insight-research-skills/blob/main/README.md",
+    "source_sha": "1aa2b171063fc413021bdace093b3585d17f9979",
+    "reviewed_at": "2026-12-24",
+    "review_kind": "documentation_only"
+  },
+  "muadzhdz/nyerast": {
+    "use_zh": "支持Zotero 与参考文献管理、论文排版与格式处理、学术论文起草与写作的科研技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "**Dual-Engine Parity**: Compile `Document.pdf` (Typst 0.15+) and `Document.docx` (Pandoc 3.7+ + Lua filter + `ElementTree` OpenXML post-processor) with synchronized margins, dual Roman/Arabic page numbering, a…",
+    "source_url": "https://github.com/muadzhdz/nyerast/blob/main/README.md",
+    "source_sha": "27828320cdb89267172c387495f1cbec83f44ad8",
+    "reviewed_at": "2026-12-24",
+    "review_kind": "documentation_only"
+  },
+  "dealden/ai-gengtongxue": {
+    "use_zh": "人工智能与机器学习研究",
+    "use_en": "AI and machine learning research",
+    "source_quote": "ICLR 2027 事件 / 安装与试跑 / 合成案例 / 检查范围 / 复核方法",
+    "source_url": "https://github.com/DEAlden/ai-gengtongxue/blob/main/README.md",
+    "source_sha": "47ec6b169aced8d57d1fb81b38bf085cc0a9e0e4",
+    "reviewed_at": "2026-12-24",
+    "review_kind": "documentation_only"
+  },
+  "yichaoli921/xianzhu-skill": {
+    "use_zh": "计量经济与因果推断：统计检验与数据分析技能",
+    "use_en": "Economics and econometric analysis",
+    "source_quote": "📌 一个给 **Codex** 用的中国实证经济学家向 skill： **系统性、可审计、解释优先** 的规格搜索（specification search）协议。",
+    "source_url": "https://github.com/yichaoli921/xianzhu-skill/blob/main/README.md",
+    "source_sha": "08b20525ce9ea625a4949652c8d550edc4a3574d",
+    "reviewed_at": "2026-12-24",
+    "review_kind": "documentation_only"
   }
 }

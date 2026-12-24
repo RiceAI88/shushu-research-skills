@@ -771,6 +771,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "caogongce02/insight-research-skills": {
+      "first_seen_date": "2026-12-24",
+      "first_seen_at": "2026-12-24T09:20:54Z",
+      "first_seen_is_baseline": false
+    },
     "casperpan/english-paper-translator": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -1173,6 +1178,11 @@
     "ddxyy189/zhengdabei-survey-report-skill": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
+      "first_seen_is_baseline": false
+    },
+    "dealden/ai-gengtongxue": {
+      "first_seen_date": "2026-12-24",
+      "first_seen_at": "2026-12-24T09:20:54Z",
       "first_seen_is_baseline": false
     },
     "deathcats4/instsci-workflow": {
@@ -3248,6 +3258,11 @@
       "first_seen_at": "2026-11-24T02:39:08Z",
       "first_seen_is_baseline": false
     },
+    "mikenguyen13/data_analysis": {
+      "first_seen_date": "2026-12-24",
+      "first_seen_at": "2026-12-24T09:20:54Z",
+      "first_seen_is_baseline": false
+    },
     "mikubaka88/ccfa-skills": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
@@ -3355,9 +3370,19 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "muadzhdz/nyerast": {
+      "first_seen_date": "2026-12-24",
+      "first_seen_at": "2026-12-24T09:20:54Z",
+      "first_seen_is_baseline": false
+    },
     "mylc2010/sci-translation-skill": {
       "first_seen_date": "2026-11-16",
       "first_seen_at": "2026-11-16T03:03:06Z",
+      "first_seen_is_baseline": false
+    },
+    "myzhao0114-del/automatic-word": {
+      "first_seen_date": "2026-12-24",
+      "first_seen_at": "2026-12-24T09:20:54Z",
       "first_seen_is_baseline": false
     },
     "n-allpass/modex-mh-agent": {
@@ -5319,6 +5344,11 @@
     "yha9806/academic-writing-toolkit": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "yichaoli921/xianzhu-skill": {
+      "first_seen_date": "2026-12-24",
+      "first_seen_at": "2026-12-24T09:20:54Z",
       "first_seen_is_baseline": false
     },
     "yifangao112/camyla": {

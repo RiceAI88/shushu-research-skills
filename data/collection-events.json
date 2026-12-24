@@ -1,89 +1,5 @@
 [
   {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "neflibata-feng/myarxiv-agent",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "nvk/llm-wiki",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "nwpumetaphysicsoffice/yet-another-latex-template-for-npu-thesis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "octoday-hub/embodied-ai",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "opendatabox/awesome-data-llm",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "opendcai/dataflow",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T15:57:47Z",
-    "repo": "openjiuwen-ai/sciencediscovery",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "opendcai/dataflow",
-    "action": "removed",
-    "reasons": [
-      "pipeline",
-      "science",
-      "thesis",
-      "missing_high_confidence_academic_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "chanchichoi/awesome-face_recognition",
-    "action": "removed",
-    "reasons": [
-      "paper",
-      "papers",
-      "thesis",
-      "retrieval",
-      "missing_skill_signal",
-      "missing_high_confidence_academic_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "gnekt/my-brain-is-full-crew",
-    "action": "removed",
-    "reasons": [
-      "phd",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "kedreamix/awesome-talking-head-synthesis",
-    "action": "removed",
-    "reasons": [
-      "paper",
-      "arxiv",
-      "thesis",
-      "missing_skill_signal",
-      "missing_high_confidence_academic_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
     "at": "2026-10-27T16:17:18Z",
     "repo": "opendatabox/awesome-data-llm",
     "action": "removed",
@@ -5521,6 +5437,107 @@
   {
     "at": "2026-12-23T08:39:32Z",
     "repo": "asgeirtj/system_prompts_leaks",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "grimesprg/paper-review-and-digest",
+    "action": "removed",
+    "reasons": [
+      "below_min_stars",
+      "skill",
+      "skills",
+      "claude code",
+      "academic",
+      "paper",
+      "papers",
+      "review"
+    ]
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "jaccen/awesome-gaussian-skills",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "agent skill",
+      "research",
+      "arxiv",
+      "thesis",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "neuroaihub/brainpilot",
+    "action": "removed",
+    "reasons": [
+      "research",
+      "missing_skill_signal",
+      "missing_strong_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "rowansu/multimodalaihot-hub",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "mcp",
+      "research",
+      "paper",
+      "papers",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "yanzhanlin/literature-review-skill",
+    "action": "removed",
+    "reasons": [
+      "below_min_stars",
+      "skill",
+      "skills",
+      "claude code",
+      "literature",
+      "review",
+      "学术",
+      "文献"
+    ]
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "caogongce02/insight-research-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "yichaoli921/xianzhu-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "myzhao0114-del/automatic-word",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "mikenguyen13/data_analysis",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "muadzhdz/nyerast",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-24T08:40:05Z",
+    "repo": "dealden/ai-gengtongxue",
     "action": "added"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-23",
+  "reviewed_at": "2026-12-24",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6328,6 +6328,53 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-23",
+      "evidence": true
+    },
+    "myzhao0114-del/automatic-word": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-24",
+      "evidence": true
+    },
+    "caogongce02/insight-research-skills": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-24",
+      "evidence": true
+    },
+    "muadzhdz/nyerast": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-24",
+      "evidence": true
+    },
+    "dealden/ai-gengtongxue": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-24",
+      "evidence": true
+    },
+    "yichaoli921/xianzhu-skill": {
+      "disciplines": [
+        "economics"
+      ],
+      "majors": [
+        "economics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-24",
       "evidence": true
     }
   }
