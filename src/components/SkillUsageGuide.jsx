@@ -1,7 +1,7 @@
 import { studioPreview } from "../palette";
 import React, { useEffect, useRef, useState } from "react";
-import { Button } from "antd";
-import { CheckOutlined, CopyOutlined } from "@ant-design/icons";
+import { Button, Select } from "antd";
+import { CheckOutlined, CopyOutlined, LaptopOutlined } from "@ant-design/icons";
 import { installationFor, clientInstallPrompt } from "../practical";
 import {
   applyPromptPlaceholders,
@@ -115,6 +115,28 @@ export function SkillUsageGuide({
   const envText = detailsInfo[`environment_${lang}`];
   const depText = detailsInfo[`dependencies_${lang}`];
   const rawCmd = String(installation?.command || "").trim();
+  const clientLabel = zh ? "常用客户端" : "Preferred client";
+  const clientPicker = !isReference && clients.length > 1 && installTab === "client" && (
+    <Select
+      className="install-client-choice"
+      classNames={{ popup: { root: "install-client-menu" } }}
+      aria-label={clientLabel}
+      prefix={<LaptopOutlined aria-hidden="true" />}
+      virtual={false}
+      value={clients.some(a => a.id === savedClient) ? savedClient : ""}
+      options={[
+        { value: "", label: zh ? "自动匹配" : "Automatic" },
+        ...clients.map(({ id, label }) => ({ value: id, label })),
+      ]}
+      onChange={id => {
+        setSavedClient(id);
+        try {
+          if (id) localStorage.setItem(CLIENT_KEY, id);
+          else localStorage.removeItem(CLIENT_KEY);
+        } catch { /* 隐私模式下仅在当前详情生效 */ }
+      }}
+    />
+  );
   const mirrorCmd =
     /^(?:npx|npm)\s+/i.test(rawCmd) && !/--registry/i.test(rawCmd)
       ? rawCmd.replace(/^(npx|npm)\s+/i, "$1 --registry=https://registry.npmmirror.com ")
@@ -239,8 +261,6 @@ export function SkillUsageGuide({
           </h3>
           {/* 安装方式徽标常驻标题行：切换页签时不丢失「命令安装 / 需手动安装」等核验结论 */}
           {!isReference && rawCmd && <InstallationMode item={item} t={t} />}
-        </div>
-        <div className="usage-step-body">
           {thresholds.length > 0 && (
             <div
               className="setup-threshold-strip"
@@ -257,64 +277,50 @@ export function SkillUsageGuide({
               ))}
             </div>
           )}
-          {!isReference && clients.length > 1 && installTab === "client" && (
-            <label className="install-client-choice">
-              {zh ? "常用客户端" : "Preferred client"}
-              <select
-                value={clients.some(a => a.id === savedClient) ? savedClient : ""}
-                onChange={event => {
-                  const id = event.target.value;
-                  setSavedClient(id);
-                  try {
-                    if (id) localStorage.setItem(CLIENT_KEY, id);
-                    else localStorage.removeItem(CLIENT_KEY);
-                  } catch { /* 隐私模式下仅在当前详情生效 */ }
-                }}
-              >
-                <option value="">{zh ? "自动匹配" : "Automatic"}</option>
-                {clients.map(a => <option key={a.id} value={a.id}>{a.label}</option>)}
-              </select>
-            </label>
-          )}
+        </div>
+        <div className="usage-step-body">
           {!isReference && rawCmd ? (
             <div className="install-method-switcher">
-              <div
-                className="install-method-tabs"
-                role="tablist"
-                aria-label={zh ? "安装方式选择" : "Installation methods"}
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={installTab === "client"}
-                  className={`install-method-tab${installTab === "client" ? " is-active" : ""}`}
-                  data-testid="install-tab-client"
-                  onClick={() => setInstallTab("client")}
+              <div className="install-method-toolbar">
+                <div
+                  className="install-method-tabs"
+                  role="tablist"
+                  aria-label={zh ? "安装方式选择" : "Installation methods"}
                 >
-                  {zh ? "客户端自动装（推荐）" : "AI Client (Recommended)"}
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={installTab === "cli"}
-                  className={`install-method-tab${installTab === "cli" ? " is-active" : ""}`}
-                  data-testid="install-tab-cli"
-                  onClick={() => setInstallTab("cli")}
-                >
-                  {zh ? "终端命令行" : "Terminal CLI"}
-                </button>
-                {mirrorCmd && (
                   <button
                     type="button"
                     role="tab"
-                    aria-selected={installTab === "mirror"}
-                    className={`install-method-tab${installTab === "mirror" ? " is-active" : ""}`}
-                    data-testid="install-tab-mirror"
-                    onClick={() => setInstallTab("mirror")}
+                    aria-selected={installTab === "client"}
+                    className={`install-method-tab${installTab === "client" ? " is-active" : ""}`}
+                    data-testid="install-tab-client"
+                    onClick={() => setInstallTab("client")}
                   >
-                    {zh ? "国内镜像加速" : "CN Mirror"}
+                    {zh ? "客户端自动装" : "AI client"}
                   </button>
-                )}
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={installTab === "cli"}
+                    className={`install-method-tab${installTab === "cli" ? " is-active" : ""}`}
+                    data-testid="install-tab-cli"
+                    onClick={() => setInstallTab("cli")}
+                  >
+                    {zh ? "终端命令" : "Terminal"}
+                  </button>
+                  {mirrorCmd && (
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={installTab === "mirror"}
+                      className={`install-method-tab${installTab === "mirror" ? " is-active" : ""}`}
+                      data-testid="install-tab-mirror"
+                      onClick={() => setInstallTab("mirror")}
+                    >
+                      {zh ? "国内镜像" : "CN mirror"}
+                    </button>
+                  )}
+                </div>
+                {clientPicker}
               </div>
 
               {installTab === "client" && (
@@ -421,6 +427,12 @@ export function SkillUsageGuide({
             </div>
           ) : (
             <>
+              {clientPicker && (
+                <div className="install-method-toolbar">
+                  <span>{clientLabel}</span>
+                  {clientPicker}
+                </div>
+              )}
               {!isReference && (
                 <div className="client-install-strip" data-testid="client-auto-install">
                   <div className="client-install-copy-meta">

@@ -7913,6 +7913,50 @@ body:has(.back-to-top) .shushu-mascot-dock {
   flex-direction: column;
   gap: 10px;
 }
+.usage-step-header .setup-threshold-strip {
+  margin: 0;
+}
+@media (min-width: 561px) {
+  .usage-step-header .setup-threshold-strip { margin-inline-start: auto; }
+}
+.install-method-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--prs-muted);
+}
+.install-client-choice.ant-select {
+  --ant-select-active-outline-color: color-mix(in srgb, var(--prs-brand) 10%, transparent);
+  width: 148px;
+  height: 36px;
+  font-size: 13px;
+  border-radius: 10px;
+  border-color: var(--prs-border);
+  background: var(--prs-panel);
+  color: var(--prs-text);
+}
+.install-client-choice.ant-select:is(:hover, .ant-select-focused) {
+  border-color: color-mix(in srgb, var(--prs-brand) 55%, var(--prs-border));
+}
+.install-method-toolbar .install-client-choice.ant-select-open .ant-select-content { opacity: 1; }
+.install-client-choice :is(.ant-select-prefix, .ant-select-suffix) { color: var(--prs-muted); }
+.install-client-choice .ant-select-prefix { margin-inline-end: 7px; }
+.install-client-menu.ant-select-dropdown {
+  --ant-select-option-active-bg: var(--prs-tag-bg);
+  --ant-select-option-selected-bg: color-mix(in srgb, var(--prs-brand) 10%, var(--prs-panel));
+  --ant-control-item-bg-active-hover: var(--ant-select-option-selected-bg);
+  --ant-select-option-selected-color: var(--prs-text);
+  --ant-select-option-selected-font-weight: 500;
+}
+.install-client-menu.ant-select-dropdown .ant-select-item-option { font-size: 13px; }
+@media (max-width: 560px) {
+  .install-method-toolbar .install-method-tab { flex: 1 0 auto; padding-inline: 7px; }
+  .install-method-toolbar .install-method-tabs,
+  .install-method-toolbar .install-client-choice { flex-grow: 1; }
+}
 .install-method-tabs {
   display: inline-flex;
   align-items: center;
@@ -7921,7 +7965,7 @@ body:has(.back-to-top) .shushu-mascot-dock {
   padding: 3px;
   border-radius: 10px;
   background: var(--prs-tag-bg);
-  align-self: flex-start;
+  min-height: 36px;
 }
 .install-method-tab {
   padding: 5px 11px;
@@ -11184,7 +11228,6 @@ html body .repository-grid > .sponsor-section {
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 .discover-skill-card:hover {
-  transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--prs-text) 20%, transparent);
   box-shadow: var(--paper-shadow-hover, var(--prs-shadow-md));
 }
@@ -13773,10 +13816,9 @@ html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-c
   box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
   overflow: visible;
   cursor: pointer;
-  transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+  transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
 }
 .discover-home .discover-skill-card:hover {
-  transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--prs-text) 16%, transparent);
   box-shadow: var(--paper-shadow-hover, var(--prs-shadow-md));
 }
@@ -14518,19 +14560,4 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
 /* 吸顶时建议列表在筛选工具栏下方展开，不遮挡专业选择器。 */
 .sticky-search-active .sticky-search-slot .search-popup {
   top: var(--ranking-filter-height);
-}
-.install-client-choice {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--prs-muted);
-}
-.install-client-choice select {
-  padding: 4px 8px;
-  border: 1px solid var(--prs-border);
-  border-radius: 7px;
-  background: var(--prs-panel);
-  color: var(--prs-text);
-  font: inherit;
 }
