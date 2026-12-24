@@ -1,25 +1,25 @@
 /* Porcelain white, charcoal ink, tactile Agnos buttons and single-focus signal orange. */
 .studio {
-  --paper-shadow: 0 2px 3px rgba(23, 23, 23, 0.04), 0 14px 24px -10px rgba(23, 23, 23, 0.07);
-  --paper-shadow-hover: 0 3px 8px rgba(23, 23, 23, 0.06), 0 18px 32px -12px rgba(23, 23, 23, 0.12);
-  --paper-edge: color-mix(in srgb, var(--prs-text) 8%, transparent);
+  --paper-shadow: 0 1px 2px rgba(23, 23, 23, 0.018), 0 8px 24px -10px rgba(23, 23, 23, 0.055);
+  --paper-shadow-hover: 0 2px 6px rgba(23, 23, 23, 0.03), 0 14px 30px -10px rgba(23, 23, 23, 0.09);
+  --paper-edge: rgba(23, 23, 23, 0.035);
   --studio-surface-inset: #F6F6F5;
   --studio-icon-bg: #F7F7F6;
   --studio-tag-bg: #F4F4F3;
-  --studio-rule: color-mix(in srgb, var(--prs-text) 7%, transparent);
+  --studio-rule: rgba(23, 23, 23, 0.045);
   --studio-brand-text: #C94712;
   --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-theme="dark"] .studio {
   --prs-body: #DFDBD5;
   --prs-tag-bg: #1E1D1B;
-  --paper-shadow: 0 1px 0 rgba(255, 250, 245, 0.04) inset, 0 14px 28px -14px rgba(0, 0, 0, 0.65);
-  --paper-shadow-hover: 0 1px 0 rgba(255, 250, 245, 0.08) inset, 0 20px 36px -14px rgba(0, 0, 0, 0.82);
-  --paper-edge: rgba(255, 250, 245, 0.09);
+  --paper-shadow: 0 1px 0 rgba(255, 250, 245, 0.03) inset, 0 12px 26px -14px rgba(0, 0, 0, 0.6);
+  --paper-shadow-hover: 0 1px 0 rgba(255, 250, 245, 0.06) inset, 0 18px 34px -14px rgba(0, 0, 0, 0.78);
+  --paper-edge: rgba(255, 250, 245, 0.055);
   --studio-surface-inset: #121110;
   --studio-icon-bg: #1E1C1A;
   --studio-tag-bg: #1E1D1B;
-  --studio-rule: rgba(255, 250, 245, 0.08);
+  --studio-rule: rgba(255, 250, 245, 0.055);
   --studio-brand-text: #FF884D;
 }
 html body .studio.atlas-page {
@@ -381,28 +381,30 @@ html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed=fa
   .studio .studio-tools .week-entry {height: 36px; padding: 0 16px; font-size: 13px}
 }
 
-/* 首页卡片：净白纸面 + 8% 极淡描边 + Agnos 双层柔影悬浮 + 双语灰度分层 */
+/* 首页卡片：净白纸面 + 近乎无框轻柔云影 + 轻盈字重层级 */
 .studio.atlas-page .repository-card {
   --radius: 16px;
-  --line: color-mix(in srgb, var(--prs-text) 8%, transparent);
+  --line: var(--paper-edge);
+  border-color: var(--paper-edge) !important;
   background: var(--prs-panel);
   box-shadow: var(--paper-shadow) !important;
   transition: box-shadow 220ms var(--studio-ease), transform 220ms var(--studio-ease);
 }
 .studio.atlas-page .repository-card:is(:hover, :focus-within) {
-  --line: color-mix(in srgb, var(--prs-text) 18%, transparent);
+  --line: color-mix(in srgb, var(--prs-text) 9%, transparent);
+  border-color: color-mix(in srgb, var(--prs-text) 9%, transparent) !important;
   box-shadow: var(--paper-shadow-hover) !important;
 }
 html body .studio .repository-card .panel-body {padding: 23px}
 html body .studio .repository-card .repo-title {
-  font-size: 17px; font-weight: 600; letter-spacing: -.025em; color: var(--prs-text);
+  font-size: 16.5px; font-weight: 500; letter-spacing: -.02em; color: var(--prs-text);
   transition: color 180ms ease;
 }
 html body .studio .repository-card:hover .repo-title {color: var(--studio-brand-text)}
 html body .studio .repository-card .practical-description {gap: 6px; margin-block: 2px 18px}
 html body .studio .repository-card .practical-description.has-curated-use .curated-use-line {
-  font-size: 14px; font-weight: 500;
-  color: color-mix(in srgb, var(--prs-text) 88%, var(--prs-muted));
+  font-size: 13.8px; font-weight: 400;
+  color: color-mix(in srgb, var(--prs-text) 85%, var(--prs-muted));
 }
 html body .studio .repository-card .practical-description .description-clamp {
   font-size: 12.5px; line-height: 20px; max-height: 40px;
@@ -586,8 +588,8 @@ html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn:not(:disabled):acti
 html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"],
 html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):hover,
 html body .studio .site-nav .page-tabs.is-four-tabs .ant-btn[aria-selected="true"]:not(:disabled):active {
-  height: 28px !important;
-  min-height: 28px !important;
+  height: 30px !important;
+  min-height: 30px !important;
   padding: 0 12px !important;
   border: 0 !important;
   line-height: 1 !important;
@@ -782,4 +784,156 @@ html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main
   html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar {
     padding: 8px 14px !important;
   }
+}
+
+/* ==========================================================================
+ * 4. 全局轻盈化精修：
+ *    ① 顶栏 Logo 垂直居中 & 选空白底胶囊上下边距绝对对称（3px / 3px）
+ *    ② 全站去粗重边框（顶栏、搜索框、卡片、工作台、筛选器全面轻量化）
+ *    ③ 全站字重降轻（常规 400 为主，标题克制 500，告别满屏黑粗体）
+ * ========================================================================== */
+
+/* ① 顶栏选中白底胶囊：覆盖 atlas.css 的 top/height，确保上下 3px 严格对称居中 */
+html body .studio .site-nav .nav-page-tabs.is-four-tabs {
+  height: 36px;
+  padding: 3px;
+  box-sizing: border-box;
+  border: 0 !important;
+  background: color-mix(in srgb, var(--prs-text) 4%, transparent);
+}
+html[data-theme="dark"] body .studio .site-nav .nav-page-tabs.is-four-tabs {
+  background: rgba(255, 255, 255, 0.055);
+}
+html body .studio .site-nav .nav-page-tabs.is-four-tabs::before {
+  top: 3px !important;
+  bottom: 3px !important;
+  left: 3px !important;
+  height: auto !important;
+  border-radius: 7.5px;
+  box-shadow: 0 1px 3px rgba(23, 23, 23, 0.07);
+}
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  line-height: 30px !important;
+}
+
+/* ① 顶栏 Logo 与「科研鼠鼠」垂直几何居中 */
+html body .studio .site-nav .brand {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+html body .studio .site-nav .brand-mark {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+html body .studio .site-nav .brand > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  line-height: 28px;
+  font-size: 15px;
+  font-weight: 500 !important;
+  transform: none !important;
+}
+
+/* ② 全局去重边框：顶栏、搜索框、卡片、任务格、工作台全面轻盈化 */
+html body .studio .site-nav.container {
+  border: 1px solid var(--paper-edge) !important;
+  box-shadow: var(--paper-shadow) !important;
+}
+html body .studio .site-nav .nav-lang-trigger {
+  border-color: var(--paper-edge);
+  font-weight: 400;
+}
+html body .studio .discover-hero-studio .discover-search-box,
+html body .studio .discover-home .discover-task-tile,
+html body .studio .discover-home .discover-skill-card,
+html body .studio .discover-home .discover-wf-card,
+html body .studio .discover-home .discover-guide-card,
+html body .studio .catalog-compact-head,
+html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar {
+  border-color: var(--paper-edge) !important;
+}
+html body .studio .catalog-compact-head {
+  border-bottom-color: var(--studio-rule) !important;
+}
+html body .studio .catalog-compact-search .ant-input-affix-wrapper {
+  border-color: transparent !important;
+}
+html body .studio .catalog-compact-search .ant-input-affix-wrapper:hover:not(.ant-input-affix-wrapper-focused) {
+  border-color: rgba(23, 23, 23, 0.1) !important;
+}
+html[data-theme="dark"] body .studio .catalog-compact-search .ant-input-affix-wrapper:hover:not(.ant-input-affix-wrapper-focused) {
+  border-color: rgba(255, 250, 245, 0.12) !important;
+}
+html body .studio .filters.single-filter-bar :is(.discipline-trigger, .toolbar-btn, .popover-trigger, .view-mode-switch) {
+  border-color: var(--paper-edge) !important;
+}
+html body .studio .micro-spec {
+  border-color: var(--paper-edge);
+}
+html body .studio .studio-kicker {
+  border-color: var(--paper-edge);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+/* ③ 全局轻盈字重体系：常规 400 为主，所有标题克制在 500，告别满屏黑粗压迫感 */
+html body .studio .discover-hero-studio .discover-hero-title {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+html body .studio .discover-hero-studio .discover-hero-title em {
+  font-weight: 500;
+}
+html body .studio .discover-live-row b,
+html body .studio .discover-live-row strong,
+html body .studio .catalog-compact-stats b,
+html body .studio .catalog-compact-stats strong {
+  font-weight: 500;
+}
+html body .studio .discover-hero-studio .discover-search-submit {
+  font-weight: 450;
+}
+html body .studio .discover-home .discover-task-label {
+  font-weight: 450;
+}
+html body .studio .discover-home .discover-section-title h2,
+html body .studio .discover-card-heading h3,
+html body .studio .discover-home .discover-wf-card strong,
+html body .studio .discover-guide-content strong,
+html body .studio .banana-ad-title {
+  font-weight: 500;
+}
+html body .studio .discover-home .discover-card-desc,
+html body .studio .discover-home .discover-view-all,
+html body .studio .discover-growth-delta strong,
+html body .studio .repository-card .card-growth strong,
+html body .studio .spec-accent,
+html body .studio .banana-ad-badge,
+html body .studio .banana-ad-cta-inline {
+  font-weight: 500;
+}
+html body .studio .discover-home .discover-card-desc {
+  font-weight: 400;
+}
+html body .studio .hero.hero-centered.is-catalog-compact h1.catalog-compact-title,
+html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-compact-title {
+  font-weight: 500 !important;
+  font-size: 18px !important;
+}
+html body .studio .catalog-back-pill {
+  border-color: transparent;
+  font-weight: 400;
+}
+html body .studio .filters.single-filter-bar .task-list .ant-btn,
+html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed="true"],
+html body .studio .filters.single-filter-bar :is(.discipline-trigger, .toolbar-btn, .popover-trigger) {
+  font-weight: 400 !important;
 }

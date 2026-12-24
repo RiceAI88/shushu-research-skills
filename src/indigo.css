@@ -13350,12 +13350,12 @@ html[data-theme="dark"] body .studio .site-nav.container {
   box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
 }
 
-/* 1. 科研鼠鼠 Logo 与文字像素级垂直居中 */
+/* 1. 科研鼠鼠 Logo 与文字像素级垂直居中（常规优雅字重，去掉偏移） */
 html body .site-nav .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  height: 34px;
+  gap: 8px;
+  height: 32px;
   line-height: 1;
   padding: 0 2px;
 }
@@ -13376,10 +13376,10 @@ html body .site-nav .brand > span:last-child {
   display: inline-flex;
   align-items: center;
   line-height: 1;
-  font-size: 15.5px;
-  font-weight: 720;
-  letter-spacing: -0.02em;
-  transform: translateY(-0.5px);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  transform: none;
 }
 
 /* 2. 顶栏微凹主导航轨道槽 + 零 hover 抖动 */
