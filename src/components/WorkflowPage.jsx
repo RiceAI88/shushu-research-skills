@@ -18,6 +18,11 @@ export default function WorkflowPage({
       : RESEARCH_WORKFLOWS[0].id,
   );
 
+  const skillCount = useMemo(
+    () => items.filter((it) => it.repository_kind === "skill").length,
+    [items],
+  );
+
   const repoMap = useMemo(
     () => new Map(items.map((it) => [it.repo.toLowerCase(), it])),
     [items],
@@ -51,7 +56,7 @@ export default function WorkflowPage({
           className="agent-guides-back-btn"
           onClick={() => onOpenCatalog({})}
         >
-          {zh ? "去分类搜索全部 677 款 →" : "Browse all Skills →"}
+          {zh ? `去分类搜索全部 ${skillCount} 款 →` : `Browse all ${skillCount} Skills →`}
         </button>
       </header>
 

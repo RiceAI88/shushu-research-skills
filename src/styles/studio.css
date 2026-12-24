@@ -937,3 +937,183 @@ html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed="t
 html body .studio .filters.single-filter-bar :is(.discipline-trigger, .toolbar-btn, .popover-trigger) {
   font-weight: 400 !important;
 }
+
+/* ==========================================================================
+ * 5. 全站其余 5 个页面（工作流 / 排行榜 / 新手指南列表 / 正文 / 详情抽屉）
+ *    统一去重边框（降至 --paper-edge 或无框）+ 轻盈字重（正文 400 / 标题 500）
+ * ========================================================================== */
+
+/* ① 科研工作流页 & 排行榜页 */
+html body .studio :is(
+  .workflow-step-card,
+  .workflow-bottom-banner,
+  .leaderboard-row,
+  .data-transparency,
+  .agent-guides-back-btn,
+  .agent-finish-btn,
+  .workflow-step-cta,
+  .workflow-pill:not(.is-active)
+) {
+  border-color: var(--paper-edge) !important;
+}
+html body .studio :is(.workflow-step-card, .workflow-bottom-banner, .leaderboard-row) {
+  box-shadow: var(--paper-shadow);
+}
+html body .studio .workflow-step-card:hover,
+html body .studio .leaderboard-row:hover {
+  border-color: rgba(23, 23, 23, 0.08) !important;
+}
+html[data-theme="dark"] body .studio .workflow-step-card:hover,
+html[data-theme="dark"] body .studio .leaderboard-row:hover {
+  border-color: rgba(255, 250, 245, 0.12) !important;
+}
+html body .studio .workflow-step-cta {
+  background: var(--studio-surface-inset);
+  font-weight: 450 !important;
+}
+html body .studio .workflow-step-cta:hover {
+  border-color: rgba(23, 23, 23, 0.1) !important;
+  background: var(--prs-panel);
+}
+html body .studio :is(
+  .workflow-page-header h2,
+  .workflow-step-card h3,
+  .workflow-bottom-banner strong,
+  .leaderboard-title-line strong,
+  .leaderboard-stars,
+  .leaderboard-rank,
+  .leaderboard-delta
+) {
+  font-weight: 500 !important;
+}
+html body .studio :is(
+  .workflow-pill,
+  .workflow-pill.is-active,
+  .workflow-step-stage,
+  .agent-guides-back-btn,
+  .agent-finish-btn,
+  .guides-blog-kicker
+) {
+  font-weight: 450 !important;
+}
+html body .studio .workflow-pill:not(.is-active) {
+  font-weight: 400 !important;
+}
+
+/* ② 新手指南列表页 & 单篇正文页 */
+html body .studio :is(
+  .guides-featured-post,
+  .guides-blog-card,
+  .guides-search-box,
+  .guides-filter-pill:not(.is-active),
+  .agent-guides-article,
+  .agent-guides-toc,
+  .guides-crumb-back,
+  .guide-callout,
+  .agent-guides-figure
+) {
+  border-color: var(--paper-edge) !important;
+}
+html body .studio :is(
+  .guides-featured-post,
+  .guides-blog-card,
+  .agent-guides-article,
+  .agent-guides-toc
+) {
+  box-shadow: var(--paper-shadow);
+}
+html body .studio .guides-featured-post:hover,
+html body .studio .guides-blog-card:hover {
+  border-color: rgba(23, 23, 23, 0.08) !important;
+}
+html[data-theme="dark"] body .studio .guides-featured-post:hover,
+html[data-theme="dark"] body .studio .guides-blog-card:hover {
+  border-color: rgba(255, 250, 245, 0.12) !important;
+}
+/* 右侧交流群/论文/代充卡片：去掉彩色重框线，用柔和淡底与轻影呈现 */
+html body .studio .agent-side-box {
+  border-color: transparent !important;
+  box-shadow: var(--paper-shadow);
+}
+html body .studio :is(
+  .guides-blog-header h2,
+  .guides-featured-body h3,
+  .guides-blog-card-body h3,
+  .agent-guides-article h1,
+  .agent-guides-article h2,
+  .agent-guides-article h3,
+  .agent-side-box h3,
+  .agent-guides-toc-title,
+  .guide-callout strong
+) {
+  font-weight: 500 !important;
+}
+html body .studio :is(
+  .guides-filter-pill,
+  .guides-crumb-back,
+  .guides-blog-card-cta,
+  .guides-featured-cta,
+  .agent-side-box-btn
+) {
+  font-weight: 450 !important;
+}
+html body .studio .guides-filter-pill:not(.is-active) {
+  font-weight: 400 !important;
+}
+
+/* ③ Skill 详情抽屉（.studio-detail）：降轻内部分隔线、彻底消除代充卡片 32% 深灰粗框 */
+html body .studio-detail {
+  --studio-line: rgba(23, 23, 23, 0.045);
+}
+html[data-theme="dark"] body .studio-detail {
+  --studio-line: rgba(255, 250, 245, 0.065);
+}
+html body .studio-detail :is(
+  .drawer-module-card,
+  .client-install-strip,
+  .install-troubleshoot-fold,
+  .drawer-visual-card,
+  .drawer-prompt-card,
+  .usage-step-card,
+  .drawer-action-btn,
+  .client-tab-btn,
+  .usage-client-pill,
+  .ant-drawer-footer .ant-btn-default
+) {
+  border-color: var(--studio-line) !important;
+}
+html body .studio-detail .usage-support-tip {
+  border: 0 !important;
+  background: var(--studio-inset);
+  box-shadow: none;
+}
+html body .studio-detail .usage-support-tip-cta {
+  border-color: var(--studio-line) !important;
+  background: var(--prs-panel);
+  font-weight: 450 !important;
+}
+html body .studio-detail .usage-support-tip-cta:hover {
+  border-color: rgba(23, 23, 23, 0.12) !important;
+}
+html[data-theme="dark"] body .studio-detail .usage-support-tip-cta:hover {
+  border-color: rgba(255, 250, 245, 0.16) !important;
+}
+html body .studio-detail :is(
+  .drawer-repo-name,
+  .usage-step-header h3,
+  .drawer-visual-head strong,
+  .usage-support-tip-main strong,
+  .client-install-copy-meta strong,
+  .drawer-section-title,
+  .ant-drawer-title
+) {
+  font-weight: 500 !important;
+}
+html body .studio-detail :is(
+  .client-install-copy-btn,
+  .drawer-action-btn,
+  .usage-client-pill,
+  .install-troubleshoot-fold summary
+) {
+  font-weight: 450 !important;
+}
