@@ -2,7 +2,7 @@ import reviewedUsage from "../config/project-usage.json" with {type:"json"};
 import installCounts from "../config/install-counts.json" with { type: "json" };
 import { DISCIPLINES, matchesDiscipline, disciplineFit } from "./disciplines.js";
 import { FEATURED_DISCOVER_SKILLS } from "./discoverData.js";
-import { createSearch } from "./search.js";
+import { createSearch, suggestSpelling } from "./search.js";
 
 // 获取仓库经过公开核验的真实安装/下载量（无真实记录时返回 0，绝不用 Forks 充数）
 function repoInstallCount(item) {
@@ -594,16 +594,37 @@ const featuredTitles = new Map(FEATURED_DISCOVER_SKILLS.map(card =>
   [card.repo.toLowerCase(), card.title_zh + " " + card.title_en],
 ));
 
+// 发现页联想和提交后的列表必须使用相同的筛选范围、排序。
+export function catalogState(s, overrides = {}) {
+  return {
+    ...s,
+    section: "ranking",
+    query: overrides.query !== undefined ? overrides.query : "",
+    task: overrides.task !== undefined ? overrides.task : "all",
+    category: "all",
+    stage: overrides.stage !== undefined ? overrides.stage : "",
+    discipline: overrides.discipline !== undefined ? overrides.discipline : "all",
+    major: overrides.major !== undefined ? overrides.major : "all",
+    agent: overrides.agent !== undefined ? overrides.agent : "all",
+    sort: overrides.sort !== undefined ? overrides.sort : overrides.discipline && overrides.discipline !== "all" ? "fit" : "rank",
+    favOnly: overrides.favOnly !== undefined ? overrides.favOnly : false,
+    pack: [],
+    packTitle: "",
+    todayOnly: "",
+    newOnly: false,
+  };
+}
+
 export function filterItems(items, state) {
   const q = state.query.trim();
-  const search = createSearch(q);
+  let search = createSearch(q);
   const task = RESEARCH_TASKS.find((t) => t.id === state.task);
   const stage = RESEARCH_STAGES.find((s) => s.id === state.stage);
   const packIndex =
     Array.isArray(state.pack) && state.pack.length
       ? new Map(state.pack.map((r, i) => [r.toLowerCase(), i]))
       : null;
-  const result = items.filter((item) => {
+  const eligible = items.filter((item) => {
     if (packIndex && !packIndex.has(item.repo.toLowerCase())) return false;
     if (!matchesDiscipline(item, state)) return false;
     if (
@@ -628,30 +649,38 @@ export function filterItems(items, state) {
     if (state.activeOnly && item.stale) return false;
     if (state.favOnly && !state.favorites.includes(item.repo)) return false;
     if (state.recentOnly && !(state.recent || []).includes(item.repo)) return false;
-    return (
-      !q ||
-      search.matches(
-        [
-          item.repo,
-          featuredTitles.get(item.repo.toLowerCase()),
-          item.description,
-          item.curated_use_zh,
-          item.curated_use_en,
-          item.category?.zh,
-          item.category?.en,
-          item.trend?.zh,
-          item.trend?.en,
-          ...(item.topics || []),
-          item.language,
-          item.subskills_blob,
-          ...detectAgents(item).flatMap((id) => [
-            id,
-            AGENT_PLATFORMS.find((a) => a.id === id)?.label,
-          ]),
-        ].join(" "),
-      )
-    );
+    return true;
   });
+  const matches = item =>
+    search.matches(
+      [
+        item.repo,
+        featuredTitles.get(item.repo.toLowerCase()),
+        item.description,
+        item.curated_use_zh,
+        item.curated_use_en,
+        item.category?.zh,
+        item.category?.en,
+        item.trend?.zh,
+        item.trend?.en,
+        ...(item.topics || []),
+        item.language,
+        item.subskills_blob,
+        ...detectAgents(item).flatMap((id) => [
+          id,
+          AGENT_PLATFORMS.find((a) => a.id === id)?.label,
+        ]),
+      ].join(" "),
+    );
+  let result = q ? eligible.filter(matches) : eligible;
+  let matchedQuery;
+  if (q && !result.length && eligible.length) {
+    matchedQuery = suggestSpelling(q, eligible);
+    if (matchedQuery && matchedQuery !== q) {
+      search = createSearch(matchedQuery);
+      result = eligible.filter(matches);
+    }
+  }
   const ranks = (a, b) => a.rank - b.rank;
   const scores = q && state.sort === "rank"
     ? new Map(result.map(item => [item, search.relevance(item, featuredTitles.get(item.repo.toLowerCase()))]))
@@ -698,7 +727,7 @@ export function filterItems(items, state) {
       if (scores) return scores.get(b) - scores.get(a) || ranks(a, b);
       return (sorts[state.sort] || ranks)(a,b);
     })
-    .map((item, index) => ({ ...item, rank: index + 1 }));
+    .map((item, index) => ({ ...item, rank: index + 1, ...(matchedQuery && { matchedQuery }) }));
 }
 export function persistState(storage, state) {
   for (const [key, value] of Object.entries({

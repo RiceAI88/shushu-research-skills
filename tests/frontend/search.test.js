@@ -185,3 +185,20 @@ test("a featured task beats a subskill-only match unless Stars are explicitly re
   assert.equal(filterItems(catalog, { ...state, query })[0].repo, catalog[1].repo);
   assert.equal(filterItems(catalog, { ...state, query, sort: "stars" })[0].repo, catalog[0].repo);
 });
+
+test("typos fall back to scoped project names and research intents, never paths or multiple keywords", () => {
+  for (const query of ["zotreo", "Ztero", "zoteroo", "zotaro"]) {
+    const matches = filterItems(items, { ...state, query });
+    assert.deepEqual(matches.map(item => item.repo), ["d/zotero"]);
+    assert.equal(matches[0].matchedQuery, "zotero");
+  }
+  assert.deepEqual(filterItems(items, { ...state, query: "文献管里" }).map(item => item.repo),
+    ["d/zotero", "e/other"]);
+  for (const query of ["d/zotreo", "zotreo reference", "zz", "zzzzzzzz"]) {
+    assert.deepEqual(filterItems(items, { ...state, query }), []);
+  }
+  assert.deepEqual(filterItems(items, { ...state, query: "zotreo", favOnly: true, favorites: ["b/chart"] }), []);
+  const direct = { ...items[0], repo: "lab/zotreo" };
+  assert.deepEqual(filterItems([...items, direct], { ...state, query: "zotreo" }).map(item => item.repo),
+    ["lab/zotreo"]);
+});

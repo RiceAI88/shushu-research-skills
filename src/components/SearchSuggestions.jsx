@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { catalogState, filterItems } from "../domain";
 import { SearchHighlight } from "./SearchHighlight";
 
 const RECENT_QUERIES_KEY = "ars-recent-queries";
@@ -60,7 +61,9 @@ export default function SearchSuggestions({
   update,
   items,
   allItems = items,
-  taskOptions,
+  discovery = false,
+  indexPending = false,
+  taskOptions = [],
   taskIds,
   t,
   focused,
@@ -92,6 +95,11 @@ export default function SearchSuggestions({
   }, [expanded]);
 
   const q = state.query.trim().toLowerCase();
+  const results = React.useMemo(
+    () => discovery && q ? filterItems(items, catalogState(state, { query: q })) : items,
+    [discovery, q, items, state],
+  );
+  const matchedQuery = results[0]?.matchedQuery;
   const options = q
     ? [
         ...taskOptions
@@ -101,7 +109,7 @@ export default function SearchSuggestions({
           )
           .slice(0, 2)
           .map((task) => ({ ...task, kind: "task" })),
-        ...items.slice(0, 5).map((item) => ({
+        ...results.slice(0, 5).map((item) => ({
           id: item.repo,
           label: item.repo,
           item,
@@ -117,7 +125,8 @@ export default function SearchSuggestions({
           .map((repo) => (allItems || items).find((it) => it.repo === repo))
           .filter(Boolean)
       : [];
-  const showEmptyGuide = focused && expanded && !q;
+  const showEmptyGuide = !discovery && focused && expanded && !q;
+  const noResults = discovery && expanded && q && !options.length;
   const quickQueries = QUICK_PAIN_QUERIES[zh ? "zh" : "en"];
   const activeOption = open && options[active];
 
@@ -183,7 +192,7 @@ export default function SearchSuggestions({
         choose(activeOption);
       } else dismiss();
     } else if (event.key === "Escape") {
-      if (open || showEmptyGuide) {
+      if (open || showEmptyGuide || noResults) {
         event.preventDefault();
         event.stopPropagation();
       }
@@ -199,6 +208,13 @@ export default function SearchSuggestions({
           ? t("searchSuggestionCount").replace("{count}", options.length)
           : ""}
       </span>
+      {noResults && (
+        <div className="search-popup search-empty" role="status">
+          {indexPending
+            ? (zh ? "正在搜索子技能…" : "Searching sub-skills…")
+            : (zh ? "没有找到匹配的 Skill，试试更短的关键词" : "No matches. Try a shorter search.")}
+        </div>
+      )}
       {open && (
         <div className="search-popup">
           <ul
@@ -223,10 +239,10 @@ export default function SearchSuggestions({
               >
                 <div className="search-option-heading">
                   <span>
-                    <SearchHighlight text={option.label} query={state.query} />
+                    <SearchHighlight text={option.label} query={matchedQuery || state.query} />
                   </span>
                   <small>
-                    {t(
+                    {discovery ? "☆ " + option.item.stars.toLocaleString() : t(
                       option.kind === "task"
                         ? "searchTask"
                         : "searchRepository",
@@ -243,7 +259,7 @@ export default function SearchSuggestions({
                           ? option.item.curated_use_zh
                           : option.item.description
                       }
-                      query={state.query}
+                      query={matchedQuery || state.query}
                     />
                   </div>
                 )}
@@ -251,7 +267,19 @@ export default function SearchSuggestions({
             ))}
           </ul>
           <div className="search-suggestion-hint">
-            {t("searchSuggestionHint")}
+            <span>{matchedQuery
+              ? (zh ? "相近结果：" : "Closest match: ") + matchedQuery
+              : t("searchSuggestionHint")}</span>
+            {discovery && (
+              <button
+                type="submit"
+                onPointerDown={e => e.preventDefault()}
+              >
+                {indexPending
+                  ? (zh ? "查看全部结果" : "View all results")
+                  : (zh ? `查看全部 ${results.length} 条结果` : `View all ${results.length} results`)} →
+              </button>
+            )}
           </div>
         </div>
       )}

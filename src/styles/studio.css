@@ -851,7 +851,6 @@ html body .studio .site-nav .nav-lang-trigger {
   border-color: var(--paper-edge);
   font-weight: 400;
 }
-html body .studio .discover-hero-studio .discover-search-box,
 html body .studio .discover-home .discover-task-tile,
 html body .studio .discover-home .discover-skill-card,
 html body .studio .discover-home .discover-wf-card,
@@ -865,12 +864,6 @@ html body .studio .catalog-compact-head {
 }
 html body .studio .catalog-compact-search .ant-input-affix-wrapper {
   border-color: transparent !important;
-}
-html body .studio .catalog-compact-search .ant-input-affix-wrapper:hover:not(.ant-input-affix-wrapper-focused) {
-  border-color: rgba(23, 23, 23, 0.1) !important;
-}
-html[data-theme="dark"] body .studio .catalog-compact-search .ant-input-affix-wrapper:hover:not(.ant-input-affix-wrapper-focused) {
-  border-color: rgba(255, 250, 245, 0.12) !important;
 }
 html body .studio .filters.single-filter-bar :is(.discipline-trigger, .toolbar-btn, .popover-trigger, .view-mode-switch) {
   border-color: var(--paper-edge) !important;

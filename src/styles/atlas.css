@@ -121,10 +121,6 @@ html body .prs-page :is(.hero-toolbar, .sticky-search-slot) > .hero-search .ant-
 }
 html body .prs-page :is(.hero-toolbar, .sticky-search-slot) > .hero-search .ant-input-affix-wrapper:focus-within {
   --line: var(--prs-primary);
-  --field-glow: 0 0 0 6px rgb(var(--prs-primary-rgb) / 7%);
-}
-:is(.hero-toolbar, .sticky-search-slot) .ant-input-affix-wrapper::after {
-  box-shadow: var(--field-glow, 0 0 0 0 transparent);
 }
 html body :is(.hero-toolbar, .sticky-search-slot) .hero-search .ant-input::placeholder,
 html body .atlas-page .hero-search .ant-input::placeholder {color: var(--secondary)}

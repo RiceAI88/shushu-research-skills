@@ -7,7 +7,6 @@ import { SortDropdown } from "./components/SortDropdown";
 import { AgentDropdown } from "./components/AgentDropdown";
 import { SlidingTaskList } from "./components/SlidingTaskList";
 import { Reveal, useSectionMotion, useSiteReducedMotion } from "./components/SiteMotion";
-import { DailyArrivals } from "./components/DailyArrivals";
 import { DiscoveryHero } from "./components/FeaturedSpotlight";
 import { SponsorSection } from "./components/SponsorCard";
 import { studioPreview } from "./palette";
@@ -49,6 +48,7 @@ import {
   CURATED_PACKS,
   detectAgents,
   filterItems,
+  catalogState,
   taskCountsFor,
   recentlyUpdatedCount,
   isNewThisWeek,
@@ -81,6 +81,7 @@ import { TASK_SUBFILTERS } from "./discoverData";
 const loadDisciplines = () => import("./components/DisciplineSelector");
 const DisciplineSelector = lazy(() => loadDisciplines().then(m => ({ default: m.DisciplineSelector })));
 const DisciplineContextNotice = lazy(() => loadDisciplines().then(m => ({ default: m.DisciplineContextNotice })));
+const DailyArrivals = lazy(() => import("./components/DailyArrivals").then(m => ({ default: m.DailyArrivals })));
 const DiscoverHome = lazy(() => import("./components/DiscoverHome"));
 const WorkflowPage = lazy(() => import("./components/WorkflowPage"));
 const LeaderboardPage = lazy(() => import("./components/LeaderboardPage"));
@@ -397,16 +398,12 @@ function Dashboard({ state, update, switchLang }) {
     };
   }, []);
   const [subskillsMap, setSubskillsMap] = useState(null);
+  const prepareSearch = useCallback(() => {
+    if (!subskillsMap) loadSubskillsCatalog().then(cat => setSubskillsMap(cat.repos || {}));
+  }, [subskillsMap]);
   useEffect(() => {
-    if (!state.query?.trim() || subskillsMap) return;
-    let alive = true;
-    loadSubskillsCatalog().then((cat) => {
-      if (alive && cat?.repos) setSubskillsMap(cat.repos);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [state.query, subskillsMap]);
+    if (state.query?.trim()) prepareSearch();
+  }, [state.query, prepareSearch]);
   const items = useMemo(
     () =>
       sourceItems.map((item, index) => {
@@ -483,23 +480,7 @@ function Dashboard({ state, update, switchLang }) {
   const openCatalog = useCallback(
     (overrides = {}) => {
       setMobileMenuOpen(false);
-      update((s) => ({
-        ...s,
-        section: "ranking",
-        query: overrides.query !== undefined ? overrides.query : "",
-        task: overrides.task !== undefined ? overrides.task : "all",
-        category: "all",
-        stage: overrides.stage !== undefined ? overrides.stage : "",
-        discipline: overrides.discipline !== undefined ? overrides.discipline : "all",
-        major: overrides.major !== undefined ? overrides.major : "all",
-        agent: overrides.agent !== undefined ? overrides.agent : "all",
-        sort: overrides.sort !== undefined ? overrides.sort : overrides.discipline && overrides.discipline !== "all" ? "fit" : "rank",
-        favOnly: overrides.favOnly !== undefined ? overrides.favOnly : false,
-        pack: [],
-        packTitle: "",
-        todayOnly: "",
-        newOnly: false,
-      }));
+      update((s) => catalogState(s, overrides));
       window.scrollTo({ top: 0, behavior: "smooth" });
     },
     [update],
@@ -595,6 +576,7 @@ function Dashboard({ state, update, switchLang }) {
     (item) => item.repository_kind === "related",
   ).length;
   const search = useRef(null);
+  const discoverSearch = useRef(null);
   const stickySearch = useRef(null);
   const [stickySearchVisible, setStickySearchVisible] = useState(false);
   const syncStickySearch = useCallback(() => {
@@ -686,7 +668,7 @@ function Dashboard({ state, update, switchLang }) {
       if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
         if (!compareOpen && state.section !== "guides" && !state.repo) {
           e.preventDefault();
-          (stickySearchVisible ? stickySearch.current : search.current)?.focus();
+          (discoverSearch.current || (stickySearchVisible ? stickySearch.current : search.current))?.focus();
         }
         return;
       }
@@ -708,7 +690,7 @@ function Dashboard({ state, update, switchLang }) {
         return;
       if (e.key === "/") {
         e.preventDefault();
-        (stickySearchVisible ? stickySearch.current : search.current)?.focus();
+        (discoverSearch.current || (stickySearchVisible ? stickySearch.current : search.current))?.focus();
       }
       if (e.key === "t")
         update((s) => ({
@@ -1744,6 +1726,9 @@ function Dashboard({ state, update, switchLang }) {
             <DeferredFeature t={t}>
               <DiscoverHome
                 setup={growth.setup}
+                t={t}
+                inputRef={discoverSearch}
+                prepareSearch={subskillsMap ? null : prepareSearch}
                 items={items}
                 totalSkillsCount={scopeItems.length}
                 recentCount={recentCount}
@@ -1915,7 +1900,9 @@ function Dashboard({ state, update, switchLang }) {
               </div>
             )}
             {(state.todayOnly || (state.sort === "newest" && (visible.length > 0 || !items.length))) && (
-              <DailyArrivals {...{ items, state, update, t }} />
+              <DeferredFeature t={t}>
+                <DailyArrivals {...{ items, state, update, t }} />
+              </DeferredFeature>
             )}
             <RepositoryViews
               partners={showPartners && <SponsorSection lang={state.lang} />}

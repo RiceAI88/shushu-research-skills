@@ -102,3 +102,84 @@ for (const theme of ["light", "dark"]) {
     expect(contrast).toBeGreaterThanOrEqual(4.5);
   });
 }
+
+test("discovery shows live suggestions, handles IME, Escape and keyboard selection", async ({ page }) => {
+  await page.goto("./");
+  const input = page.getByTestId("discover-search-input");
+  await input.focus();
+  const list = page.getByRole("listbox", { name: "搜索建议" });
+  await input.dispatchEvent("compositionstart");
+  await input.fill("文献综诉");
+  await expect(list).toBeHidden();
+  await input.dispatchEvent("compositionend");
+  await expect(list).toBeVisible();
+  await expect(list.getByRole("option").first()).toContainText("academic-research-skills");
+  await input.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(input).toHaveValue("文献综诉");
+  await input.fill("xyznomatch987654321");
+  await expect(page.locator(".search-empty")).toBeVisible();
+  await input.fill("figurs4papers");
+  await expect(list.getByRole("option").first()).toContainText("figures4papers");
+  await input.press("ArrowDown");
+  await expect(input).toHaveAttribute("aria-activedescendant", "search-option-0");
+  await input.press("Enter");
+  await expect(page.getByRole("dialog")).toContainText("figures4papers");
+  await expect(list).toBeHidden();
+});
+
+test("discovery and full results agree without a heavy focus ring", async ({ page }) => {
+  await page.goto("./");
+  const box = page.locator(".discover-search-box");
+  const input = page.getByTestId("discover-search-input");
+  await box.hover();
+  await expect(input).not.toBeFocused();
+  await expect(box).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+  const checkRing = async el => {
+    await expect.poll(() => el.evaluate(node => {
+      const shadow = getComputedStyle(node).boxShadow;
+      return shadow.includes("6px 1px") && [null, "::after"].every(pseudo => {
+        const style = getComputedStyle(node, pseudo);
+        return style.borderTopWidth === "0px" || style.borderTopColor === "rgba(0, 0, 0, 0)";
+      });
+    })).toBe(true);
+  };
+  await checkRing(box);
+  await input.fill("zotreo");
+  const first = page.getByRole("option").first();
+  await expect(first).toContainText(/zotero/i);
+  await checkRing(box);
+  const repo = await first.getAttribute("data-suggestion-repo");
+  const all = page.getByRole("button", { name: /查看全部 .*条结果/ });
+  const count = (await all.innerText()).match(/\d+/)[0];
+  await all.click();
+  await expect(page.locator(".repo-title").first()).toHaveText(repo.split("/")[1]);
+  await expect(page.locator(".catalog-compact-stats")).toContainText(count);
+  const catalog = page.locator(".catalog-compact-search .search-field");
+  await catalog.hover();
+  await checkRing(catalog);
+  await catalog.click();
+  await expect(page.getByRole("listbox")).toBeVisible();
+  await checkRing(catalog);
+  await catalog.locator("input").blur();
+  await page.evaluate(() => window.scrollTo(0, 620));
+  const sticky = page.locator(".sticky-search-slot .search-field");
+  await sticky.hover();
+  await checkRing(sticky);
+  await sticky.click();
+  await checkRing(sticky);
+
+});
+
+test.describe("touch search", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  test("the discovery list floats above tasks and opens details by tap", async ({ page }) => {
+    await page.goto("./");
+    const input = page.getByTestId("discover-search-input");
+    await input.fill("figures4");
+    const first = page.getByRole("option").first();
+    await expect(first).toBeInViewport();
+    await first.tap();
+    await expect(page.getByRole("dialog")).toContainText("figures4papers");
+  });
+});

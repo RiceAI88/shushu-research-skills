@@ -432,9 +432,7 @@
 }
 .hero-toolbar > .hero-search .ant-input-affix-wrapper-focused {
   border-color: rgb(var(--prs-primary-rgb) / 0.5);
-  box-shadow:
-    0 0 0 3px rgb(var(--prs-primary-rgb) / 0.1),
-    0 8px 24px -6px rgba(15, 23, 42, 0.06);
+  box-shadow: none;
 }
 [data-theme="dark"] .hero-toolbar > .hero-search .ant-input-affix-wrapper {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
@@ -7249,7 +7247,7 @@ body {
 .hero-toolbar > .hero-search .ant-input-affix-wrapper:hover,
 .hero-toolbar > .hero-search .ant-input-affix-wrapper-focused {
   border-color: rgb(var(--prs-primary-rgb) / 0.48);
-  box-shadow: 0 0 0 3px rgb(var(--prs-primary-rgb) / 0.1);
+  box-shadow: none;
 }
 .hero-search-hotbar {
   margin-bottom: 0;
@@ -7929,7 +7927,7 @@ body:has(.back-to-top) .shushu-mascot-dock {
   color: var(--prs-muted);
 }
 .install-client-choice.ant-select {
-  --ant-select-active-outline-color: color-mix(in srgb, var(--prs-brand) 10%, transparent);
+  --ant-select-active-outline-color: transparent;
   width: 148px;
   height: 36px;
   font-size: 13px;
@@ -9669,7 +9667,7 @@ html body .hero-toolbar > .hero-search .ant-input-affix-wrapper:hover {
 html body .hero-toolbar > .hero-search .ant-input-affix-wrapper-focused {
   border-color: rgb(var(--prs-primary-rgb) / .52);
   background: #ffffff;
-  box-shadow: 0 0 0 2.5px rgb(var(--prs-primary-rgb) / .08);
+  box-shadow: none;
 }
 html[data-theme="dark"] body .hero-toolbar > .hero-search .ant-input-affix-wrapper {
   border-color: rgba(255, 255, 255, 0.09);
@@ -9681,7 +9679,7 @@ html[data-theme="dark"] body .hero-toolbar > .hero-search .ant-input-affix-wrapp
 }
 html[data-theme="dark"] body .hero-toolbar > .hero-search .ant-input-affix-wrapper-focused {
   border-color: rgb(var(--prs-primary-rgb) / .55);
-  box-shadow: 0 0 0 2.5px rgb(var(--prs-primary-rgb) / .12);
+  box-shadow: none;
 }
 html body .hero-search .ant-input-prefix {
   margin-inline-end: 8px;
@@ -10895,7 +10893,7 @@ html body .repository-grid > .sponsor-section {
 }
 .discover-search-box:focus-within {
   border-color: var(--prs-brand, var(--prs-primary));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 14%, transparent);
+  box-shadow: none;
 }
 .discover-search-box svg {
   color: var(--prs-muted);
@@ -12522,9 +12520,10 @@ html body .repository-grid > .sponsor-section {
 .guides-search-box input::placeholder {
   color: var(--prs-muted);
 }
+.guides-search-box input:hover { border-color: color-mix(in srgb, var(--prs-brand) 35%, var(--prs-border)); }
 .guides-search-box input:focus {
   border-color: var(--prs-brand, var(--prs-primary));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 14%, transparent);
+  box-shadow: none;
 }
 .guides-search-clear {
   position: absolute;
@@ -13569,6 +13568,8 @@ html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-c
 
 /* 6.1 首屏居中极简排版（与原站 Studio 基因一脉相承） */
 .discover-hero-studio {
+  position: relative;
+  z-index: 1;
   text-align: center;
   max-width: 720px;
   margin: 0 auto 38px;
@@ -13623,6 +13624,7 @@ html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-c
   margin: 0 auto;
 }
 .discover-hero-studio .discover-search-box {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -13632,9 +13634,63 @@ html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-c
   border-radius: 10px;
   box-shadow: var(--paper-shadow, var(--prs-shadow-sm));
 }
-.discover-hero-studio .discover-search-box:focus-within {
-  border-color: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 55%, var(--prs-border));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 12%, transparent), var(--paper-shadow, var(--prs-shadow-sm));
+@media (min-resolution: 1.5dppx) {
+  .discover-hero-studio .discover-search-box,
+  .guides-search-box input { border-width: 0.5px; }
+}
+.discover-search-box .search-popup {
+  text-align: left;
+  font-weight: 400;
+  border-color: var(--prs-border);
+}
+.discover-search-box .search-empty {
+  padding: 18px;
+  font-size: 13px;
+  color: var(--prs-muted);
+}
+.discover-search-box .search-popup ul { max-height: min(340px, 42dvh); }
+.discover-search-box .search-popup [role="option"]:is(:hover, [aria-selected="true"]) {
+  background: var(--prs-tag-bg);
+}
+.discover-search-box .search-option-heading > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 500;
+}
+.discover-search-box .search-option-heading small {
+  background: none;
+  padding: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.discover-search-box .search-match {
+  color: var(--studio-brand-text, var(--prs-primary));
+  background: transparent;
+  padding: 0;
+}
+.discover-search-box .search-suggestion-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px;
+  background: var(--prs-panel);
+  font-size: 12px;
+}
+.discover-search-box .search-suggestion-hint button {
+  background: none;
+  color: var(--studio-brand-text, var(--prs-primary));
+  padding: 6px 0;
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .discover-search-box .search-suggestion-hint span { display: none; }
+  .discover-search-box .search-suggestion-hint button { width: 100%; }
+  .discover-search-box .search-popup [role="option"] { padding: 8px; }
 }
 .discover-hero-studio .discover-search-submit {
   height: 36px;
@@ -14311,22 +14367,18 @@ html[data-theme="dark"] body .catalog-compact-search .ant-input-affix-wrapper,
 html[data-theme="dark"] body .sticky-search-slot .hero-search .ant-input-affix-wrapper {
   border-color: rgba(255, 250, 245, 0.09) !important;
 }
-html body .catalog-compact-search .ant-input-affix-wrapper:hover:not(.ant-input-affix-wrapper-focused),
-html body .sticky-search-slot .hero-search .ant-input-affix-wrapper:hover:not(.ant-input-affix-wrapper-focused) {
+html body :is(.catalog-compact-search, .sticky-search-slot) .hero-search .search-field:is(:hover, :focus-within) {
   background: var(--prs-panel) !important;
-  border-width: 1px !important;
-  border-color: color-mix(in srgb, var(--prs-text) 16%, transparent) !important;
-  box-shadow: none !important;
 }
-html body .catalog-compact-search .ant-input-affix-wrapper.ant-input-affix-wrapper-focused,
-html body .catalog-compact-search .ant-input-affix-wrapper:focus-within,
-html body .sticky-search-slot .hero-search .ant-input-affix-wrapper.ant-input-affix-wrapper-focused,
-html body .sticky-search-slot .hero-search .ant-input-affix-wrapper:focus-within {
-  background: var(--prs-panel) !important;
-  border-width: 1px !important;
-  border-color: color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 52%, transparent) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--prs-brand, var(--prs-primary)) 10%, transparent) !important;
-  outline: none !important;
+/* 首页和内页共用柔光；吸顶框的发丝线由 ::after 绘制。 */
+.discover-hero-studio .discover-search-box:is(:hover, :focus-within),
+html body .studio .hero-search .search-field:is(:hover, :focus-within) {
+  border-color: transparent !important;
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--prs-brand) 18%, transparent),
+    var(--paper-shadow, var(--prs-shadow-sm)) !important;
+}
+.studio .hero-search .search-field:is(:hover, :focus-within)::after {
+  border-color: transparent;
 }
 html body .catalog-compact-search .ant-input {
   background: transparent !important;

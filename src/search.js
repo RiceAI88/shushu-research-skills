@@ -558,6 +558,40 @@ export function suggestedTaskIds(query) {
   ];
 }
 
+// 只在常规匹配为空时容错：一次增删、替换或相邻字母颠倒。
+function nearWord(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length !== b.length) {
+    return a.length > b.length
+      ? a.slice(i + 1) === b.slice(i)
+      : a.slice(i) === b.slice(i + 1);
+  }
+  return a.slice(i + 1) === b.slice(i + 1) ||
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+
+export function suggestSpelling(query, items) {
+  const q = normalize(query);
+  if (/^\p{Script=Han}{4,12}$/u.test(q)) {
+    return COMPOUND_INTENT_KEYS.find(word => word.length >= 4 && nearWord(q, word));
+  }
+  // 不猜测仓库路径、不放宽多关键词 AND 条件。只从当前范围内的项目名中取词。
+  if (!/^[a-z][a-z0-9-]{3,39}$/.test(q)) return;
+  const candidates = new Map();
+  for (const { repo } of items) {
+    const name = repo.toLowerCase().split("/").pop();
+    if (name.replace(/[-_.]/g, "").includes(q)) return name;
+    for (const word of [name, ...name.split(/[-_.]/)]) {
+      if (word.length >= 4 && nearWord(q, word)) {
+        candidates.set(word, (candidates.get(word) || 0) + 1);
+      }
+    }
+  }
+  return [...candidates].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
 export function createSearch(query) {
   const q = normalize(query);
   if (!q) {
@@ -594,6 +628,7 @@ export function createSearch(query) {
         if (title.includes(compactQuery)) return 4;
         if (testAny(patterns, title)) return 3;
       }
+      if (repo.split("/")[1]?.startsWith(q)) return 3;
       if (repo.includes(q) || item.curated_use_zh?.toLowerCase().includes(q)) return 2;
       return Number(testAny(patterns, [repo, item.description, item.curated_use_zh, item.curated_use_en].join(" ")));
     },

@@ -105,6 +105,8 @@ const CARD_GLYPHS = {
   ),
 };
 
+const SearchSuggestions = React.lazy(() => import("./SearchSuggestions"));
+
 const QUICK_HINTS = {
   zh: ["文献综述矩阵", "去 AI 味润色", "Stata 三线表", "Nature 科研绘图", "知网核心题录"],
   en: ["Literature review", "Humanizer", "Stata", "Figures"],
@@ -164,6 +166,9 @@ function formatCompactCount(n) {
 
 export default function DiscoverHome({
   setup,
+  inputRef,
+  prepareSearch,
+  t,
   items,
   totalSkillsCount,
   recentCount = 0,
@@ -178,6 +183,10 @@ export default function DiscoverHome({
 }) {
   const zh = state.lang === "zh";
   const [draftQuery, setDraftQuery] = useState("");
+  const [focused, setFocused] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [composing, setComposing] = useState(false);
+  const keyHandler = useRef(null);
   const guideGrid = useRef(null);
   const [loadCovers, setLoadCovers] = useState(() => typeof IntersectionObserver === "undefined");
   useEffect(() => {
@@ -218,6 +227,7 @@ export default function DiscoverHome({
 
   const handleSubmitSearch = (e) => {
     e?.preventDefault?.();
+    if (composing) return;
     const q = draftQuery.trim();
     trackEvent("discover_search_submit", { query: q || "(all)" });
     onOpenCatalog({ query: q });
@@ -294,8 +304,27 @@ export default function DiscoverHome({
             </svg>
             <input
               type="search"
+              ref={inputRef}
+              autoComplete="off"
+              role="combobox"
+              aria-expanded={focused && !composing && expanded && Boolean(draftQuery.trim())}
               value={draftQuery}
-              onChange={(e) => setDraftQuery(e.target.value)}
+              onFocus={() => {
+                prepareSearch?.();
+                setFocused(true);
+                setExpanded(true);
+              }}
+              onBlur={() => setFocused(false)}
+              onClick={() => setExpanded(true)}
+              onChange={e => {
+                setDraftQuery(e.target.value);
+                setExpanded(true);
+              }}
+              onCompositionStart={() => setComposing(true)}
+              onCompositionEnd={() => setComposing(false)}
+              onKeyDown={e => {
+                if (!composing) keyHandler.current?.(e);
+              }}
               placeholder={
                 zh
                   ? "搜索任务，如文献综述"
@@ -307,6 +336,18 @@ export default function DiscoverHome({
             <button type="submit" className="discover-search-submit" data-testid="discover-search-submit">
               {zh ? "搜索" : "Search"}
             </button>
+            {focused && !composing && (
+              <React.Suspense fallback={null}>
+                <SearchSuggestions
+                  discovery
+                  indexPending={Boolean(prepareSearch)}
+                  state={{ ...state, query: draftQuery }}
+                  {...{ items, update, t, focused, expanded, keyHandler, inputRef }}
+                  expand={() => setExpanded(true)}
+                  dismiss={() => setExpanded(false)}
+                />
+              </React.Suspense>
+            )}
           </div>
           <div className="discover-quick-hints">
             <span>{zh ? "常搜：" : "Popular:"}</span>
