@@ -162,3 +162,26 @@ test("multi-word AND queries and compound Chinese/mixed intents match without br
     [],
   );
 });
+
+test("discovery task phrases resolve like their short keywords without changing repository searches", () => {
+  for (const [phrase, keyword] of [
+    ["把多篇 PDF 整理成文献对比表", "文献综述"],
+    ["文献综述矩阵", "文献综述"],
+    ["去 AI 味润色", "去ai味"],
+    ["Nature 科研绘图", "科研绘图"],
+    ["知网核心题录", "知网"],
+  ]) {
+    assert.deepEqual(splitSearchTokens(phrase), [keyword]);
+  }
+  assert.deepEqual(splitSearchTokens("owner/去AI味润色"), ["owner/去ai味润色"]);
+});
+
+test("a featured task beats a subskill-only match unless Stars are explicitly requested", () => {
+  const catalog = [
+    { ...items[0], repo: "a/misc", stars: 900, subskills_blob: "figure" },
+    { ...items[1], repo: "ChenLiu-1996/figures4papers", stars: 10 },
+  ];
+  const query = "Nature 科研绘图";
+  assert.equal(filterItems(catalog, { ...state, query })[0].repo, catalog[1].repo);
+  assert.equal(filterItems(catalog, { ...state, query, sort: "stars" })[0].repo, catalog[0].repo);
+});

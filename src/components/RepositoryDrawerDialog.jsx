@@ -1,7 +1,8 @@
+import { DeferredDrawer as Drawer } from "./DeferredDrawer";
 import { ProjectIcon } from "./RepoAvatar";
 import { studioPreview } from "../palette";
 import React, { lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Button, Drawer } from "antd";
+import { Button } from "antd";
 import { ExportOutlined } from "@ant-design/icons";
 import {
   AGENT_PLATFORMS,

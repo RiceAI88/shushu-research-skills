@@ -1,7 +1,8 @@
+import { DeferredDrawer as Drawer } from "./DeferredDrawer";
 import { ActionPopover } from "./ActionPopover";
 import { ScopeSwitch } from "./ScopeSwitch";
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Drawer, Popover } from "antd";
+import { Popover } from "antd";
 import { filterItems } from "../domain";
 import {
   DISCIPLINES,

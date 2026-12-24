@@ -10717,7 +10717,7 @@ html body .repository-grid > .sponsor-section {
 /* 手机端卡片适度收紧垂直留白，首屏关键指标更紧凑 */
 @media (max-width: 760px) {
   html body .repository-card {
-    padding: 13px 14px !important;
+    padding: 0;
     gap: 6px !important;
   }
   html body .repository-card .card-cn-summary,
@@ -14241,6 +14241,7 @@ html body .filters.single-filter-bar {
   z-index: 35;
 }
 html body .sticky-search-active .filters.single-filter-bar {
+  top: 48px;
   z-index: 95;
 }
 html body .hero-search {
@@ -14490,4 +14491,46 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   html[data-theme="dark"] .banana-ad-art {
     width: 26%;
   }
+}
+
+.hero-search .search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-inline: 15px;
+  cursor: text;
+}
+.hero-search .search-field .ant-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  padding: 0;
+  color: var(--prs-text);
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.hero-search .search-field .ant-input-prefix {display:flex;align-items:center}
+
+/* 吸顶时建议列表在筛选工具栏下方展开，不遮挡专业选择器。 */
+.sticky-search-active .sticky-search-slot .search-popup {
+  top: var(--ranking-filter-height);
+}
+.install-client-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--prs-muted);
+}
+.install-client-choice select {
+  padding: 4px 8px;
+  border: 1px solid var(--prs-border);
+  border-radius: 7px;
+  background: var(--prs-panel);
+  color: var(--prs-text);
+  font: inherit;
 }

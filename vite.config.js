@@ -4,6 +4,9 @@ import { THEME_TOKENS, themeCss, staticThemeCss } from "./src/tokens.js";
 import { resolve } from "node:path";
 
 import { readFileSync } from "node:fs";
+import { FEATURED_DISCOVER_SKILLS } from "./src/discoverData.js";
+import { installationFor } from "./src/practical.js";
+import { deriveSetupThresholds } from "./src/usageGuide.js";
 import { growthData } from "./scripts/growth-data.mjs";
 
 function siteTheme() {
@@ -29,7 +32,19 @@ function homepageGrowth() {
       const { atlas, trends, intervals } = growthData(series, items, metadata.generated_at);
       // The versioned rankings already carry the repo names in this order.
       const weeks = items.map(item => trends[item.repo] || intervals[item.repo] || null);
-      const data = JSON.stringify({ atlas, weeks, generatedAt: metadata.generated_at });
+      // 与详情使用同一套环境判断；只下发精选项目的标签，不将完整安装文档带入首屏。
+      const details = JSON.parse(readFileSync("config/installation-details.json", "utf8"));
+      const setup = {};
+      for (const { repo } of FEATURED_DISCOVER_SKILLS) {
+        const item = items.find(row => row.repo.toLowerCase() === repo.toLowerCase());
+        if (!item) continue;
+        setup[repo] = {};
+        for (const lang of ["zh", "en"]) {
+          const badges = deriveSetupThresholds(item, installationFor(item), details[item.repo], lang);
+          setup[repo][lang] = badges.filter(b => b.id !== "zh-paper").map(b => b.label);
+        }
+      }
+      const data = JSON.stringify({ atlas, weeks, setup, generatedAt: metadata.generated_at });
       return [{
         tag: "script",
         attrs: { id: "growth-data", type: "application/json" },

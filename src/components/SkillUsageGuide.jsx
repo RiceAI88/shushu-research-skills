@@ -13,7 +13,7 @@ import {
   extractEditablePlaceholders,
   usagePromptFor,
 } from "../usageGuide";
-import { AGENT_PLATFORMS } from "../domain";
+import { AGENT_PLATFORMS, detectAgents } from "../domain";
 import { trackEvent } from "../analytics";
 import { PlatformTags, InstallationMode } from "./PracticalInfo";
 import { InstallationActions } from "./InstallationActions";
@@ -52,6 +52,7 @@ function renderPromptWithPlaceholders(text, editableSet, slotValues = {}, onFocu
   });
 }
 
+const CLIENT_KEY = "prs-install-client";
 const EnvironmentStep = studioPreview ? "details" : "div";
 const EnvironmentHeading = studioPreview ? "summary" : "div";
 
@@ -96,7 +97,16 @@ export function SkillUsageGuide({
         isCurated: true,
       }
     : baseExample;
-  const clientAutoInstallPrompt = clientInstallPrompt(item?.repo, zh ? "zh" : "en");
+  const [savedClient, setSavedClient] = useState(() => {
+    try { return localStorage.getItem(CLIENT_KEY) || ""; } catch { return ""; }
+  });
+  const agents = detectAgents(item);
+  const clients = AGENT_PLATFORMS.filter(a => a.id !== "mcp" && agents.includes(a.id));
+  const client = clients.find(a => a.id === savedClient) || clients.find(a => a.id === preferredAgent) || (clients.length === 1 ? clients[0] : null);
+  const clientName = client?.label || (zh ? "你的 AI 客户端" : "your AI client");
+  const clientAutoInstallPrompt = (client
+    ? (zh ? `我使用的是 ${client.label}。` : `I use ${client.label}. `)
+    : "") + clientInstallPrompt(item.repo, lang);
   const editableSlots = extractEditablePlaceholders(example.prompt, item);
   const editableTokenSet = new Set(editableSlots.map((s) => s.token));
   const filledUsagePrompt = applyPromptPlaceholders(example.prompt, slotValues);
@@ -247,6 +257,25 @@ export function SkillUsageGuide({
               ))}
             </div>
           )}
+          {!isReference && clients.length > 1 && installTab === "client" && (
+            <label className="install-client-choice">
+              {zh ? "常用客户端" : "Preferred client"}
+              <select
+                value={clients.some(a => a.id === savedClient) ? savedClient : ""}
+                onChange={event => {
+                  const id = event.target.value;
+                  setSavedClient(id);
+                  try {
+                    if (id) localStorage.setItem(CLIENT_KEY, id);
+                    else localStorage.removeItem(CLIENT_KEY);
+                  } catch { /* 隐私模式下仅在当前详情生效 */ }
+                }}
+              >
+                <option value="">{zh ? "自动匹配" : "Automatic"}</option>
+                {clients.map(a => <option key={a.id} value={a.id}>{a.label}</option>)}
+              </select>
+            </label>
+          )}
           {!isReference && rawCmd ? (
             <div className="install-method-switcher">
               <div
@@ -293,8 +322,8 @@ export function SkillUsageGuide({
                   <div className="client-install-copy-meta">
                     <strong>
                       {zh
-                        ? "复制发给 Antigravity / Claude Code / Codex 客户端对话框"
-                        : "Paste into Antigravity / Claude Code / Codex chat"}
+                        ? `粘贴到 ${clientName} 对话框`
+                        : `Paste into ${clientName} chat`}
                     </strong>
                     <span>
                       {zh
@@ -400,8 +429,8 @@ export function SkillUsageGuide({
                     </strong>
                     <span>
                       {zh
-                        ? "复制发给 Antigravity / Claude Code / Codex 客户端对话框，让 AI 自动拉取配置"
-                        : "Paste into Antigravity / Claude Code / Codex chat for automatic setup"}
+                        ? `粘贴到 ${clientName} 对话框，让 AI 自动拉取配置`
+                        : `Paste into ${clientName} chat for automatic setup`}
                     </span>
                   </div>
                   <button

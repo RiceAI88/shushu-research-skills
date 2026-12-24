@@ -136,7 +136,7 @@ export default function SearchSuggestions({
   });
 
   useLayoutEffect(() => {
-    const input = inputRef.current?.input;
+    const input = inputRef.current;
     if (!input) return;
     input.setAttribute("aria-autocomplete", "list");
     if (open) input.setAttribute("aria-controls", "search-suggestions");

@@ -457,7 +457,21 @@ const MODIFIER_GROUPS = [
   ["免安装", "网页版", "零基础", "免命令行", "web", "prompt", "markdown-only", "claude.ai"],
 ];
 
-const normalize = (query) => String(query || "").trim().toLowerCase();
+// 只归一化明确的科研任务，保留仓库路径、产品名和其他多词 AND 查询。
+function normalize(query) {
+  const q = String(query || "").trim().toLowerCase();
+  if (q.includes("/")) return q;
+  const compact = q.replace(/\s+/g, "");
+  if (/^(?:帮我|请)?(?:去除?|降低)ai(?:味|腔)(?:儿|润色)?$/.test(compact)) return "去ai味";
+  if (/^(?:nature|论文|学术)科研绘图$/.test(compact)) return "科研绘图";
+  if (compact === "知网核心题录") return "知网";
+  const task = compact.replace(/^请?(?:帮我)?[把将]?(?:多篇|几篇)?/, "");
+  if (/(?:pdf|文献|论文)/.test(task) &&
+      /^(?:pdf|论文|文献)?(?:整理|汇总|制作|生成|对比)?[为成]?(?:文献|论文)?(?:综述矩阵|对比表|对照表|对比矩阵)$/.test(task)) {
+    return "文献综述";
+  }
+  return q;
+}
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const WORD_CHAR = "[\\p{L}\\p{N}_]";
 const HAS_CJK_RE = /[\u4e00-\u9fff]/;
@@ -555,6 +569,7 @@ export function createSearch(query) {
     };
   }
   const tokens = splitSearchTokens(q);
+  const compactQuery = query.toLowerCase().replace(/\s+/g, "");
   const isMulti = tokens.length > 1;
   const wholePattern = new RegExp(escape(q), "giu");
   const clausePatterns = tokens.map((tok) => buildClausePatterns(tok, isMulti));
@@ -570,6 +585,18 @@ export function createSearch(query) {
 
   return {
     patterns,
+    // 优先展示仓库名、精选标题和简介的直接匹配，避免长子技能列表凭 Stars 霸榜。
+    relevance(item, featuredTitle) {
+      const repo = item.repo.toLowerCase();
+      if (repo === q || repo.split("/")[1] === q) return 4;
+      if (featuredTitle) {
+        const title = featuredTitle.toLowerCase().replace(/\s+|学术/g, "");
+        if (title.includes(compactQuery)) return 4;
+        if (testAny(patterns, title)) return 3;
+      }
+      if (repo.includes(q) || item.curated_use_zh?.toLowerCase().includes(q)) return 2;
+      return Number(testAny(patterns, [repo, item.description, item.curated_use_zh, item.curated_use_en].join(" ")));
+    },
     matches(text) {
       if (!isMulti) return testAny(patterns, text);
       wholePattern.lastIndex = 0;

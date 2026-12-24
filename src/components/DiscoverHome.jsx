@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { StarFilled, StarOutlined } from "@ant-design/icons";
 import {
   DISCOVER_TASKS,
@@ -106,19 +106,8 @@ const CARD_GLYPHS = {
 };
 
 const QUICK_HINTS = {
-  zh: [
-    { label: "文献综述矩阵", query: "文献综述" },
-    { label: "去 AI 味润色", query: "去AI味" },
-    { label: "Stata 三线表", query: "三线表" },
-    { label: "Nature 科研绘图", query: "科研绘图" },
-    { label: "知网核心题录", query: "知网" },
-  ],
-  en: [
-    { label: "Literature matrix", query: "literature review" },
-    { label: "De-AI polish", query: "humanizer" },
-    { label: "Stata tables", query: "Stata" },
-    { label: "Publication figures", query: "figures" },
-  ],
+  zh: ["文献综述矩阵", "去 AI 味润色", "Stata 三线表", "Nature 科研绘图", "知网核心题录"],
+  en: ["Literature review", "Humanizer", "Stata", "Figures"],
 };
 
 const WORKFLOW_CHAINS = {
@@ -173,7 +162,8 @@ function formatCompactCount(n) {
   return String(n);
 }
 
-export function DiscoverHome({
+export default function DiscoverHome({
+  setup,
   items,
   totalSkillsCount,
   recentCount = 0,
@@ -188,6 +178,16 @@ export function DiscoverHome({
 }) {
   const zh = state.lang === "zh";
   const [draftQuery, setDraftQuery] = useState("");
+  const guideGrid = useRef(null);
+  const [loadCovers, setLoadCovers] = useState(() => typeof IntersectionObserver === "undefined");
+  useEffect(() => {
+    if (loadCovers || !guideGrid.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setLoadCovers(true);
+    }, { rootMargin: "350px" });
+    observer.observe(guideGrid.current);
+    return () => observer.disconnect();
+  }, [loadCovers]);
 
   const repoMap = useMemo(
     () => new Map(items.map((it) => [it.repo.toLowerCase(), it])),
@@ -298,8 +298,8 @@ export function DiscoverHome({
               onChange={(e) => setDraftQuery(e.target.value)}
               placeholder={
                 zh
-                  ? "输入科研需求，如「把多篇 PDF 整理成文献对比表」或搜 三线表 / 去AI味 / 知网"
-                  : 'Try "literature review matrix", "Stata", "figures", or "humanizer"'
+                  ? "搜索任务，如文献综述"
+                  : 'Search tasks, e.g. literature review'
               }
               aria-label={zh ? "搜索科研 Skills" : "Search research Skills"}
               data-testid="discover-search-input"
@@ -312,12 +312,12 @@ export function DiscoverHome({
             <span>{zh ? "常搜：" : "Popular:"}</span>
             {QUICK_HINTS[zh ? "zh" : "en"].map((chip) => (
               <button
-                key={chip.query}
+                key={chip}
                 type="button"
                 className="discover-quick-chip"
-                onClick={() => onOpenCatalog({ query: chip.query })}
+                onClick={() => onOpenCatalog({ query: chip })}
               >
-                {chip.label}
+                {chip}
               </button>
             ))}
           </div>
@@ -360,8 +360,8 @@ export function DiscoverHome({
             <h2 id="discover-featured-heading">{zh ? "精选科研 Skills" : "Featured Research Skills"}</h2>
             <span>
               {zh
-                ? `按高频任务严选 ${featuredCards.length} 款 · 直接预览典型产出格式`
-                : `${featuredCards.length} curated picks with live output previews`}
+                ? `按高频任务严选 ${featuredCards.length} 款 · 预览产出示例`
+                : `${featuredCards.length} curated picks with sample outputs`}
             </span>
           </div>
           <div className="discover-section-controls">
@@ -406,7 +406,11 @@ export function DiscoverHome({
                     {glyph}
                   </span>
                   <div className="discover-card-heading">
-                    <h3>{zh ? card.title_zh : card.title_en}</h3>
+                    <h3>
+                      <button type="button" className="discover-title-action">
+                        {zh ? card.title_zh : card.title_en}
+                      </button>
+                    </h3>
                     <div className="discover-card-repo">{card.repo}</div>
                   </div>
                   <button
@@ -439,9 +443,9 @@ export function DiscoverHome({
                         : "English SCI"}
                   </span>
                   <span className="discover-mini-tag">{card.platform}</span>
-                  <span className="discover-mini-tag">
-                    {zh ? card.threshold_zh : card.threshold_en}
-                  </span>
+                  {setup?.[card.repo]?.[state.lang]?.map(label => (
+                    <span key={label} className="discover-mini-tag">{label}</span>
+                  ))}
                 </div>
 
                 <div className="discover-card-foot">
@@ -449,17 +453,15 @@ export function DiscoverHome({
                     {card.stars > 0 && <span>☆ {card.stars.toLocaleString()}</span>}
                     {card.installs > 0 && <span>↓ {formatCompactCount(card.installs)}</span>}
                   </div>
-                  {card.delta7 > 0 ? (
+                  {card.delta7 > 0 && (
                     <span className="discover-growth-delta">
                       {zh ? "近 7 日 " : "7d "}
                       <strong>+{card.delta7}</strong>
                     </span>
-                  ) : (
-                    <span className="discover-card-cta">
-                      <span>{zh ? "查看教程" : "Guide"}</span>
-                      <span className="discover-arrow" aria-hidden="true">→</span>
-                    </span>
                   )}
+                  <span className="discover-card-cta">
+                    {zh ? "查看详情" : "Details"} <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </article>
             );
@@ -523,7 +525,7 @@ export function DiscoverHome({
             <span className="discover-arrow" aria-hidden="true">→</span>
           </button>
         </div>
-        <div className="discover-guides-grid">
+        <div ref={guideGrid} className="discover-guides-grid">
           {STARTER_GUIDES_HOOK.map((g) => (
             <button
               key={g.slug}
@@ -532,7 +534,7 @@ export function DiscoverHome({
               onClick={() => onOpenGuide(g.slug)}
             >
               <div className="discover-guide-thumb">
-                <img src={g.cover} alt="" loading="lazy" decoding="async" />
+                {loadCovers && <img src={g.cover} alt="" decoding="async" />}
               </div>
               <div className="discover-guide-content">
                 <div className="discover-guide-meta">

@@ -1,6 +1,7 @@
 import reviewedUsage from "../config/project-usage.json" with {type:"json"};
 import installCounts from "../config/install-counts.json" with { type: "json" };
 import { DISCIPLINES, matchesDiscipline, disciplineFit } from "./disciplines.js";
+import { FEATURED_DISCOVER_SKILLS } from "./discoverData.js";
 import { createSearch } from "./search.js";
 
 // 获取仓库经过公开核验的真实安装/下载量（无真实记录时返回 0，绝不用 Forks 充数）
@@ -589,6 +590,10 @@ export function matchesResearchTask(item, task) {
     )
   );
 }
+const featuredTitles = new Map(FEATURED_DISCOVER_SKILLS.map(card =>
+  [card.repo.toLowerCase(), card.title_zh + " " + card.title_en],
+));
+
 export function filterItems(items, state) {
   const q = state.query.trim();
   const search = createSearch(q);
@@ -628,6 +633,7 @@ export function filterItems(items, state) {
       search.matches(
         [
           item.repo,
+          featuredTitles.get(item.repo.toLowerCase()),
           item.description,
           item.curated_use_zh,
           item.curated_use_en,
@@ -647,6 +653,9 @@ export function filterItems(items, state) {
     );
   });
   const ranks = (a, b) => a.rank - b.rank;
+  const scores = q && state.sort === "rank"
+    ? new Map(result.map(item => [item, search.relevance(item, featuredTitles.get(item.repo.toLowerCase()))]))
+    : null;
   const sorts = {
     rank: ranks,
     installs: (a, b) =>
@@ -686,6 +695,7 @@ export function filterItems(items, state) {
           return ai - bi;
         }
       }
+      if (scores) return scores.get(b) - scores.get(a) || ranks(a, b);
       return (sorts[state.sort] || ranks)(a,b);
     })
     .map((item, index) => ({ ...item, rank: index + 1 }));

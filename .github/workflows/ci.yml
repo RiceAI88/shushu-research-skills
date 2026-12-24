@@ -61,3 +61,4 @@ jobs:
         run: |
           npm run build
           npm test
+          npx playwright test studio-discovery.spec.js

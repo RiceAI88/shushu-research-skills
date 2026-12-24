@@ -23,8 +23,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "find",
     platform: "Claude Code",
     cnFriendly: true,
-    threshold_zh: "免配置直用",
-    threshold_en: "Zero-config",
     previewType: "table",
   },
   {
@@ -36,8 +34,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "figures",
     platform: "Claude Code",
     cnFriendly: true,
-    threshold_zh: "需本地 Python",
-    threshold_en: "Needs Python",
     previewType: "chart",
   },
   {
@@ -49,8 +45,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "slides",
     platform: "Codex",
     cnFriendly: true,
-    threshold_zh: "免配置直用",
-    threshold_en: "Zero-config",
     previewType: "ppt",
   },
   {
@@ -62,8 +56,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "write",
     platform: "Claude Code",
     cnFriendly: true,
-    threshold_zh: "免配置直用",
-    threshold_en: "Zero-config",
     previewType: "diff",
   },
   {
@@ -75,8 +67,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "analyze",
     platform: "Codex",
     cnFriendly: true,
-    threshold_zh: "需 Stata / Python",
-    threshold_en: "Stata / Python",
     previewType: "threeline",
   },
   {
@@ -88,8 +78,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "read",
     platform: "Antigravity",
     cnFriendly: true,
-    threshold_zh: "免配置直用",
-    threshold_en: "Zero-config",
     previewType: "bilingual",
   },
   {
@@ -101,8 +89,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "figures",
     platform: "Antigravity",
     cnFriendly: true,
-    threshold_zh: "免配置直用",
-    threshold_en: "Zero-config",
     previewType: "arch",
   },
   {
@@ -114,8 +100,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "reproduce",
     platform: "Claude Code",
     cnFriendly: false,
-    threshold_zh: "需 Python / GPU",
-    threshold_en: "Python / GPU",
     previewType: "repro",
   },
   {
@@ -127,8 +111,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "review",
     platform: "Codex",
     cnFriendly: true,
-    threshold_zh: "免配置直用",
-    threshold_en: "Zero-config",
     previewType: "rebuttal",
   },
   {
@@ -140,8 +122,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "find",
     platform: "Claude Code",
     cnFriendly: true,
-    threshold_zh: "中文论文专用",
-    threshold_en: "Chinese papers",
     previewType: "cnki",
   },
   {
@@ -153,8 +133,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "write",
     platform: "Claude Code",
     cnFriendly: true,
-    threshold_zh: "中文毕设刚需",
-    threshold_en: "Word / DOCX",
     previewType: "docx",
   },
   {
@@ -166,8 +144,6 @@ export const FEATURED_DISCOVER_SKILLS = [
     task: "analyze",
     platform: "Antigravity",
     cnFriendly: false,
-    threshold_zh: "含 130+ 子技能",
-    threshold_en: "130+ sub-skills",
     previewType: "biomed",
   },
 ];

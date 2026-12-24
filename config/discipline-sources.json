@@ -1512,7 +1512,7 @@
     "review_kind": "documentation_only"
   },
   "xianshang33/llm-paper-daily": {
-    "use_zh": "文献检索、引文核验与综述整理",
+    "use_zh": "每日汇总大模型与 Agent 论文、摘要和代码链接",
     "use_en": "Literature search, citation verification and synthesis",
     "source_quote": "📚 **每日更新:** 仓库每天会带来最新的 LLM、Agent 相关研究，并附有 arXiv 地址、相关 GitHub 仓库和文章的总结。",
     "source_url": "https://github.com/xianshang33/llm-paper-daily/blob/main/README.md",
@@ -1557,7 +1557,7 @@
     "review_kind": "documentation_only"
   },
   "yzy1996/english-writing": {
-    "use_zh": "学术论文写作、润色与格式排版",
+    "use_zh": "查阅英文学术写作素材与 LaTeX 写作经验",
     "use_en": "Academic writing, polishing and manuscript formatting",
     "source_quote": "PS: 一些 Latex 写作经验 https://github.com/yzy1996/Latex",
     "source_url": "https://github.com/yzy1996/English-Writing/blob/main/README.md",
@@ -1593,7 +1593,7 @@
     "review_kind": "documentation_only"
   },
   "neuroaihub/brainpilot": {
-    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_zh": "用 AI Agent 辅助脑科学研究与探索",
     "use_en": "Biological sciences research",
     "source_quote": "**2026-08-22** — BrainPilot v0.2.2 aligns the hosted interface with currently available Cloud capabilities and removes unsupported control-plane requests. See the changelog. **2026-08-22** — BrainPilot v0.2.1…",
     "source_url": "https://github.com/NeuroAIHub/BrainPilot/blob/main/README.md",
@@ -1602,7 +1602,7 @@
     "review_kind": "documentation_only"
   },
   "trae1oung/paper-plot-skills": {
-    "use_zh": "学术论文写作、润色与格式排版",
+    "use_zh": "参照顶会论文样式复现和绘制科研图表",
     "use_en": "Academic writing, polishing and manuscript formatting",
     "source_quote": "| 风格 | 类型 | 来源论文 | 关键特征 | | ----------------------------------------------- | --- | ----------------- | -------------------------------- | | `bar_paired_delta` | 柱状图 | MemEvolve | 配对柱 + 增益箭头，serif 字体 | | `bar_…",
     "source_url": "https://github.com/Trae1ounG/paper-plot-skills/blob/main/README.md",
@@ -1611,7 +1611,7 @@
     "review_kind": "documentation_only"
   },
   "yzlin286-wq/deepscient": {
-    "use_zh": "文献检索、引文核验与综述整理",
+    "use_zh": "在 DeepSeek Harness 中串联选题、文献检索与实验",
     "use_en": "Literature search, citation verification and synthesis",
     "source_quote": "DeepScient 是一个跑在 DeepSeek Harness（dsh）运行时上的**科研工作台**： 它把「选题 → 检索 → 实验 → 分析 → 作图 → 写作 → 投稿 → 审稿回应」做成看得见的 12 个阶段、 55 个可判定的门，配上 36 个科研工具、98 条技能和一套可审计的证据链。",
     "source_url": "https://github.com/yzlin286-wq/Deepscient/blob/main/README.md",
@@ -1656,7 +1656,7 @@
     "review_kind": "documentation_only"
   },
   "abnerla/ai_paper": {
-    "use_zh": "学术论文写作、润色与格式排版",
+    "use_zh": "在 Windows 上辅助论文定题、起草、润色和纠错",
     "use_en": "Academic writing, polishing and manuscript formatting",
     "source_quote": "纸研社 面向 Windows 的本地优先 AI 学术写作助手 一站式论文写作辅助平台 · 支持主流 AI 模型 · 离线可用 · 数据不出本地",
     "source_url": "https://github.com/Abnerla/AI_paper/blob/main/README.md",
@@ -1665,7 +1665,7 @@
     "review_kind": "documentation_only"
   },
   "xiaofenggan01/aigc-reduce": {
-    "use_zh": "学术论文写作、润色与格式排版",
+    "use_zh": "用 Claude Code 改写学术论文中的模板化表达",
     "use_en": "Academic writing, polishing and manuscript formatting",
     "source_quote": "基于知网 3.0、万方、PaperPass、PaperPure 等主流检测器的技术原理，结合 humanizer skill（源自 Wikipedia \"Signs of AI writing\"）的 AI 痕迹识别方法论，通过**三轮降重协议**（去除痕迹 → 注入书面学术特征 → 自检审计）打破 AI 的模板化痕迹。",
     "source_url": "https://github.com/xiaofenggan01/aigc-reduce/blob/main/README.md",
@@ -1683,7 +1683,7 @@
     "review_kind": "documentation_only"
   },
   "siriusfzh/novaforge": {
-    "use_zh": "学术论文写作、润色与格式排版",
+    "use_zh": "用 LaTeX、Typst 或 Markdown 模板整理科研笔记",
     "use_en": "Academic writing, polishing and manuscript formatting",
     "source_quote": "2026/5/16 23:22 **移除 pdf companion 依赖**：NovaForge 独立完成 LaTeX 编译，不再依赖 pdf skill",
     "source_url": "https://github.com/SiriusFzh/NovaForge/blob/main/README.md",
@@ -1692,7 +1692,7 @@
     "review_kind": "documentation_only"
   },
   "cheneternity/zotero-analytical-workflow-skills": {
-    "use_zh": "文献检索、引文核验与综述整理",
+    "use_zh": "将 Zotero 文献导入 Obsidian，按模板记录精读笔记",
     "use_en": "Literature search, citation verification and synthesis",
     "source_quote": "Zotero Analytical Workflow Skills",
     "source_url": "https://github.com/cheneternity/Zotero-Analytical-Workflow-Skills/blob/main/README.md",
@@ -2466,7 +2466,7 @@
     "review_kind": "documentation_only"
   },
   "limouren2000/llms-dev-study": {
-    "use_zh": "跨学科通用科研辅助工作流",
+    "use_zh": "学习 RAG 和智能体开发，查阅论文速读笔记",
     "use_en": "Cross-disciplinary academic research workflow",
     "source_quote": "<img width=\"800\" alt=\"LLM-0\" src=\"https://github.com/user-attachments/assets/0cc855dc-c711-4e44-9e25-5c36df039306\" style=\"max-width: 100%;\" />",
     "source_url": "https://github.com/limouren2000/llms-dev-study/blob/main/README.md",
@@ -2484,7 +2484,7 @@
     "review_kind": "documentation_only"
   },
   "7tocr/paper2patent": {
-    "use_zh": "跨学科通用科研辅助工作流",
+    "use_zh": "从论文整理发明专利申请文本和附图",
     "use_en": "Cross-disciplinary academic research workflow",
     "source_quote": "面向科研成果转化的论文转专利工具：Prompt 模板 + AI Skill，辅助撰写中国发明专利申请文件**",
     "source_url": "https://github.com/7toCR/paper2patent/blob/main/README.md",
@@ -5193,7 +5193,7 @@
     "review_kind": "documentation_only"
   },
   "rimagination/scansci-pdf": {
-    "use_zh": "文献检索、引文核验与综述整理",
+    "use_zh": "用 DOI 或 arXiv 编号批量获取可访问的论文并导出引用",
     "use_en": "Literature search, citation verification and synthesis",
     "source_quote": "ScanSci PDF 是面向 AI Agent 的学术文献获取与发现工具。** 给它 DOI、arXiv ID、文章链接、文献清单，或一个研究问题；它会按当前配置查找候选来源，并尝试获取可访问的文献，把结果整理为 PDF、引用和附件。",
     "source_url": "https://github.com/Rimagination/scansci-pdf/blob/main/README.md",
@@ -6174,7 +6174,7 @@
     "review_kind": "documentation_only"
   },
   "asgeirtj/system_prompts_leaks": {
-    "use_zh": "面向人工智能与深度学习的科研辅助技能",
+    "use_zh": "收集不同版本 AI 助手的系统提示词，供对照研究",
     "use_en": "AI and machine learning research",
     "source_quote": "**The Washington Post**: See the hidden rules behind AI. Then use them to rewrite this article. (May 11, 2026) **CEPS' AI World**: System prompts and what they tell us about the chat before the chat (July 10…",
     "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/main/README.md",

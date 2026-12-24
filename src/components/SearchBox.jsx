@@ -1,6 +1,5 @@
 import React, { lazy, useEffect, useRef, useState } from "react";
 import { Reveal } from "./SiteMotion";
-import { Input } from "antd";
 import { suggestedTaskIds } from "../search";
 import { DeferredFeature } from "./DeferredFeature";
 const SearchSuggestions = lazy(() => import("./SearchSuggestions"));
@@ -60,47 +59,51 @@ export function SearchBox({
       aria-hidden={inactive || undefined}
     >
       <label htmlFor={inputId}>{t("searchLabel")}</label>
-      <Input
-        ref={inputRef}
-        id={inputId}
-        type="search"
-        size={compact ? "middle" : "large"}
-        allowClear
-        autoComplete="off"
-        prefix={<SearchMagnifierIcon compact={compact} />}
-        placeholder={t("searchPlaceholder")}
-        value={draft}
-        onFocus={() => {
-          setRequested(true);
-          setFocused(true);
-          setExpanded(true);
-        }}
-        onBlur={() => {
-          setFocused(false);
-          setExpanded(false);
-          onBlur?.();
-        }}
-        onChange={(event) => {
-          setDraft(event.target.value);
-          if (!composing.current) commit(event.target.value);
-        }}
-        onCompositionStart={() => {
-          composing.current = true;
-          setExpanded(false);
-        }}
-        onCompositionEnd={(event) => {
-          composing.current = false;
-          commit(event.currentTarget.value);
-        }}
-        onKeyDown={(event) => {
-          if (
-            !composing.current &&
-            !event.nativeEvent.isComposing &&
-            event.keyCode !== 229
-          )
-            keyHandler.current?.(event);
-        }}
-      />
+      <div
+        className={`search-field ant-input-affix-wrapper${focused ? " ant-input-affix-wrapper-focused" : ""}`}
+        onClick={() => inputRef.current?.focus()}
+      >
+        <span className="ant-input-prefix"><SearchMagnifierIcon compact={compact} /></span>
+        <input
+          ref={inputRef}
+          id={inputId}
+          type="search"
+          className="ant-input"
+          autoComplete="off"
+          placeholder={t("searchPlaceholder")}
+          value={draft}
+          onFocus={() => {
+            setRequested(true);
+            setFocused(true);
+            setExpanded(true);
+          }}
+          onBlur={() => {
+            setFocused(false);
+            setExpanded(false);
+            onBlur?.();
+          }}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            if (!composing.current) commit(event.target.value);
+          }}
+          onCompositionStart={() => {
+            composing.current = true;
+            setExpanded(false);
+          }}
+          onCompositionEnd={(event) => {
+            composing.current = false;
+            commit(event.currentTarget.value);
+          }}
+          onKeyDown={(event) => {
+            if (
+              !composing.current &&
+              !event.nativeEvent.isComposing &&
+              event.keyCode !== 229
+            )
+              keyHandler.current?.(event);
+          }}
+        />
+      </div>
       {requested && (
         <DeferredFeature t={t} loadingFallback={null}>
           <SearchSuggestions

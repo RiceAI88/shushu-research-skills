@@ -84,6 +84,8 @@ for (const [name, run, kind] of [
     );
     await page.goto("./#related=1&view=table");
     await expect(page.locator(`[data-status="${kind}"]`)).toHaveCount(1);
+    // The lazy table above the footer must finish moving the hover target first.
+    await expect(page.locator(".ant-table-row").first()).toBeVisible();
     await page.locator(".update-status-summary").hover();
     await expect(page.getByRole("tooltip")).toContainText("状态查询于");
     await expect(page.getByTestId("update-status").locator("time")).toHaveAttribute("title", /UTC\+8/);

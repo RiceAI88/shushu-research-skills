@@ -9,7 +9,7 @@ export function SkillPreviewVisual({ type = "table", lang = "zh" }) {
       <div className="micro-spec">
         <div className="spec-cap">
           <span>OUTPUT · literature_matrix.md</span>
-          <span className="spec-accent">{zh ? "12 篇 PDF 已提取" : "12 PDFs parsed"}</span>
+          <span className="spec-accent">{zh ? "示例 · 12 篇 PDF" : "Sample · 12 PDFs"}</span>
         </div>
         <table className="spec-grid-table">
           <thead>

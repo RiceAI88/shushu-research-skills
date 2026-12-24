@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { studioPreview } from "../palette";
 import { ExperimentOutlined, ReadOutlined, CodeOutlined, LineChartOutlined } from "@ant-design/icons";
-import { GrowthAtlas } from "./GrowthAtlas";
+import { DeferredFeature } from "./DeferredFeature";
 import { trackEvent } from "../analytics";
 import { fitLabels } from "../projectFacts";
 import { ArrowUpOutlined, CopyOutlined, StarOutlined } from "@ant-design/icons";
@@ -10,6 +10,8 @@ import { useFeedback } from "./FeedbackProvider";
 import { clientInstallPrompt } from "../practical";
 import { copyText } from "../clipboard";
 import { useSiteReducedMotion } from "./SiteMotion";
+
+const GrowthAtlas = React.lazy(() => import("./GrowthAtlas").then(m => ({ default: m.GrowthAtlas })));
 
 function StudioOrbit({ icons }) {
   return (
@@ -154,13 +156,23 @@ export function DiscoveryHero({
         )}
       </section>
       {atlas && (
-        <GrowthAtlas
-          key={state.theme}
-          data={focused ? week : atlas}
-          focusRepo={focused ? selected : null}
-          theme={state.theme}
-          lang={state.lang}
-        />
+        <DeferredFeature
+          t={t}
+          loadingFallback={
+            <>
+              <div className="atlas-art" aria-hidden="true" />
+              <div className="atlas-controls container" aria-hidden="true" />
+            </>
+          }
+        >
+          <GrowthAtlas
+            key={state.theme}
+            data={focused ? week : atlas}
+            focusRepo={focused ? selected : null}
+            theme={state.theme}
+            lang={state.lang}
+          />
+        </DeferredFeature>
       )}
     </>
   );

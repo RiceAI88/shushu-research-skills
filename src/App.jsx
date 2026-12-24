@@ -3,10 +3,6 @@ import { growthState } from "./projectFacts";
 import { ScopeControl } from "./components/ScopeControl";
 import { ActionPopover } from "./components/ActionPopover";
 import { ScopeSwitch } from "./components/ScopeSwitch";
-import {
-  DisciplineSelector,
-  DisciplineContextNotice,
-} from "./components/DisciplineSelector";
 import { SortDropdown } from "./components/SortDropdown";
 import { AgentDropdown } from "./components/AgentDropdown";
 import { SlidingTaskList } from "./components/SlidingTaskList";
@@ -81,8 +77,11 @@ import {
   RepositoryDrawerDialog,
   preloadRepositoryDrawer,
 } from "./components/RepositoryDrawerDialog";
-import { DiscoverHome } from "./components/DiscoverHome";
 import { TASK_SUBFILTERS } from "./discoverData";
+const loadDisciplines = () => import("./components/DisciplineSelector");
+const DisciplineSelector = lazy(() => loadDisciplines().then(m => ({ default: m.DisciplineSelector })));
+const DisciplineContextNotice = lazy(() => loadDisciplines().then(m => ({ default: m.DisciplineContextNotice })));
+const DiscoverHome = lazy(() => import("./components/DiscoverHome"));
 const WorkflowPage = lazy(() => import("./components/WorkflowPage"));
 const LeaderboardPage = lazy(() => import("./components/LeaderboardPage"));
 const CommunityDialog = lazy(() => import("./components/CommunityCard"));
@@ -205,6 +204,7 @@ export default function App() {
   const [state, update] = useState(() =>
     restoreState(storage, location.hash || landingHash, defaults, items),
   );
+  const previousSection = useRef(state.section);
   const switchLang = useCallback((nextLang) => {
     langSwitchedRef.current = true;
     update((s) => ({ ...s, lang: nextLang }));
@@ -263,8 +263,11 @@ export default function App() {
       : "";
     const nextHash =
       matchesLanding && !location.hash && hash === seedSerialized ? "" : hash;
+    // 一级页面可后退；输入、筛选及抽屉操作只更新当前历史记录。
+    const changedSection = previousSection.current !== state.section;
+    previousSection.current = state.section;
     if (location.pathname !== nextPathname || location.hash !== nextHash)
-      window.history.replaceState(
+      window.history[changedSection ? "pushState" : "replaceState"](
         null,
         "",
         nextPathname + location.search + nextHash,
@@ -284,8 +287,10 @@ export default function App() {
   useEffect(() => {
     const change = () => {
       const fallbackHash = landingActiveRef.current ? landingHash : "";
+      const restored = restoreState(storage, location.hash || fallbackHash, defaults, items);
+      previousSection.current = restored.section;
       update((previous) => ({
-        ...restoreState(storage, location.hash || fallbackHash, defaults, items),
+        ...restored,
         favorites: previous.favorites,
         recent: previous.recent,
         compare: previous.compare,
@@ -593,7 +598,7 @@ function Dashboard({ state, update, switchLang }) {
   const stickySearch = useRef(null);
   const [stickySearchVisible, setStickySearchVisible] = useState(false);
   const syncStickySearch = useCallback(() => {
-    const input = search.current?.input;
+    const input = search.current;
     const toolbar = filterRef.current;
     if (
       !input ||
@@ -1152,10 +1157,14 @@ function Dashboard({ state, update, switchLang }) {
                 </button>
                 <div className="catalog-compact-title-wrap">
                   <h1 tabIndex={-1} className="catalog-compact-title">
-                    {state.lang === "zh" ? "全量科研 Skills" : "All Research Skills"}
+                    {state.query.trim()
+                      ? (state.lang === "zh" ? "搜索结果" : "Search results")
+                      : (state.lang === "zh" ? "全量科研 Skills" : "All Research Skills")}
                   </h1>
                   <span className="catalog-compact-stats">
-                    {state.lang === "zh" ? (
+                    {state.query.trim() ? (
+                      <b>{fmt(visible.length)} {state.lang === "zh" ? "款匹配" : "matches"}</b>
+                    ) : state.lang === "zh" ? (
                       <>
                         共 <b>{fmt(scopeItems.length)}</b> 款 · 近期活跃 <b>{fmt(recentCount)}</b>
                         {newcomers > 0 && (
@@ -1365,12 +1374,26 @@ function Dashboard({ state, update, switchLang }) {
                 />
               </div>
               <div className="filter-bar-left">
-                <DisciplineSelector
-                  items={disciplineItems}
-                  visible={visible}
-                  state={state}
-                  update={update}
-                />
+                <DeferredFeature
+                  t={t}
+                  loadingFallback={
+                    <div className="discipline-selector" aria-hidden="true">
+                      <span className="discipline-trigger">
+                        <span className="discipline-trigger-label">
+                          {state.lang === "zh" ? "全部专业" : "All disciplines"}
+                        </span>
+                        <span style={{ width: 12 }} />
+                      </span>
+                    </div>
+                  }
+                >
+                  <DisciplineSelector
+                    items={disciplineItems}
+                    visible={visible}
+                    state={state}
+                    update={update}
+                  />
+                </DeferredFeature>
                 {state.section === "ranking" && (
                   <AgentDropdown
                     state={state}
@@ -1656,12 +1679,14 @@ function Dashboard({ state, update, switchLang }) {
                 )}
               </div>
             </section>
-            <DisciplineContextNotice
-              items={disciplineItems}
-              visible={visible}
-              state={state}
-              update={update}
-            />
+            <DeferredFeature t={t} loadingFallback={null}>
+              <DisciplineContextNotice
+                items={disciplineItems}
+                visible={visible}
+                state={state}
+                update={update}
+              />
+            </DeferredFeature>
             {studioPreview &&
               state.section === "ranking" &&
               state.task !== "all" &&
@@ -1716,25 +1741,28 @@ function Dashboard({ state, update, switchLang }) {
         )}
         {state.section === "discover" && (
           <div id="panel-discover" className="section-stage-enter" data-testid="panel-discover">
-            <DiscoverHome
-              items={items}
-              totalSkillsCount={scopeItems.length}
-              recentCount={recentCount}
-              newWeekCount={newcomers}
-              taskCounts={taskCounts}
-              state={state}
-              update={update}
-              onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}
-              onOpenGuide={(slug) =>
-                update((s) => ({ ...s, section: "guides", guide: slug || "" }))
-              }
-              onOpenCatalog={openCatalog}
-              onOpenWorkflow={(trackId) => {
-                setWorkflowTrack(trackId || "");
-                update((s) => ({ ...s, section: "workflow" }));
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-            />
+            <DeferredFeature t={t}>
+              <DiscoverHome
+                setup={growth.setup}
+                items={items}
+                totalSkillsCount={scopeItems.length}
+                recentCount={recentCount}
+                newWeekCount={newcomers}
+                taskCounts={taskCounts}
+                state={state}
+                update={update}
+                onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}
+                onOpenGuide={(slug) =>
+                  update((s) => ({ ...s, section: "guides", guide: slug || "" }))
+                }
+                onOpenCatalog={openCatalog}
+                onOpenWorkflow={(trackId) => {
+                  setWorkflowTrack(trackId || "");
+                  update((s) => ({ ...s, section: "workflow" }));
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+              />
+            </DeferredFeature>
           </div>
         )}
         {state.section === "workflow" && (

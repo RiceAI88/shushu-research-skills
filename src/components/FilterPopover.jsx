@@ -1,5 +1,6 @@
+import { DeferredDrawer as Drawer } from "./DeferredDrawer";
 import React,{useEffect,useId,useRef,useState} from 'react';
-import {Drawer,Popover} from 'antd';
+import {Popover} from 'antd';
 
 export function FilterPopover({label,children,count,lang}) {
  const [open,setOpen]=useState(false),[hasOpened,setHasOpened]=useState(false);

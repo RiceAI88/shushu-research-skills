@@ -36,7 +36,10 @@ export function SortDropdown({ state, update, t }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const searching = Boolean(state.query.trim());
+  const relevance = zh ? "相关优先" : "Relevance";
   const currentLabel = (() => {
+    if (searching && state.sort === "rank") return relevance;
     if (state.sort === "fit" && hasDiscipline) {
       return zh ? "专业适用优先" : "Discipline fit";
     }
@@ -65,7 +68,7 @@ export function SortDropdown({ state, update, t }) {
     ...(hasDiscipline
       ? [["fit", zh ? "专业适用优先" : "Discipline fit first"]]
       : []),
-    ["rank", "Stars"],
+    ...(searching ? [["rank", relevance], ["stars", "Stars"]] : [["rank", "Stars"]]),
     ["installs", t("sortInstalls")],
     ["delta7", t("sortDelta7")],
     ["newest", t("sortNewest")],
@@ -107,7 +110,7 @@ export function SortDropdown({ state, update, t }) {
         >
           {options.map(([sort, label]) => {
             const active =
-              sort === "rank" && !hasDiscipline
+              sort === "rank" && !hasDiscipline && !searching
                 ? isDefaultSelected
                 : state.sort === sort;
             return (

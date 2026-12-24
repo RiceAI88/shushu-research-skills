@@ -134,7 +134,7 @@ test("trend follows selected comparisons even after a narrower search", async ({
     dataset.items,
     restoreState(
       null,
-      "#q=" + encodeURIComponent(dataset.items[1].repo),
+      "#related=1&q=" + encodeURIComponent(dataset.items[1].repo),
       {},
       dataset.items,
     ),

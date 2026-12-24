@@ -222,7 +222,7 @@ html body .atlas-page .hero-hotbar-link.is-active {color: var(--growth); backgro
 .atlas-summary strong {font-weight: 550; color: var(--copy)}
 @media (min-width: 761px) and (max-width: 1079px) {
   .site-nav {flex-wrap: wrap; gap: 4px 12px; padding: 6px 0 2px}
-  .site-nav .nav-actions {display: contents}
+  .site-nav .nav-actions, html body .prs-page:not(.studio) .site-nav .nav-actions {display: contents}
   .site-nav .nav-primary-group {display: flex; align-items: center; gap: 6px; margin-left: auto}
   .site-nav .nav-utility-group {display: flex; align-items: center; gap: 4px}
 }

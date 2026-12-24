@@ -1,5 +1,5 @@
 import React from 'react';
-import {Skeleton} from 'antd';
+const Skeleton = React.lazy(() => import('antd/es/skeleton'));
 import {useSiteReducedMotion} from './SiteMotion';
 
 export function OverlaySkeleton({kind='guide',lang='zh'}) {
@@ -13,6 +13,6 @@ export function OverlaySkeleton({kind='guide',lang='zh'}) {
  const blocks=kind==='drawer'?[2,4,2]:kind==='guide'?[3,3,3]:[1,1];
  return <div className={`overlay-skeleton overlay-skeleton-${kind}`} role="status" aria-label={label} aria-busy="true">
   <span className="overlay-skeleton-caption">{label}</span>
-  {blocks.map((rows,index)=><Skeleton key={index} active={!reduced} title={{width:index===0?'42%':'32%'}} paragraph={{rows}}/>)}
+  <React.Suspense fallback={null}>{blocks.map((rows,index)=><Skeleton key={index} active={!reduced} title={{width:index===0?'42%':'32%'}} paragraph={{rows}}/>)}</React.Suspense>
  </div>;
 }
