@@ -511,70 +511,72 @@ export function SkillUsageGuide({
           )}
           {manual && <textarea readOnly data-clarity-mask="true" aria-label={zh ? "手动复制" : "Copy manually"}
             style={{width:"100%"}} value={manual} onFocus={e => e.target.select()} />}
-          {!isReference && <SetupCheck key={item.repo} {...{item, zh, savedClient, clients, sample}} />}
           {!isReference && (
-            <details className="install-troubleshoot-fold" data-testid="install-troubleshoot">
-              <summary>
-                <span>
-                  {zh
-                    ? "装不上或连不上 GitHub？3 秒自查"
-                    : "Install failed or GitHub timeout? Quick check"}
-                </span>
-                <svg
-                  className="dropdown-caret"
-                  width="11"
-                  height="11"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M2.5 4.5L6 8l3.5-3.5" />
-                </svg>
-              </summary>
-              <ul className="install-troubleshoot-list">
-                <li>
-                  {zh
-                    ? "下载超时 / 连不上 GitHub：打开代理工具的 TUN（虚拟网卡/全局）模式并重启客户端，或直接点仓库右上角 Code → Download ZIP 手动解压。"
-                    : "GitHub timeout: enable TUN / global proxy mode and restart your client, or download the ZIP from GitHub."}
-                </li>
-                <li>
-                  {zh
-                    ? "找不到 .claude / .agents 文件夹：macOS 按 Command + Shift + . 显示隐藏文件；Windows 在文件夹顶部「查看 → 显示 → 隐藏的项目」勾选。"
-                    : "Can't see .claude / .agents folder: press Cmd+Shift+. on macOS or enable Hidden Items in Windows File Explorer."}
-                </li>
-                <li>
-                  {zh
-                    ? "客户端弹出权限提示：点击 Allow / Approve 允许写入技能目录即可。"
-                    : "Client permission prompt: click Allow / Approve to let it mount the skill."}
-                </li>
-              </ul>
-              {onOpenGuide && (
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-                  <button
-                    type="button"
-                    className="install-troubleshoot-link"
-                    onClick={() => onOpenGuide("network-and-account-safety")}
-                  >
+            <div className="install-help-row">
+              <SetupCheck key={item.repo} {...{item, zh, savedClient, clients, sample}} />
+              <details className="install-troubleshoot-fold" data-testid="install-troubleshoot">
+                <summary>
+                  <span>
                     {zh
-                      ? "查看《外网怎么用不封号》›"
-                      : "Read: Network & Account Safety ›"}
-                  </button>
-                  <button
-                    type="button"
-                    className="install-troubleshoot-link"
-                    onClick={() => onOpenGuide("github-beginner-guide")}
+                      ? "装不上或连不上 GitHub？3 秒自查"
+                      : "Install failed or GitHub timeout? Quick check"}
+                  </span>
+                  <svg
+                    className="dropdown-caret"
+                    width="11"
+                    height="11"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
                   >
+                    <path d="M2.5 4.5L6 8l3.5-3.5" />
+                  </svg>
+                </summary>
+                <ul className="install-troubleshoot-list">
+                  <li>
                     {zh
-                      ? "查看《GitHub 零基础上手》›"
-                      : "Read: GitHub Beginner Guide ›"}
-                  </button>
-                </div>
-              )}
-            </details>
+                      ? "下载超时 / 连不上 GitHub：打开代理工具的 TUN（虚拟网卡/全局）模式并重启客户端，或直接点仓库右上角 Code → Download ZIP 手动解压。"
+                      : "GitHub timeout: enable TUN / global proxy mode and restart your client, or download the ZIP from GitHub."}
+                  </li>
+                  <li>
+                    {zh
+                      ? "找不到 .claude / .agents 文件夹：macOS 按 Command + Shift + . 显示隐藏文件；Windows 在文件夹顶部「查看 → 显示 → 隐藏的项目」勾选。"
+                      : "Can't see .claude / .agents folder: press Cmd+Shift+. on macOS or enable Hidden Items in Windows File Explorer."}
+                  </li>
+                  <li>
+                    {zh
+                      ? "客户端弹出权限提示：点击 Allow / Approve 允许写入技能目录即可。"
+                      : "Client permission prompt: click Allow / Approve to let it mount the skill."}
+                  </li>
+                </ul>
+                {onOpenGuide && (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+                    <button
+                      type="button"
+                      className="install-troubleshoot-link"
+                      onClick={() => onOpenGuide("network-and-account-safety")}
+                    >
+                      {zh
+                        ? "查看《外网怎么用不封号》›"
+                        : "Read: Network & Account Safety ›"}
+                    </button>
+                    <button
+                      type="button"
+                      className="install-troubleshoot-link"
+                      onClick={() => onOpenGuide("github-beginner-guide")}
+                    >
+                      {zh
+                        ? "查看《GitHub 零基础上手》›"
+                        : "Read: GitHub Beginner Guide ›"}
+                    </button>
+                  </div>
+                )}
+              </details>
+            </div>
           )}
           {supportHints.needsAgentAccess && (
             <div
@@ -796,8 +798,24 @@ function SetupCheck({item, zh, savedClient, clients, sample}) {
   const unknown = savedClient && !clients.some(a => a.id === savedClient);
   return <>
     {unknown && <p>{zh ? "尚未确认支持你的常用客户端，请先核对项目文档。" : "Support for your preferred client is unconfirmed. Check the project docs."}</p>}
-    <details className="install-troubleshoot-fold">
-      <summary>{zh ? "复制后如何验证安装？" : "How do I check the installation?"}</summary>
+    <details className="install-troubleshoot-fold install-verify-fold">
+      <summary>
+        <span>{zh ? "复制后如何验证安装？" : "How do I check the installation?"}</span>
+        <svg
+          className="dropdown-caret"
+          width="11"
+          height="11"
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2.5 4.5L6 8l3.5-3.5" />
+        </svg>
+      </summary>
       <p>{zh ? "复制不等于已安装。执行并重启客户端，在技能列表确认项目，再用示例试跑。找不到时检查安装目录和依赖。" : "Copying is not installation. Run the instructions, restart, check the skill list and try a sample. If missing, check paths and dependencies."}</p>
       {sample && <p>{zh ? "预期检查点：用上方案例的原始输入试跑，对照下载文件检查结果。" : "Checkpoint: try the case input above and compare against the downloadable output."}</p>}
       {answer ? <span role="status">{zh ? "谢谢反馈" : "Thank you"}</span> :

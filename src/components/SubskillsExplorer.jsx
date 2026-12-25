@@ -101,10 +101,13 @@ export function SubskillsExplorer({
     >
       <div className="subskills-header">
         <div className="subskills-title">
+          <span className="drawer-step-kicker">
+            {zh ? "SUB-SKILLS · 子技能目录" : "SUB-SKILLS · DIRECTORY"}
+          </span>
           <strong>
             {zh
-              ? `🧩 内含 ${totalCount} 个子技能`
-              : `🧩 Includes ${totalCount} sub-skills`}
+              ? `内含 ${totalCount} 个子技能`
+              : `Includes ${totalCount} sub-skills`}
           </strong>
           <span>
             {zh ? "点名称一键复制专属调用词" : "Click any sub-skill to copy its prompt"}

@@ -1315,6 +1315,291 @@ html body .studio-detail .client-install-copy-btn {
   font-weight: 450 !important;
 }
 
+/* ==========================================================================
+ * 7. 详情抽屉全长统一精修：
+ *    ① 静止无横线、滚动自动浮现 0.5px 发丝底线防撞字；顶部前置核心指标单行
+ *    ② 4 个胖控件精准瘦身（分段器/下拉框 28px，橙色主按钮 30px，提示词复制按钮 26px 白底细边）
+ *    ③ 合并安装区两条叠罗汉灰条为紧凑并排轻量折叠入口
+ *    ④ 下半段（子技能 / 专业适用依据 / 同场景替代推荐）全部去圆角厚框，统一扁平化
+ * ========================================================================== */
+
+/* ① 滚动吸顶时自动浮现 0.5px 发丝线防撞字 */
+html body .studio-detail.is-scrolled .ant-drawer-header {
+  border-bottom: 0.5px solid var(--studio-hairline) !important;
+}
+
+/* ① 顶部单行核心信任指标，隐藏第 3 屏重复的五列指标条 */
+html body .studio-detail .drawer-overview-card {
+  padding: 6px 0 10px !important;
+}
+html body .studio-detail .drawer-inline-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--prs-muted);
+  font-variant-numeric: tabular-nums;
+}
+html body .studio-detail .drawer-inline-metrics .is-growth {
+  color: var(--prs-brand);
+}
+html body .studio-detail .drawer-health.drawer-overview-metrics {
+  display: none !important;
+}
+
+/* ② 4 个胖控件精准瘦身 */
+/* 1. 分段切换器：压至 28px 高、12px 字、6px 圆角 */
+html body .studio-detail .install-method-toolbar {
+  gap: 8px;
+  align-items: center;
+}
+html body .studio-detail .install-method-tabs {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 2px !important;
+  border-radius: 7px !important;
+}
+html body .studio-detail .install-method-tab {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 9px !important;
+  border-radius: 5.5px !important;
+  font-size: 12px !important;
+  line-height: 24px !important;
+  box-shadow: none !important;
+}
+html body .studio-detail .install-method-tab.is-active {
+  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.06) !important;
+}
+
+/* 2. 右上「自动匹配 ∨」客户端选择器：同步压至 28px 高、0.5px 发丝边 */
+html body .studio-detail .install-client-select,
+html body .studio-detail .client-auto-select {
+  height: 28px !important;
+  min-width: 112px !important;
+  font-size: 12px !important;
+}
+html body .studio-detail :is(.install-client-select, .client-auto-select) .ant-select-selector {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 8px !important;
+  border-radius: 7px !important;
+  border-width: 0.5px !important;
+  border-color: var(--studio-hairline) !important;
+  background: var(--prs-panel) !important;
+  box-shadow: none !important;
+}
+html body .studio-detail :is(.install-client-select, .client-auto-select) .ant-select-selection-item {
+  line-height: 26px !important;
+  font-size: 12px !important;
+}
+html body .studio-detail :is(.install-client-select, .client-auto-select) .anticon {
+  font-size: 11.5px !important;
+}
+
+/* 3. 中右「复制客户端口令」主按钮：压至 30px 高、12px 常规字、无阴影 */
+html body .studio-detail .client-install-strip {
+  padding: 10px 12px !important;
+}
+html body .studio-detail .client-install-copy-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 11px !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+}
+
+/* 4. 右下「复制提示词」：去纯黑大胶囊，与上方「复制同款指令」100% 统一为 26px 白底 0.5px 细边 */
+html body .studio-detail .usage-prompt-card {
+  padding: 10px 12px !important;
+}
+html body .studio-detail .usage-prompt-head {
+  padding-bottom: 6px !important;
+  border-bottom: 0 !important;
+}
+html body .studio-detail .usage-prompt-copy-btn,
+html body .studio-detail .usage-prompt-card .ant-btn {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  border: 0.5px solid var(--studio-hairline) !important;
+  background: var(--prs-panel) !important;
+  color: var(--prs-text) !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+}
+html body .studio-detail .usage-prompt-copy-btn:hover,
+html body .studio-detail .usage-prompt-card .ant-btn:hover {
+  border-color: var(--prs-brand) !important;
+  color: var(--prs-brand) !important;
+}
+html body .studio-detail .usage-prompt-copy-btn .anticon,
+html body .studio-detail .usage-prompt-card .ant-btn .anticon {
+  font-size: 11px !important;
+}
+html body .studio-detail .usage-prompt-slots,
+html body .studio-detail .usage-prompt-output {
+  border-top: 0.5px solid var(--studio-hairline) !important;
+  padding-top: 8px !important;
+  margin-top: 8px !important;
+}
+
+/* ③ 合并安装区两条厚灰折叠块为轻量并排文字折叠入口 */
+html body .studio-detail .install-help-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 6px;
+}
+html body .studio-detail .install-help-row .install-troubleshoot-fold {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 0 1 auto;
+}
+html body .studio-detail .install-help-row .install-troubleshoot-fold[open] {
+  flex-basis: 100%;
+  background: var(--studio-flat-bg) !important;
+  padding: 9px 11px !important;
+  border-radius: 8px !important;
+}
+html body .studio-detail .install-help-row .install-troubleshoot-fold summary {
+  padding: 2px 0 !important;
+  gap: 5px;
+  font-size: 12px !important;
+  color: var(--prs-muted) !important;
+  justify-content: flex-start !important;
+}
+html body .studio-detail .install-help-row .install-troubleshoot-fold summary:hover {
+  color: var(--prs-text) !important;
+}
+
+/* ④ 下半段（子技能 / 专业适用依据 / 同场景替代推荐）全部去圆角厚框，统一扁平化 */
+html body .studio-detail :is(.subskills-explorer, .discipline-evidence, .drawer-alternatives) {
+  border: 0 !important;
+  border-top: 0.5px solid var(--studio-hairline) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 14px 0 !important;
+  margin: 0 !important;
+}
+html body .studio-detail .subskills-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+html body .studio-detail .subskills-title strong,
+html body .studio-detail .discipline-evidence h3,
+html body .studio-detail .drawer-alternatives-head h4 {
+  font-size: 14.5px !important;
+  font-weight: 450 !important;
+  margin: 0 !important;
+  color: var(--prs-text);
+}
+html body .studio-detail .subskills-search {
+  height: 28px !important;
+  border-width: 0.5px !important;
+  border-color: var(--studio-hairline) !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+}
+html body .studio-detail .subskill-chip,
+html body .studio-detail .subskills-grid button,
+html body .studio-detail .subskills-grid a {
+  border-width: 0.5px !important;
+  border-color: var(--studio-hairline) !important;
+  font-weight: 400 !important;
+}
+html body .studio-detail .discipline-evidence blockquote {
+  border-left: 1.5px solid var(--studio-hairline) !important;
+  margin: 8px 0 !important;
+  padding: 2px 0 2px 11px !important;
+  font-size: 12.5px;
+  color: var(--prs-muted);
+}
+
+/* 同场景高分替代推荐：从 3 张厚灰大卡压扁为紧凑 3 行扁平列表 */
+html body .studio-detail .drawer-alternatives-head {
+  align-items: flex-end;
+  margin-bottom: 8px !important;
+}
+html body .studio-detail .drawer-alternatives-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+html body .studio-detail .drawer-alternatives-grid {
+  gap: 0 !important;
+}
+html body .studio-detail .drawer-alt-card {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0 !important;
+  border-top: 0.5px solid var(--studio-hairline) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 9px 2px !important;
+}
+html body .studio-detail .drawer-alt-card:first-child {
+  border-top: 0 !important;
+}
+html body .studio-detail .drawer-alt-card:hover {
+  background: var(--studio-flat-bg) !important;
+  border-radius: 7px !important;
+}
+html body .studio-detail .drawer-alt-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 !important;
+}
+html body .studio-detail .drawer-alt-top strong {
+  font-size: 13px !important;
+  font-weight: 450 !important;
+}
+html body .studio-detail .drawer-alt-main p {
+  margin: 2px 0 0 !important;
+  font-size: 12px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html body .studio-detail .drawer-alt-pk {
+  flex-shrink: 0;
+  height: 25px !important;
+  padding: 0 9px !important;
+  border-width: 0.5px !important;
+  border-color: var(--studio-hairline) !important;
+  border-radius: 6px !important;
+  background: var(--prs-panel) !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+}
+
+/* 浅色模式下非实测终端预览框去掉纯黑大砖块，改柔和暖灰纸底 */
+html:not([data-theme="dark"]) body .studio-detail .micro-spec.is-terminal {
+  background: #f6f5f1 !important;
+  color: #3a3a37 !important;
+  border: 0.5px solid var(--studio-hairline) !important;
+}
+html:not([data-theme="dark"]) body .studio-detail .micro-spec.is-terminal .spec-cap {
+  color: #73736e !important;
+  border-bottom-color: var(--studio-hairline) !important;
+}
+html:not([data-theme="dark"]) body .studio-detail .micro-spec.is-terminal .spec-accent {
+  color: #d94e1f !important;
+}
+
 /* 发现页的装饰轨道仅包围标题区，不盖住检索和任务入口。 */
 .studio #panel-discover {position:relative;z-index:1}
 html body .studio .studio-orbits {height:385px}

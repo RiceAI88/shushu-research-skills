@@ -61,10 +61,21 @@ export function RepositoryDrawer({
   useEffect(() => {
     setActiveSubskill(null);
     const body = contentRef.current?.closest(".ant-drawer-body");
+    const section = contentRef.current?.closest(".studio-detail");
     if (body) body.scrollTop = 0;
+    section?.classList.remove("is-scrolled");
     contentRef.current?.querySelectorAll("details[open]").forEach((details) => {
       details.open = false;
     });
+    if (!body || !section) return undefined;
+    const onScroll = () => {
+      section.classList.toggle("is-scrolled", body.scrollTop > 4);
+    };
+    body.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      body.removeEventListener("scroll", onScroll);
+      section.classList.remove("is-scrolled");
+    };
   }, [item?.repo]);
 
   if (!item) return null;
@@ -130,6 +141,23 @@ export function RepositoryDrawer({
     <div ref={contentRef} className="drawer-content" key={item.repo}>
       <section className="drawer-module-card drawer-overview-card">
         <SummaryText item={item} t={t} lang={state.lang} full />
+        <div className="drawer-inline-metrics" data-testid="drawer-inline-metrics">
+          <span>★ {fmt(item.stars)}</span>
+          {installInfo && <span title={installInfo.detail}>↓ {installInfo.compact}</span>}
+          {item.has_7d_baseline && delta > 0 && (
+            <span className="is-growth">
+              {t("shortDelta7")} +{fmt(delta)}
+            </span>
+          )}
+          {item.license?.spdx_id && item.license.spdx_id !== "NOASSERTION" && (
+            <span>{item.license.spdx_id}</span>
+          )}
+          {item.last_push_date && (
+            <span>
+              {item.last_push_date} {state.lang === "zh" ? "更新" : "updated"}
+            </span>
+          )}
+        </div>
       </section>
       {Boolean(state.query?.trim()) && (
         <SubskillsExplorer
@@ -201,11 +229,16 @@ export function RepositoryDrawer({
           }
         >
           <div className="drawer-alternatives-head">
-            <h4>
-              {state.lang === "zh"
-                ? "同场景高分替代推荐"
-                : "Similar Verified Skills"}
-            </h4>
+            <div className="drawer-alternatives-title-stack">
+              <span className="drawer-step-kicker">
+                {state.lang === "zh" ? "ALTERNATIVES · 同场景替代" : "ALTERNATIVES"}
+              </span>
+              <h4>
+                {state.lang === "zh"
+                  ? "同场景高分替代推荐"
+                  : "Similar Verified Skills"}
+              </h4>
+            </div>
             <span>
               {state.lang === "zh"
                 ? "当前配置偏复杂？可一键切换同方向热门方案"
