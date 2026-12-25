@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-24",
+  "reviewed_at": "2026-12-25",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6375,6 +6375,56 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-24",
+      "evidence": true
+    },
+    "garrytan/gbrain": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-25",
+      "evidence": true
+    },
+    "mattprusak/autoresearch-genealogy": {
+      "disciplines": [
+        "history"
+      ],
+      "majors": [
+        "history"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-25",
+      "evidence": true
+    },
+    "phodal/pero": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-25",
+      "evidence": true
+    },
+    "kishorkukreja/awesome-supply-chain": {
+      "disciplines": [
+        "management"
+      ],
+      "majors": [
+        "business"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-25",
+      "evidence": true
+    },
+    "researchzy/researchzy-academic-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-25",
+      "evidence": true
+    },
+    "siweipro/cs-thesis-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-25",
       "evidence": true
     }
   }

@@ -6325,5 +6325,59 @@
     "source_sha": "08b20525ce9ea625a4949652c8d550edc4a3574d",
     "reviewed_at": "2026-12-24",
     "review_kind": "documentation_only"
+  },
+  "garrytan/gbrain": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "GBrain gives your AI agents shared, cited memory over plain Markdown.** Save a decision in Claude Code and retrieve it in Codex, Cursor, or ChatGPT over MCP or the CLI.",
+    "source_url": "https://github.com/garrytan/gbrain/blob/master/README.md",
+    "source_sha": "7adac6a4c5be2ada9c297c4b993d7e1feb3fe3f3",
+    "reviewed_at": "2026-12-25",
+    "review_kind": "documentation_only"
+  },
+  "mattprusak/autoresearch-genealogy": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Historical archives and textual study",
+    "source_quote": "| You use | Do this | |---|---| | Claude desktop app | Download the ZIP and unzip it. Open the folder on the **Code** tab and type \"Help me start my family tree\" | | Claude Code in a terminal | `/plugin market…",
+    "source_url": "https://github.com/mattprusak/autoresearch-genealogy/blob/main/README.md",
+    "source_sha": "d99c322f42c960f91cc2b927289aa26d0227a000",
+    "reviewed_at": "2026-12-25",
+    "review_kind": "documentation_only"
+  },
+  "phodal/pero": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Read papers, run research Apps, and inspect the evidence behind a result.",
+    "source_url": "https://github.com/phodal/pero/blob/master/README.md",
+    "source_sha": "c510e6922e7608025f836f4d0807298c23ea67e5",
+    "reviewed_at": "2026-12-25",
+    "review_kind": "documentation_only"
+  },
+  "kishorkukreja/awesome-supply-chain": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Business and management research",
+    "source_quote": "A comprehensive collection of research papers, implementations, libraries, and resources for supply chain management, organized by industry verticals.",
+    "source_url": "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/README.md",
+    "source_sha": "db06dcc31284adb07e012e4f1c4fc2ab10d4cd62",
+    "reviewed_at": "2026-12-25",
+    "review_kind": "documentation_only"
+  },
+  "researchzy/researchzy-academic-skills": {
+    "use_zh": "临床与生物医学：系统性文献综述、多源文献检索与追踪技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Give your AI agent the skills of a careful researcher — working from real papers. Find papers among 250 million records, review the literature or run a systematic review, test your ideas, read closely, analyse…",
+    "source_url": "https://github.com/Researchzy/Researchzy-academic-skills/blob/main/README.md",
+    "source_sha": "b3fea0156b60f131b62e38dfdd19cfa9a4c50c8c",
+    "reviewed_at": "2026-12-25",
+    "review_kind": "documentation_only"
+  },
+  "siweipro/cs-thesis-skill": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "计算机硕博毕业论文写作助手 (`cs-thesis-skill`)",
+    "source_url": "https://github.com/SiweiPro/cs-thesis-skill/blob/main/README.md",
+    "source_sha": "c67eb8daafeded0c19775f8df84e0e72488d6d24",
+    "reviewed_at": "2026-12-25",
+    "review_kind": "documentation_only"
   }
 }

@@ -1,190 +1,6 @@
 [
   {
     "at": "2026-10-27T16:17:18Z",
-    "repo": "opendatabox/awesome-data-llm",
-    "action": "removed",
-    "reasons": [
-      "paper",
-      "survey",
-      "thesis",
-      "missing_skill_signal",
-      "missing_high_confidence_academic_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "nvk/llm-wiki",
-    "action": "removed",
-    "reasons": [
-      "skill",
-      "skills",
-      "codex",
-      "research",
-      "thesis",
-      "missing_high_confidence_academic_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "awesome-thesis/awesome-thesis",
-    "action": "removed",
-    "reasons": [
-      "academic",
-      "paper",
-      "science",
-      "phd",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "helenahartmann/awesome-phd",
-    "action": "removed",
-    "reasons": [
-      "science",
-      "phd",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "gwisk/gradguide",
-    "action": "removed",
-    "reasons": [
-      "phd",
-      "missing_skill_signal",
-      "nonresearch_primary_purpose"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "dieselmarble/phd-application",
-    "action": "removed",
-    "reasons": [
-      "phd",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "aaronluo00/phd-survival-guide",
-    "action": "removed",
-    "reasons": [
-      "research",
-      "phd",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "espnet/espnet",
-    "action": "removed",
-    "reasons": [
-      "thesis",
-      "missing_skill_signal",
-      "missing_high_confidence_academic_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "eternity4719/howtolivebetter",
-    "action": "removed",
-    "reasons": [
-      "论文",
-      "missing_skill_signal",
-      "nonresearch_primary_purpose"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "beckyglobal/paidtostudyabroad",
-    "action": "removed",
-    "reasons": [
-      "phd",
-      "scholar",
-      "missing_skill_signal",
-      "nonresearch_primary_purpose"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "bighuang624/ai-research-tools",
-    "action": "removed",
-    "reasons": [
-      "research",
-      "科研",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "crys-chen/ic-guide",
-    "action": "removed",
-    "reasons": [
-      "科研",
-      "课题",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "damionrashford/rivalsearchmcp",
-    "action": "removed",
-    "reasons": [
-      "skill",
-      "skills",
-      "mcp",
-      "academic",
-      "research",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "dl3dv-10k/dataset",
-    "action": "removed",
-    "reasons": [
-      "thesis",
-      "missing_skill_signal",
-      "missing_high_confidence_academic_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "du-nlp-lab/llm4sr",
-    "action": "removed",
-    "reasons": [
-      "research",
-      "survey",
-      "scientific",
-      "missing_skill_signal",
-      "missing_high_confidence_academic_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "elpsykongloo/paperbanana-pro",
-    "action": "removed",
-    "reasons": [
-      "academic",
-      "paper",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
     "repo": "fighting41love/funnlp",
     "action": "removed",
     "reasons": [
@@ -5538,6 +5354,114 @@
   {
     "at": "2026-12-24T08:40:05Z",
     "repo": "dealden/ai-gengtongxue",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "abdelaalimouid/qgis-agent",
+    "action": "renamed",
+    "to": "abdelaalimouid/tellgis"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "ayanbiswas0022-sudo/endnote-21",
+    "action": "pending",
+    "reason": "http_403"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "azurerossi/awesome-code-world-model",
+    "action": "removed",
+    "reasons": [
+      "paper",
+      "papers",
+      "missing_skill_signal",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "blueskyxn/souwen",
+    "action": "removed",
+    "reasons": [
+      "academic",
+      "missing_skill_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "liwg1995/yudubid",
+    "action": "removed",
+    "reasons": [
+      "论文",
+      "课题",
+      "missing_skill_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "yzhao062/anywhere-agents",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "claude code",
+      "review",
+      "missing_strong_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "researchzy/researchzy-academic-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "siweipro/cs-thesis-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "phodal/pero",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "kishorkukreja/awesome-supply-chain",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "aieng-abdullah/production-rag-assistant",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "pprp/awesome-efficient-moe",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "hohieuai/awesome-formal-verification",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "grod220/genealogy-harness",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "loukesio/dataviz-genomicsdata",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-25T08:52:24Z",
+    "repo": "garrytan/gbrain",
     "action": "added"
   }
 ]

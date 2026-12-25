@@ -274,6 +274,11 @@
       "first_seen_at": "2026-11-30T12:00:06Z",
       "first_seen_is_baseline": false
     },
+    "aieng-abdullah/production-rag-assistant": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
+      "first_seen_is_baseline": false
+    },
     "aiming-lab/autoresearchclaw": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -1793,6 +1798,11 @@
       "first_seen_at": "2026-12-09T15:13:59Z",
       "first_seen_is_baseline": false
     },
+    "garrytan/gbrain": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
+      "first_seen_is_baseline": false
+    },
     "geek96/paper-research-skill": {
       "first_seen_date": "2026-12-23",
       "first_seen_at": "2026-12-23T09:21:40Z",
@@ -1901,6 +1911,11 @@
     "grll/pubmedmcp": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "grod220/genealogy-harness": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
       "first_seen_is_baseline": false
     },
     "grotyx/academic_writing_c_claudecode": {
@@ -2136,6 +2151,11 @@
     "hkustdial/supervisor-skills": {
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
+    },
+    "hohieuai/awesome-formal-verification": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
+      "first_seen_is_baseline": false
     },
     "honeymeta/ai-check-skills": {
       "first_seen_date": "2026-11-22",
@@ -2733,6 +2753,11 @@
       "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
+    "kishorkukreja/awesome-supply-chain": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
+      "first_seen_is_baseline": false
+    },
     "kiterlin/anti-defensive-writing": {
       "first_seen_date": "2026-10-20",
       "first_seen_is_baseline": false
@@ -3058,6 +3083,11 @@
     "loujc/eda-paper-writing": {
       "first_seen_date": "2026-11-26",
       "first_seen_at": "2026-11-26T08:00:33Z",
+      "first_seen_is_baseline": false
+    },
+    "loukesio/dataviz-genomicsdata": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
       "first_seen_is_baseline": false
     },
     "lowtidebuild/consolidated-legal-research": {
@@ -3816,6 +3846,11 @@
       "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
+    "phodal/pero": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
+      "first_seen_is_baseline": false
+    },
     "phy041/claude-skill-academic-ppt": {
       "first_seen_date": "2026-12-04",
       "first_seen_at": "2026-12-04T03:35:34Z",
@@ -3884,6 +3919,11 @@
     "pouriarouzrokh/lattereview": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "pprp/awesome-efficient-moe": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
       "first_seen_is_baseline": false
     },
     "promethe-us/awesome-jev": {
@@ -4054,6 +4094,11 @@
     "researai/awesome-ai-scientist": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
+      "first_seen_is_baseline": false
+    },
+    "researchzy/researchzy-academic-skills": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
       "first_seen_is_baseline": false
     },
     "reyuyu/ccfa-gent": {
@@ -4397,6 +4442,11 @@
     "siriusfzh/novaforge": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "siweipro/cs-thesis-skill": {
+      "first_seen_date": "2026-12-25",
+      "first_seen_at": "2026-12-25T09:33:03Z",
       "first_seen_is_baseline": false
     },
     "siyunhao2025-beep/ku-academic": {
