@@ -185,6 +185,8 @@ test.describe("touch search", () => {
 });
 
 test("single suggestion stays scoped; back restores draft; the full catalog clears restrictions", async ({page}) => {
+  // 该用例包含多次整页跳转、抽屉开关与 687 条全量目录渲染，放宽 CI 双核 Runner 默认 30s 超时
+  test.setTimeout(60000);
   await page.goto("./");
   const input = page.getByTestId("discover-search-input");
   await input.fill("figures4papers");
