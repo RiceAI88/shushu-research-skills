@@ -22,6 +22,14 @@ export const test = base.extend({
     await page.route("https://*.51.la/**", route => route.abort());
     // GitHub 头像走外网，测试中统一拦截，验证首字母回退且避免网络抖动
     await page.route("https://avatars.githubusercontent.com/**", route => route.abort());
+    // 独立资产仓预览图走 jsDelivr 外网 CDN，E2E 中返回 1x1 占位 PNG 避免 CI 外网抖动阻塞 load
+    const pixelPng = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+      "base64",
+    );
+    await page.route("https://cdn.jsdelivr.net/**", route =>
+      route.fulfill({ status: 200, contentType: "image/png", body: pixelPng }),
+    );
     await use(page);
   },
 });
