@@ -196,7 +196,12 @@ export function SkillUsageGuide({
           <span className="usage-step-num" aria-hidden="true">
             1
           </span>
-          <h3>{zh ? "适用 AI Agent 与运行环境" : "Compatible AI Agents & Environment"}</h3>
+          <div className="usage-step-title-stack">
+            <span className="drawer-step-kicker">
+              {zh ? "STEP 01 · 运行环境" : "STEP 01 · ENVIRONMENT"}
+            </span>
+            <h3>{zh ? "适用 AI Agent 与运行环境" : "Compatible AI Agents & Environment"}</h3>
+          </div>
         </EnvironmentHeading>
         <div className="usage-step-body">
           {preferredAgent && preferredAgent !== "all" && (
@@ -258,15 +263,22 @@ export function SkillUsageGuide({
           <span className="usage-step-num" aria-hidden="true">
             2
           </span>
-          <h3>
-            {isReference
-              ? zh
-                ? "查阅官方资料"
-                : "Browse official resource"
-              : zh
-                ? "安装到你的 AI Agent"
-                : "Install into your AI Agent"}
-          </h3>
+          <div className="usage-step-title-stack">
+            <span className="drawer-step-kicker">
+              {isReference
+                ? zh ? "STEP 02 · 官方资料" : "STEP 02 · OFFICIAL DOCS"
+                : zh ? "STEP 02 · 一键安装" : "STEP 02 · INSTALL"}
+            </span>
+            <h3>
+              {isReference
+                ? zh
+                  ? "查阅官方资料"
+                  : "Browse official resource"
+                : zh
+                  ? "安装到你的 AI Agent"
+                  : "Install into your AI Agent"}
+            </h3>
+          </div>
           {/* 安装方式徽标常驻标题行：切换页签时不丢失「命令安装 / 需手动安装」等核验结论 */}
           {!isReference && rawCmd && <InstallationMode item={item} t={t} />}
           {thresholds.length > 0 && (
@@ -602,11 +614,16 @@ export function SkillUsageGuide({
             <span className="usage-step-num" aria-hidden="true">
               3
             </span>
-            <h3>
-              {zh
-                ? "装完怎么用：提示词案例"
-                : "How to use: Prompt example"}
-            </h3>
+            <div className="usage-step-title-stack">
+              <span className="drawer-step-kicker">
+                {zh ? "STEP 03 · 开箱即用" : "STEP 03 · QUICK PROMPT"}
+              </span>
+              <h3>
+                {zh
+                  ? "装完怎么用：提示词案例"
+                  : "How to use: Prompt example"}
+              </h3>
+            </div>
             <span className="usage-scenario-tag">{example.scenario}</span>
           </div>
           <div className="usage-step-body">

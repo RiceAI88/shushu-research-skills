@@ -45,12 +45,11 @@ export default function OutputCase({ sample, repo, zh }) {
   return (
     <section className="drawer-module-card output-case" data-testid="drawer-visual-preview">
       <div className="drawer-visual-head">
-        <div className="case-head-title">
-          <strong>{t(sample.title)}</strong>
-          <span className={`case-trust-badge is-${trust.id}`} data-testid="case-trust-badge">
-            <i className="case-trust-dot" aria-hidden="true" />
-            {trust.short}
+        <div className="case-head-stack">
+          <span className={`drawer-step-kicker is-${trust.id}`} data-testid="case-trust-badge">
+            {trust.id === "verified" ? `VERIFIED CASE · ${trust.short}` : trust.short}
           </span>
+          <strong>{t(sample.title)}</strong>
         </div>
         <span className="usage-scenario-tag">{t(sample.label)}</span>
       </div>

@@ -1122,6 +1122,199 @@ html body .studio-detail :is(
   font-weight: 450 !important;
 }
 
+/* ==========================================================================
+ * 6. 详情抽屉方案 B 扁平化精修：
+ *    ① 去套娃外框，改为 0.5px 极细横向分割线 + 紧凑留白
+ *    ② 模块顶部信号橙 / 翡翠绿微眉标（STEP 01/02/03 & VERIFIED CASE）
+ *    ③ 全抽屉无框 / 0.5px 发丝线 + 全量轻盈字重（标题 450 / 正文与按钮 400）
+ * ========================================================================== */
+html body .studio-detail {
+  --studio-hairline: rgba(23, 23, 23, 0.065);
+  --studio-flat-bg: rgba(23, 23, 23, 0.028);
+}
+html[data-theme="dark"] body .studio-detail {
+  --studio-hairline: rgba(255, 250, 245, 0.085);
+  --studio-flat-bg: rgba(255, 255, 255, 0.036);
+}
+
+/* 抽屉头/尾极细 0.5px 分割线 */
+html body .studio-detail .ant-drawer-header {
+  border-bottom: 0.5px solid var(--studio-hairline) !important;
+  padding: 12px 22px !important;
+}
+html body .studio-detail .ant-drawer-footer {
+  border-top: 0.5px solid var(--studio-hairline) !important;
+  padding: 10px 22px !important;
+}
+html body .studio-detail .ant-drawer-body {
+  padding: 14px 22px 20px !important;
+}
+
+/* 拆除所有外层圆角套娃白卡片，改为 0.5px 扁平分区 */
+html body .studio-detail .usage-guide-flow {
+  gap: 0 !important;
+}
+html body .studio-detail .drawer-module-card,
+html body .studio-detail .output-preview-card {
+  border: 0 !important;
+  border-top: 0.5px solid var(--studio-hairline) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 13px 0 !important;
+  margin: 0 !important;
+}
+html body .studio-detail .usage-guide-flow > :first-child {
+  border-top: 0 !important;
+  padding-top: 6px !important;
+}
+
+/* 隐藏旧版灰色圆角数字方块，启用方案 B 微眉标 */
+html body .studio-detail .usage-step-num {
+  display: none !important;
+}
+html body .studio-detail .usage-step-header {
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+html body .studio-detail .usage-step-title-stack,
+html body .studio-detail .case-head-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+html body .studio-detail .drawer-step-kicker {
+  font-size: 10.5px;
+  font-weight: 450 !important;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: #d94e1f;
+}
+html[data-theme="dark"] body .studio-detail .drawer-step-kicker {
+  color: #fb923c;
+}
+html body .studio-detail .drawer-step-kicker.is-verified {
+  color: #15803d;
+}
+html[data-theme="dark"] body .studio-detail .drawer-step-kicker.is-verified {
+  color: #4ade80;
+}
+html body .studio-detail .drawer-step-kicker.is-official {
+  color: #1d4ed8;
+}
+html body .studio-detail .drawer-step-kicker.is-community {
+  color: #6d28d9;
+}
+html body .studio-detail .drawer-visual-head {
+  align-items: flex-end;
+  margin-bottom: 9px;
+}
+
+/* 压扁内部信息块：去厚框，改无边框浅底或 0.5px 发丝线 */
+html body .studio-detail .case-zoom {
+  border: 0.5px solid var(--studio-hairline) !important;
+  border-radius: 8px;
+  padding: 2px;
+}
+html body .studio-detail .case-zoom-hint {
+  border: 0.5px solid var(--studio-hairline) !important;
+  font-weight: 400;
+}
+html body .studio-detail .case-result-summary {
+  margin: 9px 0 8px;
+  font-size: 12.8px;
+  line-height: 1.58;
+}
+html body .studio-detail .case-meta-strip {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 4px 0 9px;
+  gap: 4px;
+}
+html body .studio-detail .case-meta-pills span {
+  border: 0 !important;
+  background: var(--studio-flat-bg) !important;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-weight: 400;
+}
+html body .studio-detail .case-prompt-box,
+html body .studio-detail .case-slide-note,
+html body .studio-detail .client-install-strip,
+html body .studio-detail .install-troubleshoot-fold,
+html body .studio-detail .usage-prompt-card,
+html body .studio-detail .usage-prereq-fold,
+html body .studio-detail .usage-support-tip {
+  border: 0 !important;
+  background: var(--studio-flat-bg) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html body .studio-detail .case-prompt-box {
+  padding: 9px 11px;
+  margin: 8px 0 10px;
+}
+html body .studio-detail .install-method-tabs {
+  border: 0 !important;
+  background: var(--studio-flat-bg) !important;
+  padding: 2.5px;
+}
+html body .studio-detail :is(
+  .case-prompt-copy,
+  .case-pages button,
+  .usage-support-tip-cta,
+  .ant-drawer-footer .ant-btn-default,
+  .drawer-action-btn,
+  .client-select-trigger
+) {
+  border-width: 0.5px !important;
+  border-color: var(--studio-hairline) !important;
+  box-shadow: none !important;
+}
+html body .studio-detail :is(.usage-scenario-tag, .threshold-pill, .install-mode-badge) {
+  border: 0 !important;
+  background: var(--studio-flat-bg) !important;
+  font-weight: 400 !important;
+}
+
+/* 全抽屉字重全面降轻：标题克制 450，其余正文/标签/按钮统一 400 */
+html body .studio-detail :is(
+  .drawer-repo-name,
+  .ant-drawer-title,
+  .usage-step-header h3,
+  .drawer-visual-head strong,
+  .usage-support-tip-main strong,
+  .client-install-copy-meta strong,
+  .drawer-section-title,
+  .drawer-cn-summary,
+  .card-cn-summary
+) {
+  font-weight: 450 !important;
+}
+html body .studio-detail :is(
+  p,
+  span,
+  a,
+  button,
+  summary,
+  th,
+  td,
+  code,
+  .case-prompt-head span,
+  .client-install-copy-btn,
+  .usage-support-tip-cta,
+  .case-prompt-copy,
+  .ant-drawer-footer .ant-btn
+) {
+  font-weight: 400 !important;
+}
+html body .studio-detail .client-install-copy-btn {
+  font-weight: 450 !important;
+}
+
 /* 发现页的装饰轨道仅包围标题区，不盖住检索和任务入口。 */
 .studio #panel-discover {position:relative;z-index:1}
 html body .studio .studio-orbits {height:385px}
