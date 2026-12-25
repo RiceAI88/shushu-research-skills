@@ -487,8 +487,10 @@ export default function DiscoverHome({
                   {sample ? (() => {
                     const trust = caseTrustInfo(sample, zh);
                     const isLiveTable = sample.displayMode === "table" && sample.table;
+                    const isLiveDiff = sample.displayMode === "diff" && sample.diff;
+                    const isLiveBi = sample.displayMode === "bilingual" && sample.bilingual;
                     return (
-                      <div className={`case-thumb${isLiveTable ? " is-live-table" : ""}`}>
+                      <div className={`case-thumb${isLiveTable || isLiveDiff || isLiveBi ? " is-live-table" : ""}`}>
                         <div className="case-thumb-bar">
                           <span className="case-thumb-kind">{sample.label[zh ? 0 : 1]}</span>
                           <span className={`case-trust-badge is-${trust.id}`}>
@@ -506,7 +508,7 @@ export default function DiscoverHome({
                               </tr>
                             </thead>
                             <tbody>
-                              {sample.table.rows[zh ? 0 : 1].map((row, rIdx) => (
+                              {sample.table.rows[zh ? 0 : 1].slice(0, 3).map((row, rIdx) => (
                                 <tr key={rIdx}>
                                   {row.map((cell, cIdx) => (
                                     <td key={cIdx} className={cIdx === 0 ? "is-src" : undefined}>
@@ -517,6 +519,16 @@ export default function DiscoverHome({
                               ))}
                             </tbody>
                           </table>
+                        ) : isLiveDiff ? (
+                          <div className="case-thumb-diff">
+                            <div className="case-thumb-del">− {sample.diff.before[zh ? 0 : 1]}</div>
+                            <div className="case-thumb-add">+ {sample.diff.after[zh ? 0 : 1]}</div>
+                          </div>
+                        ) : isLiveBi ? (
+                          <div className="case-thumb-bi">
+                            <div className="case-thumb-bi-en">{sample.bilingual.en}</div>
+                            <div className="case-thumb-bi-zh">{sample.bilingual.zh}</div>
+                          </div>
                         ) : sample.displayMode === "slides" && sample.pages.length >= 3 ? (
                           <div className="case-thumb-deck">
                             <img

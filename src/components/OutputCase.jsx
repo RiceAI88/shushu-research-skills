@@ -1,5 +1,11 @@
 import React, { useRef, useState } from "react";
-import { caseFile, caseTrustInfo } from "../outputCases";
+import {
+  ASSET_REPO,
+  ASSET_RELEASE_TAG,
+  caseDownloadUrl,
+  casePreviewUrl,
+  caseTrustInfo,
+} from "../outputCases";
 import { copyText } from "../clipboard";
 
 export default function OutputCase({ sample, repo, zh }) {
@@ -7,15 +13,42 @@ export default function OutputCase({ sample, repo, zh }) {
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const dialog = useRef(null);
   const t = (pair) => (Array.isArray(pair) ? pair[zh ? 0 : 1] : pair);
-  const file = (name) => caseFile(sample, name);
+  const preview = (name) => casePreviewUrl(sample, name);
+  const download = (name) => caseDownloadUrl(sample, name);
   const trust = caseTrustInfo(sample, zh);
-  const { pages, output, input, script, commit, source, meta, table, notes, prompt } = sample;
+  const {
+    pages,
+    output,
+    input,
+    script,
+    commit,
+    source,
+    meta,
+    table,
+    diff,
+    bilingual,
+    notes,
+    prompt,
+  } = sample;
   const move = (delta) => setIndex((i) => (i + delta + pages.length) % pages.length);
   const image = (
-    <img src={file(pages[index])} alt={t(sample.title) + " · " + (index + 1)} />
+    <img src={preview(pages[index])} alt={t(sample.title) + " · " + (index + 1)} />
   );
   const currentNote = notes ? t(notes)?.[index] : "";
   const promptText = prompt ? t(prompt) : "";
+  const isLiveSurface =
+    (sample.displayMode === "table" && table) ||
+    (sample.displayMode === "diff" && diff) ||
+    (sample.displayMode === "bilingual" && bilingual);
+  const isImageNetLocal = sample.storage === "local";
+  const scriptLabel =
+    script?.endsWith(".bib")
+      ? zh ? "BibTeX 题录" : "BibTeX"
+      : script?.endsWith(".md")
+        ? zh ? "统计报告" : "Report"
+        : script?.endsWith(".txt") && !script.endsWith(".py.txt")
+          ? zh ? "运行日志" : "Run log"
+          : zh ? "绘图脚本" : "Plot script";
 
   const handleCopyPrompt = async () => {
     if (!promptText) return;
@@ -56,7 +89,7 @@ export default function OutputCase({ sample, repo, zh }) {
 
       <button
         type="button"
-        className={`case-zoom${sample.displayMode === "table" ? " is-live-table" : ""}`}
+        className={`case-zoom${isLiveSurface ? " is-live-table" : ""}`}
         onClick={() => dialog.current.showModal()}
         aria-label={zh ? "放大预览" : "Enlarge preview"}
       >
@@ -82,6 +115,28 @@ export default function OutputCase({ sample, repo, zh }) {
                 ))}
               </tbody>
             </table>
+          </div>
+        ) : sample.displayMode === "diff" && diff ? (
+          <div className="case-live-diff">
+            <div className="case-diff-pane is-before">
+              <span className="case-diff-tag">{t(diff.beforeLabel)}</span>
+              <p>{t(diff.before)}</p>
+            </div>
+            <div className="case-diff-pane is-after">
+              <span className="case-diff-tag">{t(diff.afterLabel)}</span>
+              <p>{t(diff.after)}</p>
+            </div>
+          </div>
+        ) : sample.displayMode === "bilingual" && bilingual ? (
+          <div className="case-live-bilingual">
+            <div className="case-bi-pane">
+              <span className="case-diff-tag">ORIGINAL ENGLISH</span>
+              <p>{bilingual.en}</p>
+            </div>
+            <div className="case-bi-pane is-zh">
+              <span className="case-diff-tag">{zh ? "中文精译与批注" : "Bilingual Notes"}</span>
+              <p>{bilingual.zh}</p>
+            </div>
           </div>
         ) : (
           image
@@ -141,15 +196,15 @@ export default function OutputCase({ sample, repo, zh }) {
       )}
 
       <div className="case-links">
-        <a download href={file(output)}>
+        <a download={output} href={download(output)}>
           {zh ? "下载" : "Download"} {output.split(".").pop().toUpperCase()}
         </a>
-        <a download href={file(input)}>
+        <a download={input} href={download(input)}>
           {zh ? "原始输入" : "Input"} · {input.split(".").pop().toUpperCase()}
         </a>
         {script && (
-          <a download={script.replace(/\.txt$/, "")} href={file(script)}>
-            {zh ? "绘图脚本" : "Plot script"}
+          <a download={script.replace(/\.txt$/, "")} href={download(script)}>
+            {scriptLabel}
           </a>
         )}
       </div>
@@ -158,22 +213,34 @@ export default function OutputCase({ sample, repo, zh }) {
         <summary>{zh ? "论文来源与制作方法" : "Papers, procedure and version"}</summary>
         <p>{t(sample.task)}</p>
         <div className="case-links">
-          <a href="https://arxiv.org/pdf/1608.06993v5#page=6" target="_blank" rel="noreferrer">
-            DenseNet · {zh ? "表 3" : "Table 3"}
-          </a>
-          {sample.id !== "figure" && (
+          {isImageNetLocal ? (
             <>
-              <a href="https://arxiv.org/pdf/1512.03385v1#page=6" target="_blank" rel="noreferrer">
-                ResNet · {zh ? "表 3" : "Table 3"}
+              <a href="https://arxiv.org/pdf/1608.06993v5#page=6" target="_blank" rel="noreferrer">
+                DenseNet · {zh ? "表 3" : "Table 3"}
               </a>
-              <a href="https://arxiv.org/pdf/1801.04381v4#page=7" target="_blank" rel="noreferrer">
-                MobileNetV2 · {zh ? "表 4" : "Table 4"}
+              {sample.id !== "figure" && (
+                <>
+                  <a href="https://arxiv.org/pdf/1512.03385v1#page=6" target="_blank" rel="noreferrer">
+                    ResNet · {zh ? "表 3" : "Table 3"}
+                  </a>
+                  <a href="https://arxiv.org/pdf/1801.04381v4#page=7" target="_blank" rel="noreferrer">
+                    MobileNetV2 · {zh ? "表 4" : "Table 4"}
+                  </a>
+                </>
+              )}
+              <a download href="/cases/imagenet.zip">
+                {zh ? "复现包与日志" : "Scripts and logs"} ↓
               </a>
             </>
+          ) : (
+            <a
+              href={`https://github.com/${ASSET_REPO}/releases/tag/${ASSET_RELEASE_TAG}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {zh ? "实测资产仓与完整下载包" : "Case assets release"} ↗
+            </a>
           )}
-          <a download href="/cases/imagenet.zip">
-            {zh ? "复现包与日志" : "Scripts and logs"} ↓
-          </a>
         </div>
         <a
           href={`https://github.com/${repo}/blob/${commit}/${source}`}

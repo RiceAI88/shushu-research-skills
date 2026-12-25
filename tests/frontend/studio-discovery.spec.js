@@ -294,7 +294,7 @@ for (const [repo, file, label] of [
   test(`real output and inputs: ${repo}`, async ({ page }) => {
     if (file === "report.pptx") await page.setViewportSize({width: 390, height: 844});
     await page.goto("./");
-    await expect(page.locator(".case-thumb")).toHaveCount(3);
+    await expect(page.locator(".case-thumb")).toHaveCount(12);
     const card = page.getByTestId("discover-skill-card").filter({hasText: repo}).first();
     await card.locator(".discover-title-action").click();
     const preview = page.getByTestId("drawer-visual-preview");
@@ -323,12 +323,12 @@ for (const [repo, file, label] of [
   });
 }
 
-test("PaperBanana keeps the full preview heading without the disclaimer badge", async ({ page }) => {
+test("PaperBanana renders its verified editable SVG architecture case", async ({ page }) => {
   await page.goto("./#section=ranking&view=card&repo=dwzhu-pku%2FPaperBanana");
   const drawer = page.getByRole("dialog");
   await expect(drawer.getByTestId("card-cn-summary").first()).toHaveText("根据论文内容自动生成科研配图");
   const preview = drawer.getByTestId("drawer-visual-preview");
-  await expect(preview.locator(".drawer-visual-head")).toHaveText("典型产出效果预览");
-  await expect(preview.locator(".usage-scenario-tag")).toHaveCount(0);
-  await expect(preview.locator(".drawer-visual-stage")).toBeVisible();
+  await expect(preview.getByTestId("case-trust-badge")).toContainText("鼠鼠实测");
+  await expect(preview.locator(".usage-scenario-tag")).toHaveText("矢量架构图");
+  await expect(preview.locator('a[download="architecture.svg"]')).toBeVisible();
 });

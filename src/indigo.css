@@ -14836,6 +14836,117 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   color: var(--prs-brand, #e85518);
   font-weight: 500;
 }
+/* 首页 Diff 与双语精读微缩实测槽 */
+.case-thumb-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 10.5px;
+  line-height: 1.42;
+}
+.case-thumb-del {
+  color: var(--prs-muted);
+  text-decoration: line-through;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.case-thumb-add {
+  color: var(--prs-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.case-thumb-bi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 10px;
+  line-height: 1.45;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.case-thumb-bi-en {
+  color: var(--prs-muted);
+  border-right: 0.5px solid var(--paper-edge, var(--prs-border));
+  padding-right: 7px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.case-thumb-bi-zh {
+  color: var(--prs-body);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 详情抽屉原生 Diff 与双语对照渲染器 */
+.case-live-diff,
+.case-live-bilingual {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  text-align: left;
+}
+.case-live-bilingual {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 560px) {
+  .case-live-bilingual {
+    grid-template-columns: 1fr;
+  }
+}
+.case-diff-pane,
+.case-bi-pane {
+  padding: 9px 11px;
+  border-radius: 7px;
+  font-size: 12.2px;
+  line-height: 1.6;
+}
+.case-diff-pane p,
+.case-bi-pane p {
+  margin: 3px 0 0;
+}
+.case-diff-tag {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  opacity: 0.8;
+}
+.case-diff-pane.is-before {
+  background: rgba(239, 68, 68, 0.06);
+  color: #7f1d1d;
+}
+[data-theme="dark"] .case-diff-pane.is-before {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+}
+.case-diff-pane.is-after {
+  background: rgba(22, 163, 74, 0.07);
+  color: #14532d;
+}
+[data-theme="dark"] .case-diff-pane.is-after {
+  background: rgba(34, 197, 94, 0.14);
+  color: #bbf7d0;
+}
+.case-bi-pane {
+  background: var(--prs-panel);
+  color: var(--prs-muted);
+}
+.case-bi-pane.is-zh {
+  background: rgba(232, 85, 24, 0.055);
+  color: var(--prs-body);
+}
+[data-theme="dark"] .case-bi-pane.is-zh {
+  background: rgba(232, 85, 24, 0.13);
+}
 
 /* 详情抽屉真实案例区 */
 .output-case .case-head-title {
