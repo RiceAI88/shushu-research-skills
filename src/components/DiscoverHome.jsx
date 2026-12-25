@@ -1,4 +1,4 @@
-import { outputCase, caseFile } from "../outputCases";
+import { outputCase, caseFile, caseTrustInfo } from "../outputCases";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { StarFilled, StarOutlined } from "@ant-design/icons";
 import {
@@ -484,15 +484,56 @@ export default function DiscoverHome({
                 </div>
 
                 <div className="discover-spec-wrap">
-                  {sample ? (
-                    <div className="case-thumb">
-                      <span>{sample.label[zh ? 0 : 1]}</span>
-                      {sample.pages.slice(0, 2).map((file, i) => (
-                        <img key={file} loading="lazy" src={caseFile(sample, file)}
-                          alt={i ? "" : sample.title[zh ? 0 : 1]} />
-                      ))}
-                    </div>
-                  ) : <SkillPreviewVisual type={card.previewType} lang={state.lang} />}
+                  {sample ? (() => {
+                    const trust = caseTrustInfo(sample, zh);
+                    const isLiveTable = sample.displayMode === "table" && sample.table;
+                    return (
+                      <div className={`case-thumb${isLiveTable ? " is-live-table" : ""}`}>
+                        <div className="case-thumb-bar">
+                          <span className="case-thumb-kind">{sample.label[zh ? 0 : 1]}</span>
+                          <span className={`case-trust-badge is-${trust.id}`}>
+                            <i className="case-trust-dot" aria-hidden="true" />
+                            {trust.short}
+                          </span>
+                        </div>
+                        {isLiveTable ? (
+                          <table className="case-thumb-table" aria-label={sample.title[zh ? 0 : 1]}>
+                            <thead>
+                              <tr>
+                                {sample.table.headers[zh ? 0 : 1].map((col) => (
+                                  <th key={col}>{col}</th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {sample.table.rows[zh ? 0 : 1].map((row, rIdx) => (
+                                <tr key={rIdx}>
+                                  {row.map((cell, cIdx) => (
+                                    <td key={cIdx} className={cIdx === 0 ? "is-src" : undefined}>
+                                      {cell}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        ) : (
+                          <div className="case-thumb-media">
+                            <img
+                              loading="lazy"
+                              src={caseFile(sample, sample.pages[0])}
+                              alt={sample.title[zh ? 0 : 1]}
+                            />
+                            {sample.pages.length > 1 && (
+                              <span className="case-thumb-count" aria-hidden="true">
+                                01 / 0{sample.pages.length}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })() : <SkillPreviewVisual type={card.previewType} lang={state.lang} />}
                 </div>
 
                 <p className="discover-card-desc">
@@ -527,7 +568,10 @@ export default function DiscoverHome({
                     </span>
                   )}
                   <span className="discover-card-cta">
-                    {zh ? "查看详情" : "Details"} <span aria-hidden="true">→</span>
+                    {sample
+                      ? zh ? "查看案例" : "View case"
+                      : zh ? "查看详情" : "Details"}{" "}
+                    <span aria-hidden="true">→</span>
                   </span>
                 </div>
               </article>

@@ -72,7 +72,7 @@ export function startAnalytics() {
 
 // 统一上报核心转化点击与工具复制行为（同时支持 Clarity 会话事件筛选与 51LA 事件报表）
 export function trackEvent(name, data = {}) {
-  if (typeof window === "undefined" || navigator.webdriver || !name) return;
+  if (typeof window === "undefined" || (typeof navigator !== "undefined" && navigator.webdriver) || !name) return;
   // Never forward user-entered text to event providers.
   data = Object.fromEntries(Object.entries(data).filter(([key]) => !/^(query|q|search|text|prompt|url)$/i.test(key)));
   try {

@@ -26,6 +26,7 @@ export const resets = {
   favOnly: false,
   recentOnly: false,
   activeOnly: false,
+  casesOnly: false,
   webReady: false,
   newOnly: false,
   todayOnly: "",
@@ -66,6 +67,11 @@ export function ActiveFilters({ state, update, t, empty, onShareFavorites }) {
   if (state.favOnly) conditions.push(["favOnly", t("favoritesOnly")]);
   if (state.recentOnly) conditions.push(["recentOnly", t("recentOnly")]);
   if (state.activeOnly) conditions.push(["activeOnly", t("activeOnly")]);
+  if (state.casesOnly)
+    conditions.push([
+      "casesOnly",
+      state.lang === "zh" ? "仅看实测案例" : "Verified cases only",
+    ]);
   // 当来源控件隐藏在弹窗中或不可见时，即使仅有单一筛选条件也保留可见状态与一键清除入口。
   const needsReset =
     Boolean(state.pack?.length) ||
@@ -75,6 +81,7 @@ export function ActiveFilters({ state, update, t, empty, onShareFavorites }) {
     state.favOnly ||
     state.recentOnly ||
     state.activeOnly ||
+    state.casesOnly ||
     (state.section === "insights" && state.todayOnly);
   if (!conditions.length || (conditions.length === 1 && !empty && !needsReset))
     return null;

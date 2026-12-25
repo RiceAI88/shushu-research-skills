@@ -136,6 +136,20 @@ export default function FilterControls({ state, update, t, platformIds, relatedC
           >
             <span className="favorite-filter-label">{t("activeOnly")}</span>
           </Button>
+
+          <Button
+            aria-label={zh ? "仅看实测案例" : "Verified cases only"}
+            data-testid="cases-only"
+            className="filter-grid-btn"
+            type={state.casesOnly ? "primary" : "default"}
+            aria-pressed={Boolean(state.casesOnly)}
+            onClick={() => update((s) => ({ ...s, casesOnly: !s.casesOnly }))}
+          >
+            <i className="case-trust-dot" aria-hidden="true" />
+            <span className="favorite-filter-label">
+              {zh ? "仅看实测案例" : "Verified cases"}
+            </span>
+          </Button>
         </div>
       </div>
 

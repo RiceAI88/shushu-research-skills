@@ -2,6 +2,7 @@ import { tabKeys } from "./tabKeys";
 import React, { useMemo } from "react";
 import { motion } from "motion/react";
 import { trackEvent } from "../analytics";
+import { outputCase, caseTrustInfo } from "../outputCases";
 
 function fmtNum(n) {
   return Number(n || 0).toLocaleString("en-US");
@@ -153,6 +154,17 @@ export default function LeaderboardPage({
                 <div className="leaderboard-title-line">
                   <strong>{item.repo.split("/").slice(1).join("/")}</strong>
                   <span className="leaderboard-owner">{item.repo.split("/")[0]}</span>
+                  {(() => {
+                    const sample = outputCase(item.repo);
+                    if (!sample) return null;
+                    const trust = caseTrustInfo(sample, zh);
+                    return (
+                      <span className={`case-trust-badge is-${trust.id} is-compact`}>
+                        <i className="case-trust-dot" aria-hidden="true" />
+                        {trust.label}
+                      </span>
+                    );
+                  })()}
                 </div>
                 <p>
                   {(zh && item.curated_use_zh) || item.description || ""}

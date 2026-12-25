@@ -636,7 +636,7 @@ function Dashboard({ state, update, switchLang }) {
       state.query,
       state.agent,
       state.favOnly,
-      state.activeOnly, state.recentOnly, state.recent,
+      state.activeOnly, state.casesOnly, state.recentOnly, state.recent,
       state.webReady,
       state.favorites,
       state.newOnly,
@@ -1511,6 +1511,7 @@ function Dashboard({ state, update, switchLang }) {
                     Number(state.favOnly) +
                     Number(Boolean(state.recentOnly)) +
                     Number(Boolean(state.activeOnly)) +
+                    Number(Boolean(state.casesOnly)) +
                     Number(Boolean(state.stage)) +
                     Number(Boolean(state.includeRelated))
                   }
@@ -2361,12 +2362,12 @@ function DeferredRechargeNotice({ lang, busy, repo }) {
     };
   }, [explicitDelay, trigger]);
 
-  // 统计本次会话查看的不同 Skill 数量：打开第 2 个不同 Skill 并在关闭抽屉回到列表时温和触达
+  // 统计本次会话查看的不同 Skill 数量：打开第 4 个不同 Skill 并在关闭抽屉回到列表时温和触达，避免用户连续看实测案例时被打断
   useEffect(() => {
     if (explicitDelay !== null || trigger) return;
     if (repo) {
       viewedReposRef.current.add(repo);
-      if (viewedReposRef.current.size >= 2) {
+      if (viewedReposRef.current.size >= 4) {
         pendingSecondSkillRef.current = true;
       }
     } else if (pendingSecondSkillRef.current && !busy) {

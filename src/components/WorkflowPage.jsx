@@ -3,6 +3,7 @@ import React, { useMemo } from "react";
 import { motion } from "motion/react";
 import { RESEARCH_WORKFLOWS } from "../discoverData";
 import { trackEvent } from "../analytics";
+import { outputCase, caseTrustInfo } from "../outputCases";
 
 export default function WorkflowPage({
   items,
@@ -102,9 +103,22 @@ export default function WorkflowPage({
                   if (live) onOpenRepo(st.repo, steps);
                 }}
               >
-                <span className="workflow-step-stage">
-                  {zh ? st.stage_zh : st.stage_en}
-                </span>
+                <div className="workflow-step-head">
+                  <span className="workflow-step-stage">
+                    {zh ? st.stage_zh : st.stage_en}
+                  </span>
+                  {(() => {
+                    const sample = outputCase(st.repo);
+                    if (!sample) return null;
+                    const trust = caseTrustInfo(sample, zh);
+                    return (
+                      <span className={`case-trust-badge is-${trust.id} is-compact`}>
+                        <i className="case-trust-dot" aria-hidden="true" />
+                        {trust.label}
+                      </span>
+                    );
+                  })()}
+                </div>
                 <h3>{zh ? st.title_zh : st.title_en}</h3>
                 <p>{zh ? st.action_zh : st.action_en}</p>
                 <div className="workflow-step-repo">

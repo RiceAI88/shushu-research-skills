@@ -24,6 +24,7 @@ const EmptyResults = lazy(() =>
 );
 import { safeExternalUrl } from "../domain";
 import { installMetricFor } from "../practical";
+import { outputCase, caseTrustInfo } from "../outputCases";
 function WeekTrend({ values, lang }) {
   const id = React.useId();
   // Cumulative change at real observations. Dashed connectors span missing days.
@@ -381,6 +382,20 @@ export function RepositoryViews({
                           </span>
                         </Tooltip>
                       )}
+                      {(() => {
+                        const sample = outputCase(item.repo);
+                        if (!sample) return null;
+                        const trust = caseTrustInfo(sample, state.lang === "zh");
+                        return (
+                          <span
+                            className={`case-trust-badge is-${trust.id} is-compact`}
+                            data-testid="card-case-badge"
+                          >
+                            <i className="case-trust-dot" aria-hidden="true" />
+                            {trust.label}
+                          </span>
+                        );
+                      })()}
                     </div>
                     {/* 操作按钮：桌面端悬停或键盘聚焦时浮现，触屏设备常显 */}
                     <div

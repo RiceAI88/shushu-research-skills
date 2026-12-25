@@ -1,6 +1,7 @@
 import reviewedUsage from "../config/project-usage.json" with {type:"json"};
 import installCounts from "../config/install-counts.json" with { type: "json" };
 import { DISCIPLINES, matchesDiscipline, disciplineFit } from "./disciplines.js";
+import { hasVerifiedCase } from "./outputCases.js";
 import { FEATURED_DISCOVER_SKILLS } from "./discoverData.js";
 import { createSearch, suggestSpelling } from "./search.js";
 
@@ -470,6 +471,7 @@ export function restoreState(storage, hash = "", defaults = {}, items = []) {
       p.get("fav") === "1" ||
       p.get("recent") === "1" ||
       p.get("active") === "1" ||
+      p.get("cases") === "1" ||
       p.get("web") === "1" ||
       p.get("new") === "1" ||
       p.get("today") ||
@@ -545,6 +547,7 @@ export function restoreState(storage, hash = "", defaults = {}, items = []) {
     favOnly: p.get("fav") === "1",
     recentOnly: p.get("recent") === "1",
     activeOnly: p.get("active") === "1",
+    casesOnly: p.get("cases") === "1",
     webReady: p.get("web") === "1",
     newOnly: p.get("new") === "1",
     todayOnly: valid(p.get("today"), ["skill", "related"], ""),
@@ -580,6 +583,7 @@ export function serializeState(state, defaultSection = "ranking") {
   if (state.favOnly) p.set("fav", "1");
   if (state.recentOnly) p.set("recent", "1");
   if (state.activeOnly) p.set("active", "1");
+  if (state.casesOnly) p.set("cases", "1");
   if (state.webReady) p.set("web", "1");
   if (state.newOnly) p.set("new", "1");
   if (state.todayOnly) p.set("today", state.todayOnly);
@@ -620,6 +624,7 @@ export function catalogState(s, overrides = {}) {
     todayOnly: "",
     newOnly: false,
     activeOnly: false,
+    casesOnly: false,
     recentOnly: false,
     webReady: false,
     includeRelated: false,
@@ -658,6 +663,7 @@ export function filterItems(items, state) {
       return false;
     if (state.webReady && !isWebAiReady(item)) return false;
     if (state.activeOnly && item.stale) return false;
+    if (state.casesOnly && !hasVerifiedCase(item.repo)) return false;
     if (state.favOnly && !state.favorites.includes(item.repo)) return false;
     if (state.recentOnly && !(state.recent || []).includes(item.repo)) return false;
     return true;
