@@ -69,7 +69,8 @@ test("back to top appears only after one viewport and keeps filters", async ({
 test("sorting resets batches, while saving and switching view preserve loaded results", async ({
   page,
 }) => {
-  test.setTimeout(60000);
+  // 全量含相关项目已超 1,000 条（需加载 37 批表格行），放宽 CI 双核并发下的超时上限
+  test.setTimeout(120000);
   await page.goto("./#related=1&view=card");
   await page.getByTestId("load-more").click();
   await expect(page.getByTestId("repo-card")).toHaveCount(60);
