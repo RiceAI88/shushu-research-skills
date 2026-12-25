@@ -199,7 +199,7 @@ test("single suggestion stays scoped; back restores draft; the full catalog clea
   await input.fill("帮我写文献综述");
   await input.press("Enter");
   await expect(page.locator(".repo-title").first()).toBeVisible();
-  await page.goBack();
+  await page.evaluate(() => window.history.back());
   await expect(input).toHaveValue("帮我写文献综述");
   await page.evaluate(() => {
     window.location.hash = "section=ranking&active=1&recent=1&web=1";

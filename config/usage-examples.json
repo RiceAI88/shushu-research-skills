@@ -318,5 +318,13 @@
     "prompt_en": "Using the system prompt archive in system_prompts_leaks for [Claude Code / Codex / Antigravity], compare their tool-calling constraints, context policies, and safety instructions in a structured table for our LLM agent study.",
     "output_zh": "输出跨模型系统指令架构对比矩阵与科研 Agent 提示词设计参考。",
     "output_en": "Produces a cross-agent system prompt comparison matrix and prompt-design taxonomy."
+  },
+  "garrytan/gbrain": {
+    "scenario_zh": "多智能体科研知识库与长期记忆工作流",
+    "scenario_en": "Multi-agent research knowledge brain & persistent memory",
+    "prompt_zh": "请调用 gbrain 中的知识整理与检索技能，将当前课题目录下的【文献笔记与实验记录】建立结构化知识索引，提炼出 3 条跨论文的核心发现与下一步待验证假设。",
+    "prompt_en": "Use gbrain knowledge management skills to index [literature notes and experiment logs] in this workspace, synthesizing 3 cross-paper findings and prioritized hypotheses for the next experiment.",
+    "output_zh": "构建可跨会话复用的科研知识图谱笔记与下一步研究行动清单。",
+    "output_en": "Builds a persistent research knowledge index and a prioritized next-step action plan."
   }
 }

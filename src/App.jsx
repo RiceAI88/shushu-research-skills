@@ -299,7 +299,11 @@ export default function App() {
       }));
     };
     addEventListener("hashchange", change);
-    return () => removeEventListener("hashchange", change);
+    addEventListener("popstate", change);
+    return () => {
+      removeEventListener("hashchange", change);
+      removeEventListener("popstate", change);
+    };
   }, []);
   const [themes, setThemes] = useState(THEME_TOKENS);
   const tokens = themes[state.theme] || themes.light;
