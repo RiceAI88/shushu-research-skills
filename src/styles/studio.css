@@ -1137,17 +1137,17 @@ html[data-theme="dark"] body .studio-detail {
   --studio-flat-bg: rgba(255, 255, 255, 0.036);
 }
 
-/* 抽屉头/尾极细 0.5px 分割线 */
+/* 抽屉头去掉底部横线并收紧与中文简介的间距；抽屉尾保持极细 0.5px 分割线 */
 html body .studio-detail .ant-drawer-header {
-  border-bottom: 0.5px solid var(--studio-hairline) !important;
-  padding: 12px 22px !important;
+  border-bottom: 0 !important;
+  padding: 12px 22px 4px !important;
 }
 html body .studio-detail .ant-drawer-footer {
   border-top: 0.5px solid var(--studio-hairline) !important;
   padding: 10px 22px !important;
 }
 html body .studio-detail .ant-drawer-body {
-  padding: 14px 22px 20px !important;
+  padding: 4px 22px 20px !important;
 }
 
 /* 拆除所有外层圆角套娃白卡片，改为 0.5px 扁平分区 */
