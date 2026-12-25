@@ -14644,12 +14644,12 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   flex-shrink: 0;
 }
 .case-trust-badge.is-verified {
-  color: #c2410c;
-  background: rgba(232, 85, 24, 0.1);
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.09);
 }
 [data-theme="dark"] .case-trust-badge.is-verified {
-  color: #fb923c;
-  background: rgba(232, 85, 24, 0.18);
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.16);
 }
 .case-trust-badge.is-official {
   color: #1d4ed8;
@@ -14672,7 +14672,7 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   background: color-mix(in srgb, var(--prs-text) 6%, transparent);
 }
 .filter-grid-btn .case-trust-dot {
-  color: #e85518;
+  color: #16a34a;
   margin-right: 2px;
 }
 .filter-grid-btn.ant-btn-primary .case-trust-dot {
@@ -14725,31 +14725,88 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   justify-content: center;
   border-radius: 6px;
   background: #fff;
-  padding: 4px 6px;
+  padding: 2px 4px;
   overflow: hidden;
 }
+.case-thumb-media.is-wide-figure {
+  padding: 2px 3px;
+}
 [data-theme="dark"] .case-thumb-media {
-  background: #ecebe7;
+  background: #f3f2ee;
 }
 .case-thumb-media img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
+  width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
 }
+/* 3 页真实 PPT 阶梯微倾叠放陈列（告别大白块里飘小图） */
+.case-thumb-deck {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.case-thumb-deck .deck-slide {
+  position: absolute;
+  height: 76px;
+  width: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #fff;
+  border: 1px solid rgba(23, 23, 23, 0.09);
+  box-shadow: 0 3px 10px rgba(23, 23, 23, 0.08);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] .case-thumb-deck .deck-slide {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+.case-thumb-deck .deck-slide.is-back {
+  transform: translateX(-62px) translateY(3px) rotate(-4deg) scale(0.88);
+  opacity: 0.78;
+  z-index: 1;
+}
+.case-thumb-deck .deck-slide.is-mid {
+  transform: translateX(60px) translateY(3px) rotate(4deg) scale(0.88);
+  opacity: 0.84;
+  z-index: 2;
+}
+.case-thumb-deck .deck-slide.is-front {
+  transform: translateY(-1px) scale(1);
+  z-index: 3;
+}
+.discover-skill-card:hover .case-thumb-deck .deck-slide.is-back {
+  transform: translateX(-70px) translateY(2px) rotate(-5.5deg) scale(0.9);
+}
+.discover-skill-card:hover .case-thumb-deck .deck-slide.is-mid {
+  transform: translateX(68px) translateY(2px) rotate(5.5deg) scale(0.9);
+}
+.discover-skill-card:hover .case-thumb-deck .deck-slide.is-front {
+  transform: translateY(-2px) scale(1.03);
+}
 .case-thumb-count {
   position: absolute;
-  right: 6px;
-  bottom: 4px;
+  right: 4px;
+  bottom: 2px;
+  z-index: 4;
   padding: 1px 6px;
   border-radius: 999px;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
   color: #52524e;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(23, 23, 23, 0.08);
+}
+[data-theme="dark"] .case-thumb-count {
+  color: #e4e4e0;
+  background: rgba(24, 24, 23, 0.86);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 .case-thumb-table {
   width: 100%;
@@ -14792,7 +14849,7 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   place-items: center;
   position: relative;
   width: 100%;
-  padding: 8px;
+  padding: 2px;
   border: 1px solid var(--studio-line, var(--prs-border));
   border-radius: 10px;
   background: #fff;
@@ -14801,7 +14858,7 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   transition: border-color 150ms ease;
 }
 [data-theme="dark"] .case-zoom {
-  background: #ecebe7;
+  background: #f5f4f0;
 }
 .case-zoom.is-live-table {
   padding: 12px 14px;

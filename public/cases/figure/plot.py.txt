@@ -1,22 +1,90 @@
 # Source: Huang et al., arXiv:1608.06993v5, p.6, Table 3.
-# Run beside data.csv with Python 3.13 and matplotlib 3.11.2.
+# Run beside data.csv with Python 3.13 and matplotlib 3.10+.
 import csv
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FormatStrFormatter
-with open('data.csv', encoding='utf-8') as f:
+
+with open("data.csv", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
+
 x, single, ten = zip(*[list(map(float, row.values())) for row in rows])
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'axes.linewidth':2,
-                     'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
-fig, ax = plt.subplots(figsize=(8,4.5), layout='constrained')
-for series, style, color, label, dy in [(single,'s--','#B64342','Single crop',9),
-                                         (ten,'o-','#0F4D92','10 crops',-20)]:
-    ax.plot(x,series,style,color=color,lw=2.5,ms=8,label=label)
-    for i,j in zip(x,series):
-        ax.annotate(f'{j:.2f}',(i,j),xytext=(0,dy),textcoords='offset points',
-                    color=color,ha='center',fontsize=12)
-ax.set(xticks=x,xlim=(106,278),ylim=(20,26),xlabel='DenseNet depth',ylabel='ImageNet Top-1 error (%)')
-ax.xaxis.set_major_formatter(FormatStrFormatter('%d'))
-ax.legend(frameon=False,loc='upper right')
-fig.savefig('figure.pdf')
-fig.savefig('preview.png',dpi=150)
+deltas = [round(a - b, 2) for a, b in zip(single, ten)]
+depths = [str(int(d)) for d in x]
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 11.5,
+    "axes.linewidth": 1.15,
+    "axes.edgecolor": "#333330",
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "xtick.color": "#333330",
+    "ytick.color": "#333330",
+    "pdf.fonttype": 42,
+})
+
+fig, (ax1, ax2) = plt.subplots(
+    1, 2, figsize=(10.4, 4.1), gridspec_kw={"width_ratios": [1.48, 1.0]}, layout="constrained"
+)
+fig.patch.set_facecolor("white")
+
+# (a) Top-1 error comparison across DenseNet depths
+ax1.set_facecolor("white")
+ax1.grid(axis="y", linestyle=":", linewidth=0.8, color="#94A3B8", alpha=0.45, zorder=0)
+ax1.fill_between(x, ten, single, color="#1D4ED8", alpha=0.065, zorder=1)
+for series, style, color, label, dy in [
+    (single, "s--", "#B64342", "Single crop", 9),
+    (ten, "o-", "#1D4ED8", "10 crops", -16),
+]:
+    ax1.plot(x, series, style, color=color, lw=2.1, ms=6.5, label=label, zorder=3)
+    for xi, yi in zip(x, series):
+        ax1.annotate(
+            f"{yi:.2f}",
+            (xi, yi),
+            xytext=(0, dy),
+            textcoords="offset points",
+            color=color,
+            ha="center",
+            fontsize=10.5,
+            fontweight="medium",
+        )
+
+ax1.set(
+    xticks=x,
+    xlim=(106, 278),
+    ylim=(20.0, 26.1),
+    xlabel="DenseNet depth",
+    ylabel="ImageNet Top-1 error (%)",
+)
+ax1.set_title("(a) Top-1 Error by Crop Protocol", loc="left", fontsize=12, fontweight="bold", pad=10, color="#171717")
+ax1.xaxis.set_major_formatter(FormatStrFormatter("%d"))
+ax1.legend(frameon=False, loc="upper right", fontsize=10.5)
+
+# (b) 10-crop error reduction (percentage points)
+ax2.set_facecolor("white")
+ax2.grid(axis="y", linestyle=":", linewidth=0.8, color="#94A3B8", alpha=0.45, zorder=0)
+max_delta = max(deltas)
+bar_colors = ["#E85518" if d == max_delta else "#94A3B8" for d in deltas]
+bars = ax2.bar(depths, deltas, width=0.52, color=bar_colors, edgecolor="none", zorder=3)
+for bar, d in zip(bars, deltas):
+    is_max = d == max_delta
+    ax2.annotate(
+        f"-{d:.2f}",
+        (bar.get_x() + bar.get_width() / 2, d),
+        xytext=(0, 6),
+        textcoords="offset points",
+        ha="center",
+        fontsize=10.5,
+        fontweight="bold" if is_max else "medium",
+        color="#E85518" if is_max else "#475569",
+    )
+
+ax2.set(
+    ylim=(0, 2.15),
+    xlabel="DenseNet depth",
+    ylabel="Error reduction (pp)",
+)
+ax2.set_title("(b) 10-Crop Gain (pp)", loc="left", fontsize=12, fontweight="bold", pad=10, color="#171717")
+
+fig.savefig("figure.pdf")
+fig.savefig("preview.png", dpi=260)

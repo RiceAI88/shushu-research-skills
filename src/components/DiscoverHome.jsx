@@ -517,8 +517,34 @@ export default function DiscoverHome({
                               ))}
                             </tbody>
                           </table>
+                        ) : sample.displayMode === "slides" && sample.pages.length >= 3 ? (
+                          <div className="case-thumb-deck">
+                            <img
+                              className="deck-slide is-back"
+                              loading="lazy"
+                              src={caseFile(sample, sample.pages[0])}
+                              alt=""
+                              aria-hidden="true"
+                            />
+                            <img
+                              className="deck-slide is-mid"
+                              loading="lazy"
+                              src={caseFile(sample, sample.pages[1])}
+                              alt=""
+                              aria-hidden="true"
+                            />
+                            <img
+                              className="deck-slide is-front"
+                              loading="lazy"
+                              src={caseFile(sample, sample.pages[2])}
+                              alt={sample.title[zh ? 0 : 1]}
+                            />
+                            <span className="case-thumb-count" aria-hidden="true">
+                              {sample.pages.length} {zh ? "页" : "slides"}
+                            </span>
+                          </div>
                         ) : (
-                          <div className="case-thumb-media">
+                          <div className="case-thumb-media is-wide-figure">
                             <img
                               loading="lazy"
                               src={caseFile(sample, sample.pages[0])}
