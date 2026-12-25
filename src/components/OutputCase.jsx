@@ -20,8 +20,9 @@ export default function OutputCase({ sample, repo, zh }) {
   const t = (pair) => (Array.isArray(pair) ? pair[zh ? 0 : 1] : pair);
   const preview = (name) => casePreviewUrl(merged, name);
   const download = (name) => caseDownloadUrl(merged, name);
+  const isOfficialOnly = merged.trustLevel === "official";
   const hasOfficial = Boolean(merged.official);
-  const showingOfficial = hasOfficial && sourceTab === "official";
+  const showingOfficial = isOfficialOnly || (hasOfficial && sourceTab === "official");
   const trust = showingOfficial
     ? { id: "official", short: zh ? "官方案例" : "Official" }
     : caseTrustInfo(merged, zh);
@@ -41,7 +42,10 @@ export default function OutputCase({ sample, repo, zh }) {
     prompt,
     official,
   } = merged;
-  const move = (delta) => setIndex((i) => (i + delta + pages.length) % pages.length);
+  const move = (delta) => {
+    if (!pages?.length) return;
+    setIndex((i) => (i + delta + pages.length) % pages.length);
+  };
   const activeImage = showingOfficial ? (
     <img key="official" src={official.image} alt={t(official.title)} />
   ) : (
@@ -75,7 +79,7 @@ export default function OutputCase({ sample, repo, zh }) {
     }
   };
 
-  const paging = !showingOfficial && pages.length > 1 && (
+  const paging = !showingOfficial && (pages?.length || 0) > 1 && (
     <div className="case-pages">
       <button type="button" onClick={() => move(-1)}>
         {zh ? "上一页" : "Previous"}
@@ -105,7 +109,7 @@ export default function OutputCase({ sample, repo, zh }) {
         <span className="usage-scenario-tag">{t(merged.label)}</span>
       </div>
 
-      {hasOfficial && (
+      {hasOfficial && !isOfficialOnly && (
         <div
           className="case-source-switch"
           role="tablist"
@@ -205,13 +209,15 @@ export default function OutputCase({ sample, repo, zh }) {
             <a href={official.sourceUrl} target="_blank" rel="noreferrer">
               {zh ? "查看 GitHub 官方原图出处 ↗" : "View official image on GitHub ↗"}
             </a>
-            <button
-              type="button"
-              className="case-switch-back-link"
-              onClick={() => setSourceTab("verified")}
-            >
-              {zh ? "切回鼠鼠实测（下载复现文件）→" : "Switch to verified run & downloads →"}
-            </button>
+            {!isOfficialOnly && (
+              <button
+                type="button"
+                className="case-switch-back-link"
+                onClick={() => setSourceTab("verified")}
+              >
+                {zh ? "切回鼠鼠实测（下载复现文件）→" : "Switch to verified run & downloads →"}
+              </button>
+            )}
           </div>
         </>
       ) : (

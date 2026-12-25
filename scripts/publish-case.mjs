@@ -78,7 +78,7 @@ try {
       if (file.startsWith(".")) continue;
       const full = path.join(casePath, file);
       if (!fs.statSync(full).isFile()) continue;
-      if (/^(?:preview|page-\d+)\.(?:webp|png)$/i.test(file)) {
+      if (/^(?:preview|page-\d+|official)\.(?:webp|png)$/i.test(file)) {
         fs.copyFileSync(full, path.join(previewTarget, file));
       } else {
         const flatName = `${id}__${file}`;

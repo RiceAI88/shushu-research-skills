@@ -50,3 +50,42 @@ test("all 12 featured Skills have verified cases with pinned commits, prompts, o
   assert.equal(officialCount, 4, "4 featured skills carry official README cases");
   assert.equal(outputCase("unknown/tool"), undefined);
 });
+
+test("Top 100 official-only cases map to real ranked repos with valid CDN WebP previews and GitHub sources", () => {
+  const rankings = JSON.parse(readFileSync("data/rankings.json", "utf8"));
+  const known = new Set(rankings.items.map((i) => i.repo.toLowerCase()));
+  const officialRepos = [
+    "HKUSTDial/Supervisor-Skills",
+    "aiming-lab/AutoResearchClaw",
+    "larashero3-dotcom/lieflat-charts",
+    "WUBING2023/PaperSpine",
+    "jihe520/MathModelAgent",
+    "mikubaka88/CCFA-Skills",
+    "icip-cas/PPTAgent",
+    "EvoScientist/EvoScientist",
+    "synthetic-sciences/openscience",
+    "Paper2Poster/Paper2Poster",
+    "poco-ai/Agentero",
+    "openags/paper-search-mcp",
+    "LigphiDonk/academic-figure-generator",
+    "EvoMap/AutoResearch",
+    "zsyggg/paper-craft-skills",
+    "PKU-DAIR/AutoSci",
+    "917Dhj/DeepPaperNote",
+    "hang-jin/editaplot",
+    "yjz211/vivid-illustration-skill",
+    "Spark-To-Paper-Skills/spark-to-paper-skills",
+    "cynicalight/NeoRead",
+    "Trae1ounG/paper-plot-skills",
+    "CRui5in/paper-ppt-agent",
+  ];
+  for (const repo of officialRepos) {
+    assert.ok(known.has(repo.toLowerCase()), `repo exists in rankings: ${repo}`);
+    const sample = outputCase(repo);
+    const detail = outputCaseDetail(repo);
+    assert.ok(sample && detail?.official, `case + official detail present: ${repo}`);
+    assert.equal(sample.trustLevel, "official");
+    assert.match(detail.official.image, /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@main\/previews\/.*\/official\.webp$/);
+    assert.match(detail.official.sourceUrl, /^https:\/\/github\.com\//);
+  }
+});

@@ -417,6 +417,261 @@ const details = {
       ],
     },
   },
+
+  // Top 100 热门项目 · 官方案例详情（随详情抽屉懒加载，原始出处均指向原作者 GitHub）
+  "hkustdial/supervisor-skills": {
+    official: {
+      title: ["官方实景对照 · 装前 vs 装后写 NeurIPS 论文", "Official Before / After · Guided NeurIPS Writing"],
+      caption: [
+        "来自 HKUSTDial/Supervisor-Skills（Ducktor）官方 README 对比图：展示同一句「把实验结果写成 NeurIPS 论文」指令下，未装技能直接硬写 335 行与装后分步拆解贡献、证据强度与对照实验的差异。",
+        "Official before/after comparison from HKUSTDial/Supervisor-Skills showing structured outline, evidence-aligned claims, and ablation review.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/supervisor/official.webp`,
+      sourceUrl: "https://github.com/HKUSTDial/Supervisor-Skills#readme",
+    },
+  },
+  "aiming-lab/autoresearchclaw": {
+    official: {
+      title: ["官方生成论文样张 · Random Matrix 研究初稿", "Official Sample Paper · Random Matrix Study"],
+      caption: [
+        "来自 aiming-lab/AutoResearchClaw 官方 showcase（docs/showcase/thumbnails/paper_I_random_matrix-01.png），展示自动端到端产出的完整双栏学术论文首页排版效果。",
+        "Official sample paper page from aiming-lab/AutoResearchClaw showcasing end-to-end automated research paper output.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/autoresearchclaw/official.webp`,
+      sourceUrl: "https://github.com/aiming-lab/AutoResearchClaw/blob/main/docs/showcase/thumbnails/paper_I_random_matrix-01.png",
+    },
+  },
+  "larashero3-dotcom/lieflat-charts": {
+    official: {
+      title: ["官方可视化样例 · 统一视觉语法科研图表", "Official Visual Showcase · Lieflat Charts"],
+      caption: [
+        "来自 larashero3-dotcom/lieflat-charts 官方 README（docs/assets/readme-hero-zh.png），展示统一字体、留白、线条与配色规范下的数据可视化成品风格。",
+        "Official visualization showcase from lieflat-charts demonstrating consistent typography, spacing, and color grammar.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/lieflat-charts/official.webp`,
+      sourceUrl: "https://github.com/larashero3-dotcom/lieflat-charts/blob/main/docs/assets/readme-hero-zh.png",
+    },
+  },
+  "wubing2023/paperspine": {
+    official: {
+      title: ["官方论文成品图 · 484 条大西洋气旋路径六面板图", "Official 6-Panel Figure · Atlantic Cyclone Tracks"],
+      caption: [
+        "来自 WUBING2023/PaperSpine 官方 README，展示 484 条大西洋气旋路径与三组统计分布的出版级六面板科研组图。",
+        "Official six-panel scientific figure from PaperSpine depicting 484 Atlantic cyclone tracks and statistical panels.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/paperspine/official.webp`,
+      sourceUrl: "https://github.com/WUBING2023/PaperSpine#readme",
+    },
+  },
+  "jihe520/mathmodelagent": {
+    official: {
+      title: ["官方示例 · 数模论文转英文 IEEE 双栏会议论文", "Official Demo · Math Modeling to IEEE Paper"],
+      caption: [
+        "来自 jihe520/MathModelAgent 官方文档（docs/mathmodel-to-ei-demo.png），展示从数学建模报告自动整理改稿清单并生成标准 IEEE 双栏英文论文的实景预览。",
+        "Official demo from MathModelAgent showing revision checklist and formatted IEEE two-column conference manuscript.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/mathmodelagent/official.webp`,
+      sourceUrl: "https://github.com/jihe520/MathModelAgent/blob/main/docs/mathmodel-to-ei-demo.png",
+    },
+  },
+  "mikubaka88/ccfa-skills": {
+    official: {
+      title: ["官方顶会配图作品 · 参考驱动方法机制图", "Official Top-Conf Figure · Reference-Driven Mechanism"],
+      caption: [
+        "来自 mikubaka88/CCFA-Skills 官方作品集（assets/visual-showcase/dyntrace-paper-mechanism-llava4d-reference.png），展示参照 ICLR 顶会风格生成的清晰方法机制架构图。",
+        "Official visual showcase from CCFA-Skills illustrating a conference-grade method architecture diagram.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/ccfa-skills/official.webp`,
+      sourceUrl: "https://github.com/mikubaka88/CCFA-Skills/blob/main/assets/visual-showcase/dyntrace-paper-mechanism-llava4d-reference.png",
+    },
+  },
+  "icip-cas/pptagent": {
+    official: {
+      title: ["官方成果展示 · 论文自动生成学术演示文稿", "Official Showcase · Paper-to-Slides Pipeline"],
+      caption: [
+        "来自中科院计算所 icip-cas/PPTAgent 官方 README（resource/pptagent.png），展示从学术文档解析、模板规划到版式对齐的自动 PPT 生成效果。",
+        "Official showcase from icip-cas/PPTAgent illustrating reference-guided academic presentation generation.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/pptagent/official.webp`,
+      sourceUrl: "https://github.com/icip-cas/PPTAgent/blob/main/resource/pptagent.png",
+    },
+  },
+  "evoscientist/evoscientist": {
+    official: {
+      title: ["官方获奖案例 · ICAIS 最佳论文实证产出", "Official Case · ICAIS Best Paper Showcase"],
+      caption: [
+        "来自 EvoScientist/EvoScientist 官方仓库（.github/assets/ICAIS_best_paper.png），展示多智能体自演进科研系统产出的完整论文成果案例。",
+        "Official showcase from EvoScientist featuring its ICAIS Best Paper research workflow output.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/evoscientist/official.webp`,
+      sourceUrl: "https://github.com/EvoScientist/EvoScientist/blob/main/.github/assets/ICAIS_best_paper.png",
+    },
+  },
+  "synthetic-sciences/openscience": {
+    official: {
+      title: ["官方工作台实景 · EGFR 抑制剂活性对比分析", "Official Workspace · EGFR Inhibitor Comparison"],
+      caption: [
+        "来自 synthetic-sciences/openscience 官方 README（assets/workspace.png），展示科研 Agent 在工作台内完成药物分子活性对比、数据检验与图表输出的全过程。",
+        "Official workspace screenshot from OpenScience comparing EGFR inhibitor potency with live charts and analysis.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/openscience/official.webp`,
+      sourceUrl: "https://github.com/synthetic-sciences/openscience/blob/main/assets/workspace.png",
+    },
+  },
+  "paper2poster/paper2poster": {
+    official: {
+      title: ["官方成品展示 · 学术论文一键转会议 Poster", "Official Showcase · Paper to Academic Poster"],
+      caption: [
+        "来自 Paper2Poster/Paper2Poster 官方仓库（assets/teaser.jpeg），展示直接从论文 PDF 自动提炼图文布局并生成可印刷学术海报的效果。",
+        "Official teaser from Paper2Poster showing automated multi-agent layout and generation of conference posters.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/paper2poster/official.webp`,
+      sourceUrl: "https://github.com/Paper2Poster/Paper2Poster/blob/main/assets/teaser.jpeg",
+    },
+  },
+  "poco-ai/agentero": {
+    official: {
+      title: ["官方界面实拍 · 文献库 + 原文 + 引文问答三栏工作台", "Official UI · Library, Paper & Citation Chat"],
+      caption: [
+        "来自 poco-ai/Agentero 官方 README（.github/readme/workspace.webp）：左侧文献库、中间 MAE 论文原文、右侧直接引用 ViT 与 MAE 进行溯源问答。",
+        "Official workspace screenshot from Agentero showing synchronized library, paper viewer, and citation-grounded Q&A.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/agentero/official.webp`,
+      sourceUrl: "https://github.com/poco-ai/Agentero/blob/main/.github/readme/workspace.webp",
+    },
+  },
+  "openags/paper-search-mcp": {
+    official: {
+      title: ["官方演示 · 多学术数据库 MCP 联合检索结果", "Official Demo · Multi-Source Academic Search"],
+      caption: [
+        "来自 openags/paper-search-mcp 官方文档（docs/images/demo.png），展示客户端通过 MCP 工具直连 arXiv、PubMed 等学术库返回结构化论文清单的实景。",
+        "Official demo from paper-search-mcp illustrating structured paper retrieval across academic databases.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/paper-search-mcp/official.webp`,
+      sourceUrl: "https://github.com/openags/paper-search-mcp/blob/main/docs/images/demo.png",
+    },
+  },
+  "ligphidonk/academic-figure-generator": {
+    official: {
+      title: ["官方示例图 · 深度学习网络架构矢量示意图", "Official Example · Neural Architecture Diagram"],
+      caption: [
+        "来自 LigphiDonk/academic-figure-generator 官方示例（docs/images/example-architecture.png），展示面向顶会论文生成的清晰模块连接与层级标注图。",
+        "Official example from academic-figure-generator showcasing a clean publication-ready network architecture diagram.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/academic-figure-gen/official.webp`,
+      sourceUrl: "https://github.com/LigphiDonk/academic-figure-generator/blob/main/docs/images/example-architecture.png",
+    },
+  },
+  "evomap/autoresearch": {
+    official: {
+      title: ["官方监控界面 · 自动科研管线进度与评审追踪", "Official Monitor · Research Pipeline & Reviews"],
+      caption: [
+        "来自 EvoMap/AutoResearch 官方文档（docs/images/autoresearch-project-monitor.png），展示自动化研究任务在多轮实验、评审与证据归档中的实时面板。",
+        "Official monitor view from EvoMap/AutoResearch tracking pipeline stages, automated reviews, and experiment rounds.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/evomap-autoresearch/official.webp`,
+      sourceUrl: "https://github.com/EvoMap/AutoResearch/blob/main/docs/images/autoresearch-project-monitor.png",
+    },
+  },
+  "zsyggg/paper-craft-skills": {
+    official: {
+      title: ["官方插图成品 · Transformer 论文总览架构图", "Official Figure · Transformer Architecture Overview"],
+      caption: [
+        "来自 zsyggg/paper-craft-skills 官方示例（examples/paper-illustrated/attention-is-all-you-need/transformer-overview-paper-figure.png），由论文原文直接提炼并绘制的出版级机制插图。",
+        "Official illustrated figure generated from Attention Is All You Need by paper-craft-skills.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/paper-craft/official.webp`,
+      sourceUrl: "https://github.com/zsyggg/paper-craft-skills/blob/main/examples/paper-illustrated/attention-is-all-you-need/transformer-overview-paper-figure.png",
+    },
+  },
+  "pku-dair/autosci": {
+    official: {
+      title: ["官方产出 · AutoSci 自动探索研究脉络树", "Official Output · AutoSci Research Tree"],
+      caption: [
+        "来自北大 PKU-DAIR/AutoSci 官方仓库（assets/research-tree.light.webp），展示从初始科研问题自动分叉推演实验假设与验证分支的完整研究树。",
+        "Official research tree visualization from PKU-DAIR/AutoSci branching hypotheses and experiment outcomes.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/autosci/official.webp`,
+      sourceUrl: "https://github.com/PKU-DAIR/AutoSci/blob/main/assets/research-tree.light.webp",
+    },
+  },
+  "917dhj/deeppapernote": {
+    official: {
+      title: ["官方精读笔记成品 · Attention Is All You Need 深度笔记", "Official Note · DeepPaperNote Reading Output"],
+      caption: [
+        "来自 917Dhj/DeepPaperNote 官方示例（assets/demo-note.en.webp），展示按问题背景、核心公式、实验结论与批判思考自动组织的结构化精读笔记。",
+        "Official deep-reading note preview from DeepPaperNote for Attention Is All You Need.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/deeppapernote/official.webp`,
+      sourceUrl: "https://github.com/917Dhj/DeepPaperNote/blob/main/assets/demo-note.en.webp",
+    },
+  },
+  "hang-jin/editaplot": {
+    official: {
+      title: ["官方作品集 · SHAP 特征重要性与蜂群组合图", "Official Gallery · SHAP Importance & Beeswarm"],
+      caption: [
+        "来自 hang-jin/editaplot 官方图库（assets/gallery/shap-dashboard-blue-red.png），展示可二次编辑的顶刊级 SHAP 重要性、分组贡献与蜂群组合图表。",
+        "Official gallery plot from EditaPlot displaying publication-grade SHAP importance and beeswarm panels.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/editaplot/official.webp`,
+      sourceUrl: "https://github.com/hang-jin/editaplot/blob/main/assets/gallery/shap-dashboard-blue-red.png",
+    },
+  },
+  "yjz211/vivid-illustration-skill": {
+    official: {
+      title: ["官方顶会图案例 · SOSP 系统与硬件执行映射架构图", "Official Top-Conf Asset · SOSP Architecture Diagram"],
+      caption: [
+        "来自 yjz211/vivid-illustration-skill 官方资产库（architecture/source-assets/sosp24-024_fig4/preview.png），展示系统顶会 SOSP 级别的复杂多模块资源调度与映射示意图。",
+        "Official SOSP-grade architecture diagram preview from vivid-illustration-skill.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/vivid-illustration/official.webp`,
+      sourceUrl: "https://github.com/yjz211/vivid-illustration-skill/blob/main/architecture/source-assets/sosp24-024_fig4/preview.png",
+    },
+  },
+  "spark-to-paper-skills/spark-to-paper-skills": {
+    official: {
+      title: ["官方生成论文样张 · 轴承故障诊断完整论文页", "Official Sample Paper · Bearing Fault Diagnosis"],
+      caption: [
+        "来自 Spark-To-Paper-Skills 官方示例（docs/showcase/bearing_fault_diagnosis-01.png），展示从研究灵感出发自动推进实验并输出规范论文排版的成品首页。",
+        "Official sample paper page from Spark-To-Paper-Skills on bearing fault diagnosis.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/spark-to-paper/official.webp`,
+      sourceUrl: "https://github.com/Spark-To-Paper-Skills/spark-to-paper-skills/blob/main/docs/showcase/bearing_fault_diagnosis-01.png",
+    },
+  },
+  "cynicalight/neoread": {
+    official: {
+      title: ["官方界面实拍 · 双语对照阅读与 AI 溯源问答", "Official UI · Bilingual PDF Reader & AI Q&A"],
+      caption: [
+        "来自 cynicalight/NeoRead 官方截图（website/assets/screenshots/bilingual-reading-ai.webp）：支持多文档标签页、原文与译文段落联动对照及右侧 Agent 溯源问答。",
+        "Official screenshot from NeoRead demonstrating synchronized bilingual reading and citation-backed AI Q&A.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/neoread/official.webp`,
+      sourceUrl: "https://github.com/cynicalight/NeoRead/blob/main/website/assets/screenshots/bilingual-reading-ai.webp",
+    },
+  },
+  "trae1oung/paper-plot-skills": {
+    official: {
+      title: ["官方复现成品 · 顶会论文分组柱状图精准复现", "Official Repro · Conference Bar Plot Reproduction"],
+      caption: [
+        "来自 Trae1ounG/paper-plot-skills 官方复现库（repro/bar_memevolve_repro.png），展示按原论文视觉风格精准复现坐标轴、配色与数据标注的科研绘图成品。",
+        "Official reproduced conference bar chart from paper-plot-skills matching publication typography and palette.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/paper-plot/official.webp`,
+      sourceUrl: "https://github.com/Trae1ounG/paper-plot-skills/blob/main/repro/bar_memevolve_repro.png",
+    },
+  },
+  "crui5in/paper-ppt-agent": {
+    official: {
+      title: ["官方演示 · 学术论文自动拆解与 PPT 生成流程", "Official Demo · Paper-to-PPT Generation Flow"],
+      caption: [
+        "来自 CRui5in/paper-ppt-agent 官方 README（demo.png），展示论文内容提炼、页面结构规划到最终演示文稿生成的端到端产出效果。",
+        "Official workflow and output demo from paper-ppt-agent converting research papers into presentation slides.",
+      ],
+      image: `${CDN_PREVIEW_BASE}/paper-ppt-agent/official.webp`,
+      sourceUrl: "https://github.com/CRui5in/paper-ppt-agent/blob/master/demo.png",
+    },
+  },
 };
 
 export function outputCaseDetail(repo) {
