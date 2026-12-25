@@ -1600,6 +1600,68 @@ html:not([data-theme="dark"]) body .studio-detail .micro-spec.is-terminal .spec-
   color: #d94e1f !important;
 }
 
+/* ⑤ 详情抽屉推广条点亮：AI 代充用明亮信号橙主题，智一刻 AI 用清新翡翠绿主题 */
+html body .studio-detail .usage-support-tip {
+  background: linear-gradient(135deg, rgba(232, 85, 24, 0.085), rgba(251, 146, 60, 0.035)) !important;
+  border: 0.5px solid rgba(232, 85, 24, 0.22) !important;
+}
+html[data-theme="dark"] body .studio-detail .usage-support-tip {
+  background: linear-gradient(135deg, rgba(232, 85, 24, 0.16), rgba(251, 146, 60, 0.06)) !important;
+  border-color: rgba(251, 146, 60, 0.28) !important;
+}
+html body .studio-detail .usage-support-tip-badge {
+  color: #c2410c !important;
+  background: rgba(232, 85, 24, 0.12) !important;
+}
+html[data-theme="dark"] body .studio-detail .usage-support-tip-badge {
+  color: #fdba74 !important;
+  background: rgba(232, 85, 24, 0.24) !important;
+}
+html body .studio-detail .usage-support-tip-cta {
+  border: 0 !important;
+  background: #e85518 !important;
+  color: #ffffff !important;
+  padding: 5px 12px !important;
+  border-radius: 7px !important;
+  font-weight: 450 !important;
+  transition: background-color 140ms ease;
+}
+html body .studio-detail .usage-support-tip-cta:hover {
+  background: #c2410c !important;
+  color: #ffffff !important;
+}
+
+html body .studio-detail .usage-zhi1ke-tip {
+  margin-top: 10px !important;
+  padding: 9px 12px !important;
+  border-radius: 8px !important;
+  border: 0.5px solid rgba(16, 185, 129, 0.24) !important;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.095), rgba(52, 211, 153, 0.035)) !important;
+  font-size: 12.2px !important;
+  line-height: 1.55 !important;
+  color: #166534 !important;
+}
+html[data-theme="dark"] body .studio-detail .usage-zhi1ke-tip {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(52, 211, 153, 0.06)) !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+  color: #a7f3d0 !important;
+}
+html body .studio-detail .usage-zhi1ke-tip a {
+  color: #047857 !important;
+  font-weight: 500 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+html body .studio-detail .usage-zhi1ke-tip a:hover {
+  color: #065f46 !important;
+}
+html[data-theme="dark"] body .studio-detail .usage-zhi1ke-tip a {
+  color: #34d399 !important;
+}
+html[data-theme="dark"] body .studio-detail .usage-zhi1ke-tip a:hover {
+  color: #6ee7b7 !important;
+}
+
 /* 发现页的装饰轨道仅包围标题区，不盖住检索和任务入口。 */
 .studio #panel-discover {position:relative;z-index:1}
 html body .studio .studio-orbits {height:385px}
