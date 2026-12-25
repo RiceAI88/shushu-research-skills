@@ -122,8 +122,8 @@ test("static SEO topic landing page hydrates pre-filtered state cleanly and draw
   await expect(diffPreview).toContainText("修改前");
   await expect(diffPreview).toContainText("修改后");
 
-  // 3. 打开海报/交付物类仓库详情，验证输入→流程→产出文件示意预览卡
-  await page.goto("./#repo=Paper2Poster%2FPaper2Poster");
+  // 3. 打开尚未升级真实案例图的交付物类仓库详情，验证输入→流程→产出文件示意预览卡
+  await page.goto("./#repo=Imbad0202%2Facademic-research-skills-codex");
   await expect(drawer).toBeVisible();
   const deliverablePreview = drawer.getByTestId("output-preview-card");
   await expect(deliverablePreview).toBeVisible();
@@ -131,7 +131,13 @@ test("static SEO topic landing page hydrates pre-filtered state cleanly and draw
     "data-preview-mode",
     "deliverable",
   );
-  await expect(deliverablePreview).toContainText("conference_poster_A0.pptx");
+  await expect(deliverablePreview).toContainText("sections/related_work.tex");
+
+  // 4. 打开已升级为官方真实案例图的仓库详情，验证渲染高清官方案例卡
+  await page.goto("./#repo=Paper2Poster%2FPaper2Poster");
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByTestId("drawer-visual-preview")).toBeVisible();
+  await expect(drawer.getByTestId("case-trust-badge")).toContainText("官方案例");
 });
 
 test("Shushu AI advisor lazy-loads on demand, answers with grounded picks, and opens detail drawer", async ({
