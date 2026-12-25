@@ -14967,15 +14967,17 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   position: relative;
   width: 100%;
   padding: 2px;
-  border: 1px solid var(--studio-line, var(--prs-border));
+  border: 0.5px solid var(--paper-edge, rgba(23, 23, 23, 0.1));
   border-radius: 10px;
   background: #fff;
   overflow: hidden;
   cursor: zoom-in;
-  transition: border-color 150ms ease;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 [data-theme="dark"] .case-zoom {
   background: #f5f4f0;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 .case-zoom.is-live-table {
   padding: 12px 14px;
@@ -14985,7 +14987,15 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   background: rgba(255, 255, 255, 0.03);
 }
 .case-zoom:hover {
-  border-color: color-mix(in srgb, var(--prs-brand, #e85518) 40%, transparent);
+  border-color: color-mix(in srgb, var(--prs-brand, #e85518) 38%, transparent);
+}
+.case-zoom:focus {
+  outline: none;
+}
+.case-zoom:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--prs-brand, #e85518) 45%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--prs-brand, #e85518) 12%, transparent);
 }
 .case-zoom-hint {
   position: absolute;

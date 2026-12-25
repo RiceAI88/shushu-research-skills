@@ -142,7 +142,10 @@ export default function OutputCase({ sample, repo, zh }) {
       <button
         type="button"
         className={`case-zoom${isLiveSurface ? " is-live-table" : ""}`}
-        onClick={() => dialog.current.showModal()}
+        onClick={(e) => {
+          e.currentTarget.blur();
+          dialog.current.showModal();
+        }}
         aria-label={zh ? "放大预览" : "Enlarge preview"}
       >
         {showingOfficial ? (
