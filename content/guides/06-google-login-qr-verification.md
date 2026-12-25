@@ -4,7 +4,7 @@ order: 7
 group: 账号与验证
 card_title: Google 登录扫码验证解决
 badge: 高频问题
-card_desc: 卡在二维码验证过不去？实测最稳的 iPhone+YT 扫码与切新加坡直绑国内手机号两招
+card_desc: 卡在二维码验证过不去？ iPhone+YT 扫码与切新加坡直绑国内手机号两招
 cover: guides/cover-google-qr.jpg
 title: 登录 Google 账号提示扫码验证怎么解决？
 summary: 在电脑上登 Google 账号，刚输完密码就卡在「Scan the QR code to verify your phone number」二维码页面，扫半天也过不去？下面给出两种亲测最稳的解决办法，按步骤照做就能顺利登进去。

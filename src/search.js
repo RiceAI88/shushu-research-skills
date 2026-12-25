@@ -461,6 +461,18 @@ const MODIFIER_GROUPS = [
 function normalize(query) {
   const q = String(query || "").trim().toLowerCase();
   if (q.includes("/")) return q;
+  const plain = q.replace(/^(?:请问|请)?(?:我想要?|我要|如何|怎么|帮我|能否帮我)?\s*(?=.)/, "").replace(/[？?]$/, "").trim() || q;
+  const intent = plain.replace(/\s+/g, "");
+  if (/^(?:写|撰写)?(?:一篇)?(?:本科|硕士)?毕业论文$/.test(intent)) return "毕业论文";
+  if (/^(?:写|撰写|生成)(?:一篇)?(?:硕士|本科|毕业|论文|的)*文献综述$/.test(intent)) return "文献综述";
+  if (/^(?:搜|找|查|检索)(?:文献|论文)$/.test(intent)) return "文献检索";
+  if (/^(?:把论文做成|生成|做个?|制作)?(?:组会汇报|组会|答辩)?ppt$|^做个?组会汇报$/.test(intent)) return "ppt";
+  if (/^(?:做|制作|生成)三线表$/.test(intent)) return "三线表";
+  if (/^用python(?:科研)?(?:画图|绘图|配图)$/.test(intent)) return "python 画图";
+  if (/^(?:写|撰写)开题报告$/.test(intent)) return "开题报告";
+  if (/^画(?:一张)?(?:科研)?流程图$/.test(intent)) return "流程图";
+  if (/^对比两篇论文$/.test(intent)) return "文献综述";
+  if (/^(?:免费|中文|英文)翻译论文$/.test(intent)) return intent.slice(0,2) + " 论文翻译";
   const compact = q.replace(/\s+/g, "");
   if (/^(?:帮我|请)?(?:去除?|降低)ai(?:味|腔)(?:儿|润色)?$/.test(compact)) return "去ai味";
   if (/^(?:nature|论文|学术)科研绘图$/.test(compact)) return "科研绘图";
@@ -470,7 +482,7 @@ function normalize(query) {
       /^(?:pdf|论文|文献)?(?:整理|汇总|制作|生成|对比)?[为成]?(?:文献|论文)?(?:综述矩阵|对比表|对照表|对比矩阵)$/.test(task)) {
     return "文献综述";
   }
-  return q;
+  return plain;
 }
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const WORD_CHAR = "[\\p{L}\\p{N}_]";
@@ -603,7 +615,7 @@ export function createSearch(query) {
     };
   }
   const tokens = splitSearchTokens(q);
-  const compactQuery = query.toLowerCase().replace(/\s+/g, "");
+  const compactQuery = q.replace(/\s+/g, "");
   const isMulti = tokens.length > 1;
   const wholePattern = new RegExp(escape(q), "giu");
   const clausePatterns = tokens.map((tok) => buildClausePatterns(tok, isMulti));
@@ -622,11 +634,11 @@ export function createSearch(query) {
     // 优先展示仓库名、精选标题和简介的直接匹配，避免长子技能列表凭 Stars 霸榜。
     relevance(item, featuredTitle) {
       const repo = item.repo.toLowerCase();
-      if (repo === q || repo.split("/")[1] === q) return 4;
+      if (repo === q || repo.split("/")[1] === q) return 5;
       if (featuredTitle) {
         const title = featuredTitle.toLowerCase().replace(/\s+|学术/g, "");
         if (title.includes(compactQuery)) return 4;
-        if (testAny(patterns, title)) return 3;
+        if (clausePatterns.every(group => testAny(group, title))) return 3;
       }
       if (repo.split("/")[1]?.startsWith(q)) return 3;
       if (repo.includes(q) || item.curated_use_zh?.toLowerCase().includes(q)) return 2;

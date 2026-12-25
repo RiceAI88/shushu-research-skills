@@ -399,7 +399,7 @@ export function buildLocalAdvisorReply(query, candidates, lang = "zh", context =
   }
 
   const intro = discObj
-    ? `针对你的 **${discObj.zh}** 背景与需求，从本站实测收录库里为你挑了最契合的 ${top.length} 个工具：`
+    ? `针对你的 **${discObj.zh}** 背景与需求，推荐这 ${top.length} 个工具：`
     : isBroadAsk
       ? `如果你还没锁定具体方向，可以先看看站里口碑最高的 ${top.length} 个全流程科研合集（告诉我你的**专业 + 具体环节**还能挑得更准哦 🐹）：`
       : `结合你的科研场景，从本站收录库里为你筛出了最匹配的 ${top.length} 个高口碑 Skill：`;

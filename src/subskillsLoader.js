@@ -9,7 +9,7 @@ export function loadSubskillsCatalog() {
   if (!catalogPromise) {
     catalogPromise = import("../config/subskills-catalog.json")
       .then((m) => m.default || m)
-      .catch(() => ({ repos: {} }));
+      .catch(() => { catalogPromise = null; return { repos: {}, failed: true }; });
   }
   return catalogPromise;
 }

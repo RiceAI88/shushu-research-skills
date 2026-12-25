@@ -11,7 +11,7 @@ const KEYWORDS = {
 
 const withoutFit = (s) => (s.sort === "fit" ? { sort: "rank" } : {});
 
-// 空结果智能诊断：找出卡死结果的具体筛选项并提供一键单步放宽，同时记录零结果搜索词供运营分析
+// 空结果智能诊断：找出卡死结果的具体筛选项并提供一键单步放宽，只记录分类和任务，不上报原词
 export function EmptyResults({ items, state, update, t, onAskShushu }) {
   const query = state.query.trim();
   const zh = state.lang === "zh";
@@ -19,12 +19,12 @@ export function EmptyResults({ items, state, update, t, onAskShushu }) {
     (key) => key !== "query" && key !== "category" && state[key] !== resets[key],
   );
 
-  // 防抖上报零结果查询词，避免用户输入中途频繁触发
+  // 防抖上报零结果事件，避免用户输入中途频繁触发
   useEffect(() => {
     if (!query) return undefined;
     const timer = setTimeout(() => {
       trackEvent("search_empty", {
-        query: query.slice(0, 60),
+        hasQuery: true,
         discipline: state.discipline || "all",
         task: state.task || "all",
       });

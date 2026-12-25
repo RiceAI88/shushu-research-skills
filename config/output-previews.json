@@ -1,7 +1,7 @@
 {
   "Yuan1z0825/nature-skills": {
     "mode": "before_after",
-    "label_zh": "顶刊紧凑论证改写示意",
+    "label_zh": "顶刊紧凑论证改写",
     "label_en": "Nature-style concise claim revision",
     "before_zh": "Our novel framework achieves very impressive performance and proves that attention mechanisms are much better than previous methods in almost all tasks.",
     "after_zh": "Across six held-out benchmarks, our sparse-attention module reduces inference latency by 38% (95% CI: 34–41%) while matching dense-baseline accuracy within 0.3%.",
@@ -12,7 +12,7 @@
   },
   "Adkid-Zephyr/anti-defensive-writing-Skill": {
     "mode": "before_after",
-    "label_zh": "去除“预防性叠甲”防御句式示意",
+    "label_zh": "去除“预防性叠甲”防御句式",
     "label_en": "Anti-defensive academic prose",
     "before_zh": "虽然本研究样本量有限且可能无法完全推广到所有场景，但需要指出的是，我们的初步探索或许仍在一定程度上为该领域提供了有价值的参考。",
     "after_zh": "基于 3 所三甲医院的 412 例纵向队列，本模型在院内 30 天再入院预测上取得 0.84 AUROC；跨地区基层医疗队列的外部效度将在后续多中心采样中检验。",
@@ -34,7 +34,7 @@
   },
   "Master-cai/Research-Paper-Writing-Skills": {
     "mode": "before_after",
-    "label_zh": "摘要四要素结构重组示意",
+    "label_zh": "摘要四要素结构重组",
     "label_en": "Structured abstract refactoring",
     "before_zh": "近年来长文本大模型越来越重要。本文提出了一种新的 KV 缓存压缩算法，做了很多实验，在多个数据集上效果都很好，代码也将开源。",
     "after_zh": "【痛点】长上下文推理受限于 KV 缓存显存线性膨胀。【方法】本文提出层级驱逐策略 HierKV，按跨层注意力熵动态保留关键词元。【结果】在 LongBench 16 项任务上节省 62% 显存且精度损失 < 0.5%。",
@@ -45,7 +45,7 @@
   },
   "MLNLP-World/Paper-Writing-Tips": {
     "mode": "before_after",
-    "label_zh": "LaTeX 排版与符号规范纠偏示意",
+    "label_zh": "LaTeX 排版与符号规范纠偏",
     "label_en": "LaTeX typography & notation cleanup",
     "before_zh": "As shown in Fig.1, the loss $L_{total} = log(p(y|x))$ uses \"smart quotes\" and a minus sign -1, see [1] as a noun: [1] shows better F1.",
     "after_zh": "As shown in Figure~\\ref{fig:arch}, the objective $\\mathcal{L}_{\\mathrm{total}} = \\log p(y \\mid x)$ uses ``TeX quotes'' and $-1$; \\citet{vaswani2017} report higher $F_1$.",
@@ -56,7 +56,7 @@
   },
   "Moonlit-Pages/AIGC-Detector-Rewriter-Skill": {
     "mode": "before_after",
-    "label_zh": "中文学术句式去模板化改写示意",
+    "label_zh": "中文学术句式去模板化改写",
     "label_en": "De-templated Chinese academic prose",
     "before_zh": "总而言之，数字化转型不仅显著提升了企业的创新效率，而且进一步优化了资源配置结构，从而为高质量发展注入了源源不断的强劲动力。",
     "after_zh": "2015—2023 年沪深制造业面板估计表明，工业互联网接入使发明专利授权量年均增长 11.4%，这一增量主要来自研发部门跨厂区协同周期的缩短。",
@@ -89,7 +89,7 @@
   },
   "LimHyungTae/awesome-claudecode-paper-proofreading": {
     "mode": "before_after",
-    "label_zh": "终稿语法与引用一致性校对示意",
+    "label_zh": "终稿语法与引用一致性校对",
     "label_en": "Camera-ready proofreading diff",
     "before_zh": "Comparing with baseline methods, proposed model achieve lower RMSE in Table 4 (see Section ?? for ablation detail).",
     "after_zh": "Compared with the baseline methods, the proposed model achieves lower RMSE in Table 4 (see Section 4.3 for ablation details).",
@@ -100,7 +100,7 @@
   },
   "K-Dense-AI/scientific-agent-skills": {
     "mode": "deliverable",
-    "label_zh": "多学科数据库检索与组学分析产出示意",
+    "label_zh": "多学科数据库检索与组学分析产出",
     "label_en": "Scientific database & analysis deliverables",
     "input_zh": "基因/靶点列表或实验原始矩阵（CSV / h5ad）+ 分析目标",
     "input_en": "Gene/target list or raw assay matrix (CSV / h5ad) + study goal",
@@ -124,7 +124,7 @@
   },
   "Imbad0202/academic-research-skills-codex": {
     "mode": "deliverable",
-    "label_zh": "Codex 本地工作区科研闭环产出示意",
+    "label_zh": "Codex 本地工作区科研闭环产出",
     "label_en": "Codex-native research workspace outputs",
     "input_zh": "本地 LaTeX / Markdown 论文仓库与审稿意见文档",
     "input_en": "Local LaTeX / Markdown paper repo and review comments",
@@ -136,7 +136,7 @@
   },
   "wanshuiyin/Auto-claude-code-research-in-sleep": {
     "mode": "deliverable",
-    "label_zh": "无人值守机器学习实验与成稿产出示意",
+    "label_zh": "无人值守机器学习实验与成稿产出",
     "label_en": "Autonomous ML experiment & paper artifacts",
     "input_zh": "Baseline 代码库 + 实验设想文档 + 本地/远程 GPU 环境",
     "input_en": "Baseline repo + hypothesis doc + local/remote GPU access",
@@ -160,7 +160,7 @@
   },
   "Orchestra-Research/AI-Research-SKILLs": {
     "mode": "deliverable",
-    "label_zh": "AI 训练、微调与评测工程技能产出示意",
+    "label_zh": "AI 训练、微调与评测工程技能产出",
     "label_en": "AI training, fine-tuning & eval deliverables",
     "input_zh": "模型训练脚本（PyTorch / TRL / vLLM）与评测数据集",
     "input_en": "PyTorch / TRL / vLLM codebase and evaluation datasets",
@@ -172,7 +172,7 @@
   },
   "HKUSTDial/Supervisor-Skills": {
     "mode": "deliverable",
-    "label_zh": "博导视角开题把关与研究规划产出示意",
+    "label_zh": "博导视角开题把关与研究规划产出",
     "label_en": "Advisor-style scoping & milestone outputs",
     "input_zh": "初步开题想法、方法草稿或卡壳的实验结果",
     "input_en": "Initial thesis idea, method draft, or stalled experiment summary",
@@ -184,7 +184,7 @@
   },
   "ChenLiu-1996/figures4papers": {
     "mode": "deliverable",
-    "label_zh": "顶刊级 Python 矢量统计配图产出示意",
+    "label_zh": "顶刊级 Python 矢量统计配图产出",
     "label_en": "Publication-ready Python figure deliverables",
     "input_zh": "实验指标 CSV / JSON 数据表 + 目标期刊栏宽（单栏/双栏）",
     "input_en": "Experiment CSV / JSON metrics + target journal column width",
@@ -196,7 +196,7 @@
   },
   "dwzhu-pku/PaperBanana": {
     "mode": "deliverable",
-    "label_zh": "论文方法框图与学术示意图自动生成",
+    "label_zh": "论文方法框图与学术插图自动生成",
     "label_en": "Automated method diagram & plot generation",
     "input_zh": "论文 Method 章节文本描述或模块流程草稿",
     "input_en": "Method section text or rough module pipeline sketch",
@@ -232,7 +232,7 @@
   },
   "larashero3-dotcom/lieflat-charts": {
     "mode": "deliverable",
-    "label_zh": "叙事风高清 SVG / HTML 数据报告产出示意",
+    "label_zh": "叙事风高清 SVG / HTML 数据报告产出",
     "label_en": "Editorial-grade SVG & HTML chart reports",
     "input_zh": "调研统计数据 CSV 或对比实验汇总表",
     "input_en": "Survey summary CSV or multi-model benchmark table",
@@ -251,7 +251,7 @@
     "steps_zh": ["拆解反应前后阶段与因果视觉动线", "统一立体/扁平科研图标与配色风格", "生成期刊投稿尺寸图文摘要与分步图"],
     "steps_en": ["Decompose stages & visual flow", "Harmonize scientific icon & color style", "Render journal-sized graphical abstract"],
     "artifacts": ["graphical_abstract.png", "layout_prompt_spec.md"],
-    "takeaway_zh": "帮助理工医农学生快速构思并生成 TOC 图文摘要与综述机理示意图。",
+    "takeaway_zh": "帮助理工医农学生快速构思并生成 TOC 图文摘要与综述机理图。",
     "takeaway_en": "Helps STEM and biomedical students compose clean TOC graphical abstracts and mechanism figures."
   },
   "ningzimu/codex-ppt-skill": {
@@ -316,7 +316,7 @@
   },
   "Edwardxlai/easyread": {
     "mode": "deliverable",
-    "label_zh": "英文顶刊/arXiv 论文无痛精读笔记产出示意",
+    "label_zh": "英文顶刊/arXiv 论文无痛精读笔记产出",
     "label_en": "Guided paper reading & bilingual synthesis",
     "input_zh": "英文论文 PDF、arXiv 链接或难懂的公式代码段落",
     "input_en": "English paper PDF, arXiv ID, or dense math/method section",
@@ -352,7 +352,7 @@
   },
   "jordan-gibbs/hyperresearch": {
     "mode": "deliverable",
-    "label_zh": "多源交叉核验深度综述报告产出示意",
+    "label_zh": "多源交叉核验深度综述报告产出",
     "label_en": "Cross-verified deep research dossier",
     "input_zh": "跨学科综述课题或需证据支撑的技术调研问题",
     "input_en": "Cross-disciplinary review topic or evidence-backed query",

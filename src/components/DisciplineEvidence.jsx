@@ -11,6 +11,6 @@ export function DisciplineEvidence({ item, state }) {
     <p>{zh ? profile.use_zh : profile.use_en}</p>
     <blockquote>{profile.source_quote}</blockquote>
     <a href={profile.source_url} target="_blank" rel="noopener noreferrer">{zh ? '查看官方文档 ↗' : 'Official documentation ↗'}</a>
-    <span className="muted"> · {zh ? `文档核对 ${profile.reviewed_at}，未实测专业任务` : `Documentation reviewed ${profile.reviewed_at}; tasks not run`}</span>
+    <span className="muted"> · {zh ? `文档核对 ${profile.reviewed_at}` : `Documentation reviewed ${profile.reviewed_at}`}</span>
   </section>;
 }

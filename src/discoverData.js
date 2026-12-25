@@ -12,7 +12,7 @@ export const DISCOVER_TASKS = [
   { id: "slides", zh: "学术汇报", en: "Slides & Talks", mode: "stage" },
 ];
 
-// 精选 Skills：覆盖 8 大科研任务的头部实测项目，每款均配高清可视化产出预览
+// 精选 Skills：覆盖 8 大科研任务的精选项目，每款均配高清可视化产出预览
 export const FEATURED_DISCOVER_SKILLS = [
   {
     repo: "Imbad0202/academic-research-skills",
@@ -29,7 +29,7 @@ export const FEATURED_DISCOVER_SKILLS = [
     repo: "ChenLiu-1996/figures4papers",
     title_zh: "论文级图表绘制",
     title_en: "Publication-Grade Figures",
-    desc_zh: "用 Python 直接把实验数据绘制成 Nature / IEEE 级矢量图表。",
+    desc_zh: "用 Python 对比实验数据，导出适合论文排版的矢量图。",
     desc_en: "Plot experiment CSVs into publication-grade vector figures in Python.",
     task: "figures",
     platform: "Claude Code",
@@ -40,8 +40,8 @@ export const FEATURED_DISCOVER_SKILLS = [
     repo: "ningzimu/codex-ppt-skill",
     title_zh: "组会汇报 PPT 制作",
     title_en: "Lab Meeting & Defense PPT",
-    desc_zh: "从论文或实验笔记中提炼汇报提纲，一键生成演示文稿与讲稿。",
-    desc_en: "Turn papers or notes into structured presentation slides and speaker scripts.",
+    desc_zh: "将逐页图片与讲稿组装成带演讲备注的组会 PPT。",
+    desc_en: "Assemble slide images and speaker notes into a presentation.",
     task: "slides",
     platform: "Codex",
     cnFriendly: true,
@@ -84,7 +84,7 @@ export const FEATURED_DISCOVER_SKILLS = [
     repo: "dwzhu-pku/PaperBanana",
     title_zh: "可编辑模型架构图生成",
     title_en: "Editable Architecture Diagrams",
-    desc_zh: "根据方法章节或手绘草图，生成顶会风格学术架构示意图。",
+    desc_zh: "根据方法章节或手绘草图，生成顶会风格的学术架构图。",
     desc_en: "Generate conference-style model architecture diagrams from method text.",
     task: "figures",
     platform: "Antigravity",
@@ -271,7 +271,7 @@ export const RESEARCH_WORKFLOWS = [
         repo: "pengjunchi0/codex-visio-paper-figure-skill",
         title_zh: "可编辑 Visio 机制架构图",
         title_en: "Editable Visio Figures",
-        action_zh: "把理论假设与传导路径绘制成可进 Visio 二次微调的高清示意图。",
+        action_zh: "把理论假设与传导路径绘制成可进 Visio 二次微调的高清框图。",
         action_en: "Turn theoretical frameworks into editable Visio diagrams.",
       },
       {
@@ -280,7 +280,7 @@ export const RESEARCH_WORKFLOWS = [
         repo: "Moonlit-Pages/AIGC-Detector-Rewriter-Skill",
         title_zh: "中文学术去模板化改写",
         title_en: "Academic De-AI Rewriter",
-        action_zh: "消除公文排比与过度因果断言，提升核心期刊审稿通过率。",
+        action_zh: "消除公文排比与过度因果断言，逐句核对结论与证据。",
         action_en: "Tighten causal wording and strip formulaic expressions.",
       },
     ],
@@ -295,11 +295,11 @@ export const RESEARCH_WORKFLOWS = [
       {
         stage_zh: "Step 1 · Zotero 文献联动管理",
         stage_en: "Step 1 · Zotero Integration",
-        repo: "54yyyu/zotero-mcp",
-        title_zh: "Zotero 文献库直连与引文",
-        title_en: "Zotero MCP Connector",
-        action_zh: "让 AI 直接检索你本地 Zotero 题录与 PDF 笔记，确保每条引用真实可查。",
-        action_en: "Connect your local Zotero library for verified literature synthesis.",
+        repo: "papersgpt/papersgpt-for-zotero",
+        title_zh: "Zotero 文献库检索与 PDF 问答",
+        title_en: "PapersGPT for Zotero",
+        action_zh: "搜索 Zotero 文献库，与 PDF 对话；引用请回到原文核对。",
+        action_en: "Search your Zotero library and chat with PDFs. Verify citations against the originals.",
       },
       {
         stage_zh: "Step 2 · 生信数据库与分析",

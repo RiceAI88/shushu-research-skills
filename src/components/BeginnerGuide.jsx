@@ -186,8 +186,8 @@ export default function BeginnerGuide({
           <section className="guide-paths">
             <p className="guide-paths-intro">
               {zh
-                ? "按你的专业和当前科研阶段挑选步骤，不必全部安装。点击项目可打开详情查看完整 3 步上手指南；核对文档不代表已在你的设备上实测。"
-                : "Pick only the steps you need for your discipline and stage. Click any Skill to open its full 3-step guide; documentation review is not a test on your device."}
+                ? "按你的专业和当前科研阶段挑选步骤，不必全部安装。点击项目可打开详情查看完整 3 步上手指南。安装前请确认设备和软件版本是否符合要求。"
+                : "Pick only the steps you need for your discipline and stage. Click any Skill to open its full 3-step guide."}
             </p>
             <div
               className="path-filter-bar"

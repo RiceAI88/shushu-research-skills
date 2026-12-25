@@ -30,7 +30,7 @@ export function SummaryText({ item, t, query = "", full = false, lang = "" }) {
     lang === "zh" &&
     Boolean(curatedZh) &&
     curatedZh.trim() !== rawDesc.trim();
-  const description = (
+  const description = showCuratedZh && !rawDesc.trim() ? null : (
       <p
         className={full ? "description-full" : "description-clamp"}
         title={full ? undefined : rawDesc}
@@ -57,7 +57,7 @@ export function SummaryText({ item, t, query = "", full = false, lang = "" }) {
           />
         </div>
       )}
-      {studioPreview && showCuratedZh && full ? (
+      {studioPreview && showCuratedZh && full && description ? (
         <details className="studio-original">
           <summary>项目原文</summary>
           {description}

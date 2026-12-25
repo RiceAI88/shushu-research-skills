@@ -173,7 +173,7 @@ export function GrowthAtlas({ data, theme, lang, focusRepo }) {
         <span
           className="atlas-summary"
           title={period + (zh
-            ? " · 曲面展示相邻实测快照之间的增长，跨日变化标注起止日期"
+            ? " · 曲面展示相邻两次记录之间的增长，跨日变化标注起止日期"
             : " · Changes between observed snapshots; multi-day peaks show both dates.")}
         >
           {zh

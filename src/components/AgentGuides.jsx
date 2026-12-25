@@ -358,10 +358,12 @@ export default function AgentGuides({
         : ALL_GUIDES.filter((g) => (g.group || "实用教程") === activeGroup);
     const q = guideQuery.trim().toLowerCase();
     if (!q) return byGroup;
+    const words = q.replace(/^(?:怎么|如何|请问|帮我)/, "").match(/[a-z0-9.+-]+|[\u4e00-\u9fff]+/g) || [q];
+    const score = g => words.filter(w => g.title.toLowerCase().includes(w)).length;
     return byGroup.filter((g) => {
       const hay = `${g.title || ""} ${g.summary || ""} ${g.badge || ""} ${g.group || ""} ${g.body || ""}`.toLowerCase();
-      return hay.includes(q);
-    });
+      return words.every(word => hay.includes(word));
+    }).sort((a,b) => score(b) - score(a));
   }, [activeGroup, guideQuery]);
 
   const currentIndex = current

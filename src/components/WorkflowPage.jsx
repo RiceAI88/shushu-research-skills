@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import { tabKeys } from "./tabKeys";
+import React, { useMemo } from "react";
 import { motion } from "motion/react";
 import { RESEARCH_WORKFLOWS } from "../discoverData";
 import { trackEvent } from "../analytics";
@@ -6,18 +7,12 @@ import { trackEvent } from "../analytics";
 export default function WorkflowPage({
   items,
   lang = "zh",
-  initialWorkflowId = "",
+  activeId, setActiveId,
   onOpenRepo,
   onOpenCatalog,
   onOpenGuide,
 }) {
   const zh = lang === "zh";
-  const [activeId, setActiveId] = useState(
-    RESEARCH_WORKFLOWS.some((w) => w.id === initialWorkflowId)
-      ? initialWorkflowId
-      : RESEARCH_WORKFLOWS[0].id,
-  );
-
   const skillCount = useMemo(
     () => items.filter((it) => it.repository_kind === "skill").length,
     [items],
@@ -30,6 +25,8 @@ export default function WorkflowPage({
 
   const current =
     RESEARCH_WORKFLOWS.find((w) => w.id === activeId) || RESEARCH_WORKFLOWS[0];
+
+  const steps = current.steps.map(step => repoMap.get(step.repo.toLowerCase())).filter(Boolean);
 
   return (
     <section
@@ -60,7 +57,7 @@ export default function WorkflowPage({
         </button>
       </header>
 
-      <div className="workflow-tab-strip" role="tablist" aria-label={zh ? "论文场景选择" : "Workflow tracks"}>
+      <div className="workflow-tab-strip" role="tablist" onKeyDown={tabKeys} aria-label={zh ? "论文场景选择" : "Workflow tracks"}>
         {RESEARCH_WORKFLOWS.map((wf) => {
           const isActive = wf.id === current.id;
           return (
@@ -68,7 +65,7 @@ export default function WorkflowPage({
               key={wf.id}
               type="button"
               role="tab"
-              aria-selected={isActive}
+              aria-selected={isActive} tabIndex={isActive ? 0 : -1}
               className={`workflow-pill${isActive ? " is-active" : ""}`}
               onClick={() => {
                 setActiveId(wf.id);
@@ -102,7 +99,7 @@ export default function WorkflowPage({
                 style={{ "--stagger": idx }}
                 onClick={() => {
                   trackEvent("open_workflow_skill", { track: current.id, repo: st.repo });
-                  onOpenRepo(st.repo);
+                  if (live) onOpenRepo(st.repo, steps);
                 }}
               >
                 <span className="workflow-step-stage">
@@ -116,13 +113,13 @@ export default function WorkflowPage({
                 </div>
                 <button
                   type="button"
-                  className="workflow-step-cta"
+                  className="workflow-step-cta" disabled={!live}
                   onClick={(e) => {
                     e.stopPropagation();
-                    onOpenRepo(st.repo);
+                    if (live) onOpenRepo(st.repo, steps);
                   }}
                 >
-                  {zh ? "看效果 & 复制安装口令 →" : "Preview & install →"}
+                  {!live ? (zh ? "项目暂不可用" : "Unavailable") : zh ? "看效果 & 复制安装口令 →" : "Preview & install →"}
                 </button>
               </article>
             );

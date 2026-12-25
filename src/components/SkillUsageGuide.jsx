@@ -1,3 +1,5 @@
+import OutputCase from "./OutputCase";
+import { outputCase } from "../outputCases";
 import { studioPreview } from "../palette";
 import React, { useEffect, useRef, useState } from "react";
 import { Button, Select } from "antd";
@@ -69,6 +71,7 @@ export function SkillUsageGuide({
   const zh = lang === "zh";
   const message = useFeedback();
   const [copiedKey, setCopiedKey] = useState("");
+  const [manual, setManual] = useState("");
   const [slotValues, setSlotValues] = useState({});
   const [installTab, setInstallTab] = useState("client");
   const slotInputRefs = useRef({});
@@ -76,6 +79,7 @@ export function SkillUsageGuide({
     setSlotValues({});
   }, [item?.repo, lang, activeSubskill?.p]);
   useEffect(() => {
+    setManual("");
     setInstallTab("client");
   }, [item?.repo]);
 
@@ -147,16 +151,19 @@ export function SkillUsageGuide({
   const handleCopy = async (key, text, successMsg) => {
     try {
       await copyText(text);
+      setManual("");
       setCopiedKey(key);
       message.success(successMsg);
       window.setTimeout(() => {
         setCopiedKey((current) => (current === key ? "" : current));
       }, 2000);
     } catch {
+      setManual(text);
       message.error(t("copyFailed"));
     }
   };
 
+  const sample = outputCase(item.repo);
   const featuredVisual = FEATURED_DISCOVER_SKILLS.find(
     (f) => f.repo.toLowerCase() === String(item?.repo || "").toLowerCase(),
   );
@@ -168,11 +175,12 @@ export function SkillUsageGuide({
       aria-label={zh ? "快速上手指南" : "Quick start guide"}
     >
       {/* 第一眼先看效果：有专属可视化画布时展示高清预览（避免与下方抽象流程图重复堆叠），否则展示标准产出预览卡 */}
-      {featuredVisual ? (
+      {sample ? (
+        <OutputCase key={item.repo} sample={sample} repo={item.repo} zh={zh} />
+      ) : featuredVisual ? (
         <div className="drawer-module-card drawer-visual-preview-card" data-testid="drawer-visual-preview">
           <div className="drawer-visual-head">
             <strong>{zh ? "典型产出效果预览" : "Output Preview"}</strong>
-            <span className="usage-scenario-tag">{zh ? "装前先看效果" : "Visual Preview"}</span>
           </div>
           <div className="drawer-visual-stage">
             <SkillPreviewVisual type={featuredVisual.previewType} lang={lang} />
@@ -333,8 +341,8 @@ export function SkillUsageGuide({
                     </strong>
                     <span>
                       {zh
-                        ? "AI 会自动拉取并挂载该 Skill 到当前论文目录，全程零命令行"
-                        : "Your AI client will automatically fetch and mount this Skill"}
+                        ? "让客户端按项目说明安装；执行前请确认目录与权限"
+                        : "Review the target folder and permissions before running."}
                     </span>
                   </div>
                   <Button
@@ -489,6 +497,9 @@ export function SkillUsageGuide({
               />
             </>
           )}
+          {manual && <textarea readOnly data-clarity-mask="true" aria-label={zh ? "手动复制" : "Copy manually"}
+            style={{width:"100%"}} value={manual} onFocus={e => e.target.select()} />}
+          {!isReference && <SetupCheck key={item.repo} {...{item, zh, savedClient, clients, sample}} />}
           {!isReference && (
             <details className="install-troubleshoot-fold" data-testid="install-troubleshoot">
               <summary>
@@ -761,4 +772,24 @@ export function SkillUsageGuide({
       )}
     </section>
   );
+}
+
+function SetupCheck({item, zh, savedClient, clients, sample}) {
+  const [answer, setAnswer] = useState("");
+  const unknown = savedClient && !clients.some(a => a.id === savedClient);
+  return <>
+    {unknown && <p>{zh ? "尚未确认支持你的常用客户端，请先核对项目文档。" : "Support for your preferred client is unconfirmed. Check the project docs."}</p>}
+    <details className="install-troubleshoot-fold">
+      <summary>{zh ? "复制后如何验证安装？" : "How do I check the installation?"}</summary>
+      <p>{zh ? "复制不等于已安装。执行并重启客户端，在技能列表确认项目，再用示例试跑。找不到时检查安装目录和依赖。" : "Copying is not installation. Run the instructions, restart, check the skill list and try a sample. If missing, check paths and dependencies."}</p>
+      {sample && <p>{zh ? "预期检查点：用上方案例的原始输入试跑，对照下载文件检查结果。" : "Checkpoint: try the case input above and compare against the downloadable output."}</p>}
+      {answer ? <span role="status">{zh ? "谢谢反馈" : "Thank you"}</span> :
+        <div>{zh ? "自愿反馈：" : "Optional feedback: "}
+          {["success","failure"].map(result => <button type="button" className="discover-quick-chip" key={result} onClick={() => {
+            trackEvent("install_feedback", {result, repo:item.repo});
+            setAnswer(result);
+          }}>{result === "success" ? (zh ? "安装成功" : "Installed") : (zh ? "安装失败" : "Failed")}</button>)}
+        </div>}
+    </details>
+  </>;
 }

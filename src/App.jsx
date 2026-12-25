@@ -165,6 +165,7 @@ const sourceItems = Array.isArray(dataset.items)
 let storage;
 try {
   storage = window.localStorage;
+  storage.removeItem("ars-recent-queries");
 } catch {
   storage = null;
 }
@@ -397,9 +398,16 @@ function Dashboard({ state, update, switchLang }) {
       removeEventListener("focus", sync);
     };
   }, []);
+  const [indexError, setIndexError] = useState(false);
   const [subskillsMap, setSubskillsMap] = useState(null);
   const prepareSearch = useCallback(() => {
-    if (!subskillsMap) loadSubskillsCatalog().then(cat => setSubskillsMap(cat.repos || {}));
+    if (!subskillsMap) {
+      setIndexError(false);
+      loadSubskillsCatalog().then(cat => {
+        if (cat.failed) setIndexError(true);
+        else setSubskillsMap(cat.repos || {});
+      });
+    }
   }, [subskillsMap]);
   useEffect(() => {
     if (state.query?.trim()) prepareSearch();
@@ -431,7 +439,20 @@ function Dashboard({ state, update, switchLang }) {
   const [recommendOpen, setRecommendOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
-  const [workflowTrack, setWorkflowTrack] = useState("");
+  const discoveryDraft = useRef("");
+  const lastOpened = useRef(null);
+  useEffect(() => {
+    if (state.section === "ranking" && state.repo && state.query && state.repo !== lastOpened.current) trackEvent("search_result_detail", {source:"catalog"});
+    lastOpened.current = state.repo;
+  }, [state.repo, state.query, state.section]);
+  const [contextRows, setContextRows] = useState(null);
+  const openInContext = (repo, rows) => {
+    setContextRows(rows);
+    update(s => ({ ...s, repo }));
+  };
+  useEffect(() => {
+    if (!state.repo) setContextRows(null);
+  }, [state.repo]);
   const navRef = useRef(null);
   const langMenuRef = useRef(null);
 
@@ -453,30 +474,18 @@ function Dashboard({ state, update, switchLang }) {
 
   // 返回纯净的「发现 Skills」主页，彻底清空二级分类页残留筛选条件
   const backToDiscover = useCallback(() => {
+    discoveryDraft.current = "";
     setMobileMenuOpen(false);
     update((s) => ({
-      ...s,
+      ...catalogState(s),
       section: "discover",
-      query: "",
-      task: "all",
-      category: "all",
-      stage: "",
-      discipline: "all",
-      major: "all",
-      agent: "all",
-      sort: "rank",
-      favOnly: false,
-      pack: [],
-      packTitle: "",
-      todayOnly: "",
-      newOnly: false,
       repo: null,
       guide: "",
     }));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [update]);
 
-  // 统一收口跳转至「分类搜索页（677 款全量库）」，承接首页搜索、8 大任务、学科直达与排行榜查看全部
+  // 统一收口跳转至分类搜索页，承接首页搜索、8 大任务、学科直达与排行榜查看全部
   const openCatalog = useCallback(
     (overrides = {}) => {
       setMobileMenuOpen(false);
@@ -562,6 +571,13 @@ function Dashboard({ state, update, switchLang }) {
     };
   }, [state.section]);
   const visible = useMemo(() => filterItems(items, state), [items, state]);
+  useEffect(() => {
+    if (state.section !== "ranking" || !state.query || !subskillsMap) return;
+    const id = setTimeout(() => trackEvent("search_result_count", {
+      bucket: !visible.length ? "zero" : visible.length <= 5 ? "1-5" : visible.length <= 30 ? "6-30" : "31+",
+    }), 600);
+    return () => clearTimeout(id);
+  }, [state.section, state.query, visible.length, subskillsMap]);
   const disciplineItems = useMemo(() => filterItems(items, {...state, discipline:'all', major:'all', task:'all'}), [items,state]);
   const scopeItems = useMemo(
     () =>
@@ -607,7 +623,7 @@ function Dashboard({ state, update, switchLang }) {
   const t = (key) => translations[state.lang][key] || key;
   const taskOptions = RESEARCH_TASKS.map((task) => ({
     id: task.id,
-    label: t(taskLabels[task.id]),
+    label: studioPreview && state.lang === "zh" ? ({find:"文献检索",read:"论文精读",write:"学术写作"}[task.id] || t(taskLabels[task.id])) : t(taskLabels[task.id]),
   }));
   const fmt = (value) =>
     new Intl.NumberFormat(state.lang === "zh" ? "zh-CN" : "en-US").format(
@@ -620,6 +636,7 @@ function Dashboard({ state, update, switchLang }) {
       state.query,
       state.agent,
       state.favOnly,
+      state.activeOnly, state.recentOnly, state.recent,
       state.webReady,
       state.favorites,
       state.newOnly,
@@ -633,6 +650,7 @@ function Dashboard({ state, update, switchLang }) {
     ],
   );
   const selected =
+    contextRows?.find(item => item.repo === state.repo) ||
     visible.find((item) => item.repo === state.repo) ||
     items.find((item) => item.repo === state.repo);
   const platformIds = new Set(items.flatMap(detectAgents));
@@ -1139,16 +1157,16 @@ function Dashboard({ state, update, switchLang }) {
                 </button>
                 <div className="catalog-compact-title-wrap">
                   <h1 tabIndex={-1} className="catalog-compact-title">
-                    {state.query.trim()
+                    {state.query.trim() || visible.length !== scopeItems.length
                       ? (state.lang === "zh" ? "搜索结果" : "Search results")
                       : (state.lang === "zh" ? "全量科研 Skills" : "All Research Skills")}
                   </h1>
                   <span className="catalog-compact-stats">
-                    {state.query.trim() ? (
+                    {state.query.trim() || visible.length !== scopeItems.length ? (
                       <b>{fmt(visible.length)} {state.lang === "zh" ? "款匹配" : "matches"}</b>
                     ) : state.lang === "zh" ? (
                       <>
-                        共 <b>{fmt(scopeItems.length)}</b> 款 · 近期活跃 <b>{fmt(recentCount)}</b>
+                        共 <b>{fmt(scopeItems.length)}</b> 款 · 近 30 天更新 <b>{fmt(recentCount)}</b>
                         {newcomers > 0 && (
                           <>
                             {" "}· 本周 <strong>+{fmt(newcomers)}</strong>
@@ -1164,6 +1182,7 @@ function Dashboard({ state, update, switchLang }) {
                 </div>
               </div>
               <div className="catalog-compact-search">
+                {indexError && <button type="button" onClick={prepareSearch}>{state.lang === "zh" ? "子技能索引加载失败，重试" : "Retry sub-skill index"}</button>}
                 <SearchBox
                   inactive={stickySearchVisible}
                   inputRef={search}
@@ -1722,13 +1741,15 @@ function Dashboard({ state, update, switchLang }) {
           </>
         )}
         {state.section === "discover" && (
-          <div id="panel-discover" className="section-stage-enter" data-testid="panel-discover">
+          <div data-clarity-mask="true" id="panel-discover" className="section-stage-enter" data-testid="panel-discover">
             <DeferredFeature t={t}>
               <DiscoverHome
                 setup={growth.setup}
                 t={t}
                 inputRef={discoverSearch}
-                prepareSearch={subskillsMap ? null : prepareSearch}
+                discoveryDraft={discoveryDraft}
+                openInContext={openInContext}
+                indexError={indexError} prepareSearch={subskillsMap ? null : prepareSearch}
                 items={items}
                 totalSkillsCount={scopeItems.length}
                 recentCount={recentCount}
@@ -1736,14 +1757,12 @@ function Dashboard({ state, update, switchLang }) {
                 taskCounts={taskCounts}
                 state={state}
                 update={update}
-                onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}
                 onOpenGuide={(slug) =>
                   update((s) => ({ ...s, section: "guides", guide: slug || "" }))
                 }
                 onOpenCatalog={openCatalog}
                 onOpenWorkflow={(trackId) => {
-                  setWorkflowTrack(trackId || "");
-                  update((s) => ({ ...s, section: "workflow" }));
+                  update((s) => ({ ...s, section: "workflow", track: trackId || "" }));
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
               />
@@ -1759,8 +1778,8 @@ function Dashboard({ state, update, switchLang }) {
               <WorkflowPage
                 items={items}
                 lang={state.lang}
-                initialWorkflowId={workflowTrack}
-                onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}
+                activeId={state.track} setActiveId={track => update(s => ({...s, track}))}
+                onOpenRepo={openInContext}
                 onOpenCatalog={openCatalog}
                 onOpenGuide={(slug) =>
                   update((s) => ({ ...s, section: "guides", guide: slug || "" }))
@@ -1778,7 +1797,8 @@ function Dashboard({ state, update, switchLang }) {
               <LeaderboardPage
                 items={items}
                 lang={state.lang}
-                onOpenRepo={(repo) => update((s) => ({ ...s, repo }))}
+                board={state.board || "rising"} setBoard={board => update(s => ({...s, board}))}
+                onOpenRepo={openInContext}
                 onOpenCatalog={openCatalog}
               />
             </DeferredFeature>
@@ -2058,7 +2078,7 @@ function Dashboard({ state, update, switchLang }) {
         <RepositoryDrawerDialog
           {...{
             item: selected,
-            items: visible,
+            items: contextRows || visible,
             allItems: items,
             state,
             update,

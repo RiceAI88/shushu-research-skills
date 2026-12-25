@@ -14,7 +14,7 @@ const FALLBACK_TEMPLATES = [
     match: /\b(?:rebuttal|peer[- ]?review|reviewer|referee|submission|desk[- ]?reject)\b|审稿|返修|投稿/i,
     preview: {
       mode: "before_after",
-      label_zh: "审稿意见回复与投稿自查改写示意",
+      label_zh: "审稿意见回复与投稿自查改写",
       label_en: "Peer-review rebuttal & pre-submission check",
       before_zh:
         "Reviewer 2 根本没仔细看第 3 节，我们早就解释过参数设置了，而且返修期补做大规模实验完全不现实。",
@@ -35,7 +35,7 @@ const FALLBACK_TEMPLATES = [
     match: /\b(?:humaniz|anti[- ]?ai|aigc|polish|proofread|paraphras|prose)\b|降重|降ai|润色|改写|去ai味/i,
     preview: {
       mode: "before_after",
-      label_zh: "去除 AI 模板套话与严谨学术润色示意",
+      label_zh: "去除 AI 模板套话与严谨学术润色",
       label_en: "De-templated academic prose polishing",
       before_zh:
         "在人工智能飞速发展的宏大背景下，本研究深入探讨了多模态融合的内在机制，不仅填补了研究空白，更为未来发展注入了强劲动力。",
@@ -56,7 +56,7 @@ const FALLBACK_TEMPLATES = [
     match: /\b(?:latex|bibtex|typst|overleaf|docx|word[- ]template|typeset|thesis[- ]template)\b|排版|模板|格式/i,
     preview: {
       mode: "before_after",
-      label_zh: "论文排版语法与图表交叉引用纠偏示意",
+      label_zh: "论文排版语法与图表交叉引用纠偏",
       label_en: "Manuscript typesetting & citation formatting",
       before_zh:
         "如图1所示，损失函数 L_total = log(p(y|x)) 在阈值 -0.5 处收敛，详见文献 [1] 的证明（见第 ?? 节）。",
@@ -77,7 +77,7 @@ const FALLBACK_TEMPLATES = [
     match: /\b(?:figure|plot|chart|diagram|illustration|poster|ppt|slide|beamer|matplotlib|ggplot|visio|mermaid)\b|绘图|配图|流程图|海报|组会/i,
     preview: {
       mode: "before_after",
-      label_zh: "顶刊级科研图表与学术展示规范升级示意",
+      label_zh: "顶刊级科研图表与学术展示规范升级",
       label_en: "Publication-grade figure & layout refinement",
       before_zh:
         "默认高饱和红绿折线堆叠、图例遮挡数据点、字号忽大忽小，导出低清截图放大后边缘发虚。",
@@ -98,7 +98,7 @@ const FALLBACK_TEMPLATES = [
     match: /\b(?:pubmed|arxiv|zotero|semantic[- ]scholar|openalex|crossref|citation|bibliograph|literature[- ]search)\b|找文献|检索|引文|查文献/i,
     preview: {
       mode: "before_after",
-      label_zh: "可核验文献检索与防幻觉引文整理示意",
+      label_zh: "可核验文献检索与防幻觉引文整理",
       label_en: "Verified literature search & anti-hallucination citations",
       before_zh:
         "直接问通用聊天 AI“给我推荐 5 篇相关英文文献”，结果混入多篇标题逼真但 DOI 不存在、作者张冠李戴的虚构论文。",
@@ -119,7 +119,7 @@ const FALLBACK_TEMPLATES = [
     match: /\b(?:stata|econometric|causal|did|panel[- ]data|regression|spss|survey|meta[- ]analysis|r[- ]stats)\b|计量|实证|回归|问卷|因果/i,
     preview: {
       mode: "before_after",
-      label_zh: "实证识别严谨表述与可复现回归示意",
+      label_zh: "实证识别严谨表述与可复现回归",
       label_en: "Rigorous econometric & statistical reporting",
       before_zh:
         "只跑了一列简单 OLS 回归看到 p < 0.05，就直接下结论“证明数字化显著导致了企业绩效提升”，缺少稳健性与内生性讨论。",
@@ -166,7 +166,7 @@ const FALLBACK_TEMPLATES = [
     match: /\b(?:read|summariz|digest|translate|pdf|arxiv[- ]daily|radar|note)\b|读论文|精读|翻译|速读|日报/i,
     preview: {
       mode: "before_after",
-      label_zh: "英文顶刊精读拆解与对比笔记示意",
+      label_zh: "英文顶刊精读拆解与对比笔记",
       label_en: "Structured paper reading & synthesis",
       before_zh:
         "把整篇 PDF 丢给翻译软件通篇直译，专业术语翻得面目全非，读完 20 页还是说不清核心创新点和基线差异。",
@@ -187,7 +187,7 @@ const FALLBACK_TEMPLATES = [
     match: /\b(?:writ|draft|manuscript|outline|proposal|review|academic|paper|law|legal|history)\b|写作|论文|综述|开题|法学|人文/i,
     preview: {
       mode: "before_after",
-      label_zh: "文献综述脉络归纳与学术论证改写示意",
+      label_zh: "文献综述脉络归纳与学术论证改写",
       label_en: "Literature synthesis & structured argumentation",
       before_zh:
         "张三（2021）研究了方法 A，李四（2022）提出了方法 B，王五（2023）改进了方法 C……（按时间堆砌摘要，缺乏批判性对比）。",
@@ -207,7 +207,7 @@ const FALLBACK_TEMPLATES = [
 
 const DEFAULT_DELIVERABLE_PREVIEW = {
   mode: "deliverable",
-  label_zh: "可复现科研工作流与实验交付示意",
+  label_zh: "可复现科研工作流与实验交付",
   label_en: "Reproducible research workflow deliverables",
   input_zh: "课题研究需求、代码仓库或实验配置数据",
   input_en: "Research specification, codebase, or experimental dataset",

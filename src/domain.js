@@ -114,7 +114,7 @@ export const CURATED_PACKS = [
     id: "figures-slides",
     zh: "🎨 顶刊配图与组会汇报包",
     en: "🎨 Figures, Slides & Posters Pack",
-    desc_zh: "Nature 级科研统计图、架构示意图、组会 PPT 与会议海报",
+    desc_zh: "科研统计图、模型架构图、组会 PPT 与会议海报",
     desc_en: "Publication plots, architecture diagrams, lab decks & posters",
     repos: [
       "Yuan1z0825/nature-skills",
@@ -539,6 +539,9 @@ export function restoreState(storage, hash = "", defaults = {}, items = []) {
     compare: array("ars-compare")
       .filter((repo) => repositories.has(repo))
       .slice(0, 3),
+    literal: p.get("literal") === "1",
+    track: valid(p.get("track"), ["thesis","sci","econ","biomed"], ""),
+    board: valid(p.get("board"), ["newest","rising","stars"], ""),
     favOnly: p.get("fav") === "1",
     recentOnly: p.get("recent") === "1",
     activeOnly: p.get("active") === "1",
@@ -550,6 +553,9 @@ export function restoreState(storage, hash = "", defaults = {}, items = []) {
 }
 export function serializeState(state, defaultSection = "ranking") {
   const p = new URLSearchParams();
+  if (state.literal && state.query) p.set("literal", "1");
+  if (state.section === "workflow" && state.track) p.set("track",state.track);
+  if (state.section === "leaderboard" && state.board) p.set("board",state.board);
   if (state.query) p.set("q", state.query);
   for (const [key, param, fallback] of [
     ["section", "section", defaultSection],
@@ -599,6 +605,7 @@ export function catalogState(s, overrides = {}) {
   return {
     ...s,
     section: "ranking",
+    literal: Boolean(overrides.literal),
     query: overrides.query !== undefined ? overrides.query : "",
     task: overrides.task !== undefined ? overrides.task : "all",
     category: "all",
@@ -612,6 +619,10 @@ export function catalogState(s, overrides = {}) {
     packTitle: "",
     todayOnly: "",
     newOnly: false,
+    activeOnly: false,
+    recentOnly: false,
+    webReady: false,
+    includeRelated: false,
   };
 }
 
@@ -674,7 +685,7 @@ export function filterItems(items, state) {
     );
   let result = q ? eligible.filter(matches) : eligible;
   let matchedQuery;
-  if (q && !result.length && eligible.length) {
+  if (q && !state.literal && !result.length && eligible.length) {
     matchedQuery = suggestSpelling(q, eligible);
     if (matchedQuery && matchedQuery !== q) {
       search = createSearch(matchedQuery);

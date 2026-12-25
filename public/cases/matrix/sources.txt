@@ -1,0 +1,7 @@
+任务：核查三篇论文的 ImageNet Top-1 列是否可直接比较。记录指标方向、裁剪方式、模型变体及证据定位，缺失信息不推断。
+[A] He et al. Deep Residual Learning for Image Recognition
+https://arxiv.org/pdf/1512.03385v1#page=6 · 表 3 · ResNet-50
+[B] Huang et al. Densely Connected Convolutional Networks
+https://arxiv.org/pdf/1608.06993v5#page=6 · 表 3 · DenseNet-121、169、201、264
+[C] Sandler et al. MobileNetV2: Inverted Residuals and Linear Bottlenecks
+https://arxiv.org/pdf/1801.04381v4#page=7 · 表 4 · MobileNetV2 标准版，另见第 6 页准确率轴

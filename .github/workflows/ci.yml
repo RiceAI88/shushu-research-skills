@@ -2,8 +2,7 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -55,6 +54,24 @@ jobs:
       - name: Browser regression tests
         run: npm run test:e2e
 
+  studio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+      - name: Review directory health
+        run: node scripts/discovery-health.mjs >> "$GITHUB_STEP_SUMMARY"
       - name: Verify Studio production build and asset tests
         env:
           VITE_STUDIO: "true"
@@ -62,3 +79,8 @@ jobs:
           npm run build
           npm test
           npx playwright test studio-discovery.spec.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-studio
+          path: dist/
+          include-hidden-files: true

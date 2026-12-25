@@ -178,7 +178,7 @@ export function classifyInstallLocation(installation, lang = "zh") {
 export function aiInstallPromptFor(item, installation, lang = "zh") {
   const url = installation?.source_url || item?.url || `https://github.com/${item?.repo}`;
   if (lang === "zh") {
-    return `请先阅读 GitHub 仓库 ${item.repo} 的官方文档（${url}），告诉我本地需要准备哪些依赖环境，然后按官方步骤帮我安装配置好这个科研 Skill。装好后请确认它已生效，并告诉我第一步该怎么测试。`;
+    return `请先阅读 GitHub 仓库 ${item.repo} 的官方文档（${url}），告诉我本地需要准备哪些依赖环境，然后按官方步骤帮我安装配置好这个科研 Skill。装好后请确认它已生效，并带我完成第一个任务。`;
   }
   return `Please read the official documentation for ${item.repo} (${url}), tell me what local dependencies are required, and install/configure this research Skill following the official steps. Once installed, verify it is active and show me a quick test.`;
 }

@@ -1,3 +1,4 @@
+import { outputCase, caseFile } from "../outputCases";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { StarFilled, StarOutlined } from "@ant-design/icons";
 import {
@@ -6,6 +7,7 @@ import {
   RESEARCH_WORKFLOWS,
 } from "../discoverData";
 import { SkillPreviewVisual } from "./SkillPreviewVisual";
+import { AGENT_PLATFORMS, detectAgents, catalogState, filterItems } from "../domain";
 import { trackEvent } from "../analytics";
 
 // Nano Banana 3 生成的 8 大科研任务极简工业风图标（哑光白瓷 + 拉丝炭黑 + 信号橙）
@@ -137,8 +139,8 @@ const STARTER_GUIDES_HOOK = [
     cover: coverAntigravityQr,
     tag_zh: "账号验证",
     tag_en: "Verification",
-    meta_zh: "实测有效",
-    meta_en: "Verified",
+    meta_zh: "iOS / Android",
+    meta_en: "iOS / Android",
     title_zh: "被 Antigravity 弹 Verify 扫码/扫脸卡住？苹果与安卓通关步骤",
     title_en: "Fix Antigravity Verify QR & Live Selfie Checks",
     desc_zh: "覆盖 iOS 免登录跳转、安卓 Play 认证与扫脸报 400 错误处理。",
@@ -166,8 +168,8 @@ function formatCompactCount(n) {
 
 export default function DiscoverHome({
   setup,
-  inputRef,
-  prepareSearch,
+  inputRef, discoveryDraft, openInContext,
+  prepareSearch, indexError,
   t,
   items,
   totalSkillsCount,
@@ -176,13 +178,13 @@ export default function DiscoverHome({
   taskCounts = {},
   state,
   update,
-  onOpenRepo,
   onOpenGuide,
   onOpenCatalog,
   onOpenWorkflow,
 }) {
   const zh = state.lang === "zh";
-  const [draftQuery, setDraftQuery] = useState("");
+
+  const [draftQuery, setDraftQuery] = useState(discoveryDraft.current);
   const [focused, setFocused] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [composing, setComposing] = useState(false);
@@ -203,33 +205,40 @@ export default function DiscoverHome({
     [items],
   );
 
-  // 统计学术汇报/PPT 相关真实收录数量，用于第 8 个任务卡角标
-  const slidesCount = useMemo(() => {
-    const re = /\b(?:ppt|pptx|slide|slides|beamer|poster|presentation)\b|汇报|答辩|幻灯片/i;
-    return items.filter((it) =>
-      re.test(`${it.repo || ""} ${it.description || ""} ${it.curated_use_zh || ""} ${(it.topics || []).join(" ")}`),
-    ).length;
-  }, [items]);
-
+  const slidesCount = useMemo(() =>
+    filterItems(items, catalogState(state, {stage: "slides"})).length, [items, state]);
+  const [preferClient, setPreferClient] = useState(false);
+  const [clientId, setClientId] = useState("");
+  useEffect(() => {
+    if (state.repo) return;
+    try { setClientId(localStorage.getItem("prs-install-client") || ""); } catch { /* local preferences unavailable */ }
+  }, [state.repo]);
+  const client = AGENT_PLATFORMS.find(a => a.id === clientId);
   const featuredCards = useMemo(
     () =>
       FEATURED_DISCOVER_SKILLS.map((card) => {
         const live = repoMap.get(card.repo.toLowerCase());
         return {
           ...card,
+          compatible: Boolean(live && client && detectAgents(live).includes(client.id)),
           stars: live?.stars || 0,
           installs: Number(live?.install_count || live?.skills_sh_installs || 0),
           delta7: Number(live?.star_delta_7d || 0),
         };
-      }),
-    [repoMap],
+      }).sort((a,b) => preferClient ? Number(b.compatible) - Number(a.compatible) : 0),
+    [repoMap, preferClient, client],
   );
 
+  const flowId = /meta\s*分析|生信|医学文献/i.test(draftQuery) ? "biomed"
+    : /实证论文|经管论文/.test(draftQuery) ? "econ"
+    : /返修|大修|sci投稿/i.test(draftQuery) ? "sci"
+    : /毕业论文|学位论文/.test(draftQuery) ? "thesis" : "";
+  const flow = RESEARCH_WORKFLOWS.find(w => w.id === flowId);
   const handleSubmitSearch = (e) => {
     e?.preventDefault?.();
     if (composing) return;
     const q = draftQuery.trim();
-    trackEvent("discover_search_submit", { query: q || "(all)" });
+    trackEvent("discover_search_submit", { hasQuery: Boolean(q) });
     onOpenCatalog({ query: q });
   };
 
@@ -280,7 +289,7 @@ export default function DiscoverHome({
             <>
               <span aria-hidden="true">·</span>
               <span>
-                {zh ? "近期活跃 " : "Active "}
+                {zh ? "近 30 天更新 " : "Active "}
                 <b>{recentCount}</b>
               </span>
             </>
@@ -307,7 +316,7 @@ export default function DiscoverHome({
               ref={inputRef}
               autoComplete="off"
               role="combobox"
-              aria-expanded={focused && !composing && expanded && Boolean(draftQuery.trim())}
+              aria-expanded="false"
               value={draftQuery}
               onFocus={() => {
                 prepareSearch?.();
@@ -317,6 +326,7 @@ export default function DiscoverHome({
               onBlur={() => setFocused(false)}
               onClick={() => setExpanded(true)}
               onChange={e => {
+                discoveryDraft.current = e.target.value;
                 setDraftQuery(e.target.value);
                 setExpanded(true);
               }}
@@ -339,8 +349,8 @@ export default function DiscoverHome({
             {focused && !composing && (
               <React.Suspense fallback={null}>
                 <SearchSuggestions
-                  discovery
-                  indexPending={Boolean(prepareSearch)}
+                  discovery openInContext={openInContext} flow={flow} onOpenWorkflow={onOpenWorkflow}
+                  indexPending={Boolean(prepareSearch) && !indexError}
                   state={{ ...state, query: draftQuery }}
                   {...{ items, update, t, focused, expanded, keyHandler, inputRef }}
                   expand={() => setExpanded(true)}
@@ -349,6 +359,9 @@ export default function DiscoverHome({
               </React.Suspense>
             )}
           </div>
+          {indexError && <button className="discover-quick-chip" type="button" onClick={prepareSearch}>
+            {zh ? "暂时仅搜索主目录 · 重试加载子技能" : "Catalog only · Retry sub-skills"}
+          </button>}
           <div className="discover-quick-hints">
             <span>{zh ? "常搜：" : "Popular:"}</span>
             {QUICK_HINTS[zh ? "zh" : "en"].map((chip) => (
@@ -406,6 +419,10 @@ export default function DiscoverHome({
             </span>
           </div>
           <div className="discover-section-controls">
+            {client && <button type="button" className="guides-crumb-back" aria-pressed={preferClient}
+              onClick={() => setPreferClient(v => !v)}>
+              {preferClient ? "✓ " : ""}{client.label}{zh ? " 优先" : " first"}
+            </button>}
             {state.favorites.length > 0 && (
               <button
                 type="button"
@@ -430,6 +447,7 @@ export default function DiscoverHome({
         <div className="discover-skills-grid">
           {featuredCards.map((card, idx) => {
             const saved = state.favorites.includes(card.repo);
+            const sample = outputCase(card.repo);
             const glyph = CARD_GLYPHS[card.previewType] || CARD_GLYPHS.table;
             return (
               <article
@@ -439,7 +457,7 @@ export default function DiscoverHome({
                 data-testid="discover-skill-card"
                 onClick={() => {
                   trackEvent("discover_open_skill", { repo: card.repo });
-                  onOpenRepo(card.repo);
+                  openInContext(card.repo, featuredCards.map(f => repoMap.get(f.repo.toLowerCase())).filter(Boolean));
                 }}
               >
                 <div className="discover-card-header">
@@ -466,7 +484,15 @@ export default function DiscoverHome({
                 </div>
 
                 <div className="discover-spec-wrap">
-                  <SkillPreviewVisual type={card.previewType} lang={state.lang} />
+                  {sample ? (
+                    <div className="case-thumb">
+                      <span>{sample.label[zh ? 0 : 1]}</span>
+                      {sample.pages.slice(0, 2).map((file, i) => (
+                        <img key={file} loading="lazy" src={caseFile(sample, file)}
+                          alt={i ? "" : sample.title[zh ? 0 : 1]} />
+                      ))}
+                    </div>
+                  ) : <SkillPreviewVisual type={card.previewType} lang={state.lang} />}
                 </div>
 
                 <p className="discover-card-desc">
@@ -483,7 +509,7 @@ export default function DiscoverHome({
                         ? "英文 SCI"
                         : "English SCI"}
                   </span>
-                  <span className="discover-mini-tag">{card.platform}</span>
+                  <span className="discover-mini-tag">{preferClient && card.compatible ? client.label : card.platform}</span>
                   {setup?.[card.repo]?.[state.lang]?.map(label => (
                     <span key={label} className="discover-mini-tag">{label}</span>
                   ))}

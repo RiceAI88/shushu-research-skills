@@ -106,7 +106,7 @@ export const translations = {
     recommendationReason: "推荐理由：",
     pickAudience: "适合：",
     pickSource: "查看推荐依据原文",
-    pickDocsOnly: "依据项目文档整理，未经本站实测。",
+    pickDocsOnly: "根据项目文档整理。",
     transparencyTitle: "榜单与数据说明",
     rankingBasis: "排名依据：",
     rankingBasisCopy:
@@ -120,7 +120,7 @@ export const translations = {
     viewUpstreamHistory: "查看原项目历史数据快照",
     contentBasis: "简介与精选依据",
     contentBasisCopy:
-      "简介直接展示 GitHub 仓库作者填写的原始 Description，不另行翻译或改写。精选基于项目文档，未表示本站已实测。仅核对过的安装命令支持复制，其余链接至项目说明。",
+      "项目原文来自 GitHub，中文简介和精选推荐参考项目文档。仅核对过的安装命令支持复制，其余链接至项目说明。",
     statusPublicApi:
       "更新状态来自 GitHub Actions 公开 API，页面加载时查询；接口不可用时显示未知。状态反映数据更新任务，不代表站点部署已完成。",
     dataUpdated: "数据更新于",
@@ -178,7 +178,7 @@ export const translations = {
     viewCard: "卡片",
     favoritesOnly: "仅看收藏",
     recentOnly: "最近看过",
-    activeOnly: "仅看活跃维护",
+    activeOnly: "排除疑似停更",
     curatedPacks: "课题组工具包",
     exportFav: "导出收藏",
     tableTitle: "今日榜单",
@@ -409,7 +409,7 @@ export const translations = {
     recommendationReason: "Why try it: ",
     pickAudience: "For: ",
     pickSource: "Read recommendation source",
-    pickDocsOnly: "Based on project documentation; not tested hands-on here.",
+    pickDocsOnly: "Based on project documentation.",
     transparencyTitle: "Ranking and data notes",
     rankingBasis: "Ranking:",
     rankingBasisCopy:
@@ -423,7 +423,7 @@ export const translations = {
     viewUpstreamHistory: "View original history snapshot",
     contentBasis: "Summaries and editorial sources",
     contentBasisCopy:
-      "Descriptions are shown as written by repository authors in GitHub, without translation or rewriting. Picks are based on documentation, not hands-on testing. Only reviewed installation commands can be copied; other entries link to project instructions.",
+      "Descriptions are shown as written by repository authors in GitHub, without translation or rewriting. Picks are based on documentation. Only reviewed installation commands can be copied; other entries link to project instructions.",
     statusPublicApi:
       "Status comes from the public GitHub Actions API at page load; unavailable results are unknown. It describes the data update job, not completion of website deployment.",
     dataUpdated: "Data updated",

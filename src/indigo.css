@@ -8519,6 +8519,7 @@ html body .repository-card .card-growth strong {
   color: var(--prs-primary);
 }
 html body .repository-card .card-foot {
+  min-height: 22px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -13648,6 +13649,7 @@ html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-c
   font-size: 13px;
   color: var(--prs-muted);
 }
+.suggest-source {display:block; font-size:11px; color:var(--prs-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .discover-search-box .search-popup ul { max-height: min(340px, 42dvh); }
 .discover-search-box .search-popup [role="option"]:is(:hover, [aria-selected="true"]) {
   background: var(--prs-tag-bg);
@@ -13688,8 +13690,9 @@ html body .studio.atlas-page .hero.hero-centered.is-catalog-compact h1.catalog-c
   cursor: pointer;
 }
 @media (max-width: 560px) {
-  .discover-search-box .search-suggestion-hint span { display: none; }
-  .discover-search-box .search-suggestion-hint button { width: 100%; }
+  .discover-search-box .search-suggestion-hint span:not(.corrected) { display: none; }
+  .discover-search-box .search-suggestion-hint .corrected {overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; text-align:left; margin-right:8px;}
+  .discover-search-box .search-suggestion-hint button { margin-inline-start: auto; flex-shrink: 0; }
   .discover-search-box .search-popup [role="option"] { padding: 8px; }
 }
 .discover-hero-studio .discover-search-submit {
@@ -14612,4 +14615,49 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
 /* 吸顶时建议列表在筛选工具栏下方展开，不遮挡专业选择器。 */
 .sticky-search-active .sticky-search-slot .search-popup {
   top: var(--ranking-filter-height);
+}
+
+/* The previews are light paper artifacts even in dark mode. */
+.case-thumb, .case-zoom {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--prs-border);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.case-thumb { height: 126px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.case-thumb span {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 10px;
+  color: #656560;
+  background: #fff;
+}
+.case-thumb img { width: 96%; height: 98px; object-fit: contain; margin-top: 18px; }
+.case-zoom { cursor: zoom-in; }
+.output-case img { display: block; width: 100%; max-height: 72vh; object-fit: contain; }
+.output-case p { margin: 12px 0; font-size: 13px; line-height: 1.65; color: var(--prs-body); }
+.output-case details { margin-top: 12px; font-size: 12px; overflow-wrap: anywhere; }
+.output-case summary { cursor: pointer; color: var(--prs-muted); }
+.output-case a { color: var(--prs-text); text-decoration: underline; text-underline-offset: 3px; }
+.case-pages, .case-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.case-pages { justify-content: center; }
+.output-case dialog {
+  width: min(94vw, 1100px);
+  max-height: 94dvh;
+  margin: auto;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #222;
+}
+.output-case dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.output-case dialog button, .case-pages button {
+  color: inherit; background: none; border: 0; padding: 10px; cursor: pointer;
 }

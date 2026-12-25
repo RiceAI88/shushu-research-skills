@@ -1,0 +1,22 @@
+# Source: Huang et al., arXiv:1608.06993v5, p.6, Table 3.
+# Run beside data.csv with Python 3.13 and matplotlib 3.11.2.
+import csv
+import matplotlib.pyplot as plt
+from matplotlib.ticker import FormatStrFormatter
+with open('data.csv', encoding='utf-8') as f:
+    rows = list(csv.DictReader(f))
+x, single, ten = zip(*[list(map(float, row.values())) for row in rows])
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'axes.linewidth':2,
+                     'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
+fig, ax = plt.subplots(figsize=(8,4.5), layout='constrained')
+for series, style, color, label, dy in [(single,'s--','#B64342','Single crop',9),
+                                         (ten,'o-','#0F4D92','10 crops',-20)]:
+    ax.plot(x,series,style,color=color,lw=2.5,ms=8,label=label)
+    for i,j in zip(x,series):
+        ax.annotate(f'{j:.2f}',(i,j),xytext=(0,dy),textcoords='offset points',
+                    color=color,ha='center',fontsize=12)
+ax.set(xticks=x,xlim=(106,278),ylim=(20,26),xlabel='DenseNet depth',ylabel='ImageNet Top-1 error (%)')
+ax.xaxis.set_major_formatter(FormatStrFormatter('%d'))
+ax.legend(frameon=False,loc='upper right')
+fig.savefig('figure.pdf')
+fig.savefig('preview.png',dpi=150)

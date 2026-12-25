@@ -125,4 +125,5 @@ test("local previews and automated production visits never load the tracker", as
   await page.goto(site);
   await expect(page.getByTestId("repo-card").first()).toBeVisible();
   expect(requests).toBe(0);
+  await page.unrouteAll({ behavior: "wait" });
 });

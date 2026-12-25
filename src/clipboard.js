@@ -9,8 +9,10 @@ export async function copyText(text) {
     textarea.style.opacity = "0";
     document.body.appendChild(textarea);
     textarea.select();
-    const copied = document.execCommand("copy");
-    textarea.remove();
-    if (!copied) throw Error("Clipboard unavailable");
+    try {
+      if (!document.execCommand("copy")) throw Error("Clipboard unavailable");
+    } finally {
+      textarea.remove();
+    }
   }
 }

@@ -48,12 +48,13 @@ export function SearchBox({
   function commit(value) {
     setDraft(value);
     setExpanded(true);
-    update((previous) => ({ ...previous, query: value }));
+    update((previous) => ({ ...previous, literal: false, query: value }));
   }
   const Element = compact ? "div" : Reveal;
   return (
     <Element
       {...(!compact ? { kind: "quiet", order: 2 } : {})}
+      data-clarity-mask="true"
       className={`hero-search${compact ? " compact-search" : ""}`}
       inert={inactive || undefined}
       aria-hidden={inactive || undefined}
@@ -67,6 +68,7 @@ export function SearchBox({
         <input
           ref={inputRef}
           id={inputId}
+          aria-expanded="false"
           type="search"
           className="ant-input"
           autoComplete="off"

@@ -212,7 +212,8 @@ test("static skill SEO page, auto preview for new repos, direct web prompt, and 
   await expect(drawer).toContainText("YuanZHAO321/Scientific-Writing-zh");
   const autoPreview = drawer.getByTestId("output-preview-card");
   await expect(autoPreview).toBeVisible();
-  await expect(autoPreview).toContainText("典型场景示意");
+  await expect(autoPreview.locator(".output-preview-title")).not.toBeEmpty();
+  await expect(autoPreview).not.toContainText("示意");
   await expect(drawer.getByTestId("web-ai-helper")).toHaveCount(0);
   await expect(drawer.getByTestId("drawer-zhi1ke-tip")).toBeVisible();
 

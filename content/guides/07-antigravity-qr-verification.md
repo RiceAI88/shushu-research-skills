@@ -3,11 +3,11 @@ slug: antigravity-qr-verification
 order: 8
 group: 账号与验证
 card_title: 反重力 Verify 扫码/扫脸通关
-badge: 实测有效
-card_desc: 登录 Antigravity 弹出 Verify 要求扫码或扫脸？苹果与安卓两套实测通过方法
+badge: iOS / Android
+card_desc: 登录 Antigravity 弹出 Verify 要求扫码或扫脸？苹果与安卓操作步骤
 cover: guides/cover-antigravity-qr.jpg
 title: 被 Antigravity 弹 Verify 扫码/扫脸卡疯了？苹果/安卓亲测通关反重力身份验证！
-summary: 登录 Google Antigravity（反重力）时卡在 Further action is required 页面，点 Verify 后要求扫码或手机自拍扫脸，扫完卡死、点扫脸还报 400 错误？下面给出苹果和安卓两套实测有效的通关方法。
+summary: 登录 Google Antigravity（反重力）时卡在 Further action is required 页面，点 Verify 后要求扫码或手机自拍扫脸，扫完卡死、点扫脸还报 400 错误？下面给出苹果和安卓各自的操作步骤。
 reading_time: 5 分钟
 updated: 2026-12-22
 ---
@@ -63,4 +63,4 @@ updated: 2026-12-22
 ![Google 登录页实录：在纯净 Chrome 配置文件或无痕窗口中仅登录目标 Google 账号，避免多账号串号触发 400 错误](guides/google-signin-page.png)
 
 > [!TIP]
-> 登录通过后，记得把代理节点固定在单一地区（美/日/新），不要频繁跨国切换，能避免反复再弹 Verify。如果依然卡住，也可以 **[点击这里扫码进交流群](#community)** 问问同专业同学的实测节点。
+> 登录通过后，记得把代理节点固定在单一地区（美/日/新），不要频繁跨国切换，能避免反复再弹 Verify。如果依然卡住，也可以 **[点击这里扫码进交流群](#community)** 问问其他同学是怎么处理的。

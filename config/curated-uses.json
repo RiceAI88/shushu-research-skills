@@ -60,7 +60,7 @@
     "use_en": "Download, verify, and read academic PDFs via authorized university library/WebVPN sessions"
   },
   "baikemark/happy-figure-skill": {
-    "use_zh": "根据论文研究内容自动生成结构化科研配图与示意图绘图提示词",
+    "use_zh": "根据研究内容编写科研配图提示词",
     "use_en": "Generate structured scientific illustration prompts from manuscript content"
   },
   "biotender-max/awesome-bio-agent-skills": {
@@ -372,7 +372,7 @@
     "use_en": "End-to-end paper system from ideation and SSH experiments to LaTeX compilation"
   },
   "qwwzdyj/aia-academic-illustrator-": {
-    "use_zh": "从论文摘要自动规划逻辑架构并渲染顶会标准科研示意图",
+    "use_zh": "根据论文摘要梳理研究思路，绘制方法框图",
     "use_en": "Architect-to-renderer agent generating CVPR/NeurIPS style academic diagrams"
   },
   "reducttech/paperskill": {
@@ -528,7 +528,7 @@
     "use_en": "Field-agnostic academic writing, revision, and journal-specific submission skill"
   },
   "wenyuchiou/zotero-skills": {
-    "use_zh": "通过自然语言编程管理 Zotero 文献库：检索、归类、批注与整理",
+    "use_zh": "通过本地与 Web API 管理 Zotero 标签、笔记和重复条目",
     "use_en": "Programmatically search, classify, annotate, and organize Zotero libraries"
   },
   "wp-a/nature-academic-search": {
@@ -590,5 +590,8 @@
   "zjunlp/sciatlas": {
     "use_zh": "面向自动化科研探索与研究点子挖掘的大规模学术知识图谱",
     "use_en": "Large-scale scholarly knowledge graph for automated scientific discovery"
+  },
+  "nanogenomic/nerfaudit": {
+    "use_zh": "检查编程助手是否削弱测试或遗漏实现"
   }
 }

@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import { tabKeys } from "./tabKeys";
+import React, { useMemo } from "react";
 import { motion } from "motion/react";
 import { trackEvent } from "../analytics";
 
@@ -10,10 +11,10 @@ export default function LeaderboardPage({
   items,
   lang = "zh",
   onOpenRepo,
-  onOpenCatalog,
+  onOpenCatalog, board, setBoard,
 }) {
   const zh = lang === "zh";
-  const [board, setBoard] = useState("rising");
+
 
   const skillsOnly = useMemo(
     () => items.filter((it) => it.repository_kind === "skill"),
@@ -51,10 +52,10 @@ export default function LeaderboardPage({
       },
       stars: {
         id: "stars",
-        label_zh: "总星标权威榜",
+        label_zh: "总星标榜",
         label_en: "Most Starred",
-        desc_zh: "经过上万名科研人员检验的头部高星项目，闭眼入不易踩坑。",
-        desc_en: "Most trusted, highest-starred research Skills across GitHub.",
+        desc_zh: "按 GitHub Stars 总数排序，热度不代表适用性。",
+        desc_en: "Highest-starred research Skills across GitHub.",
         sortKey: "stars",
         list: topStars,
       },
@@ -100,7 +101,7 @@ export default function LeaderboardPage({
         </button>
       </header>
 
-      <div className="workflow-tab-strip" role="tablist" aria-label={zh ? "榜单维度切换" : "Leaderboard tabs"}>
+      <div className="workflow-tab-strip" role="tablist" onKeyDown={tabKeys} aria-label={zh ? "榜单维度切换" : "Leaderboard tabs"}>
         {Object.values(boards).map((b) => {
           const isActive = board === b.id;
           return (
@@ -108,7 +109,7 @@ export default function LeaderboardPage({
               key={b.id}
               type="button"
               role="tab"
-              aria-selected={isActive}
+              aria-selected={isActive} tabIndex={isActive ? 0 : -1}
               className={`workflow-pill${isActive ? " is-active" : ""}`}
               onClick={() => {
                 setBoard(b.id);
@@ -135,10 +136,14 @@ export default function LeaderboardPage({
             <article
               key={item.repo}
               className="leaderboard-row discover-stagger"
+              role="button" tabIndex={0}
+              onKeyDown={e => {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); }
+              }}
               style={{ "--stagger": Math.min(idx, 8) }}
               onClick={() => {
                 trackEvent("open_leaderboard_skill", { board, repo: item.repo, rank });
-                onOpenRepo(item.repo);
+                onOpenRepo(item.repo, activeBoard.list);
               }}
             >
               <span className={`leaderboard-rank${rank <= 3 ? " is-top" : ""}`}>
@@ -154,8 +159,8 @@ export default function LeaderboardPage({
                 </p>
               </div>
               <div className="leaderboard-metrics">
-                <span className="leaderboard-stars">★ {fmtNum(item.stars)}</span>
-                {item.has_7d_baseline && item.star_delta_7d > 0 && (
+                <span className="leaderboard-stars">{board === "newest" ? item.first_seen_date || item.first_seen_at?.slice(0,10) : "★ " + fmtNum(item.stars)}</span>
+                {board === "rising" && item.has_7d_baseline && item.star_delta_7d > 0 && (
                   <span className="leaderboard-delta">+{fmtNum(item.star_delta_7d)} / 7d</span>
                 )}
               </div>

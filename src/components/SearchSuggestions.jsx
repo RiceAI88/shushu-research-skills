@@ -1,8 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { catalogState, filterItems } from "../domain";
+import { trackEvent } from "../analytics";
+import { FEATURED_DISCOVER_SKILLS } from "../discoverData";
 import { SearchHighlight } from "./SearchHighlight";
-
-const RECENT_QUERIES_KEY = "ars-recent-queries";
 
 // 高频科研痛点直达词：仅在用户点击搜索框且未输入时展开，不占用首页任何视觉留白
 const QUICK_PAIN_QUERIES = {
@@ -29,39 +29,12 @@ const QUICK_PAIN_QUERIES = {
   ],
 };
 
-function readRecentQueries() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(RECENT_QUERIES_KEY) || "[]");
-    return Array.isArray(parsed)
-      ? parsed.filter((s) => typeof s === "string" && s.trim().length >= 2).slice(0, 5)
-      : [];
-  } catch {
-    return [];
-  }
-}
-
-export function saveRecentQuery(raw) {
-  const clean = String(raw || "").trim();
-  if (clean.length < 2) return;
-  try {
-    const prev = readRecentQueries().filter(
-      (x) => x.toLowerCase() !== clean.toLowerCase(),
-    );
-    localStorage.setItem(
-      RECENT_QUERIES_KEY,
-      JSON.stringify([clean, ...prev].slice(0, 5)),
-    );
-  } catch {
-    /* ignore */
-  }
-}
-
 export default function SearchSuggestions({
   state,
   update,
   items,
   allItems = items,
-  discovery = false,
+  discovery = false, openInContext, flow, onOpenWorkflow,
   indexPending = false,
   taskOptions = [],
   taskIds,
@@ -111,7 +84,7 @@ export default function SearchSuggestions({
           .map((task) => ({ ...task, kind: "task" })),
         ...results.slice(0, 5).map((item) => ({
           id: item.repo,
-          label: item.repo,
+          label: !discovery ? item.repo : (zh && FEATURED_DISCOVER_SKILLS.find(f => f.repo === item.repo)?.title_zh) || item.repo.split("/").pop(),
           item,
           kind: "repo",
         })),
@@ -147,6 +120,7 @@ export default function SearchSuggestions({
   useLayoutEffect(() => {
     const input = inputRef.current;
     if (!input) return;
+    input.setAttribute("aria-expanded", String(open));
     input.setAttribute("aria-autocomplete", "list");
     if (open) input.setAttribute("aria-controls", "search-suggestions");
     else input.removeAttribute("aria-controls");
@@ -154,13 +128,34 @@ export default function SearchSuggestions({
       input.setAttribute("aria-activedescendant", `search-option-${active}`);
     else input.removeAttribute("aria-activedescendant");
     return () => {
+      input.setAttribute("aria-expanded","false");
       input.removeAttribute("aria-controls");
       input.removeAttribute("aria-activedescendant");
     };
   }, [open, active, activeOption, inputRef]);
 
+  useLayoutEffect(() => {
+    if (!open || !discovery) return;
+    const viewport = window.visualViewport;
+    const fit = () => {
+      const list = listRef.current;
+      if (!list) return;
+      const space = (viewport?.height || innerHeight) + (viewport?.offsetTop || 0) - list.getBoundingClientRect().top;
+      list.style.maxHeight = Math.max(72, Math.min(340, space - (flow ? 108 : 68))) + "px";
+    };
+    fit();
+    viewport?.addEventListener("resize", fit);
+    viewport?.addEventListener("scroll", fit);
+    return () => {
+      viewport?.removeEventListener("resize", fit);
+      viewport?.removeEventListener("scroll", fit);
+    };
+  }, [open, discovery, flow]);
+  const workflowLink = flow && <button type="button" className="discover-quick-chip"
+    onPointerDown={e => e.preventDefault()} onClick={() => onOpenWorkflow(flow.id)}>
+    {zh ? "工作流 · " + flow.name_zh : "Workflow · " + flow.name_en} →
+  </button>;
   function choose(option) {
-    if (state.query.trim().length >= 2) saveRecentQuery(state.query);
     dismiss();
     setActive(-1);
     if (option.kind === "task") {
@@ -170,7 +165,9 @@ export default function SearchSuggestions({
         task: option.id,
         category: "all",
       }));
-    } else update((previous) => ({ ...previous, repo: option.id }));
+    } else if (discovery) openInContext(option.id, results);
+    else update((previous) => ({ ...previous, repo: option.id }));
+    if (option.kind === "repo") trackEvent("search_open_result", {source: discovery ? "home" : "catalog"});
   }
 
   function keyDown(event) {
@@ -186,7 +183,6 @@ export default function SearchSuggestions({
             : previous - 1,
       );
     } else if (event.key === "Enter") {
-      if (state.query.trim().length >= 2) saveRecentQuery(state.query);
       if (activeOption) {
         event.preventDefault();
         choose(activeOption);
@@ -213,6 +209,9 @@ export default function SearchSuggestions({
           {indexPending
             ? (zh ? "正在搜索子技能…" : "Searching sub-skills…")
             : (zh ? "没有找到匹配的 Skill，试试更短的关键词" : "No matches. Try a shorter search.")}
+          {workflowLink}
+          {!indexPending && <button className="discover-quick-chip" type="submit"
+            onPointerDown={e => e.preventDefault()}>{zh ? "查看相关任务与筛选建议 →" : "Explore related tasks →"}</button>}
         </div>
       )}
       {open && (
@@ -249,6 +248,10 @@ export default function SearchSuggestions({
                     )}
                   </small>
                 </div>
+                {discovery && <small className="suggest-source">
+                  {option.label === option.item.repo.split("/").pop()
+                    ? "@" + option.item.repo.split("/")[0] : option.item.repo}
+                </small>}
                 {(zh && option.item?.curated_use_zh
                   ? option.item.curated_use_zh
                   : option.item?.description) && (
@@ -266,10 +269,17 @@ export default function SearchSuggestions({
               </li>
             ))}
           </ul>
+          {workflowLink}
           <div className="search-suggestion-hint">
-            <span>{matchedQuery
+            {discovery && matchedQuery ?
+              <button type="button" className="corrected" title={zh ? "按原词查找" : "Use original query"}
+                onPointerDown={e => e.preventDefault()}
+                onClick={() => update(s => catalogState(s, {query:state.query, literal:true}))}>
+                {zh ? "按 " + matchedQuery + " 匹配 · 撤销" : matchedQuery + " · Undo"}
+              </button> :
+            <span className={matchedQuery ? "corrected" : ""}>{matchedQuery
               ? (zh ? "相近结果：" : "Closest match: ") + matchedQuery
-              : t("searchSuggestionHint")}</span>
+              : t("searchSuggestionHint")}</span>}
             {discovery && (
               <button
                 type="submit"

@@ -75,9 +75,12 @@ function stripAuditHashesForClient() {
             ];
           }
         }
+        // Use the versioned catalog order instead of shipping repository names twice.
+        const { items, metadata } = JSON.parse(readFileSync("data/rankings.json", "utf8"));
         return JSON.stringify({
           disciplines: parsed.disciplines,
-          profiles: compactProfiles,
+          generatedAt: metadata.generated_at,
+          rows: items.map(({ repo }) => compactProfiles[repo.toLowerCase()] || null),
         });
       }
       if (id.endsWith("config/editorial.json?contexts")) {

@@ -23,12 +23,8 @@ export function OutputPreviewCard({ item, lang = "zh" }) {
         </span>
         <span className="output-preview-badge">
           {preview.isCurated
-            ? zh
-              ? "典型效果示意 · 依据官方文档"
-              : "Workflow preview · From docs"
-            : zh
-              ? "典型场景示意 · 按任务类型匹配"
-              : "Typical workflow · Task-matched"}
+            ? zh ? "依据官方文档" : "From project docs"
+            : zh ? "按任务类型匹配" : "Matched by task"}
         </span>
       </div>
 

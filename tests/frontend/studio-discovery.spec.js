@@ -183,3 +183,152 @@ test.describe("touch search", () => {
     await expect(page.getByRole("dialog")).toContainText("figures4papers");
   });
 });
+
+test("single suggestion stays scoped; back restores draft; the full catalog clears restrictions", async ({page}) => {
+  await page.goto("./");
+  const input = page.getByTestId("discover-search-input");
+  await input.fill("figures4papers");
+  await expect(page.locator(".search-suggestion-hint")).toContainText("1 条结果");
+  await page.getByRole("option").first().click();
+  await expect(page.getByTestId("detail-position")).toHaveText("1 / 1");
+  await expect(page.getByTestId("detail-next")).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await input.fill("帮我写文献综述");
+  await input.press("Enter");
+  await expect(page.locator(".repo-title").first()).toBeVisible();
+  await page.goBack();
+  await expect(input).toHaveValue("帮我写文献综述");
+  await page.goto("./#section=ranking&active=1&recent=1&web=1");
+  await page.locator(".catalog-back-pill").click();
+  await page.getByTestId("discover-view-all").click();
+  await expect(page.locator(".catalog-compact-stats")).toContainText("共");
+  await expect(page).not.toHaveURL(/(active|recent|web)=1/);
+});
+
+test("workflow and leaderboard persist, keyboard navigation follows each source", async ({page}) => {
+  await page.goto("./");
+  await page.getByTestId("discover-search-input").fill("医学文献");
+  await page.getByRole("button", {name:/工作流 · 医学/}).click();
+  await page.reload();
+  await expect(page.locator(".workflow-tab-strip [aria-selected=true]")).toContainText("医学");
+  await page.locator(".workflow-step-cta").first().click();
+  await expect(page.getByTestId("detail-position")).toHaveText("1 / 4");
+  await page.getByTestId("detail-next").click();
+  await expect(page.getByTestId("detail-position")).toHaveText("2 / 4");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await page.getByTestId("tab-leaderboard").click();
+  await page.locator(".workflow-tab-strip [role=tab]").first().press("End");
+  await expect(page).toHaveURL(/board=newest/);
+  await page.reload();
+  await expect(page.locator(".workflow-tab-strip [aria-selected=true]")).toHaveText("最新收录榜");
+  await page.locator(".leaderboard-row").first().press("Enter");
+  await expect(page.getByTestId("detail-position")).toHaveText("1 / 15");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".leaderboard-row").first()).toBeFocused();
+});
+
+test("guides rank the requested setup tutorial above casual mentions", async ({page}) => {
+  await page.goto("./#section=guides");
+  for (const q of ["怎么安装 Codex", "Codex 安装", "安装 Codex"]) {
+    await page.getByTestId("guides-search-input").fill(q);
+    await expect(page.locator(".guides-blog-card").first()).toContainText(/Codex.*安装/);
+  }
+});
+
+test("a short visual viewport keeps correction and submit visible", async ({page}) => {
+  await page.setViewportSize({width:390,height:490});
+  await page.goto("./");
+  const input = page.getByTestId("discover-search-input");
+  await input.fill("zotreo");
+  await expect(page.locator(".corrected")).toContainText(/zotero/i);
+  await expect(page.locator(".search-suggestion-hint [type=submit]")).toBeInViewport({ratio:1});
+  await input.fill("unmatched-keyword-984767");
+  await expect(page.locator(".search-empty")).toBeVisible();
+  await expect(input).toHaveAttribute("aria-expanded","false");
+});
+
+test("English tablet header and client preference leave the full grid accessible",async ({page})=>{
+  await page.setViewportSize({width:768,height:900});
+  await page.addInitScript(()=>localStorage.setItem("prs-install-client","codex"));
+  await page.goto("./#lang=en");
+  const button=page.getByRole("button",{name:/Codex first/});
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByTestId("discover-skill-card")).toHaveCount(12);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(768);
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed","false");
+});
+
+test("manual copy and optional feedback work without running installation",async ({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,"clipboard",{value:{writeText:async()=>{throw Error("Denied")}}});
+    document.execCommand=()=>false;
+  });
+  await page.goto("./");
+  await page.getByTestId("discover-skill-card").filter({hasText:"figures4papers"}).click();
+  await page.getByTestId("copy-client-install").click();
+  await expect(page.getByLabel("手动复制",{exact:true})).toHaveValue(/figures4papers/);
+  await page.getByText("复制后如何验证安装？").click();
+  await expect(page.getByText(/预期检查点/)).toBeVisible();
+  await page.getByRole("button",{name:"安装失败",exact:true}).click();
+  await expect(page.getByText("谢谢反馈",{exact:true})).toBeVisible();
+});
+
+test("failed subskill chunk leaves the catalog usable and offers recovery",async ({page})=>{
+  await page.route("**/assets/subskills-catalog-*.js",r=>r.abort());
+  await page.goto("./");
+  const input=page.getByTestId("discover-search-input");
+  await input.fill("figures4papers");
+  await expect(page.getByText(/重试加载子技能/)).toBeVisible();
+  await expect(page.getByRole("option").first()).toContainText("figures4papers");
+});
+
+for (const [repo, file, label] of [
+  ["academic-research-skills", "matrix.md", "文献对照表"],
+  ["figures4papers", "figure.pdf", "矢量图"],
+  ["codex-ppt-skill", "report.pptx", "组会 PPT"],
+]) {
+  test(`real output and inputs: ${repo}`, async ({ page }) => {
+    if (file === "report.pptx") await page.setViewportSize({width: 390, height: 844});
+    await page.goto("./");
+    await expect(page.locator(".case-thumb")).toHaveCount(3);
+    const card = page.getByTestId("discover-skill-card").filter({hasText: repo}).first();
+    await card.locator(".discover-title-action").click();
+    const preview = page.getByTestId("drawer-visual-preview");
+    await expect(preview.locator(".usage-scenario-tag")).toHaveText(label);
+    await preview.getByRole("button", {name: "放大预览"}).click();
+    const dialog = preview.locator("dialog");
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => dialog.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    if (file === "report.pptx") {
+      await dialog.getByText("下一页").click();
+      await expect(dialog.locator("img")).toHaveAttribute("src", /page-2.png/);
+      await page.keyboard.press("ArrowRight");
+      await expect(dialog.getByText("3 / 3")).toBeVisible();
+    }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(preview).toBeVisible();
+    await preview.locator("summary").click();
+    await expect(preview.locator('details a[href^="https://github.com/"]')).toHaveAttribute("href", /github.com\/.*\/blob\/[a-f0-9]{40}\//);
+    await expect(preview.locator('details a[href*="arxiv.org/pdf/"]')).toHaveCount(file === "figure.pdf" ? 1 : 3);
+    await expect(preview.locator("details a[download]")).toHaveAttribute("href", "/cases/imagenet.zip");
+    const download = page.waitForEvent("download");
+    await preview.locator("a[download]").first().click();
+    expect((await download).suggestedFilename()).toBe(file);
+    await expect(preview.locator("a[download]").nth(1)).toContainText("原始输入");
+  });
+}
+
+test("PaperBanana keeps the full preview heading without the disclaimer badge", async ({ page }) => {
+  await page.goto("./#section=ranking&view=card&repo=dwzhu-pku%2FPaperBanana");
+  const drawer = page.getByRole("dialog");
+  await expect(drawer.getByTestId("card-cn-summary").first()).toHaveText("根据论文内容自动生成科研配图");
+  const preview = drawer.getByTestId("drawer-visual-preview");
+  await expect(preview.locator(".drawer-visual-head")).toHaveText("典型产出效果预览");
+  await expect(preview.locator(".usage-scenario-tag")).toHaveCount(0);
+  await expect(preview.locator(".drawer-visual-stage")).toBeVisible();
+});

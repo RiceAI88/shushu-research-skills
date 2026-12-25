@@ -17,8 +17,12 @@ export function startAnalytics() {
   }
   started = true;
 
-  // 保留进站时的原始落地路径与推广参数（如 utm_source），避免后续哈希筛选覆盖
-  const entryURL = location.pathname + location.search;
+  // 仅保留落地路径与约定的推广参数。
+  const campaign = new URLSearchParams();
+  for (const [key, value] of new URLSearchParams(location.search)) {
+    if (/^utm_(source|medium|campaign)$/.test(key) && /^[a-z0-9_-]{1,64}$/i.test(value)) campaign.set(key, value);
+  }
+  const entryURL = location.pathname + (campaign.size ? "?" + campaign : "");
 
   // 1. Microsoft Clarity（录屏回放 + 点击/滚动热力图 + 转化事件标记）
   if (CLARITY_PROJECT_ID) {
@@ -29,7 +33,7 @@ export function startAnalytics() {
       };
     window.clarity("set", "entry_url", entryURL);
     if (document.referrer) {
-      window.clarity("set", "entry_referrer", document.referrer);
+      window.clarity("set", "entry_referrer", new URL(document.referrer).origin);
     }
     const clarityScript = document.createElement("script");
     clarityScript.async = true;
@@ -69,6 +73,8 @@ export function startAnalytics() {
 // 统一上报核心转化点击与工具复制行为（同时支持 Clarity 会话事件筛选与 51LA 事件报表）
 export function trackEvent(name, data = {}) {
   if (typeof window === "undefined" || navigator.webdriver || !name) return;
+  // Never forward user-entered text to event providers.
+  data = Object.fromEntries(Object.entries(data).filter(([key]) => !/^(query|q|search|text|prompt|url)$/i.test(key)));
   try {
     if (typeof window.clarity === "function") {
       window.clarity("event", name);

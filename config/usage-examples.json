@@ -88,11 +88,11 @@
     "output_en": "Generates a clear academic deck plan and visually composed PPTX slides."
   },
   "dwzhu-pku/PaperBanana": {
-    "scenario_zh": "学术方法框架图与示意图生成",
+    "scenario_zh": "绘制模型架构图",
     "scenario_en": "Academic method diagram generation",
-    "prompt_zh": "请使用 PaperBanana，根据我这段方法描述：【输入多光谱图像经特征金字塔编码，与文本提示做跨模态注意力融合后输出病灶分割掩码】，生成一张结构清晰、适合放在论文 Section 3 的模型整体架构示意图。",
+    "prompt_zh": "请使用 PaperBanana，根据我这段方法描述：【输入多光谱图像经特征金字塔编码，与文本提示做跨模态注意力融合后输出病灶分割掩码】，生成一张结构清晰、适合放在论文 Section 3 的模型架构图。",
     "prompt_en": "Use PaperBanana to generate a clean Section 3 architecture diagram from this method description: [multispectral image enters an FPN encoder, fuses with text prompts via cross-attention, and outputs lesion masks].",
-    "output_zh": "自动拆解模块关系与数据流向，生成论文级学术架构示意图。",
+    "output_zh": "自动拆解模块关系与数据流向，生成论文级学术架构图。",
     "output_en": "Decomposes modules and data flow into a publication-style academic schematic."
   },
   "larashero3-dotcom/lieflat-charts": {

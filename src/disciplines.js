@@ -1,4 +1,14 @@
 import catalog from "../config/disciplines.json" with { type: "json" };
+if (catalog.rows) {
+  const dataset = globalThis.ACADEMIC_SKILLS_RANKINGS;
+  catalog.profiles = Object.create(null);
+  if (dataset?.metadata?.generated_at === catalog.generatedAt && dataset.items.length === catalog.rows.length) {
+    dataset.items.forEach((item, i) => {
+      const name = item.r || item.repo;
+      if (name && catalog.rows[i]) catalog.profiles[name.toLowerCase()] = catalog.rows[i];
+    });
+  }
+}
 export const DISCIPLINES = catalog.disciplines;
 export function profileFor(item) {
   const entry = catalog.profiles[String(item?.repo || '').toLowerCase()];
