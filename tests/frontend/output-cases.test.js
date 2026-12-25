@@ -9,19 +9,30 @@ import {
   TRUST_LEVELS,
   caseTrustInfo,
 } from "../../src/outputCases.js";
+import { outputCaseDetail } from "../../src/outputCaseDetails.js";
 
-test("all 12 featured Skills have verified cases with pinned commits, prompts, and valid local/CDN artifacts", () => {
-  const samples = FEATURED_DISCOVER_SKILLS.map(({ repo }) => outputCase(repo)).filter(Boolean);
-  assert.equal(samples.length, FEATURED_DISCOVER_SKILLS.length);
-  for (const sample of samples) {
-    assert.match(sample.commit, /^[a-f0-9]{40}$/);
+test("all 12 featured Skills have verified cases with pinned commits, prompts, official tabs, and valid local/CDN artifacts", () => {
+  const entries = FEATURED_DISCOVER_SKILLS.map(({ repo }) => ({
+    repo,
+    sample: outputCase(repo),
+    detail: outputCaseDetail(repo),
+  }));
+  assert.equal(entries.filter((e) => e.sample && e.detail).length, FEATURED_DISCOVER_SKILLS.length);
+  let officialCount = 0;
+  for (const { sample, detail } of entries) {
+    assert.match(detail.commit, /^[a-f0-9]{40}$/);
     assert.ok(TRUST_LEVELS[sample.trustLevel], "valid trustLevel");
     assert.ok(caseTrustInfo(sample, true).short.includes("实测"));
-    assert.ok(sample.source && sample.task.every(Boolean) && sample.result.every(Boolean));
-    assert.ok(Array.isArray(sample.prompt) && sample.prompt.every((p) => p.length > 20), "reproducible prompt");
-    assert.ok(sample.meta?.client && sample.meta?.runtime, "reproducible environment meta");
+    assert.ok(detail.source && detail.task.every(Boolean) && detail.result.every(Boolean));
+    assert.ok(Array.isArray(detail.prompt) && detail.prompt.every((p) => p.length > 20), "reproducible prompt");
+    assert.ok(detail.meta?.client && detail.meta?.runtime, "reproducible environment meta");
+    if (detail.official) {
+      officialCount++;
+      assert.match(detail.official.image, /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@main\/previews\/.*\/official\.webp$/);
+      assert.match(detail.official.sourceUrl, /^https:\/\/github\.com\//);
+    }
     if (sample.storage === "local") {
-      for (const file of [sample.input, sample.output, ...sample.pages, sample.script].filter(Boolean)) {
+      for (const file of [detail.input, detail.output, ...sample.pages, detail.script].filter(Boolean)) {
         const url = /^(?:preview|page-\d+)\.(?:webp|png)$/i.test(file)
           ? casePreviewUrl(sample, file)
           : caseDownloadUrl(sample, file);
@@ -33,8 +44,9 @@ test("all 12 featured Skills have verified cases with pinned commits, prompts, a
       }
     } else {
       assert.match(casePreviewUrl(sample, sample.pages[0]), /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@main\/previews\//);
-      assert.match(caseDownloadUrl(sample, sample.output), /^https:\/\/github\.com\/RiceAI88\/shushu-cases-assets\/releases\/download\//);
+      assert.match(caseDownloadUrl(sample, detail.output), /^https:\/\/github\.com\/RiceAI88\/shushu-cases-assets\/releases\/download\//);
     }
   }
+  assert.equal(officialCount, 4, "4 featured skills carry official README cases");
   assert.equal(outputCase("unknown/tool"), undefined);
 });
