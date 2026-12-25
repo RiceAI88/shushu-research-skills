@@ -159,10 +159,18 @@ export default function LeaderboardPage({
                     if (!sample) return null;
                     const trust = caseTrustInfo(sample, zh);
                     return (
-                      <span className={`case-trust-badge is-${trust.id} is-compact`}>
-                        <i className="case-trust-dot" aria-hidden="true" />
-                        {trust.label}
-                      </span>
+                      <>
+                        {sample.hasOfficial && (
+                          <span className="case-trust-badge is-official is-compact">
+                            <i className="case-trust-dot" aria-hidden="true" />
+                            {zh ? "官方案例" : "Official"}
+                          </span>
+                        )}
+                        <span className={`case-trust-badge is-${trust.id} is-compact`}>
+                          <i className="case-trust-dot" aria-hidden="true" />
+                          {trust.label}
+                        </span>
+                      </>
                     );
                   })()}
                 </div>

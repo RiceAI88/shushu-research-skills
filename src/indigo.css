@@ -14707,8 +14707,14 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 6px;
+  flex-shrink: 0;
+}
+.case-thumb-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   flex-shrink: 0;
 }
 .case-thumb-kind {
