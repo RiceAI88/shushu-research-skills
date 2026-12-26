@@ -1,4 +1,4 @@
-import { OFFICIAL_CASES_BATCH2 } from "./officialCasesBatch2.js";
+import { OFFICIAL_ONLY_REPOS } from "./officialCasesBatch2.js";
 
 // 首屏极简案例索引：仅保留首页卡片与全站筛选必需的轻量字段（< 2 KB gzip），
 // 完整 Prompt / 环境 / 讲稿 / 官方案例全部拆分到 src/outputCaseDetails.js 随详情抽屉懒加载。
@@ -245,42 +245,16 @@ const cases = {
     label: ["统计与 ROC 图", "Stats & ROC"],
     title: ["队列生物标志物 · Mann-Whitney U 检验与 ROC 分析", "Biomarker Cohort · Mann-Whitney U & ROC"],
   },
-  // Top 100 热门项目 · 官方案例索引（完整图文随抽屉懒加载自 outputCaseDetails.js）
-  "hkustdial/supervisor-skills": { id: "supervisor", storage: "cdn", trustLevel: "official", label: ["论文前后对比", "Before / After"] },
-  "aiming-lab/autoresearchclaw": { id: "autoresearchclaw", storage: "cdn", trustLevel: "official", label: ["生成论文样张", "Sample Paper"] },
-  "larashero3-dotcom/lieflat-charts": { id: "lieflat-charts", storage: "cdn", trustLevel: "official", label: ["科研数据可视化", "Data Viz"] },
-  "wubing2023/paperspine": { id: "paperspine", storage: "cdn", trustLevel: "official", label: ["多面板科研图", "Multi-Panel Fig"] },
-  "jihe520/mathmodelagent": { id: "mathmodelagent", storage: "cdn", trustLevel: "official", label: ["数模转会议论文", "Paper Demo"] },
-  "mikubaka88/ccfa-skills": { id: "ccfa-skills", storage: "cdn", trustLevel: "official", label: ["顶会架构图", "Top-Conf Fig"] },
-  "icip-cas/pptagent": { id: "pptagent", storage: "cdn", trustLevel: "official", label: ["自动学术 PPT", "Auto Slides"] },
-  "evoscientist/evoscientist": { id: "evoscientist", storage: "cdn", trustLevel: "official", label: ["顶会论文案例", "Paper Showcase"] },
-  "synthetic-sciences/openscience": { id: "openscience", storage: "cdn", trustLevel: "official", label: ["科研工作台实景", "Workspace"] },
-  "paper2poster/paper2poster": { id: "paper2poster", storage: "cdn", trustLevel: "official", label: ["论文转学术海报", "Academic Poster"] },
-  "poco-ai/agentero": { id: "agentero", storage: "cdn", trustLevel: "official", label: ["文献工作台", "Reading Space"] },
-  "openags/paper-search-mcp": { id: "paper-search-mcp", storage: "cdn", trustLevel: "official", label: ["文献检索演示", "Search Demo"] },
-  "ligphidonk/academic-figure-generator": { id: "academic-figure-gen", storage: "cdn", trustLevel: "official", label: ["方法架构图", "Architecture"] },
-  "evomap/autoresearch": { id: "evomap-autoresearch", storage: "cdn", trustLevel: "official", label: ["实验监控面板", "Pipeline Monitor"] },
-  "zsyggg/paper-craft-skills": { id: "paper-craft", storage: "cdn", trustLevel: "official", label: ["论文插图成品", "Paper Figure"] },
-  "pku-dair/autosci": { id: "autosci", storage: "cdn", trustLevel: "official", label: ["研究脉络树", "Research Tree"] },
-  "917dhj/deeppapernote": { id: "deeppapernote", storage: "cdn", trustLevel: "official", label: ["论文精读笔记", "Reading Note"] },
-  "hang-jin/editaplot": { id: "editaplot", storage: "cdn", trustLevel: "official", label: ["SHAP 科研图表", "SHAP Plot"] },
-  "yjz211/vivid-illustration-skill": { id: "vivid-illustration", storage: "cdn", trustLevel: "official", label: ["顶会系统架构图", "Systems Fig"] },
-  "spark-to-paper-skills/spark-to-paper-skills": { id: "spark-to-paper", storage: "cdn", trustLevel: "official", label: ["生成论文样张", "Sample Paper"] },
-  "cynicalight/neoread": { id: "neoread", storage: "cdn", trustLevel: "official", label: ["双语对照精读", "Bilingual PDF"] },
-  "trae1oung/paper-plot-skills": { id: "paper-plot", storage: "cdn", trustLevel: "official", label: ["顶会图复现", "Figure Repro"] },
-  "crui5in/paper-ppt-agent": { id: "paper-ppt-agent", storage: "cdn", trustLevel: "official", label: ["论文转 PPT", "Paper Slides"] },
 };
 
-// 展开 Top 400 扩展官方案例极简表（80 款，保持首屏包体积极致精简）
-for (const [repoKey, id, zhLabel, enLabel] of OFFICIAL_CASES_BATCH2) {
-  if (!cases[repoKey]) {
-    cases[repoKey] = {
-      id,
-      storage: "cdn",
-      trustLevel: "official",
-      label: [zhLabel, enLabel],
-    };
-  }
+// 103 款纯官方案例仅在首屏注册极简索引，完整标题/标签/图片随抽屉懒加载
+const OFFICIAL_ONLY_SAMPLE = Object.freeze({
+  storage: "cdn",
+  trustLevel: "official",
+  label: ["官方案例", "Official Case"],
+});
+for (const repoKey of OFFICIAL_ONLY_REPOS) {
+  if (!cases[repoKey]) cases[repoKey] = OFFICIAL_ONLY_SAMPLE;
 }
 
 export function outputCase(repo) {

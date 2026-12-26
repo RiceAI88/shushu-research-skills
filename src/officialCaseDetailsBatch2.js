@@ -12,7 +12,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/ai-research-skills/official.webp",
       "sourceUrl": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/main/docs/assets/promo.gif"
-    }
+    },
+    "id": "ai-research-skills",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "jordan-gibbs/hyperresearch": {
     "official": {
@@ -26,7 +31,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/hyperresearch/official.webp",
       "sourceUrl": "https://github.com/jordan-gibbs/hyperresearch/blob/main/assets/how-it-works.gif"
-    }
+    },
+    "id": "hyperresearch",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "mlnlp-world/paper-writing-tips": {
     "official": {
@@ -40,7 +50,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper-writing-tips/official.webp",
       "sourceUrl": "https://github.com/MLNLP-World/Paper-Writing-Tips/blob/main/pics/1.png"
-    }
+    },
+    "id": "paper-writing-tips",
+    "label": [
+      "写作与排版",
+      "Paper & Write"
+    ]
   },
   "jmiao24/paper2agent": {
     "official": {
@@ -54,7 +69,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper2agent/official.webp",
       "sourceUrl": "https://github.com/jmiao24/Paper2Agent/blob/main/assets/claude-code-mcp.png"
-    }
+    },
+    "id": "paper2agent",
+    "label": [
+      "分析与建模",
+      "Data & Model"
+    ]
   },
   "weizhena/deep-research-skills": {
     "official": {
@@ -68,7 +88,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/deep-research-skills/official.webp",
       "sourceUrl": "https://github.com/Weizhena/Deep-Research-skills/blob/master/workflow.png"
-    }
+    },
+    "id": "deep-research-skills",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "llmsresearch/paperbanana": {
     "official": {
@@ -82,7 +107,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/llmsresearch-paperbanana/official.webp",
       "sourceUrl": "https://github.com/llmsresearch/paperbanana/blob/main/assets/img/hero_image.png"
-    }
+    },
+    "id": "llmsresearch-paperbanana",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "memtensor/memmy-agent": {
     "official": {
@@ -96,7 +126,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/memmy-agent/official.webp",
       "sourceUrl": "https://github.com/MemTensor/memmy-agent/blob/main/docs/assets/tui.png"
-    }
+    },
+    "id": "memmy-agent",
+    "label": [
+      "实验复现示例",
+      "Repro Demo"
+    ]
   },
   "aipoch/medical-research-skills": {
     "official": {
@@ -110,7 +145,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/medical-research-skills/official.webp",
       "sourceUrl": "https://github.com/aipoch/medical-research-skills#readme"
-    }
+    },
+    "id": "medical-research-skills",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "mattprusak/autoresearch-genealogy": {
     "official": {
@@ -124,7 +164,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/autoresearch-genealogy/official.webp",
       "sourceUrl": "https://github.com/mattprusak/autoresearch-genealogy/blob/main/assets/family-page.png"
-    }
+    },
+    "id": "autoresearch-genealogy",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "tsinghua-fib-lab/agentsociety": {
     "official": {
@@ -138,7 +183,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/agentsociety/official.webp",
       "sourceUrl": "https://github.com/tsinghua-fib-lab/AgentSociety/blob/main/extension/resources/walkthrough/images/agentsociety2-dual-role.png"
-    }
+    },
+    "id": "agentsociety",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "clawbio/clawbio": {
     "official": {
@@ -152,7 +202,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/clawbio/official.webp",
       "sourceUrl": "https://github.com/ClawBio/ClawBio/blob/main/skills/drug-photo/demo-images/00-00-warfarin.jpg"
-    }
+    },
+    "id": "clawbio",
+    "label": [
+      "分析与建模",
+      "Data & Model"
+    ]
   },
   "light0305/light-science": {
     "official": {
@@ -166,7 +221,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/light-science/official.webp",
       "sourceUrl": "https://github.com/Light0305/Light-Science/blob/master/docs/assets/workflow-v4.png"
-    }
+    },
+    "id": "light-science",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "openlair/dr-claw": {
     "official": {
@@ -180,7 +240,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/dr-claw/official.webp",
       "sourceUrl": "https://github.com/OpenLAIR/dr-claw/blob/main/public/screenshots/screenshot_v1_2.png"
-    }
+    },
+    "id": "dr-claw",
+    "label": [
+      "科研产出示例",
+      "Research Output"
+    ]
   },
   "rss3208/visiomaster": {
     "official": {
@@ -194,7 +259,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/visiomaster/official.webp",
       "sourceUrl": "https://github.com/Rss3208/Visiomaster/blob/main/docs/assets/workflow/visiomaster-workflow.jpg"
-    }
+    },
+    "id": "visiomaster",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "wenyuchiou/academic-writing-skills": {
     "official": {
@@ -208,7 +278,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/academic-writing-skills/official.webp",
       "sourceUrl": "https://github.com/WenyuChiou/academic-writing-skills/blob/main/docs/images/examples/ex1_multipanel_before_en.png"
-    }
+    },
+    "id": "academic-writing-skills",
+    "label": [
+      "论文写作示例",
+      "Writing Demo"
+    ]
   },
   "ar9av/paperorchestra": {
     "official": {
@@ -222,7 +297,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperorchestra/official.webp",
       "sourceUrl": "https://github.com/Ar9av/PaperOrchestra/blob/main/docs/assets/paper-preview.png"
-    }
+    },
+    "id": "paperorchestra",
+    "label": [
+      "写作与排版",
+      "Paper & Write"
+    ]
   },
   "siriusfzh/novaforge": {
     "official": {
@@ -236,7 +316,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/novaforge/official.webp",
       "sourceUrl": "https://github.com/SiriusFzh/NovaForge/blob/main/assets/preview-1.png"
-    }
+    },
+    "id": "novaforge",
+    "label": [
+      "写作与排版",
+      "Paper & Write"
+    ]
   },
   "dr-dumpling/papersearch": {
     "official": {
@@ -250,7 +335,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/papersearch/official.webp",
       "sourceUrl": "https://github.com/dr-dumpling/PaperSearch/blob/main/assets/images/01-overview.png"
-    }
+    },
+    "id": "papersearch",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "xiao24bei/xiaobei-skill": {
     "official": {
@@ -264,7 +354,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/xiaobei-skill/official.webp",
       "sourceUrl": "https://github.com/xiao24bei/xiaobei-skill/blob/main/assets/gallery/case-01-source.png"
-    }
+    },
+    "id": "xiaobei-skill",
+    "label": [
+      "科研产出示例",
+      "Research Output"
+    ]
   },
   "lattice-writer/lattice": {
     "official": {
@@ -278,7 +373,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/lattice/official.webp",
       "sourceUrl": "https://github.com/lattice-writer/lattice/blob/main/docs/images/papers.webp"
-    }
+    },
+    "id": "lattice",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "zimoliao/scholaraio": {
     "official": {
@@ -292,7 +392,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/scholaraio/official.webp",
       "sourceUrl": "https://github.com/ZimoLiao/scholaraio/blob/main/docs/assets/scholaraio.gif"
-    }
+    },
+    "id": "scholaraio",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "federicodeponte/opendraft": {
     "official": {
@@ -306,7 +411,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/opendraft/official.webp",
       "sourceUrl": "https://github.com/federicodeponte/opendraft/blob/master/assets/readme/sample-draft.gif"
-    }
+    },
+    "id": "opendraft",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "leey21/arxiv-translator": {
     "official": {
@@ -320,7 +430,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/arxiv-translator/official.webp",
       "sourceUrl": "https://github.com/Leey21/arxiv-translator/blob/main/images/Install_Examples-Codex.png"
-    }
+    },
+    "id": "arxiv-translator",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "duyunzhoudyz/dyz-med-paper-skills": {
     "official": {
@@ -334,7 +449,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/dyz-med-paper-skills/official.webp",
       "sourceUrl": "https://github.com/duyunzhoudyz/dyz-med-paper-skills/blob/main/docs/assets/medpaper-scan.gif"
-    }
+    },
+    "id": "dyz-med-paper-skills",
+    "label": [
+      "写作与排版",
+      "Paper & Write"
+    ]
   },
   "aristoteleo/pantheonos": {
     "official": {
@@ -348,7 +468,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/pantheonos/official.webp",
       "sourceUrl": "https://github.com/aristoteleo/PantheonOS/blob/main/docs/source/_static/trajectories/heart_merfish_data_overview.jpg"
-    }
+    },
+    "id": "pantheonos",
+    "label": [
+      "分析与建模",
+      "Data & Model"
+    ]
   },
   "cloudwave818/ieee-skills": {
     "official": {
@@ -362,7 +487,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/ieee-skills/official.webp",
       "sourceUrl": "https://github.com/CloudWave818/ieee-skills/blob/main/assets/ieee-skills-overview-zh.png"
-    }
+    },
+    "id": "ieee-skills",
+    "label": [
+      "写作与排版",
+      "Paper & Write"
+    ]
   },
   "moonlit-pages/aigc-detector-rewriter-skill": {
     "official": {
@@ -376,7 +506,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/aigc-detector-rewriter-skill/official.webp",
       "sourceUrl": "https://github.com/Moonlit-Pages/AIGC-Detector-Rewriter-Skill/blob/main/images/aigc-rewrite-result.png"
-    }
+    },
+    "id": "aigc-detector-rewriter-skill",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "qwwzdyj/aia-academic-illustrator-": {
     "official": {
@@ -390,7 +525,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/aia-academic-illustrator/official.webp",
       "sourceUrl": "https://github.com/qwwzdyj/AIA-Academic-Illustrator-/blob/main/frontend/demo_screenshot.png"
-    }
+    },
+    "id": "aia-academic-illustrator",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "aperivue/medsci-skills": {
     "official": {
@@ -404,7 +544,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/medsci-skills/official.webp",
       "sourceUrl": "https://github.com/Aperivue/medsci-skills/blob/v6.9.0/demo/05_msd_amos_spleen/figures/fig1_dice_by_arm.png"
-    }
+    },
+    "id": "medsci-skills",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "exsinger-hub/sivia": {
     "official": {
@@ -418,7 +563,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/sivia/official.webp",
       "sourceUrl": "https://github.com/exsinger-hub/Sivia/blob/main/knowledge-base/overview-hot-domains-2025-26/pairs/cvpr25-vggt/figure.png"
-    }
+    },
+    "id": "sivia",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "runchuan-bu/bioclaw": {
     "official": {
@@ -432,7 +582,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/bioclaw/official.webp",
       "sourceUrl": "https://github.com/Runchuan-BU/BioClaw/blob/main/ExampleTask/1.jpg"
-    }
+    },
+    "id": "bioclaw",
+    "label": [
+      "分析与建模",
+      "Data & Model"
+    ]
   },
   "brycewang-stanford/statspai": {
     "official": {
@@ -446,7 +601,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/statspai/official.webp",
       "sourceUrl": "https://github.com/brycewang-stanford/StatsPAI/blob/main/docs/assets/export-card-xlsx.png"
-    }
+    },
+    "id": "statspai",
+    "label": [
+      "分析与建模",
+      "Data & Model"
+    ]
   },
   "spectrai-initiative/innoscale": {
     "official": {
@@ -460,7 +620,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/innoscale/official.webp",
       "sourceUrl": "https://github.com/SpectrAI-Initiative/InnoScale/blob/main/public/innoscale-flow.png"
-    }
+    },
+    "id": "innoscale",
+    "label": [
+      "科研产出示例",
+      "Research Output"
+    ]
   },
   "scverse/pertpy": {
     "official": {
@@ -474,7 +639,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/pertpy/official.webp",
       "sourceUrl": "https://github.com/scverse/pertpy#readme"
-    }
+    },
+    "id": "pertpy",
+    "label": [
+      "学科专项示例",
+      "Domain Demo"
+    ]
   },
   "faust-donf/beamer-academic": {
     "official": {
@@ -488,7 +658,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/beamer-academic/official.webp",
       "sourceUrl": "https://github.com/Faust-Donf/beamer-academic/blob/main/docs/tikz-architecture.png"
-    }
+    },
+    "id": "beamer-academic",
+    "label": [
+      "汇报与海报",
+      "Slides / Poster"
+    ]
   },
   "openraiser/paperfit": {
     "official": {
@@ -502,7 +677,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperfit/official.webp",
       "sourceUrl": "https://github.com/OpenRaiser/PaperFit/blob/main/plugins/paperfit/assets/paperfit-readme-banner.png"
-    }
+    },
+    "id": "paperfit",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "jihe520/sci-box": {
     "official": {
@@ -516,7 +696,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/sci-box/official.webp",
       "sourceUrl": "https://github.com/jihe520/sci-box/blob/main/docs/cover-diagram.png"
-    }
+    },
+    "id": "sci-box",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "sliday/genealogy-research": {
     "official": {
@@ -530,7 +715,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/genealogy-research/official.webp",
       "sourceUrl": "https://github.com/sliday/genealogy-research/blob/main/docs/research-workflow.webp"
-    }
+    },
+    "id": "genealogy-research",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "shzhao27208/aut_sci_write": {
     "official": {
@@ -544,7 +734,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/aut-sci-write/official.webp",
       "sourceUrl": "https://github.com/ShZhao27208/Aut_Sci_Write/blob/main/examples/examples.png"
-    }
+    },
+    "id": "aut-sci-write",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "o0000-code/paper-search-pro": {
     "official": {
@@ -558,7 +753,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper-search-pro/official.webp",
       "sourceUrl": "https://github.com/O0000-code/paper-search-pro/blob/main/docs/screenshots/discovery-report.png"
-    }
+    },
+    "id": "paper-search-pro",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "sibyl-research-team/autoresearch-sibylsystem": {
     "official": {
@@ -572,7 +772,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/autoresearch-sibylsystem/official.webp",
       "sourceUrl": "https://github.com/Sibyl-Research-Team/AutoResearch-SibylSystem/blob/main/image/sibyl_architecture.png"
-    }
+    },
+    "id": "autoresearch-sibylsystem",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "zouchenzhen/thesis-defense-pptx-skill": {
     "official": {
@@ -586,7 +791,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/thesis-defense-pptx-skill/official.webp",
       "sourceUrl": "https://github.com/zouchenzhen/thesis-defense-pptx-skill/blob/main/examples/minimal_markdown/expected/generated_overview_01.png"
-    }
+    },
+    "id": "thesis-defense-pptx-skill",
+    "label": [
+      "汇报与海报",
+      "Slides / Poster"
+    ]
   },
   "haimbeau1o/thesis-optimizer": {
     "official": {
@@ -600,7 +810,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/thesis-optimizer/official.webp",
       "sourceUrl": "https://github.com/Haimbeau1o/thesis-optimizer/blob/main/infographic/thesis-optimizer/thesis_optimizer_workflow_1770290937152.png"
-    }
+    },
+    "id": "thesis-optimizer",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "xiaoguai23/cad-operations-skill": {
     "official": {
@@ -614,7 +829,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/cad-operations-skill/official.webp",
       "sourceUrl": "https://github.com/XiaoGuai23/cad-operations-skill/blob/main/assets/showcase/flange-redline.gif"
-    }
+    },
+    "id": "cad-operations-skill",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "jlsteenwyk/iris": {
     "official": {
@@ -628,7 +848,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/iris/official.webp",
       "sourceUrl": "https://github.com/JLSteenwyk/iris/blob/main/examples/graphical-abstract/figure.png"
-    }
+    },
+    "id": "iris",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "ai4s-research/ai4s-skills": {
     "official": {
@@ -642,7 +867,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/ai4s-skills/official.webp",
       "sourceUrl": "https://github.com/ai4s-research/ai4s-skills/blob/main/assets/paper/page-1.webp"
-    }
+    },
+    "id": "ai4s-skills",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "fanglei-liu/paper-preflight": {
     "official": {
@@ -656,7 +886,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper-preflight/official.webp",
       "sourceUrl": "https://github.com/Fanglei-Liu/paper-preflight/blob/main/docs/demo/demo.gif"
-    }
+    },
+    "id": "paper-preflight",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "thinson/rs-paperclaw": {
     "official": {
@@ -670,7 +905,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/rs-paperclaw/official.webp",
       "sourceUrl": "https://github.com/thinson/RS-PaperClaw/blob/main/docs/screenshots/ui-desktop.jpg"
-    }
+    },
+    "id": "rs-paperclaw",
+    "label": [
+      "写作与排版",
+      "Paper & Write"
+    ]
   },
   "dictation354/paper-fetch-skill": {
     "official": {
@@ -684,7 +924,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper-fetch-skill/official.webp",
       "sourceUrl": "https://github.com/Dictation354/paper-fetch-skill/blob/main/figures/agent-skill-overview.png"
-    }
+    },
+    "id": "paper-fetch-skill",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "azhi-ss/academic-figure-skills": {
     "official": {
@@ -698,7 +943,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/academic-figure-skills/official.webp",
       "sourceUrl": "https://github.com/Azhi-ss/academic-figure-skills/blob/main/docs/gallery/illustrated_modular_agentic_matribo.jpg"
-    }
+    },
+    "id": "academic-figure-skills",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "rimagination/easyslides": {
     "official": {
@@ -712,7 +962,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/easyslides/official.webp",
       "sourceUrl": "https://github.com/Rimagination/easyslides/blob/main/assets/readme/previews/native-editable.webp"
-    }
+    },
+    "id": "easyslides",
+    "label": [
+      "汇报与海报",
+      "Slides / Poster"
+    ]
   },
   "0antique/auto-visio-helper": {
     "official": {
@@ -726,7 +981,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/auto-visio-helper/official.webp",
       "sourceUrl": "https://github.com/0Antique/Auto-Visio-Helper/blob/master/demo/max_pooling_demo.png"
-    }
+    },
+    "id": "auto-visio-helper",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "paperseek/paperseek": {
     "official": {
@@ -740,7 +1000,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperseek/official.webp",
       "sourceUrl": "https://github.com/paperseek/paperseek/blob/main/docs/public/images/readme-banner-en.png"
-    }
+    },
+    "id": "paperseek",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "ycc-lover/research-starter-skills": {
     "official": {
@@ -754,7 +1019,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/research-starter-skills/official.webp",
       "sourceUrl": "https://github.com/YCC-Lover/research-starter-skills/blob/main/docs/images/workflow-product.png"
-    }
+    },
+    "id": "research-starter-skills",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "jadense-ai/jadense-in-zotero": {
     "official": {
@@ -768,7 +1038,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/jadense-in-zotero/official.webp",
       "sourceUrl": "https://github.com/jadense-ai/jadense-in-zotero/blob/main/docs/images/byok-provider.en.png"
-    }
+    },
+    "id": "jadense-in-zotero",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "frypan05/philosopher-okf": {
     "official": {
@@ -782,7 +1057,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/philosopher-okf/official.webp",
       "sourceUrl": "https://github.com/frypan05/philosopher-OKF/blob/main/image.png"
-    }
+    },
+    "id": "philosopher-okf",
+    "label": [
+      "学科专项示例",
+      "Domain Demo"
+    ]
   },
   "pachterlab/paperpush": {
     "official": {
@@ -796,7 +1076,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperpush/official.webp",
       "sourceUrl": "https://github.com/pachterlab/paperpush/blob/main/docs/_static/prepare_submission_workflow.png"
-    }
+    },
+    "id": "paperpush",
+    "label": [
+      "分析与建模",
+      "Data & Model"
+    ]
   },
   "yu-xin-c/sea-mult-agent": {
     "official": {
@@ -810,7 +1095,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/sea-mult-agent/official.webp",
       "sourceUrl": "https://github.com/yu-xin-c/Sea-mult-agent/blob/main/ScholarAgentOverview.png"
-    }
+    },
+    "id": "sea-mult-agent",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "agents365-ai/zotero-cli-ai": {
     "official": {
@@ -824,7 +1114,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/zotero-cli-ai/official.webp",
       "sourceUrl": "https://github.com/Agents365-ai/zotero-cli-ai/blob/main/asserts/architecture.png"
-    }
+    },
+    "id": "zotero-cli-ai",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "renaissance-mind/drawai": {
     "official": {
@@ -838,7 +1133,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/drawai/official.webp",
       "sourceUrl": "https://github.com/Renaissance-Mind/DrawAI/blob/main/assets/readme/drawai-pptx.gif"
-    }
+    },
+    "id": "drawai",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "baikemark/happy-figure-skill": {
     "official": {
@@ -852,7 +1152,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/happy-figure-skill/official.webp",
       "sourceUrl": "https://github.com/BAIKEMARK/happy-figure-showcase-assets/blob/main/thumbs/attention__qwen-image-2.webp"
-    }
+    },
+    "id": "happy-figure-skill",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "wycmochi/cn-academic-spark": {
     "official": {
@@ -866,7 +1171,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/cn-academic-spark/official.webp",
       "sourceUrl": "https://github.com/wycmochi/cn-academic-spark/blob/main/example_asset/case-transportation-partc.png"
-    }
+    },
+    "id": "cn-academic-spark",
+    "label": [
+      "科研产出示例",
+      "Research Output"
+    ]
   },
   "jiankang1991/nsfc-benzi-audit": {
     "official": {
@@ -880,7 +1190,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/nsfc-benzi-audit/official.webp",
       "sourceUrl": "https://github.com/jiankang1991/nsfc-benzi-audit/blob/main/pics/case-1-lixiang.png"
-    }
+    },
+    "id": "nsfc-benzi-audit",
+    "label": [
+      "深度研究示例",
+      "Research Demo"
+    ]
   },
   "htlin222/meta-pipe": {
     "official": {
@@ -894,7 +1209,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/meta-pipe/official.webp",
       "sourceUrl": "https://github.com/htlin222/meta-pipe/blob/main/docs/assets/readme/nma-showcase-light.png"
-    }
+    },
+    "id": "meta-pipe",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "trahloff/aldine": {
     "official": {
@@ -908,7 +1228,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/aldine/official.webp",
       "sourceUrl": "https://github.com/trahloff/Aldine/blob/main/apps/e2e/shots/demo.gif"
-    }
+    },
+    "id": "aldine",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "chicagohai/openaireview": {
     "official": {
@@ -922,7 +1247,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/openaireview/official.webp",
       "sourceUrl": "https://github.com/ChicagoHAI/OpenAIReview/blob/main/assets/example.png"
-    }
+    },
+    "id": "openaireview",
+    "label": [
+      "写作与排版",
+      "Paper & Write"
+    ]
   },
   "calix-l/awesome-latex-skills": {
     "official": {
@@ -936,7 +1266,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/awesome-latex-skills/official.webp",
       "sourceUrl": "https://github.com/Calix-L/awesome-latex-skills/blob/main/assets/previews/full-paper-after.png"
-    }
+    },
+    "id": "awesome-latex-skills",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "polaris-aeterna/loom-notes": {
     "official": {
@@ -950,7 +1285,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/loom-notes/official.webp",
       "sourceUrl": "https://github.com/Polaris-Aeterna/loom-notes/blob/main/gallery/demo-content.png"
-    }
+    },
+    "id": "loom-notes",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "koloyaaa/academic-translation-toolkit": {
     "official": {
@@ -964,7 +1304,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/academic-translation-toolkit/official.webp",
       "sourceUrl": "https://github.com/Koloyaaa/academic-translation-toolkit/blob/main/assets/showcase/math-and-reading-progress.png"
-    }
+    },
+    "id": "academic-translation-toolkit",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   },
   "openraiser/paperflow": {
     "official": {
@@ -978,7 +1323,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperflow/official.webp",
       "sourceUrl": "https://github.com/OpenRaiser/PaperFlow#readme"
-    }
+    },
+    "id": "paperflow",
+    "label": [
+      "写作与排版",
+      "Paper & Write"
+    ]
   },
   "currytang/amadeus": {
     "official": {
@@ -992,7 +1342,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/amadeus/official.webp",
       "sourceUrl": "https://github.com/CurryTang/Amadeus/blob/master/assets/demo_homepage.png"
-    }
+    },
+    "id": "amadeus",
+    "label": [
+      "科研产出示例",
+      "Research Output"
+    ]
   },
   "internscience/scp": {
     "official": {
@@ -1006,7 +1361,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/scp/official.webp",
       "sourceUrl": "https://github.com/InternScience/scp/blob/main/images/architecture.png"
-    }
+    },
+    "id": "scp",
+    "label": [
+      "科研产出示例",
+      "Research Output"
+    ]
   },
   "internscience/drclaw": {
     "official": {
@@ -1020,7 +1380,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/drclaw/official.webp",
       "sourceUrl": "https://github.com/InternScience/DrClaw/blob/main/assets/demos/new_student.png"
-    }
+    },
+    "id": "drclaw",
+    "label": [
+      "学科专项示例",
+      "Domain Demo"
+    ]
   },
   "fanglei-liu/academic-figure-generator-openai": {
     "official": {
@@ -1034,7 +1399,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/academic-figure-generator-openai/official.webp",
       "sourceUrl": "https://github.com/Fanglei-Liu/Academic-Figure-Generator-OpenAI/blob/main/docs/demo/demo.gif"
-    }
+    },
+    "id": "academic-figure-generator-openai",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "0xe1337/thesis-figure-skill": {
     "official": {
@@ -1048,7 +1418,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/thesis-figure-skill/official.webp",
       "sourceUrl": "https://github.com/0xE1337/thesis-figure-skill/blob/main/examples/20_curatelm_pipeline.png"
-    }
+    },
+    "id": "thesis-figure-skill",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "huh7i5/ai-prompts-writing": {
     "official": {
@@ -1062,7 +1437,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/ai-prompts-writing/official.webp",
       "sourceUrl": "https://github.com/huh7i5/AI-prompts-writing/blob/main/assets/workbench-preview.png"
-    }
+    },
+    "id": "ai-prompts-writing",
+    "label": [
+      "写作与排版",
+      "Paper & Write"
+    ]
   },
   "chicagohai/neurico": {
     "official": {
@@ -1076,7 +1456,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/neurico/official.webp",
       "sourceUrl": "https://github.com/ChicagoHAI/NeuriCo/blob/main/assets/neurico-6x.gif"
-    }
+    },
+    "id": "neurico",
+    "label": [
+      "深度研究示例",
+      "Research Demo"
+    ]
   },
   "wilbert-md-phd/medical-illustration": {
     "official": {
@@ -1090,7 +1475,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/medical-illustration/official.webp",
       "sourceUrl": "https://github.com/wilbert-MD-PhD/medical-illustration/blob/main/docs/showcase/wrist/pages/page-1.jpg"
-    }
+    },
+    "id": "medical-illustration",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "daydayup-xq/cns-skills": {
     "official": {
@@ -1104,7 +1494,12 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/cns-skills/official.webp",
       "sourceUrl": "https://github.com/daydayup-xq/cns-skills/blob/main/examples/fig1_showcase/01_gated_attn_ours.png"
-    }
+    },
+    "id": "cns-skills",
+    "label": [
+      "科研配图示例",
+      "Figure Demo"
+    ]
   },
   "gaoyuan-0423/biomedical-paper-reader": {
     "official": {
@@ -1118,6 +1513,11 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
       ],
       "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/biomedical-paper-reader/official.webp",
       "sourceUrl": "https://github.com/Gaoyuan-0423/biomedical-paper-reader/blob/main/docs/screenshots/comparison-supplement.png"
-    }
+    },
+    "id": "biomedical-paper-reader",
+    "label": [
+      "阅读与检索",
+      "Read & Search"
+    ]
   }
 };
