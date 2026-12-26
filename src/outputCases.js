@@ -27,7 +27,7 @@ export const TRUST_LEVELS = {
 
 export const ASSET_REPO = "RiceAI88/shushu-cases-assets";
 export const ASSET_RELEASE_TAG = "v1-cases";
-export const CDN_PREVIEW_BASE = `https://cdn.jsdelivr.net/gh/${ASSET_REPO}@v2-hd/previews`;
+export const CDN_PREVIEW_BASE = `https://cdn.jsdelivr.net/gh/${ASSET_REPO}@3fd1551e838ca17417e646b465b828e1b314d963/previews`;
 const RELEASE_DOWNLOAD_BASE = `https://github.com/${ASSET_REPO}/releases/download/${ASSET_RELEASE_TAG}`;
 
 const cases = {
