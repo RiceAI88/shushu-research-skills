@@ -27,13 +27,14 @@ test("hamster green retains the logo mint in dark mode after copying the preset"
   assert.notEqual(light.warm, dark.warm);
 });
 
-test("studio porcelain palette preserves signal orange brand and growth tokens in both modes", () => {
+test("studio v1.0 palette preserves pure white canvas and vivid orange tokens in both modes", () => {
   const { light, dark } = createThemes(JSON.parse(JSON.stringify(STUDIO)));
-  assert.equal(light.bgLayout, "#FAF9F8");
+  assert.equal(light.bgLayout, "#FFFFFF");
   assert.equal(light.bgContainer, "#FFFFFF");
-  assert.equal(light.variables.brand, "#E85518");
-  assert.equal(light.variables.growth, "#E85518");
-  assert.equal(dark.variables.brand, "#E55A1F");
+  assert.equal(light.variables["tag-bg"], "#F6F6F7");
+  assert.equal(light.variables.brand, "#FF6321");
+  assert.equal(light.variables.growth, "#D63F00");
+  assert.equal(dark.variables.brand, "#FF783E");
   assert.equal(dark.variables.growth, "#FF884D");
 });
 

@@ -743,18 +743,15 @@ export default function ShowcasePage({
     >
       <header className="workflow-page-header showcase-header">
         <div>
-          <span className="guides-blog-kicker">
-            {zh ? "RESEARCH SHOWCASE · 先看成果再选工具" : "RESEARCH SHOWCASE · OUTPUTS FIRST"}
-          </span>
           <h2 id="showcase-heading">
             {zh
-              ? `科研成果墙 · ${allEntries.length} 款真实产出实拍`
+              ? `科研成果墙 · ${allEntries.length} 款真实产出`
               : `Research Showcase · ${allEntries.length} Real Outputs`}
           </h2>
           <p>
             {zh
-              ? "滚轮拨动 3D 策展舞台，或在画册上悬停开启 2.5× 光学微距镜细看论文与图表；点开即进胶片灯箱拿同款。"
-              : "Spin the 3D exhibition stage, hover any figure with the 2.5x optical loupe, or click to inspect in the cinema lightbox."}
+              ? "先看真实科研图表、论文样张与汇报成品，再一键获取同款 Skill；点击任意作品全屏放大检验细节。"
+              : "Inspect real figures, paper layouts, and slides first—click any output to zoom in and copy the matching Skill."}
           </p>
         </div>
         <button
@@ -762,20 +759,11 @@ export default function ShowcasePage({
           className="agent-guides-back-btn"
           onClick={() => onOpenCatalog({ casesOnly: true })}
         >
-          {zh ? `去列表筛选全部 ${allEntries.length} 款 →` : `View all ${allEntries.length} in catalog →`}
+          {zh ? `去列表筛选全部 ${allEntries.length} 款 ↗` : `View all ${allEntries.length} in catalog ↗`}
         </button>
       </header>
 
-      {/* 上半屏：3D 弧形聚光主舞台 */}
-      <HeroCoverFlow
-        entries={heroEntries}
-        zh={zh}
-        onOpenLightbox={openLightboxFor}
-        onCopyInstall={handleCopyInstall}
-        copiedRepo={copiedRepo}
-      />
-
-      {/* 筛选与视图模式控制条 */}
+      {/* 极简筛选控制条（作品大于操作栏） */}
       <div className="showcase-toolbar">
         <div
           className="workflow-tab-strip showcase-cat-strip"
@@ -838,30 +826,12 @@ export default function ShowcasePage({
 
             <button
               type="button"
-              className={`showcase-trust-chip is-mode-btn${viewMode === "bento" ? " is-active" : ""}`}
-              onClick={() => setViewMode("bento")}
+              className={`showcase-trust-chip is-loupe-toggle${loupeEnabled ? " is-active" : ""}`}
+              aria-pressed={loupeEnabled}
+              onClick={() => setLoupeEnabled((v) => !v)}
             >
-              {zh ? "杂志画册" : "Bento"}
+              {zh ? "2.5× 微距镜" : "2.5x Loupe"}
             </button>
-            <button
-              type="button"
-              className={`showcase-trust-chip is-mode-btn${viewMode === "spatial" ? " is-active" : ""}`}
-              data-testid="showcase-mode-spatial"
-              onClick={() => setViewMode("spatial")}
-            >
-              {zh ? "✦ 无界画布" : "✦ Spatial"}
-            </button>
-
-            {viewMode === "bento" && (
-              <button
-                type="button"
-                className={`showcase-trust-chip is-loupe-toggle${loupeEnabled ? " is-active" : ""}`}
-                aria-pressed={loupeEnabled}
-                onClick={() => setLoupeEnabled((v) => !v)}
-              >
-                {zh ? "2.5× 微距镜" : "2.5x Loupe"}
-              </button>
-            )}
           </div>
 
           <label className="showcase-search-box">
@@ -907,28 +877,17 @@ export default function ShowcasePage({
         />
       ) : (
         <>
-          <div className="showcase-bento-grid" data-testid="showcase-grid">
-            {visibleEntries.map((entry, idx) => {
+          <div className="showcase-bento-grid showcase-v1-grid" data-testid="showcase-grid">
+            {visibleEntries.map((entry) => {
               const repoName = entry.item.repo.split("/")[1] || entry.item.repo;
               const ownerName = entry.item.repo.split("/")[0] || "";
-              const spanClass = BENTO_PATTERN[idx % BENTO_PATTERN.length];
               const isCopied = copiedRepo === entry.item.repo;
               return (
                 <article
                   key={entry.item.repo}
-                  className={`showcase-card showcase-bento-card ${spanClass}`}
+                  className="showcase-card showcase-v1-card"
                   data-testid="showcase-card"
                 >
-                  <div className="showcase-bento-head">
-                    <span className="showcase-fig-code">
-                      FIG. {String(idx + 1).padStart(2, "0")} · {entry.label}
-                    </span>
-                    <span className={`case-trust-badge is-${entry.trust.id} is-compact`}>
-                      <i className="case-trust-dot" aria-hidden="true" />
-                      {entry.trust.short}
-                    </span>
-                  </div>
-
                   <button
                     type="button"
                     className="showcase-card-btn showcase-bento-media-btn"
@@ -944,17 +903,23 @@ export default function ShowcasePage({
                   </button>
 
                   <div className="showcase-card-body">
-                    <h3
-                      className="showcase-card-title"
-                      onClick={() => openLightboxFor(entry)}
-                    >
-                      {entry.title}
-                    </h3>
+                    <div className="showcase-v1-title-row">
+                      <h3
+                        className="showcase-card-title"
+                        onClick={() => openLightboxFor(entry)}
+                      >
+                        {entry.title}
+                      </h3>
+                      <span className={`case-trust-inline is-${entry.trust.id}`}>
+                        <i className="case-trust-dot" aria-hidden="true" />
+                        {entry.trust.label}
+                      </span>
+                    </div>
                     <div className="showcase-card-meta">
                       <span className="showcase-repo-tag">
                         <strong>{repoName}</strong>
                         <em>{ownerName}</em>
-                        <span className="showcase-stars">★ {fmtStars(entry.item.stars)}</span>
+                        <span className="showcase-stars">☆ {fmtStars(entry.item.stars)}</span>
                       </span>
                       <div className="showcase-card-actions">
                         <button
@@ -968,13 +933,6 @@ export default function ShowcasePage({
                           {isCopied
                             ? zh ? "已复制 ✓" : "Copied ✓"
                             : zh ? "同款口令" : "Copy"}
-                        </button>
-                        <button
-                          type="button"
-                          className="showcase-cta-btn"
-                          onClick={() => openLightboxFor(entry)}
-                        >
-                          {zh ? "大图 →" : "View →"}
                         </button>
                       </div>
                     </div>

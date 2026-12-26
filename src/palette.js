@@ -22,11 +22,12 @@ export const HAMSTER = {
 };
 
 // 运行 npm run dev，访问 /?palette=1 试色。替换下一行即可发布选定色板。
+// 科研鼠鼠视觉语言 v1.0：连续纯白画布 #FFFFFF + 浅中性灰 #F6F6F7 + 主黑 #101010 + 品牌鲜橙 #FF6321 / 操作深橙 #D63F00
 export const STUDIO = {
-  primary: "#181817", warm: "#E85518", darkWarm: "#FF884D",
-  brand: "#E85518", darkBrand: "#E55A1F", marker: "#E85518", tag: "#F4F4F3",
-  bg: "#FAF9F8", panel: "#FFFFFF", text: "#171717", muted: "#6E6E6C",
-  darkBg: "#0F0E0D", darkPanel: "#171615", darkText: "#F2EFEA", darkMuted: "#9D9892",
+  primary: "#101010", warm: "#D63F00", darkWarm: "#FF884D",
+  brand: "#FF6321", darkBrand: "#FF783E", marker: "#FF6321", tag: "#F6F6F7",
+  bg: "#FFFFFF", panel: "#FFFFFF", text: "#101010", muted: "#66686C",
+  darkBg: "#0E0E10", darkPanel: "#161618", darkText: "#F5F5F7", darkMuted: "#989AA0",
 };
 
 export const studioPreview = (import.meta.env?.VITE_STUDIO ?? (typeof process !== "undefined" ? process.env.VITE_STUDIO : undefined)) === "true";

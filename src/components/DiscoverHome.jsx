@@ -36,77 +36,6 @@ const TASK_ICON_IMAGES = {
   slides: iconSlides,
 };
 
-const CARD_GLYPHS = {
-  table: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm16 0A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1.5v-16Z" />
-    </svg>
-  ),
-  chart: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M4 19h16M7 15l3.5-4 3 2.5L18 8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-  ppt: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <rect x="3" y="4" width="18" height="12" rx="2" />
-      <path d="M12 16v4m-4 0h8" strokeLinecap="round" />
-    </svg>
-  ),
-  diff: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" strokeLinecap="round" />
-      <path d="m18.5 3.5-8 8v3h3l8-8-3-3Z" strokeLinejoin="round" />
-    </svg>
-  ),
-  threeline: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M5 19V12m7 7V7m7 12V4" strokeLinecap="round" />
-    </svg>
-  ),
-  bilingual: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M3.5 12h17M12 3.5a12 12 0 0 1 0 17M12 3.5a12 12 0 0 0 0 17" />
-    </svg>
-  ),
-  arch: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <rect x="3" y="8.5" width="5.5" height="7" rx="1.5" />
-      <rect x="15.5" y="8.5" width="5.5" height="7" rx="1.5" />
-      <path d="M8.5 12h7" strokeLinecap="round" />
-    </svg>
-  ),
-  repro: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M9.5 3.5v5.5L5 17.2A2 2 0 0 0 6.8 20h10.4A2 2 0 0 0 19 17.2L14.5 9V3.5M8 3.5h8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-  rebuttal: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
-      <path d="m9 14 2 2 4.5-4.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-  cnki: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m16 16 4.2 4.2" strokeLinecap="round" />
-    </svg>
-  ),
-  docx: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
-      <path d="M8 12h8M8 16h5" strokeLinecap="round" />
-    </svg>
-  ),
-  bio: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M9 4.5v15m6-15v15M4 9.5h16M4 14.5h16" strokeLinecap="round" />
-    </svg>
-  ),
-};
-
 const SearchSuggestions = React.lazy(() => import("./SearchSuggestions"));
 
 const QUICK_HINTS = {
@@ -264,9 +193,8 @@ export default function DiscoverHome({
 
   return (
     <div className="discover-home" data-testid="discover-home">
-      {/* 1. 纯正原站 Studio 居中极简首屏 */}
+      {/* 1. 视觉语言 v1.0 连续纯白居中首屏 */}
       <section className="discover-hero-studio discover-stagger" style={{ "--stagger": 0 }}>
-        <span className="studio-kicker">RESEARCH SKILLS DIRECTORY</span>
         <h1 className="discover-hero-title">
           {zh ? (
             <>
@@ -337,14 +265,22 @@ export default function DiscoverHome({
               }}
               placeholder={
                 zh
-                  ? "搜索任务，如文献综述"
-                  : 'Search tasks, e.g. literature review'
+                  ? "搜索工具、论文或科研任务，如「把多篇 PDF 整理成文献对比表」"
+                  : "Search tools, papers, or research tasks"
               }
               aria-label={zh ? "搜索科研 Skills" : "Search research Skills"}
               data-testid="discover-search-input"
             />
-            <button type="submit" className="discover-search-submit" data-testid="discover-search-submit">
-              {zh ? "搜索" : "Search"}
+            <button
+              type="submit"
+              className="discover-search-submit"
+              data-testid="discover-search-submit"
+              aria-label={zh ? "搜索" : "Search"}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M13 6l6 6-6 6" />
+              </svg>
             </button>
             {focused && !composing && (
               <React.Suspense fallback={null}>
@@ -448,7 +384,7 @@ export default function DiscoverHome({
           {featuredCards.map((card, idx) => {
             const saved = state.favorites.includes(card.repo);
             const sample = outputCase(card.repo);
-            const glyph = CARD_GLYPHS[card.previewType] || CARD_GLYPHS.table;
+            const trust = sample ? caseTrustInfo(sample, zh) : null;
             return (
               <article
                 key={card.repo}
@@ -460,44 +396,13 @@ export default function DiscoverHome({
                   openInContext(card.repo, featuredCards.map(f => repoMap.get(f.repo.toLowerCase())).filter(Boolean));
                 }}
               >
-                <div className="discover-card-header">
-                  <span className="discover-project-glyph" aria-hidden="true">
-                    {glyph}
-                  </span>
-                  <div className="discover-card-heading">
-                    <h3>
-                      <button type="button" className="discover-title-action">
-                        {zh ? card.title_zh : card.title_en}
-                      </button>
-                    </h3>
-                    <div className="discover-card-repo">{card.repo}</div>
-                  </div>
-                  <button
-                    type="button"
-                    className={`discover-save-btn${saved ? " is-saved" : ""}`}
-                    aria-label={zh ? "收藏" : "Save"}
-                    aria-pressed={saved}
-                    onClick={(e) => handleToggleFavorite(e, card.repo)}
-                  >
-                    {saved ? <StarFilled /> : <StarOutlined />}
-                  </button>
-                </div>
-
                 <div className="discover-spec-wrap">
                   {sample ? (() => {
-                    const trust = caseTrustInfo(sample, zh);
                     const isLiveTable = sample.displayMode === "table" && sample.table;
                     const isLiveDiff = sample.displayMode === "diff" && sample.diff;
                     const isLiveBi = sample.displayMode === "bilingual" && sample.bilingual;
                     return (
                       <div className={`case-thumb${isLiveTable || isLiveDiff || isLiveBi ? " is-live-table" : ""}`}>
-                        <div className="case-thumb-bar">
-                          <span className="case-thumb-kind">{sample.label[zh ? 0 : 1]}</span>
-                          <span className={`case-trust-badge is-${trust.id}`}>
-                            <i className="case-trust-dot" aria-hidden="true" />
-                            {trust.short}
-                          </span>
-                        </div>
                         {isLiveTable ? (
                           <table className="case-thumb-table" aria-label={sample.title[zh ? 0 : 1]}>
                             <thead>
@@ -530,25 +435,10 @@ export default function DiscoverHome({
                             <div className="case-thumb-bi-zh">{sample.bilingual.zh}</div>
                           </div>
                         ) : sample.displayMode === "slides" && sample.pages.length >= 3 ? (
-                          <div className="case-thumb-deck">
+                          <div className="case-thumb-media is-wide-figure">
                             <img
-                              className="deck-slide is-back"
                               loading="lazy"
                               src={caseFile(sample, sample.pages[0])}
-                              alt=""
-                              aria-hidden="true"
-                            />
-                            <img
-                              className="deck-slide is-mid"
-                              loading="lazy"
-                              src={caseFile(sample, sample.pages[1])}
-                              alt=""
-                              aria-hidden="true"
-                            />
-                            <img
-                              className="deck-slide is-front"
-                              loading="lazy"
-                              src={caseFile(sample, sample.pages[2])}
                               alt={sample.title[zh ? 0 : 1]}
                             />
                             <span className="case-thumb-count" aria-hidden="true">
@@ -574,47 +464,56 @@ export default function DiscoverHome({
                   })() : <SkillPreviewVisual type={card.previewType} lang={state.lang} />}
                 </div>
 
-                <p className="discover-card-desc">
-                  {zh ? card.desc_zh : card.desc_en}
-                </p>
-
-                <div className="discover-card-tags">
-                  <span className="discover-mini-tag">
-                    {card.cnFriendly
-                      ? zh
-                        ? "中文论文友好"
-                        : "CN Friendly"
-                      : zh
-                        ? "英文 SCI"
-                        : "English SCI"}
-                  </span>
-                  <span className="discover-mini-tag">{preferClient && card.compatible ? client.label : card.platform}</span>
-                  {setup?.[card.repo]?.[state.lang]?.map(label => (
-                    <span key={label} className="discover-mini-tag">{label}</span>
-                  ))}
-                </div>
-
-                <div className="discover-card-foot">
-                  <div className="discover-card-metrics">
-                    {card.stars > 0 && <span>☆ {card.stars.toLocaleString()}</span>}
-                    {card.installs > 0 && <span>↓ {formatCompactCount(card.installs)}</span>}
+                <div className="discover-card-body">
+                  <div className="discover-card-header">
+                    <div className="discover-card-heading">
+                      <h3>
+                        <button type="button" className="discover-title-action">
+                          {zh ? card.title_zh : card.title_en}
+                        </button>
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      className={`discover-save-btn${saved ? " is-saved" : ""}`}
+                      aria-label={zh ? "收藏" : "Save"}
+                      aria-pressed={saved}
+                      onClick={(e) => handleToggleFavorite(e, card.repo)}
+                    >
+                      {saved ? <StarFilled /> : <StarOutlined />}
+                    </button>
                   </div>
-                  {card.delta7 > 0 && (
-                    <span className="discover-growth-delta">
-                      {zh ? "近 7 日 " : "7d "}
-                      <strong>+{card.delta7}</strong>
-                    </span>
-                  )}
-                  <span className="discover-card-cta">
-                    {sample
-                      ? zh ? "查看案例" : "View case"
-                      : zh ? "查看详情" : "Details"}{" "}
-                    <span aria-hidden="true">→</span>
-                  </span>
+
+                  <p className="discover-card-desc">
+                    {zh ? card.desc_zh : card.desc_en}
+                  </p>
+
+                  <div className="discover-card-foot">
+                    <div className="discover-card-repo">{card.repo}</div>
+                    <div className="discover-card-metrics">
+                      {trust && (
+                        <span className={`case-trust-inline is-${trust.id}`}>
+                          <i className="case-trust-dot" aria-hidden="true" />
+                          {trust.label}
+                        </span>
+                      )}
+                      {card.stars > 0 && <span>☆ {card.stars.toLocaleString()}</span>}
+                    </div>
+                  </div>
                 </div>
               </article>
             );
           })}
+        </div>
+
+        <div className="discover-explore-center">
+          <button
+            type="button"
+            className="discover-explore-btn"
+            onClick={() => onOpenCatalog({})}
+          >
+            {zh ? `探索全部 ${totalSkillsCount} 款 Skills ↗` : `Explore all ${totalSkillsCount} Skills ↗`}
+          </button>
         </div>
       </section>
 

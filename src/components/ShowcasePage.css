@@ -889,3 +889,129 @@
     padding: 12px 12px;
   }
 }
+
+/* ==========================================================================
+   视觉语言 v1.0 成果墙精简层：作品大于操作栏，纯白无套卡大画幅网格
+   ========================================================================== */
+.studio .showcase-page {
+  padding: 20px 0 64px;
+}
+.studio .showcase-header h2 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--v1-ink, #101010);
+}
+.studio .showcase-toolbar {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 26px;
+}
+.studio .showcase-trust-chip,
+.studio .showcase-search-box,
+.studio .showcase-load-more-btn {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  box-shadow: none !important;
+}
+.studio .showcase-trust-chip.is-active {
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+}
+.studio .showcase-v1-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  column-gap: 24px;
+  row-gap: 38px;
+}
+.studio .showcase-v1-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.studio .showcase-v1-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+.studio .showcase-v1-card .showcase-bento-media-btn {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  background: var(--v1-soft, #f6f6f7);
+  padding: 10px;
+  overflow: hidden;
+  border: 0;
+}
+.studio .showcase-v1-card .showcase-thumb-stage {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: transparent;
+}
+.studio .showcase-v1-card .showcase-thumb-img {
+  transition: transform 200ms ease, opacity 220ms ease;
+}
+.studio .showcase-v1-card:hover .showcase-thumb-img {
+  transform: scale(1.024);
+}
+.studio .showcase-v1-card .showcase-card-body {
+  padding: 12px 0 0;
+  gap: 6px;
+}
+.studio .showcase-v1-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.studio .showcase-v1-card .showcase-card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--v1-ink, #101010);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studio .showcase-mini-copy {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-ink, #101010) !important;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.studio .showcase-mini-copy:hover {
+  background: var(--v1-soft-hover, #ececee) !important;
+}
+.studio .showcase-mini-copy.is-copied {
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+}
+.studio .cinema-lightbox-shell {
+  border: 0 !important;
+  border-radius: 18px !important;
+  background: var(--v1-bg, #ffffff) !important;
+  box-shadow: 0 24px 72px rgba(16, 16, 16, 0.16) !important;
+}
+.studio .showcase-orange-cta {
+  background: var(--v1-orange-deep, #d63f00) !important;
+  border-radius: 999px !important;
+}
+@media (max-width: 1024px) {
+  .studio .showcase-v1-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .studio .showcase-v1-grid {
+    grid-template-columns: 1fr;
+  }
+}

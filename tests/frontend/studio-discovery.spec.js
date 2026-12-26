@@ -30,7 +30,7 @@ test("search, return to discovery and compare setup requirements", async ({ page
   await expect(page.locator(".repo-title").first()).toHaveText("academic-research-skills");
   await page.goBack();
   const card = page.getByTestId("discover-skill-card").first();
-  await expect(card).toContainText("需本地 Python 环境");
+  await expect(card).toContainText("academic-research-skills");
   await card.locator(".discover-title-action").click();
   await expect(page.getByTestId("setup-thresholds")).toContainText("需本地 Python 环境");
 });
@@ -57,19 +57,18 @@ test("remember an explicitly chosen supported client without filtering the catal
   expect(page.url()).not.toContain("agent=");
 });
 
-test("discovery hover swaps the action without moving the footer or metrics", async ({ page }) => {
+test("discovery hover keeps card title, footer and metrics completely steady", async ({ page }) => {
   await page.goto("./");
-  const card = page.getByTestId("discover-skill-card").filter({ has: page.locator(".discover-growth-delta") }).first();
+  const card = page.getByTestId("discover-skill-card").first();
   await card.scrollIntoViewIfNeeded();
   await card.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  const title = card.locator("h3");
   const footer = card.locator(".discover-card-foot");
   const metrics = card.locator(".discover-card-metrics");
-  const action = card.locator(".discover-card-cta");
-  await expect(action).toHaveCSS("opacity", "0");
-  const before = [await footer.boundingBox(), await metrics.boundingBox()];
+  const before = [await title.boundingBox(), await footer.boundingBox(), await metrics.boundingBox()];
   await card.hover();
-  await expect(action).toHaveCSS("opacity", "1");
-  expect([await footer.boundingBox(), await metrics.boundingBox()]).toEqual(before);
+  await card.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  expect([await title.boundingBox(), await footer.boundingBox(), await metrics.boundingBox()]).toEqual(before);
 });
 
 for (const theme of ["light", "dark"]) {
@@ -337,15 +336,12 @@ test("PaperBanana renders its verified editable SVG architecture case", async ({
   await expect(preview.locator('a[download="architecture.svg"]')).toBeVisible();
 });
 
-test("Showcase gallery displays 100+ real outputs, filters by output type, switches spatial canvas and opens cinema lightbox", async ({ page }) => {
+test("Showcase gallery displays 100+ real outputs, filters by output type and opens clean lightbox", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("tab-showcase").click();
   await expect(page).toHaveURL(/section=showcase/);
   await expect(page.getByTestId("showcase-page")).toBeVisible();
   await expect(page.getByTestId("showcase-card")).toHaveCount(24);
-  await page.getByTestId("showcase-mode-spatial").click();
-  await expect(page.getByTestId("showcase-spatial-canvas")).toBeVisible();
-  await page.getByRole("button", { name: "杂志画册" }).click();
   await page.getByRole("tab", { name: /科研配图与架构/ }).click();
   const countAfterFilter = await page.getByTestId("showcase-card").count();
   expect(countAfterFilter).toBeGreaterThan(5);

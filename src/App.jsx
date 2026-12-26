@@ -1045,6 +1045,7 @@ function Dashboard({ state, update, switchLang }) {
                 </span>
               </Button>
               <Button
+                className="nav-suggest-primary"
                 href={`${REPOSITORY_URL}/issues/new?template=recommend-repo.yml`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1057,7 +1058,7 @@ function Dashboard({ state, update, switchLang }) {
                   }
                 }}
               >
-                {state.lang === "zh" ? "推荐 Skill" : "Suggest a Skill"}
+                {state.lang === "zh" ? "推荐 Skill ↗" : "Suggest Skill ↗"}
               </Button>
             </div>
             <span className="nav-sep-line" aria-hidden="true" />
