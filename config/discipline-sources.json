@@ -6379,5 +6379,77 @@
     "source_sha": "c67eb8daafeded0c19775f8df84e0e72488d6d24",
     "reviewed_at": "2026-12-25",
     "review_kind": "documentation_only"
+  },
+  "yzhao062/anomaly-detection-resources": {
+    "use_zh": "人工智能与深度学习：前沿论文合集与研读清单技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "﻿Anomaly Detection Learning Resources ====================================",
+    "source_url": "https://github.com/yzhao062/anomaly-detection-resources/blob/master/README.rst",
+    "source_sha": "4973f654dea53ba392d13b38799d7dcc9349e3cf",
+    "reviewed_at": "2026-12-26",
+    "review_kind": "documentation_only"
+  },
+  "memtensor/memmy-agent": {
+    "use_zh": "人工智能与深度学习：实验设计与复现评测技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "On the v1.2.801 branch, literature review cards follow the desktop language when used with plugin **0.5.66**.",
+    "source_url": "https://github.com/MemTensor/memmy-agent/blob/main/README.md",
+    "source_sha": "ccb2bb5a359a84b0fccfc3782ad7a808c50cade5",
+    "reviewed_at": "2026-12-26",
+    "review_kind": "documentation_only"
+  },
+  "openraiser/intern-atlas": {
+    "use_zh": "人工智能与深度学习：系统性文献综述技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "| Mode | Papers / Links | How edges are produced | Citation quotes (`contexts`) | Best used for | | --- | --- | --- | --- | --- | | **Hosted Atlas (`--remote`)** | ~4.2M total nodes (1.03M full papers + extern…",
+    "source_url": "https://github.com/OpenRaiser/Intern-Atlas/blob/main/README.md",
+    "source_sha": "44fd02fad4e8637e1f468390369f44338429aef6",
+    "reviewed_at": "2026-12-26",
+    "review_kind": "documentation_only"
+  },
+  "nigmat-future/sci-vector": {
+    "use_zh": "支持学术汇报 PPT 制作、科研配图与数据可视化、前沿论文合集与研读清单的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Draw an editable scientific figure from a brief, manuscript, slide or structure. Keep the source so you can change the view or revise a single object later.",
+    "source_url": "https://github.com/Nigmat-future/sci-vector/blob/main/README.md",
+    "source_sha": "2f959dc9b4896ff591dc54e4ee98fc24e729ccb6",
+    "reviewed_at": "2026-12-26",
+    "review_kind": "documentation_only"
+  },
+  "geyadawang-boop/humanize-writing": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "面向中文写作的 AI 技能包：让小说、网文、剧本、诗歌、散文、议论文、学术论文、研究生学位论文与演讲稿**写得完整、写得清楚、写出声音**。",
+    "source_url": "https://github.com/geyadawang-boop/humanize-writing/blob/master/README.md",
+    "source_sha": "62ffa527ea6dca3906251aa359ca224df333087e",
+    "reviewed_at": "2026-12-26",
+    "review_kind": "documentation_only"
+  },
+  "ne1ther/equationlab": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "[!TIP] **v0.9.6** 新增了 Word 原生 OMML ↔ MathType 双向批量转换、TeX/Markdown 与 DOCX 整稿互转、按需开启的本地优先公式截图 OCR，以及大文档受控并行渲染提速（综合 1.95×）。查看更新记录",
+    "source_url": "https://github.com/Ne1ther/EquationLab/blob/main/README.md",
+    "source_sha": "f2c2fb9408b7f19e44cf69250fb65be93e9523e0",
+    "reviewed_at": "2026-12-26",
+    "review_kind": "documentation_only"
+  },
+  "yash-kavaiya/research-scholar-agent-skills": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "59 agent skills that cover the research lifecycle, from choosing a problem to defending the thesis. Each skill is a complete bundle: a `SKILL.md` that tells an AI agent when to use it, what to ask for, how to…",
+    "source_url": "https://github.com/Yash-Kavaiya/research-scholar-agent-skills/blob/main/README.md",
+    "source_sha": "710d9ba308806a19fd7d6ecb6a152a3370384966",
+    "reviewed_at": "2026-12-26",
+    "review_kind": "documentation_only"
+  },
+  "double61/paper-review-skill": {
+    "use_zh": "模拟同行审稿与返修回复",
+    "use_en": "Mock peer review and rebuttal preparation",
+    "source_quote": "一个面向学术写作者的 AI 审稿助手，帮你系统审查论文、精准区分「必须改」和「可以不改」的问题，并判断论文何时可以停止修改。",
+    "source_url": "https://github.com/DouBle61/paper-review-skill/blob/main/README.md",
+    "source_sha": "1b0e0bb42cd6f25164b70956413b85cd51167e93",
+    "reviewed_at": "2026-12-26",
+    "review_kind": "documentation_only"
   }
 }

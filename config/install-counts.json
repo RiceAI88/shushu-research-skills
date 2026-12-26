@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "repos": {
     "k-dense-ai/scientific-agent-skills": [
       325150,
@@ -107,6 +107,14 @@
     ],
     "abnerla/ai_paper": [
       14587,
+      "github_releases"
+    ],
+    "jaechang-hits/sciagent-skills": [
+      11870,
+      "skills_cli"
+    ],
+    "xuzhougeng/wispstudy": [
+      11647,
       "github_releases"
     ],
     "nvidia/nvalchemi-toolkit": [
@@ -281,6 +289,10 @@
       1468,
       "pypi_30d"
     ],
+    "lylll9436/paper-polish-workflow-skill": [
+      1385,
+      "skills_cli"
+    ],
     "ar9av/paperorchestra": [
       1291,
       "skills_cli"
@@ -288,6 +300,10 @@
     "hughyau/academicforge": [
       1182,
       "skills_cli"
+    ],
+    "keemanxp/slr-prisma": [
+      1140,
+      "github_releases"
     ],
     "hqhq1025/ai-course-notes": [
       1126,
@@ -317,6 +333,10 @@
       1002,
       "github_releases"
     ],
+    "yipng05-max/-skills": [
+      995,
+      "skills_cli"
+    ],
     "patsnap/skills": [
       942,
       "skills_cli"
@@ -331,6 +351,10 @@
     ],
     "xunbu/docutranslate": [
       869,
+      "pypi_30d"
+    ],
+    "gems-uff/noworkflow": [
+      861,
       "pypi_30d"
     ],
     "haojae/scipilot-figure-skill": [
@@ -404,6 +428,10 @@
     "the-omics-os/lobster": [
       495,
       "github_releases"
+    ],
+    "redbaronyyyyy-eng/humanizer-zh-academic": [
+      486,
+      "skills_cli"
     ],
     "yjz211/vivid-illustration-skill": [
       482,
@@ -513,6 +541,10 @@
       253,
       "github_releases"
     ],
+    "benbrastmckie/nvim": [
+      242,
+      "skills_cli"
+    ],
     "paperdebugger/paperdebugger": [
       240,
       "github_releases"
@@ -601,6 +633,18 @@
       150,
       "github_releases"
     ],
+    "chtc66/academic-skills": [
+      148,
+      "skills_cli"
+    ],
+    "will-hxw/drawio-diagram-builder": [
+      133,
+      "skills_cli"
+    ],
+    "lmdhq-0420/researchpilot-skills": [
+      132,
+      "skills_cli"
+    ],
     "jordan-gibbs/hyperresearch": [
       129,
       "skills_cli"
@@ -636,6 +680,10 @@
     "haoxilin/cumcm-live-workflow-skill": [
       103,
       "github_releases"
+    ],
+    "alaliqing/claude-paper": [
+      101,
+      "skills_cli"
     ],
     "boheling/deltasci": [
       96,
@@ -725,6 +773,14 @@
       42,
       "github_releases"
     ],
+    "spectrai-initiative/innoscale": [
+      42,
+      "skills_cli"
+    ],
+    "rimagination/good-story": [
+      38,
+      "skills_cli"
+    ],
     "leey21/arxiv-translator": [
       36,
       "skills_cli"
@@ -748,6 +804,10 @@
     "qjhwc/paperforge": [
       34,
       "skills_cli"
+    ],
+    "mrgediao/paper-reading-zh": [
+      34,
+      "github_releases"
     ],
     "lawrenceriver/figfox-gen-skill": [
       31,
@@ -789,6 +849,10 @@
       22,
       "skills_cli"
     ],
+    "rimagination/instsci": [
+      22,
+      "skills_cli"
+    ],
     "yunshenwuchuxun/latex-paper-skills": [
       21,
       "github_releases"
@@ -798,6 +862,10 @@
       "skills_cli"
     ],
     "dwzhu-pku/paperbanana": [
+      19,
+      "skills_cli"
+    ],
+    "exsinger-hub/sivia": [
       19,
       "skills_cli"
     ],
@@ -818,6 +886,10 @@
       "skills_cli"
     ],
     "hanlulong/econ-paper-review-skill": [
+      16,
+      "skills_cli"
+    ],
+    "faust-donf/beamer-academic": [
       16,
       "skills_cli"
     ],
@@ -913,6 +985,10 @@
       5,
       "skills_cli"
     ],
+    "mylc2010/sci-translation-skill": [
+      4,
+      "skills_cli"
+    ],
     "juliaerror/econ-thesis-idea": [
       3,
       "skills_cli"
@@ -920,6 +996,10 @@
     "ltczding-gif/ref-downloader": [
       3,
       "github_releases"
+    ],
+    "memtensor/memmy-agent": [
+      3,
+      "skills_cli"
     ],
     "mlnlp-world/paper-writing-tips": [
       2,
@@ -942,6 +1022,10 @@
       "skills_cli"
     ],
     "qwwzdyj/aia-academic-illustrator-": [
+      1,
+      "skills_cli"
+    ],
+    "mattprusak/autoresearch-genealogy": [
       1,
       "skills_cli"
     ]

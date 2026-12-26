@@ -1323,6 +1323,11 @@
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
     },
+    "double61/paper-review-skill": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
+      "first_seen_is_baseline": false
+    },
     "dougwyu/claude-zotero-skills": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
@@ -1729,6 +1734,11 @@
       "first_seen_at": "2026-11-02T09:50:45Z",
       "first_seen_is_baseline": false
     },
+    "frostyume/xiaojingyu": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
+      "first_seen_is_baseline": false
+    },
     "frypan05/philosopher-okf": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
@@ -1833,6 +1843,11 @@
       "first_seen_at": "2026-11-02T09:50:45Z",
       "first_seen_is_baseline": false
     },
+    "geyadawang-boop/humanize-writing": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
+      "first_seen_is_baseline": false
+    },
     "ggbond-bo/memomics-agent": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -1841,6 +1856,11 @@
     "ghqqqq/codex-overleaf-link": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "giswlh/datascience-master": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
       "first_seen_is_baseline": false
     },
     "givemotion/givemotion": {
@@ -2398,6 +2418,11 @@
     "issol14/paper2code-skill": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "iwan-rg/arabicsurvey": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
       "first_seen_is_baseline": false
     },
     "jaccen/awesome-gaussian-skills": {
@@ -3273,6 +3298,11 @@
       "first_seen_at": "2026-12-21T09:24:55Z",
       "first_seen_is_baseline": false
     },
+    "memtensor/memmy-agent": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
+      "first_seen_is_baseline": false
+    },
     "mental2008/awesome-papers": {
       "first_seen_date": "2026-11-21",
       "first_seen_at": "2026-11-21T07:00:33Z",
@@ -3450,6 +3480,11 @@
       "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
+    "ne1ther/equationlab": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
+      "first_seen_is_baseline": false
+    },
     "nealcaren/social-data-analysis": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -3488,6 +3523,11 @@
     "neverbiasu/awesome-research-skills": {
       "first_seen_date": "2026-12-14",
       "first_seen_at": "2026-12-14T17:48:17Z",
+      "first_seen_is_baseline": false
+    },
+    "nigmat-future/sci-vector": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
       "first_seen_is_baseline": false
     },
     "ningyou1994-design/humanities-writing-zh": {
@@ -3663,6 +3703,11 @@
     },
     "opennswm-lab/faros": {
       "first_seen_date": "2026-08-30",
+      "first_seen_is_baseline": false
+    },
+    "openraiser/intern-atlas": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
       "first_seen_is_baseline": false
     },
     "openraiser/nanoresearch": {
@@ -4457,6 +4502,11 @@
     "siyunhao2025-beep/math-modeling-to-sci-skill": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T11:44:10Z",
+      "first_seen_is_baseline": false
+    },
+    "skadge/texcraft": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
       "first_seen_is_baseline": false
     },
     "skjack/kelip-paper-reading": {
@@ -5350,6 +5400,11 @@
     "yaojingang/geolab": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
+      "first_seen_is_baseline": false
+    },
+    "yash-kavaiya/research-scholar-agent-skills": {
+      "first_seen_date": "2026-12-26",
+      "first_seen_at": "2026-12-26T09:10:35Z",
       "first_seen_is_baseline": false
     },
     "yb2460/harness-anything": {

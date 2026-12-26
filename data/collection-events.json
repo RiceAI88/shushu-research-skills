@@ -1,112 +1,5 @@
 [
   {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "fighting41love/funnlp",
-    "action": "removed",
-    "reasons": [
-      "pipeline",
-      "paper",
-      "papers",
-      "科研",
-      "论文",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "jorgepb96/nodus",
-    "action": "removed",
-    "reasons": [
-      "plugin",
-      "academic",
-      "research",
-      "paper",
-      "papers",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "jun-jie-huang/awesome-llm-aiops",
-    "action": "removed",
-    "reasons": [
-      "academic",
-      "research",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "justlovemaki/cloudflare-ai-insight-daily",
-    "action": "removed",
-    "reasons": [
-      "gemini",
-      "论文",
-      "学术",
-      "nonresearch_primary_purpose"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "lmeszinc/azurlaneautoscript",
-    "action": "removed",
-    "reasons": [
-      "科研",
-      "missing_skill_signal",
-      "nonresearch_primary_purpose"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "ltjed/freephdlabor",
-    "action": "removed",
-    "reasons": [
-      "research",
-      "scientific",
-      "science",
-      "phd",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-27T16:17:18Z",
-    "repo": "mlnlp-world/myarxiv",
-    "action": "removed",
-    "reasons": [
-      "arxiv",
-      "学术",
-      "missing_skill_signal",
-      "missing_readme_academic_scope"
-    ]
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "abnerla/ai_paper",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "ozrwayne/rw-research-skill",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "p1kaj1uu/chattyplay-agent",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "paddlepaddle/awesome-deeplearning",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "paperseek/paperseek",
-    "action": "added"
-  },
-  {
     "at": "2026-10-28T05:46:43Z",
     "repo": "poco-ai/agentero",
     "action": "added"
@@ -5462,6 +5355,75 @@
   {
     "at": "2026-12-25T08:52:24Z",
     "repo": "garrytan/gbrain",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "zjunlp/sciatlas",
+    "action": "removed",
+    "reasons": [
+      "research",
+      "scientific",
+      "science",
+      "scholar",
+      "missing_skill_signal",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "memtensor/memmy-agent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "double61/paper-review-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "yash-kavaiya/research-scholar-agent-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "frostyume/xiaojingyu",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "nigmat-future/sci-vector",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "geyadawang-boop/humanize-writing",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "giswlh/datascience-master",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "iwan-rg/arabicsurvey",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "openraiser/intern-atlas",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "skadge/texcraft",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-26T08:30:29Z",
+    "repo": "ne1ther/equationlab",
     "action": "added"
   }
 ]

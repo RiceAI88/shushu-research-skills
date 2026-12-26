@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-25",
+  "reviewed_at": "2026-12-26",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6425,6 +6425,66 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-25",
+      "evidence": true
+    },
+    "yzhao062/anomaly-detection-resources": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-26",
+      "evidence": true
+    },
+    "memtensor/memmy-agent": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-26",
+      "evidence": true
+    },
+    "openraiser/intern-atlas": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-26",
+      "evidence": true
+    },
+    "nigmat-future/sci-vector": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-26",
+      "evidence": true
+    },
+    "geyadawang-boop/humanize-writing": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-26",
+      "evidence": true
+    },
+    "ne1ther/equationlab": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-26",
+      "evidence": true
+    },
+    "yash-kavaiya/research-scholar-agent-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-26",
+      "evidence": true
+    },
+    "double61/paper-review-skill": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-26",
       "evidence": true
     }
   }

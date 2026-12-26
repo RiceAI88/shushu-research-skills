@@ -5,23 +5,23 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 09:33:03 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:10:35 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>asgeirtj/system_prompts_leaks (75,264★, +106/7d)</title>
+      <title>asgeirtj/system_prompts_leaks (75,330★, +66/7d)</title>
       <link>https://github.com/asgeirtj/system_prompts_leaks</link>
       <guid isPermaLink="false">https://riceai985.cc/#asgeirtj/system_prompts_leaks</guid>
       <description>Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of every popular chatbot, in full, every version since May 2025. Also Anthropic Claude Code, OpenAI Codex, Google A…</description>
       <category>Deep Research</category>
-      <pubDate>Fri, 25 Dec 2026 09:33:03 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:10:35 +0000</pubDate>
     </item>
     <item>
-      <title>garrytan/gbrain (34,652★, +0/7d)</title>
+      <title>garrytan/gbrain (34,675★, +23/7d)</title>
       <link>https://github.com/garrytan/gbrain</link>
       <guid isPermaLink="false">https://riceai985.cc/#garrytan/gbrain</guid>
       <description>Garry&apos;s Opinionated OpenClaw/Hermes Agent Brain</description>
       <category>Discipline Specific</category>
-      <pubDate>Fri, 25 Dec 2026 09:33:03 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:10:35 +0000</pubDate>
     </item>
     <item>
       <title>RUCAIBox/LLMSurvey (12,231★, +0/7d)</title>
@@ -29,39 +29,39 @@
       <guid isPermaLink="false">https://riceai985.cc/#RUCAIBox/LLMSurvey</guid>
       <description>The official GitHub page for the survey paper &quot;A Survey of Large Language Models&quot;.</description>
       <category>Deep Research</category>
-      <pubDate>Fri, 25 Dec 2026 09:33:03 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:10:35 +0000</pubDate>
     </item>
     <item>
-      <title>LearningCircuit/local-deep-research (9,888★, +12/7d)</title>
+      <title>LearningCircuit/local-deep-research (9,893★, +5/7d)</title>
       <link>https://github.com/LearningCircuit/local-deep-research</link>
       <guid isPermaLink="false">https://riceai985.cc/#LearningCircuit/local-deep-research</guid>
       <description>~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local &amp; Encry…</description>
       <category>General Research</category>
-      <pubDate>Fri, 25 Dec 2026 09:33:03 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:10:35 +0000</pubDate>
     </item>
     <item>
-      <title>guaguastandup/zotero-pdf2zh (9,023★, +13/7d)</title>
+      <title>guaguastandup/zotero-pdf2zh (9,025★, +2/7d)</title>
       <link>https://github.com/guaguastandup/zotero-pdf2zh</link>
       <guid isPermaLink="false">https://riceai985.cc/#guaguastandup/zotero-pdf2zh</guid>
       <description>PDF2zh for Zotero | Zotero PDF多语言翻译插件</description>
       <category>Literature Review</category>
-      <pubDate>Fri, 25 Dec 2026 09:33:03 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:10:35 +0000</pubDate>
     </item>
     <item>
-      <title>mikubaka88/CCFA-Skills (5,641★, +38/7d)</title>
+      <title>mikubaka88/CCFA-Skills (5,665★, +24/7d)</title>
       <link>https://github.com/mikubaka88/CCFA-Skills</link>
       <guid isPermaLink="false">https://riceai985.cc/#mikubaka88/CCFA-Skills</guid>
       <description>A skill family for shaping the research storyline of CCF-A papers.</description>
       <category>General Research</category>
-      <pubDate>Fri, 25 Dec 2026 09:33:03 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:10:35 +0000</pubDate>
     </item>
     <item>
-      <title>dvanoni/notero (3,283★, +0/7d)</title>
+      <title>dvanoni/notero (3,282★, +0/7d)</title>
       <link>https://github.com/dvanoni/notero</link>
       <guid isPermaLink="false">https://riceai985.cc/#dvanoni/notero</guid>
       <description>A Zotero plugin for syncing items and notes into Notion</description>
       <category>Literature Review</category>
-      <pubDate>Fri, 25 Dec 2026 09:33:03 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:10:35 +0000</pubDate>
     </item>
     <item>
       <title>zjunlp/LLMAgentPapers (3,154★, +0/7d)</title>
@@ -69,7 +69,7 @@
       <guid isPermaLink="false">https://riceai985.cc/#zjunlp/LLMAgentPapers</guid>
       <description>Must-read Papers on LLM Agents.</description>
       <category>Discipline Specific</category>
-      <pubDate>Fri, 25 Dec 2026 09:33:03 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:10:35 +0000</pubDate>
     </item>
   </channel>
 </rss>
