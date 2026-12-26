@@ -487,7 +487,7 @@ export function restoreState(storage, hash = "", defaults = {}, items = []) {
     includeRelated: p.get("related") === "1" || p.get("today") === "related",
     section: valid(
       p.get("section"),
-      ["discover", "workflow", "leaderboard", "ranking", "guides", "insights"],
+      ["discover", "showcase", "workflow", "leaderboard", "ranking", "guides", "insights"],
       defaultSection,
     ),
     guide: String(p.get("guide") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 48),

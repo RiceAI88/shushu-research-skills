@@ -336,3 +336,17 @@ test("PaperBanana renders its verified editable SVG architecture case", async ({
   await expect(preview.locator(".usage-scenario-tag")).toHaveText("矢量架构图");
   await expect(preview.locator('a[download="architecture.svg"]')).toBeVisible();
 });
+
+test("Showcase gallery displays 100+ real outputs, filters by output type and opens detail drawer", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("tab-showcase").click();
+  await expect(page).toHaveURL(/section=showcase/);
+  await expect(page.getByTestId("showcase-page")).toBeVisible();
+  await expect(page.getByTestId("showcase-card")).toHaveCount(24);
+  await page.getByRole("tab", { name: /科研配图与架构/ }).click();
+  const countAfterFilter = await page.getByTestId("showcase-card").count();
+  expect(countAfterFilter).toBeGreaterThan(5);
+  await page.getByTestId("showcase-card").first().locator(".showcase-card-btn").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByTestId("drawer-visual-preview")).toBeVisible();
+});

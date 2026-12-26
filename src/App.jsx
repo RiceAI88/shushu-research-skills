@@ -83,6 +83,7 @@ const DisciplineSelector = lazy(() => loadDisciplines().then(m => ({ default: m.
 const DisciplineContextNotice = lazy(() => loadDisciplines().then(m => ({ default: m.DisciplineContextNotice })));
 const DailyArrivals = lazy(() => import("./components/DailyArrivals").then(m => ({ default: m.DailyArrivals })));
 const DiscoverHome = lazy(() => import("./components/DiscoverHome"));
+const ShowcasePage = lazy(() => import("./components/ShowcasePage"));
 const WorkflowPage = lazy(() => import("./components/WorkflowPage"));
 const LeaderboardPage = lazy(() => import("./components/LeaderboardPage"));
 const CommunityDialog = lazy(() => import("./components/CommunityCard"));
@@ -927,12 +928,12 @@ function Dashboard({ state, update, switchLang }) {
                 aria-label={t("pageViews")}
               >
                 {(studioPreview
-                  ? ["discover", "workflow", "leaderboard", "guides"]
+                  ? ["discover", "showcase", "workflow", "leaderboard", "guides"]
                   : ["ranking", "insights", "guides"]
                 ).map((section) => {
                   const isGuides = section === "guides";
                   const order = studioPreview
-                    ? ["discover", "workflow", "leaderboard", "guides"]
+                    ? ["discover", "showcase", "workflow", "leaderboard", "guides"]
                     : ["ranking", "insights", "guides"];
                   const isCatalogSubpage =
                     studioPreview && section === "discover" && state.section === "ranking";
@@ -991,21 +992,25 @@ function Dashboard({ state, update, switchLang }) {
                         ? state.lang === "zh"
                           ? "发现 Skills"
                           : "Discover"
-                        : section === "workflow"
+                        : section === "showcase"
                           ? state.lang === "zh"
-                            ? "科研工作流"
-                            : "Workflows"
-                          : section === "leaderboard"
+                            ? "成果墙"
+                            : "Showcase"
+                          : section === "workflow"
                             ? state.lang === "zh"
-                              ? "排行榜"
-                              : "Leaderboard"
-                            : section === "ranking"
-                              ? t("tableTitle")
-                              : section === "insights"
-                                ? t("insightsTitle")
-                                : state.lang === "zh"
-                                  ? "新手指南"
-                                  : "Starter Guide"}
+                              ? "科研工作流"
+                              : "Workflows"
+                            : section === "leaderboard"
+                              ? state.lang === "zh"
+                                ? "排行榜"
+                                : "Leaderboard"
+                              : section === "ranking"
+                                ? t("tableTitle")
+                                : section === "insights"
+                                  ? t("insightsTitle")
+                                  : state.lang === "zh"
+                                    ? "新手指南"
+                                    : "Starter Guide"}
                     </Button>
                   );
                 })}
@@ -1770,6 +1775,21 @@ function Dashboard({ state, update, switchLang }) {
                   update((s) => ({ ...s, section: "workflow", track: trackId || "" }));
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
+              />
+            </DeferredFeature>
+          </div>
+        )}
+        {state.section === "showcase" && (
+          <div id="panel-showcase" className="section-stage-enter" data-testid="panel-showcase">
+            <DeferredFeature
+              t={t}
+              loadingFallback={<OverlaySkeleton lang={state.lang} />}
+            >
+              <ShowcasePage
+                items={items}
+                lang={state.lang}
+                onOpenRepo={openInContext}
+                onOpenCatalog={openCatalog}
               />
             </DeferredFeature>
           </div>
