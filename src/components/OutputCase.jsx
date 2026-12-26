@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ASSET_REPO,
   ASSET_RELEASE_TAG,
@@ -8,6 +8,89 @@ import {
 } from "../outputCases";
 import { outputCaseDetail } from "../outputCaseDetails";
 import { copyText } from "../clipboard";
+
+// 案例图片懒加载 + 骨架占位 + 失败重试（避免未加载前容器塌陷成细缝）
+function CaseLazyImage({ src, alt, zh }) {
+  const imgRef = useRef(null);
+  const [status, setStatus] = useState("loading");
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setStatus("loaded");
+    } else {
+      setStatus("loading");
+    }
+  }, [src, retry]);
+
+  const finalSrc = retry > 0 ? `${src}${src.includes("?") ? "&" : "?"}r=${retry}` : src;
+
+  return (
+    <div className={`case-img-stage is-${status}`}>
+      {status === "loading" && (
+        <div className="case-img-placeholder" aria-hidden="true">
+          <svg
+            className="case-img-placeholder-icon"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <circle cx="8.5" cy="9.5" r="1.4" />
+            <path d="M21 15.5l-4.8-4.5a1.4 1.4 0 0 0-2 0L6.5 19" />
+          </svg>
+          <span className="case-img-placeholder-text">
+            {zh ? "正在加载高清案例图…" : "Loading preview image…"}
+          </span>
+        </div>
+      )}
+      {status === "error" && (
+        <div
+          className="case-img-placeholder is-error"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <span className="case-img-placeholder-text">
+            {zh ? "预览图加载较慢，可点此重试或查看下方 GitHub 原图" : "Preview failed to load. Retry or open GitHub source below."}
+          </span>
+          <span
+            role="button"
+            tabIndex={0}
+            className="case-img-retry"
+            onClick={(e) => {
+              e.stopPropagation();
+              setRetry((n) => n + 1);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.stopPropagation();
+                setRetry((n) => n + 1);
+              }
+            }}
+          >
+            {zh ? "重新加载" : "Retry"}
+          </span>
+        </div>
+      )}
+      <img
+        ref={imgRef}
+        src={finalSrc}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className={`case-lazy-img${status === "loaded" ? " is-loaded" : ""}`}
+        onLoad={() => setStatus("loaded")}
+        onError={() => setStatus("error")}
+      />
+    </div>
+  );
+}
 
 export default function OutputCase({ sample, repo, zh }) {
   const detail = outputCaseDetail(repo) || {};
@@ -44,10 +127,13 @@ export default function OutputCase({ sample, repo, zh }) {
     if (!pages?.length) return;
     setIndex((i) => (i + delta + pages.length) % pages.length);
   };
-  const activeImage = showingOfficial ? (
-    <img key="official" src={official.image} alt={t(official.title)} />
-  ) : (
-    <img key={`verified-${index}`} src={preview(pages[index])} alt={t(merged.title) + " · " + (index + 1)} />
+  const activeSrc = showingOfficial ? official.image : preview(pages[index]);
+  const activeAlt = showingOfficial ? t(official.title) : `${t(merged.title)} · ${index + 1}`;
+  const activeImage = (
+    <CaseLazyImage key={`${repo}-${showingOfficial ? "official" : index}`} src={activeSrc} alt={activeAlt} zh={zh} />
+  );
+  const dialogImage = (
+    <img key={`dialog-${showingOfficial ? "official" : index}`} src={activeSrc} alt={activeAlt} />
   );
   const currentNote = !showingOfficial && notes ? t(notes)?.[index] : "";
   const promptText = prompt ? t(prompt) : "";
@@ -347,7 +433,7 @@ export default function OutputCase({ sample, repo, zh }) {
             {zh ? "关闭预览" : "Close preview"} ×
           </button>
         </div>
-        {activeImage}
+        {dialogImage}
         {currentNote && <p className="case-dialog-note">{currentNote}</p>}
         {paging}
       </dialog>
