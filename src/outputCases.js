@@ -1,3 +1,5 @@
+import { OFFICIAL_CASES_BATCH2 } from "./officialCasesBatch2.js";
+
 // 首屏极简案例索引：仅保留首页卡片与全站筛选必需的轻量字段（< 2 KB gzip），
 // 完整 Prompt / 环境 / 讲稿 / 官方案例全部拆分到 src/outputCaseDetails.js 随详情抽屉懒加载。
 export const TRUST_LEVELS = {
@@ -269,6 +271,18 @@ const cases = {
   "crui5in/paper-ppt-agent": { id: "paper-ppt-agent", storage: "cdn", trustLevel: "official", label: ["论文转 PPT", "Paper Slides"] },
 };
 
+// 展开 Top 400 扩展官方案例极简表（80 款，保持首屏包体积极致精简）
+for (const [repoKey, id, zhLabel, enLabel] of OFFICIAL_CASES_BATCH2) {
+  if (!cases[repoKey]) {
+    cases[repoKey] = {
+      id,
+      storage: "cdn",
+      trustLevel: "official",
+      label: [zhLabel, enLabel],
+    };
+  }
+}
+
 export function outputCase(repo) {
   return cases[repo?.toLowerCase()];
 }
@@ -278,7 +292,8 @@ export function hasVerifiedCase(repo) {
 }
 
 export function caseTrustInfo(sample, zh = true) {
-  const key = sample?.trustLevel || "mock";
+  // 有官方案例的项目统一展示「官方案例」标识，不再重复标注「鼠鼠实测」
+  const key = sample?.hasOfficial ? "official" : sample?.trustLevel || "mock";
   const def = TRUST_LEVELS[key] || TRUST_LEVELS.mock;
   return {
     id: def.id,

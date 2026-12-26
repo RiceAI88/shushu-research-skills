@@ -1,5 +1,6 @@
 // 详情抽屉懒加载完整案例数据：含复现 Prompt、运行环境、讲稿及 4 款上游 🔵 官方案例（首屏 0 字节开销）
 import { CDN_PREVIEW_BASE } from "./outputCases.js";
+import { OFFICIAL_CASE_DETAILS_BATCH2 } from "./officialCaseDetailsBatch2.js";
 
 const details = {
   "imbad0202/academic-research-skills": {
@@ -675,5 +676,6 @@ const details = {
 };
 
 export function outputCaseDetail(repo) {
-  return details[repo?.toLowerCase()] || null;
+  const key = repo?.toLowerCase();
+  return details[key] || OFFICIAL_CASE_DETAILS_BATCH2[key] || null;
 }

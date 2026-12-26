@@ -387,21 +387,13 @@ export function RepositoryViews({
                         if (!sample) return null;
                         const trust = caseTrustInfo(sample, state.lang === "zh");
                         return (
-                          <>
-                            {sample.hasOfficial && (
-                              <span className="case-trust-badge is-official is-compact">
-                                <i className="case-trust-dot" aria-hidden="true" />
-                                {state.lang === "zh" ? "官方案例" : "Official"}
-                              </span>
-                            )}
-                            <span
-                              className={`case-trust-badge is-${trust.id} is-compact`}
-                              data-testid="card-case-badge"
-                            >
-                              <i className="case-trust-dot" aria-hidden="true" />
-                              {trust.label}
-                            </span>
-                          </>
+                          <span
+                            className={`case-trust-badge is-${trust.id} is-compact`}
+                            data-testid="card-case-badge"
+                          >
+                            <i className="case-trust-dot" aria-hidden="true" />
+                            {trust.label}
+                          </span>
                         );
                       })()}
                     </div>

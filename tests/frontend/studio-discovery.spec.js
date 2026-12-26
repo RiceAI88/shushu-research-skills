@@ -332,7 +332,7 @@ test("PaperBanana renders its verified editable SVG architecture case", async ({
   const drawer = page.getByRole("dialog");
   await expect(drawer.getByTestId("card-cn-summary").first()).toHaveText("根据论文内容自动生成科研配图");
   const preview = drawer.getByTestId("drawer-visual-preview");
-  await expect(preview.getByTestId("case-trust-badge")).toContainText("鼠鼠实测");
+  await expect(preview.getByTestId("case-trust-badge")).toContainText("官方案例");
   await expect(preview.locator(".usage-scenario-tag")).toHaveText("矢量架构图");
   await expect(preview.locator('a[download="architecture.svg"]')).toBeVisible();
 });

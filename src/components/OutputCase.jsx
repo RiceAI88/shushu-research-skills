@@ -23,9 +23,7 @@ export default function OutputCase({ sample, repo, zh }) {
   const isOfficialOnly = merged.trustLevel === "official";
   const hasOfficial = Boolean(merged.official);
   const showingOfficial = isOfficialOnly || (hasOfficial && sourceTab === "official");
-  const trust = showingOfficial
-    ? { id: "official", short: zh ? "官方案例" : "Official" }
-    : caseTrustInfo(merged, zh);
+  const trust = caseTrustInfo(merged, zh);
 
   const {
     pages,
@@ -98,7 +96,7 @@ export default function OutputCase({ sample, repo, zh }) {
       <div className="drawer-visual-head">
         <div className="case-head-stack">
           <span className={`drawer-step-kicker is-${trust.id}`} data-testid="case-trust-badge">
-            {showingOfficial
+            {trust.id === "official"
               ? `OFFICIAL SHOWCASE · ${trust.short}`
               : trust.id === "verified"
                 ? `VERIFIED CASE · ${trust.short}`
@@ -120,11 +118,11 @@ export default function OutputCase({ sample, repo, zh }) {
             type="button"
             role="tab"
             aria-selected={!showingOfficial}
-            className={`case-source-tab${!showingOfficial ? " is-active is-verified" : ""}`}
+            className={`case-source-tab${!showingOfficial ? " is-active is-official" : ""}`}
             onClick={() => setSourceTab("verified")}
           >
-            <i className="case-trust-dot is-green" aria-hidden="true" />
-            {zh ? "鼠鼠实测" : "Verified"}
+            <i className="case-trust-dot is-blue" aria-hidden="true" />
+            {zh ? "复现示例与下载" : "Repro & downloads"}
           </button>
           <button
             type="button"
@@ -134,7 +132,7 @@ export default function OutputCase({ sample, repo, zh }) {
             onClick={() => setSourceTab("official")}
           >
             <i className="case-trust-dot is-blue" aria-hidden="true" />
-            {zh ? "官方案例" : "Official"}
+            {zh ? "官方案例原图" : "Official image"}
           </button>
         </div>
       )}
@@ -218,7 +216,7 @@ export default function OutputCase({ sample, repo, zh }) {
                 className="case-switch-back-link"
                 onClick={() => setSourceTab("verified")}
               >
-                {zh ? "切回鼠鼠实测（下载复现文件）→" : "Switch to verified run & downloads →"}
+                {zh ? "切回复现示例与文件下载 →" : "Switch to repro & downloads →"}
               </button>
             )}
           </div>

@@ -34,10 +34,10 @@ for (const k of [
 
 // 明显不属于真实产出案例的徽章、统计图、收款码、Logo 规则
 const NOISE_URL_RE =
-  /(img\.shields\.io|badgen\.net|badge\.svg|star-history\.com|contrib\.rocks|komarev\.com|visitor-badge|hits\.seeyoufarm|codecov\.io|coveralls\.io|travis-ci\.|circleci\.com|actions\/workflows\/|buymeacoffee|ko-fi\.com|opencollective|patreon\.com|paypal|sponsors?\/|avatars\.githubusercontent\.com|gravatar\.com|skillicons\.dev|readme-typing-svg|github-readme-stats|api\.producthunt\.com|trendshift\.io|glama\.ai\/mcp\/.*badge|smithery\.ai\/badge|pepy\.tech|static\.pepy\.tech|pypi\.org\/.*badge|npmjs\.com|discord\.com\/api\/guilds|api\.star-history|ossinsight\.io)/i;
+  /(img\.shields\.io|badgen\.net|badge\.svg|star-history\.com|star-history\.dera\.page|sonarcloud\.io|contrib\.rocks|komarev\.com|visitor-badge|hits\.seeyoufarm|codecov\.io|coveralls\.io|travis-ci\.|circleci\.com|actions\/workflows\/|buymeacoffee|ko-fi\.com|opencollective|patreon\.com|paypal|sponsors?\/|avatars\.githubusercontent\.com|gravatar\.com|skillicons\.dev|readme-typing-svg|github-readme-stats|api\.producthunt\.com|trendshift\.io|glama\.ai\/mcp\/.*badge|smithery\.ai\/badge|pepy\.tech|static\.pepy\.tech|pypi\.org\/.*badge|npmjs\.com|discord\.com\/api\/guilds|api\.star-history|ossinsight\.io)/i;
 
 const NOISE_NAME_RE =
-  /(^|\/|_|-)(badge|shield|logo|icon|favicon|avatar|banner|header|footer|divider|spacer|separator|line|qrcode|qr[-_]?code|wechat|weixin|alipay|sponsor|donate|coffee|star[-_]?history|contributor|license|build|coverage|npm|pypi|version|stars|forks|downloads|twitter|x-icon|discord|telegram|slack)(\.|\/|_|-|$)/i;
+  /(^|\/|_|-)(badge|shield|logo|wordmark|icon|favicon|avatar|banner|header|footer|divider|spacer|separator|line|qrcode|qr[-_]?code|wechat|weixin|feishu|qq[-_]|author[-_]?card|alipay|sponsor|donate|coffee|star[-_]?history|star[-_]?trend|contributor|license|build|coverage|npm|pypi|version|stars|forks|downloads|twitter|x-icon|discord|telegram|slack)(\.|\/|_|-|$)/i;
 
 const POSITIVE_HINT_RE =
   /(demo|example|output|result|screenshot|screen[-_]?shot|figure|fig\d|plot|chart|sample|preview|workflow|pipeline|architecture|showcase|before|after|report|slide|ppt|paper|table|matrix|overview|interface|ui|dashboard|showcase|animation|walkthrough|case|gallery|teaser|diagram|visual)/i;
@@ -59,7 +59,7 @@ function resolveImageUrl(rawUrl, repo, branch, readmeDir) {
     }
     return url;
   }
-  const cleanRel = url.replace(/^\.\//, "").replace(/^\/+/, "");
+  const cleanRel = url.replace(/\\/g, "/").replace(/^\.\//, "").replace(/^\/+/, "");
   const joined = readmeDir && !url.startsWith("/") ? `${readmeDir}/${cleanRel}` : cleanRel;
   return `https://raw.githubusercontent.com/${repo}/${branch}/${joined}`;
 }

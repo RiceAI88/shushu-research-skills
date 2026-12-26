@@ -326,5 +326,13 @@
     "prompt_en": "Use gbrain knowledge management skills to index [literature notes and experiment logs] in this workspace, synthesizing 3 cross-paper findings and prioritized hypotheses for the next experiment.",
     "output_zh": "构建可跨会话复用的科研知识图谱笔记与下一步研究行动清单。",
     "output_en": "Builds a persistent research knowledge index and a prioritized next-step action plan."
+  },
+  "yzhao062/anomaly-detection-resources": {
+    "scenario_zh": "异常检测顶会论文脉络梳理与基准数据集选型",
+    "scenario_en": "Anomaly detection literature map & benchmark selection",
+    "prompt_zh": "请结合 anomaly-detection-resources 整理的最新异常检测研究资源，针对【时间序列 / 图数据异常检测】方向，列出近 3 年最具代表性的 5 类方法、常用公开数据集及评测指标对照表。",
+    "prompt_en": "Using anomaly-detection-resources, survey [time-series / graph anomaly detection] over the past 3 years, summarizing 5 representative method families, standard benchmark datasets, and evaluation metrics.",
+    "output_zh": "输出结构化的异常检测方法分类表、基准数据集清单与代表性论文引文。",
+    "output_en": "Produces a structured taxonomy of anomaly detection methods, benchmark datasets, and key citations."
   }
 }

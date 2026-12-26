@@ -10,6 +10,7 @@ import {
   caseTrustInfo,
 } from "../../src/outputCases.js";
 import { outputCaseDetail } from "../../src/outputCaseDetails.js";
+import { OFFICIAL_CASES_BATCH2 } from "../../src/officialCasesBatch2.js";
 
 test("all 12 featured Skills have verified cases with pinned commits, prompts, official tabs, and valid local/CDN artifacts", () => {
   const entries = FEATURED_DISCOVER_SKILLS.map(({ repo }) => ({
@@ -22,7 +23,11 @@ test("all 12 featured Skills have verified cases with pinned commits, prompts, o
   for (const { sample, detail } of entries) {
     assert.match(detail.commit, /^[a-f0-9]{40}$/);
     assert.ok(TRUST_LEVELS[sample.trustLevel], "valid trustLevel");
-    assert.ok(caseTrustInfo(sample, true).short.includes("实测"));
+    if (sample.hasOfficial) {
+      assert.equal(caseTrustInfo(sample, true).short, "官方案例");
+    } else {
+      assert.ok(caseTrustInfo(sample, true).short.includes("实测"));
+    }
     assert.ok(detail.source && detail.task.every(Boolean) && detail.result.every(Boolean));
     assert.ok(Array.isArray(detail.prompt) && detail.prompt.every((p) => p.length > 20), "reproducible prompt");
     assert.ok(detail.meta?.client && detail.meta?.runtime, "reproducible environment meta");
@@ -88,4 +93,19 @@ test("Top 100 official-only cases map to real ranked repos with valid CDN WebP p
     assert.match(detail.official.image, /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@main\/previews\/.*\/official\.webp$/);
     assert.match(detail.official.sourceUrl, /^https:\/\/github\.com\//);
   }
+  assert.ok(OFFICIAL_CASES_BATCH2.length >= 80, "Batch 2 adds 80+ official cases");
+  for (const [repoKey, id] of OFFICIAL_CASES_BATCH2) {
+    assert.ok(known.has(repoKey), `batch2 repo exists in rankings: ${repoKey}`);
+    const sample = outputCase(repoKey);
+    const detail = outputCaseDetail(repoKey);
+    assert.ok(sample && detail?.official, `batch2 case + official detail present: ${repoKey}`);
+    assert.equal(sample.trustLevel, "official");
+    assert.equal(caseTrustInfo(sample, true).short, "官方案例");
+    assert.equal(
+      detail.official.image,
+      `https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/${id}/official.webp`,
+    );
+    assert.match(detail.official.sourceUrl, /^https:\/\/github\.com\//);
+  }
+  assert.ok(12 + officialRepos.length + OFFICIAL_CASES_BATCH2.length >= 100, "Total real cases >= 100");
 });

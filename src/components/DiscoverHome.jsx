@@ -493,18 +493,10 @@ export default function DiscoverHome({
                       <div className={`case-thumb${isLiveTable || isLiveDiff || isLiveBi ? " is-live-table" : ""}`}>
                         <div className="case-thumb-bar">
                           <span className="case-thumb-kind">{sample.label[zh ? 0 : 1]}</span>
-                          <div className="case-thumb-badges">
-                            {sample.hasOfficial && (
-                              <span className="case-trust-badge is-official">
-                                <i className="case-trust-dot" aria-hidden="true" />
-                                {zh ? "官方案例" : "Official"}
-                              </span>
-                            )}
-                            <span className={`case-trust-badge is-${trust.id}`}>
-                              <i className="case-trust-dot" aria-hidden="true" />
-                              {trust.short}
-                            </span>
-                          </div>
+                          <span className={`case-trust-badge is-${trust.id}`}>
+                            <i className="case-trust-dot" aria-hidden="true" />
+                            {trust.short}
+                          </span>
                         </div>
                         {isLiveTable ? (
                           <table className="case-thumb-table" aria-label={sample.title[zh ? 0 : 1]}>
