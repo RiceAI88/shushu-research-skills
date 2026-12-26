@@ -15150,8 +15150,10 @@ html[data-theme="dark"] .banana-ad-cta-inline.is-jade {
 .output-case img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 72vh;
   object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
 }
 .output-case .case-result-summary {
   margin: 12px 0 10px;

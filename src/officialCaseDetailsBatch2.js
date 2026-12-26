@@ -10,7 +10,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Orchestra-Research/AI-Research-SKILLs 官方仓库 README 实景示例（AI Research Skills Demo），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Orchestra-Research/AI-Research-SKILLs README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/ai-research-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/ai-research-skills/official.webp",
       "sourceUrl": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/main/docs/assets/promo.gif"
     },
     "id": "ai-research-skills",
@@ -29,7 +29,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 jordan-gibbs/hyperresearch 官方仓库 README 实景示例（hyperresearch in Claude Code: /hyperresearch splits the question, gathers 214 sources from），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from jordan-gibbs/hyperresearch README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/hyperresearch/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/hyperresearch/official.webp",
       "sourceUrl": "https://github.com/jordan-gibbs/hyperresearch/blob/main/assets/how-it-works.gif"
     },
     "id": "hyperresearch",
@@ -48,7 +48,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 MLNLP-World/Paper-Writing-Tips 官方仓库 README 实景示例（pics_1），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from MLNLP-World/Paper-Writing-Tips README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper-writing-tips/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paper-writing-tips/official.webp",
       "sourceUrl": "https://github.com/MLNLP-World/Paper-Writing-Tips/blob/main/pics/1.png"
     },
     "id": "paper-writing-tips",
@@ -67,7 +67,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 jmiao24/Paper2Agent 官方仓库 README 实景示例（Claude Code showing the AlphaGenome MCP server connected），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from jmiao24/Paper2Agent README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper2agent/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paper2agent/official.webp",
       "sourceUrl": "https://github.com/jmiao24/Paper2Agent/blob/main/assets/claude-code-mcp.png"
     },
     "id": "paper2agent",
@@ -86,7 +86,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Weizhena/Deep-Research-skills 官方仓库 README 实景示例（Deep Research Skills Workflow），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Weizhena/Deep-Research-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/deep-research-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/deep-research-skills/official.webp",
       "sourceUrl": "https://github.com/Weizhena/Deep-Research-skills/blob/master/workflow.png"
     },
     "id": "deep-research-skills",
@@ -105,7 +105,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 llmsresearch/paperbanana 官方仓库 README 实景示例（PaperBanana takes paper as input and provide diagram as output），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from llmsresearch/paperbanana README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/llmsresearch-paperbanana/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/llmsresearch-paperbanana/official.webp",
       "sourceUrl": "https://github.com/llmsresearch/paperbanana/blob/main/assets/img/hero_image.png"
     },
     "id": "llmsresearch-paperbanana",
@@ -124,7 +124,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 MemTensor/memmy-agent 官方仓库 README 实景示例（Memmy TUI），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from MemTensor/memmy-agent README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/memmy-agent/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/memmy-agent/official.webp",
       "sourceUrl": "https://github.com/MemTensor/memmy-agent/blob/main/docs/assets/tui.png"
     },
     "id": "memmy-agent",
@@ -143,7 +143,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 aipoch/medical-research-skills 官方仓库 README 实景示例（AIPOCH Demo GIF），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from aipoch/medical-research-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/medical-research-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/medical-research-skills/official.webp",
       "sourceUrl": "https://github.com/aipoch/medical-research-skills#readme"
     },
     "id": "medical-research-skills",
@@ -162,7 +162,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 mattprusak/autoresearch-genealogy 官方仓库 README 实景示例（A family page made from the invented example family: ancestors from left to right, with so），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from mattprusak/autoresearch-genealogy README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/autoresearch-genealogy/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/autoresearch-genealogy/official.webp",
       "sourceUrl": "https://github.com/mattprusak/autoresearch-genealogy/blob/main/assets/family-page.png"
     },
     "id": "autoresearch-genealogy",
@@ -181,7 +181,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 tsinghua-fib-lab/AgentSociety 官方仓库 README 实景示例（AgentSociety 2 integrated dual-role research environment），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from tsinghua-fib-lab/AgentSociety README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/agentsociety/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/agentsociety/official.webp",
       "sourceUrl": "https://github.com/tsinghua-fib-lab/AgentSociety/blob/main/extension/resources/walkthrough/images/agentsociety2-dual-role.png"
     },
     "id": "agentsociety",
@@ -200,7 +200,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 ClawBio/ClawBio 官方仓库 README 实景示例（Warfarin 2mg medication packaging — ClawBio identifies the drug from a photo and returns a），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from ClawBio/ClawBio README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/clawbio/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/clawbio/official.webp",
       "sourceUrl": "https://github.com/ClawBio/ClawBio/blob/main/skills/drug-photo/demo-images/00-00-warfarin.jpg"
     },
     "id": "clawbio",
@@ -219,7 +219,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Light0305/Light-Science 官方仓库 README 实景示例（Light-Science research network (illustration labels are in Chinese)），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Light0305/Light-Science README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/light-science/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/light-science/official.webp",
       "sourceUrl": "https://github.com/Light0305/Light-Science/blob/master/docs/assets/workflow-v4.png"
     },
     "id": "light-science",
@@ -238,7 +238,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 OpenLAIR/dr-claw 官方仓库 README 实景示例（Dr. Claw chat interface），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from OpenLAIR/dr-claw README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/dr-claw/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/dr-claw/official.webp",
       "sourceUrl": "https://github.com/OpenLAIR/dr-claw/blob/main/public/screenshots/screenshot_v1_2.png"
     },
     "id": "dr-claw",
@@ -257,7 +257,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Rss3208/Visiomaster 官方仓库 README 实景示例（Visiomaster 工作流程），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Rss3208/Visiomaster README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/visiomaster/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/visiomaster/official.webp",
       "sourceUrl": "https://github.com/Rss3208/Visiomaster/blob/main/docs/assets/workflow/visiomaster-workflow.jpg"
     },
     "id": "visiomaster",
@@ -276,7 +276,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 WenyuChiou/academic-writing-skills 官方仓库 README 实景示例（Multi-panel Before），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from WenyuChiou/academic-writing-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/academic-writing-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/academic-writing-skills/official.webp",
       "sourceUrl": "https://github.com/WenyuChiou/academic-writing-skills/blob/main/docs/images/examples/ex1_multipanel_before_en.png"
     },
     "id": "academic-writing-skills",
@@ -295,7 +295,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Ar9av/PaperOrchestra 官方仓库 README 实景示例（PaperOrchestra paper — first page preview），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Ar9av/PaperOrchestra README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperorchestra/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paperorchestra/official.webp",
       "sourceUrl": "https://github.com/Ar9av/PaperOrchestra/blob/main/docs/assets/paper-preview.png"
     },
     "id": "paperorchestra",
@@ -314,7 +314,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 SiriusFzh/NovaForge 官方仓库 README 实景示例（NovaForge），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from SiriusFzh/NovaForge README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/novaforge/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/novaforge/official.webp",
       "sourceUrl": "https://github.com/SiriusFzh/NovaForge/blob/main/assets/preview-1.png"
     },
     "id": "novaforge",
@@ -333,7 +333,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 dr-dumpling/PaperSearch 官方仓库 README 实景示例（PaperSearch 能做的事：检索论文、搜正文片段、查期刊 IF 与分区、查引文和参考文献、下载全文和补充材料、存进 Zotero），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from dr-dumpling/PaperSearch README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/papersearch/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/papersearch/official.webp",
       "sourceUrl": "https://github.com/dr-dumpling/PaperSearch/blob/main/assets/images/01-overview.png"
     },
     "id": "papersearch",
@@ -352,7 +352,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 xiao24bei/xiaobei-skill 官方仓库 README 实景示例（Case 1 source），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from xiao24bei/xiaobei-skill README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/xiaobei-skill/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/xiaobei-skill/official.webp",
       "sourceUrl": "https://github.com/xiao24bei/xiaobei-skill/blob/main/assets/gallery/case-01-source.png"
     },
     "id": "xiaobei-skill",
@@ -371,7 +371,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 lattice-writer/lattice 官方仓库 README 实景示例（Papers library on the left, Attention Is All You Need open as a readable paper in the midd），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from lattice-writer/lattice README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/lattice/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/lattice/official.webp",
       "sourceUrl": "https://github.com/lattice-writer/lattice/blob/main/docs/images/papers.webp"
     },
     "id": "lattice",
@@ -390,7 +390,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 ZimoLiao/scholaraio 官方仓库 README 实景示例（ScholarAIO natural-language research workflow），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from ZimoLiao/scholaraio README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/scholaraio/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/scholaraio/official.webp",
       "sourceUrl": "https://github.com/ZimoLiao/scholaraio/blob/main/docs/assets/scholaraio.gif"
     },
     "id": "scholaraio",
@@ -409,7 +409,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 federicodeponte/opendraft 官方仓库 README 实景示例（Pages from a real OpenDraft sample draft: title page, table of contents, introduction, res），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from federicodeponte/opendraft README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/opendraft/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/opendraft/official.webp",
       "sourceUrl": "https://github.com/federicodeponte/opendraft/blob/master/assets/readme/sample-draft.gif"
     },
     "id": "opendraft",
@@ -428,7 +428,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Leey21/arxiv-translator 官方仓库 README 实景示例（Codex 安装示例），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Leey21/arxiv-translator README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/arxiv-translator/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/arxiv-translator/official.webp",
       "sourceUrl": "https://github.com/Leey21/arxiv-translator/blob/main/images/Install_Examples-Codex.png"
     },
     "id": "arxiv-translator",
@@ -447,7 +447,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 duyunzhoudyz/dyz-med-paper-skills 官方仓库 README 实景示例（给论文做一次 CT：从一句结论追到 240 条合成随访记录，再看中英摘要和 Word 修订稿），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from duyunzhoudyz/dyz-med-paper-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/dyz-med-paper-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/dyz-med-paper-skills/official.webp",
       "sourceUrl": "https://github.com/duyunzhoudyz/dyz-med-paper-skills/blob/main/docs/assets/medpaper-scan.gif"
     },
     "id": "dyz-med-paper-skills",
@@ -466,7 +466,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 aristoteleo/PantheonOS 官方仓库 README 实景示例（Heart MERFISH Data Overview），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from aristoteleo/PantheonOS README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/pantheonos/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/pantheonos/official.webp",
       "sourceUrl": "https://github.com/aristoteleo/PantheonOS/blob/main/docs/source/_static/trajectories/heart_merfish_data_overview.jpg"
     },
     "id": "pantheonos",
@@ -485,7 +485,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 CloudWave818/ieee-skills 官方仓库 README 实景示例（ieee-skills 中文概览），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from CloudWave818/ieee-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/ieee-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/ieee-skills/official.webp",
       "sourceUrl": "https://github.com/CloudWave818/ieee-skills/blob/main/assets/ieee-skills-overview-zh.png"
     },
     "id": "ieee-skills",
@@ -504,7 +504,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Moonlit-Pages/AIGC-Detector-Rewriter-Skill 官方仓库 README 实景示例（Before-and-after infographic showing AI feature value reduced from 60% to 18% after AIGC D），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Moonlit-Pages/AIGC-Detector-Rewriter-Skill README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/aigc-detector-rewriter-skill/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/aigc-detector-rewriter-skill/official.webp",
       "sourceUrl": "https://github.com/Moonlit-Pages/AIGC-Detector-Rewriter-Skill/blob/main/images/aigc-rewrite-result.png"
     },
     "id": "aigc-detector-rewriter-skill",
@@ -523,7 +523,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 qwwzdyj/AIA-Academic-Illustrator- 官方仓库 README 实景示例（效果图），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from qwwzdyj/AIA-Academic-Illustrator- README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/aia-academic-illustrator/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/aia-academic-illustrator/official.webp",
       "sourceUrl": "https://github.com/qwwzdyj/AIA-Academic-Illustrator-/blob/main/frontend/demo_screenshot.png"
     },
     "id": "aia-academic-illustrator",
@@ -542,7 +542,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Aperivue/medsci-skills 官方仓库 README 实景示例（Box plots of per-case Dice: high on the internal MSD test set, lower with many zeros on ex），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Aperivue/medsci-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/medsci-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/medsci-skills/official.webp",
       "sourceUrl": "https://github.com/Aperivue/medsci-skills/blob/v6.9.0/demo/05_msd_amos_spleen/figures/fig1_dice_by_arm.png"
     },
     "id": "medsci-skills",
@@ -561,7 +561,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 exsinger-hub/Sivia 官方仓库 README 实景示例（VGGT: Visual Geometry Grounded Transformer — User-selected / active），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from exsinger-hub/Sivia README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/sivia/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/sivia/official.webp",
       "sourceUrl": "https://github.com/exsinger-hub/Sivia/blob/main/knowledge-base/overview-hot-domains-2025-26/pairs/cvpr25-vggt/figure.png"
     },
     "id": "sivia",
@@ -580,7 +580,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Runchuan-BU/BioClaw 官方仓库 README 实景示例，点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Runchuan-BU/BioClaw README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/bioclaw/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/bioclaw/official.webp",
       "sourceUrl": "https://github.com/Runchuan-BU/BioClaw/blob/main/ExampleTask/1.jpg"
     },
     "id": "bioclaw",
@@ -599,7 +599,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 brycewang-stanford/StatsPAI 官方仓库 README 实景示例（sp.regtable export — Card 1995 OLS + IV table），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from brycewang-stanford/StatsPAI README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/statspai/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/statspai/official.webp",
       "sourceUrl": "https://github.com/brycewang-stanford/StatsPAI/blob/main/docs/assets/export-card-xlsx.png"
     },
     "id": "statspai",
@@ -618,7 +618,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 SpectrAI-Initiative/InnoScale 官方仓库 README 实景示例（InnoScale Workflow），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from SpectrAI-Initiative/InnoScale README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/innoscale/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/innoscale/official.webp",
       "sourceUrl": "https://github.com/SpectrAI-Initiative/InnoScale/blob/main/public/innoscale-flow.png"
     },
     "id": "innoscale",
@@ -637,7 +637,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 scverse/pertpy 官方仓库 README 实景示例（fig1），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from scverse/pertpy README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/pertpy/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/pertpy/official.webp",
       "sourceUrl": "https://github.com/scverse/pertpy#readme"
     },
     "id": "pertpy",
@@ -656,7 +656,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Faust-Donf/beamer-academic 官方仓库 README 实景示例，点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Faust-Donf/beamer-academic README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/beamer-academic/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/beamer-academic/official.webp",
       "sourceUrl": "https://github.com/Faust-Donf/beamer-academic/blob/main/docs/tikz-architecture.png"
     },
     "id": "beamer-academic",
@@ -675,7 +675,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 OpenRaiser/PaperFit 官方仓库 README 实景示例（PaperFit - Vision-in-the-Loop Academic Typesetting），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from OpenRaiser/PaperFit README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperfit/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paperfit/official.webp",
       "sourceUrl": "https://github.com/OpenRaiser/PaperFit/blob/main/plugins/paperfit/assets/paperfit-readme-banner.png"
     },
     "id": "paperfit",
@@ -694,7 +694,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 jihe520/sci-box 官方仓库 README 实景示例（论文示意图模板合集），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from jihe520/sci-box README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/sci-box/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/sci-box/official.webp",
       "sourceUrl": "https://github.com/jihe520/sci-box/blob/main/docs/cover-diagram.png"
     },
     "id": "sci-box",
@@ -713,7 +713,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 sliday/genealogy-research 官方仓库 README 实景示例（A family question leads to a quick lookup or a longer case. Both paths include identity an），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from sliday/genealogy-research README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/genealogy-research/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/genealogy-research/official.webp",
       "sourceUrl": "https://github.com/sliday/genealogy-research/blob/main/docs/research-workflow.webp"
     },
     "id": "genealogy-research",
@@ -732,7 +732,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 ShZhao27208/Aut_Sci_Write 官方仓库 README 实景示例（examles），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from ShZhao27208/Aut_Sci_Write README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/aut-sci-write/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/aut-sci-write/official.webp",
       "sourceUrl": "https://github.com/ShZhao27208/Aut_Sci_Write/blob/main/examples/examples.png"
     },
     "id": "aut-sci-write",
@@ -751,7 +751,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 O0000-code/paper-search-pro 官方仓库 README 实景示例（Discovery Report layout），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from O0000-code/paper-search-pro README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper-search-pro/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paper-search-pro/official.webp",
       "sourceUrl": "https://github.com/O0000-code/paper-search-pro/blob/main/docs/screenshots/discovery-report.png"
     },
     "id": "paper-search-pro",
@@ -770,7 +770,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Sibyl-Research-Team/AutoResearch-SibylSystem 官方仓库 README 实景示例（Sibyl Research System Architecture），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Sibyl-Research-Team/AutoResearch-SibylSystem README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/autoresearch-sibylsystem/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/autoresearch-sibylsystem/official.webp",
       "sourceUrl": "https://github.com/Sibyl-Research-Team/AutoResearch-SibylSystem/blob/main/image/sibyl_architecture.png"
     },
     "id": "autoresearch-sibylsystem",
@@ -789,7 +789,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 zouchenzhen/thesis-defense-pptx-skill 官方仓库 README 实景示例（生成示例 slides 1-4 总览），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from zouchenzhen/thesis-defense-pptx-skill README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/thesis-defense-pptx-skill/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/thesis-defense-pptx-skill/official.webp",
       "sourceUrl": "https://github.com/zouchenzhen/thesis-defense-pptx-skill/blob/main/examples/minimal_markdown/expected/generated_overview_01.png"
     },
     "id": "thesis-defense-pptx-skill",
@@ -808,7 +808,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Haimbeau1o/thesis-optimizer 官方仓库 README 实景示例（如何使用 Thesis-Optimizer），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Haimbeau1o/thesis-optimizer README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/thesis-optimizer/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/thesis-optimizer/official.webp",
       "sourceUrl": "https://github.com/Haimbeau1o/thesis-optimizer/blob/main/infographic/thesis-optimizer/thesis_optimizer_workflow_1770290937152.png"
     },
     "id": "thesis-optimizer",
@@ -827,7 +827,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 XiaoGuai23/cad-operations-skill 官方仓库 README 实景示例（From drawing to redline），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from XiaoGuai23/cad-operations-skill README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/cad-operations-skill/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/cad-operations-skill/official.webp",
       "sourceUrl": "https://github.com/XiaoGuai23/cad-operations-skill/blob/main/assets/showcase/flange-redline.gif"
     },
     "id": "cad-operations-skill",
@@ -846,7 +846,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 JLSteenwyk/iris 官方仓库 README 实景示例（The pooled association between penguin bill length and depth is negative. It is positive w），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from JLSteenwyk/iris README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/iris/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/iris/official.webp",
       "sourceUrl": "https://github.com/JLSteenwyk/iris/blob/main/examples/graphical-abstract/figure.png"
     },
     "id": "iris",
@@ -865,7 +865,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 ai4s-research/ai4s-skills 官方仓库 README 实景示例（paper page 1），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from ai4s-research/ai4s-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/ai4s-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/ai4s-skills/official.webp",
       "sourceUrl": "https://github.com/ai4s-research/ai4s-skills/blob/main/assets/paper/page-1.webp"
     },
     "id": "ai4s-skills",
@@ -884,7 +884,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Fanglei-Liu/paper-preflight 官方仓库 README 实景示例（paper-preflight checking the demo paper: errors for an undefined citation key, a DOI that ），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Fanglei-Liu/paper-preflight README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper-preflight/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paper-preflight/official.webp",
       "sourceUrl": "https://github.com/Fanglei-Liu/paper-preflight/blob/main/docs/demo/demo.gif"
     },
     "id": "paper-preflight",
@@ -903,7 +903,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 thinson/RS-PaperClaw 官方仓库 README 实景示例（RS-PaperClaw Desktop UI），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from thinson/RS-PaperClaw README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/rs-paperclaw/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/rs-paperclaw/official.webp",
       "sourceUrl": "https://github.com/thinson/RS-PaperClaw/blob/main/docs/screenshots/ui-desktop.jpg"
     },
     "id": "rs-paperclaw",
@@ -922,7 +922,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Dictation354/paper-fetch-skill 官方仓库 README 实景示例（agent 识别 paper-fetch-skill 能力范围），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Dictation354/paper-fetch-skill README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paper-fetch-skill/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paper-fetch-skill/official.webp",
       "sourceUrl": "https://github.com/Dictation354/paper-fetch-skill/blob/main/figures/agent-skill-overview.png"
     },
     "id": "paper-fetch-skill",
@@ -941,7 +941,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Azhi-ss/academic-figure-skills 官方仓库 README 实景示例（Agentic-MatriBO 编辑插画架构图：Evidence-guided adaptation、Harnessed execution & observation 与 Ref），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Azhi-ss/academic-figure-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/academic-figure-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/academic-figure-skills/official.webp",
       "sourceUrl": "https://github.com/Azhi-ss/academic-figure-skills/blob/main/docs/gallery/illustrated_modular_agentic_matribo.jpg"
     },
     "id": "academic-figure-skills",
@@ -960,7 +960,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Rimagination/easyslides 官方仓库 README 实景示例（原生路线示例：绿色学术论文汇报，比较两幅原图，文字和版式直接构建为可编辑对象），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Rimagination/easyslides README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/easyslides/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/easyslides/official.webp",
       "sourceUrl": "https://github.com/Rimagination/easyslides/blob/main/assets/readme/previews/native-editable.webp"
     },
     "id": "easyslides",
@@ -979,7 +979,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 0Antique/Auto-Visio-Helper 官方仓库 README 实景示例（max pooling demo），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from 0Antique/Auto-Visio-Helper README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/auto-visio-helper/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/auto-visio-helper/official.webp",
       "sourceUrl": "https://github.com/0Antique/Auto-Visio-Helper/blob/master/demo/max_pooling_demo.png"
     },
     "id": "auto-visio-helper",
@@ -998,7 +998,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 paperseek/paperseek 官方仓库 README 实景示例（PaperSeek: follow the question, find the evidence），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from paperseek/paperseek README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperseek/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paperseek/official.webp",
       "sourceUrl": "https://github.com/paperseek/paperseek/blob/main/docs/public/images/readme-banner-en.png"
     },
     "id": "paperseek",
@@ -1017,7 +1017,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 YCC-Lover/research-starter-skills 官方仓库 README 实景示例（Research Starter Skills：科研总入口按任务协调六个模块，并保留证据边界），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from YCC-Lover/research-starter-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/research-starter-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/research-starter-skills/official.webp",
       "sourceUrl": "https://github.com/YCC-Lover/research-starter-skills/blob/main/docs/images/workflow-product.png"
     },
     "id": "research-starter-skills",
@@ -1036,7 +1036,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 jadense-ai/jadense-in-zotero 官方仓库 README 实景示例（BYOK provider form: protocol, API base URL, and key），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from jadense-ai/jadense-in-zotero README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/jadense-in-zotero/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/jadense-in-zotero/official.webp",
       "sourceUrl": "https://github.com/jadense-ai/jadense-in-zotero/blob/main/docs/images/byok-provider.en.png"
     },
     "id": "jadense-in-zotero",
@@ -1055,7 +1055,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 frypan05/philosopher-OKF 官方仓库 README 实景示例（Example Output），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from frypan05/philosopher-OKF README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/philosopher-okf/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/philosopher-okf/official.webp",
       "sourceUrl": "https://github.com/frypan05/philosopher-OKF/blob/main/image.png"
     },
     "id": "philosopher-okf",
@@ -1074,7 +1074,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 pachterlab/paperpush 官方仓库 README 实景示例（PaperPush workflows），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from pachterlab/paperpush README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperpush/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paperpush/official.webp",
       "sourceUrl": "https://github.com/pachterlab/paperpush/blob/main/docs/_static/prepare_submission_workflow.png"
     },
     "id": "paperpush",
@@ -1093,7 +1093,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 yu-xin-c/Sea-mult-agent 官方仓库 README 实景示例（ScholarAgent beginner-friendly workflow），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from yu-xin-c/Sea-mult-agent README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/sea-mult-agent/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/sea-mult-agent/official.webp",
       "sourceUrl": "https://github.com/yu-xin-c/Sea-mult-agent/blob/main/ScholarAgentOverview.png"
     },
     "id": "sea-mult-agent",
@@ -1112,7 +1112,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Agents365-ai/zotero-cli-ai 官方仓库 README 实景示例（Architecture diagram），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Agents365-ai/zotero-cli-ai README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/zotero-cli-ai/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/zotero-cli-ai/official.webp",
       "sourceUrl": "https://github.com/Agents365-ai/zotero-cli-ai/blob/main/asserts/architecture.png"
     },
     "id": "zotero-cli-ai",
@@ -1131,7 +1131,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Renaissance-Mind/DrawAI 官方仓库 README 实景示例（DrawAI：从聊天需求到完整可编辑 PPTX），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Renaissance-Mind/DrawAI README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/drawai/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/drawai/official.webp",
       "sourceUrl": "https://github.com/Renaissance-Mind/DrawAI/blob/main/assets/readme/drawai-pptx.gif"
     },
     "id": "drawai",
@@ -1150,7 +1150,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 BAIKEMARK/happy-figure-skill 官方仓库 README 实景示例，点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from BAIKEMARK/happy-figure-skill README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/happy-figure-skill/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/happy-figure-skill/official.webp",
       "sourceUrl": "https://github.com/BAIKEMARK/happy-figure-showcase-assets/blob/main/thumbs/attention__qwen-image-2.webp"
     },
     "id": "happy-figure-skill",
@@ -1169,7 +1169,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 wycmochi/cn-academic-spark 官方仓库 README 实景示例（案例展示），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from wycmochi/cn-academic-spark README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/cn-academic-spark/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/cn-academic-spark/official.webp",
       "sourceUrl": "https://github.com/wycmochi/cn-academic-spark/blob/main/example_asset/case-transportation-partc.png"
     },
     "id": "cn-academic-spark",
@@ -1188,7 +1188,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 jiankang1991/nsfc-benzi-audit 官方仓库 README 实景示例（立项依据案例），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from jiankang1991/nsfc-benzi-audit README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/nsfc-benzi-audit/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/nsfc-benzi-audit/official.webp",
       "sourceUrl": "https://github.com/jiankang1991/nsfc-benzi-audit/blob/main/pics/case-1-lixiang.png"
     },
     "id": "nsfc-benzi-audit",
@@ -1207,7 +1207,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 htlin222/meta-pipe 官方仓库 README 实景示例（Network meta-analysis figures generated by meta-pipe nmakit in Lancet style: A network gra），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from htlin222/meta-pipe README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/meta-pipe/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/meta-pipe/official.webp",
       "sourceUrl": "https://github.com/htlin222/meta-pipe/blob/main/docs/assets/readme/nma-showcase-light.png"
     },
     "id": "meta-pipe",
@@ -1226,7 +1226,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 trahloff/Aldine 官方仓库 README 实景示例（A collaborator's edits stream in live, the PDF recompiles in about two seconds, and double），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from trahloff/Aldine README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/aldine/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/aldine/official.webp",
       "sourceUrl": "https://github.com/trahloff/Aldine/blob/main/apps/e2e/shots/demo.gif"
     },
     "id": "aldine",
@@ -1245,7 +1245,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 ChicagoHAI/OpenAIReview 官方仓库 README 实景示例（Example），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from ChicagoHAI/OpenAIReview README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/openaireview/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/openaireview/official.webp",
       "sourceUrl": "https://github.com/ChicagoHAI/OpenAIReview/blob/main/assets/example.png"
     },
     "id": "openaireview",
@@ -1264,7 +1264,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Calix-L/awesome-latex-skills 官方仓库 README 实景示例（Actual repaired English manuscript body with equation, figure panels, grouped table and re），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Calix-L/awesome-latex-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/awesome-latex-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/awesome-latex-skills/official.webp",
       "sourceUrl": "https://github.com/Calix-L/awesome-latex-skills/blob/main/assets/previews/full-paper-after.png"
     },
     "id": "awesome-latex-skills",
@@ -1283,7 +1283,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Polaris-Aeterna/loom-notes 官方仓库 README 实景示例（Every visual feature），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Polaris-Aeterna/loom-notes README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/loom-notes/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/loom-notes/official.webp",
       "sourceUrl": "https://github.com/Polaris-Aeterna/loom-notes/blob/main/gallery/demo-content.png"
     },
     "id": "loom-notes",
@@ -1302,7 +1302,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Koloyaaa/academic-translation-toolkit 官方仓库 README 实景示例（数学公式、图像与阅读进度），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Koloyaaa/academic-translation-toolkit README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/academic-translation-toolkit/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/academic-translation-toolkit/official.webp",
       "sourceUrl": "https://github.com/Koloyaaa/academic-translation-toolkit/blob/main/assets/showcase/math-and-reading-progress.png"
     },
     "id": "academic-translation-toolkit",
@@ -1321,7 +1321,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 OpenRaiser/PaperFlow 官方仓库 README 实景示例（PaperFlow daily paper recommendation stream），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from OpenRaiser/PaperFlow README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/paperflow/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/paperflow/official.webp",
       "sourceUrl": "https://github.com/OpenRaiser/PaperFlow#readme"
     },
     "id": "paperflow",
@@ -1340,7 +1340,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 CurryTang/Amadeus 官方仓库 README 实景示例（Latest Feed），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from CurryTang/Amadeus README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/amadeus/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/amadeus/official.webp",
       "sourceUrl": "https://github.com/CurryTang/Amadeus/blob/master/assets/demo_homepage.png"
     },
     "id": "amadeus",
@@ -1359,7 +1359,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 InternScience/scp 官方仓库 README 实景示例（SCP Architecture），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from InternScience/scp README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/scp/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/scp/official.webp",
       "sourceUrl": "https://github.com/InternScience/scp/blob/main/images/architecture.png"
     },
     "id": "scp",
@@ -1378,7 +1378,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 InternScience/DrClaw 官方仓库 README 实景示例（招个新学生来干活），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from InternScience/DrClaw README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/drclaw/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/drclaw/official.webp",
       "sourceUrl": "https://github.com/InternScience/DrClaw/blob/main/assets/demos/new_student.png"
     },
     "id": "drclaw",
@@ -1397,7 +1397,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Fanglei-Liu/Academic-Figure-Generator-OpenAI 官方仓库 README 实景示例（From the peer-reviewed MAE paper through pastel settings and a drawing prompt to a concret），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Fanglei-Liu/Academic-Figure-Generator-OpenAI README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/academic-figure-generator-openai/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/academic-figure-generator-openai/official.webp",
       "sourceUrl": "https://github.com/Fanglei-Liu/Academic-Figure-Generator-OpenAI/blob/main/docs/demo/demo.gif"
     },
     "id": "academic-figure-generator-openai",
@@ -1416,7 +1416,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 0xE1337/thesis-figure-skill 官方仓库 README 实景示例（curatelm_pipeline），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from 0xE1337/thesis-figure-skill README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/thesis-figure-skill/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/thesis-figure-skill/official.webp",
       "sourceUrl": "https://github.com/0xE1337/thesis-figure-skill/blob/main/examples/20_curatelm_pipeline.png"
     },
     "id": "thesis-figure-skill",
@@ -1435,7 +1435,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 huh7i5/AI-prompts-writing 官方仓库 README 实景示例（工作台左侧选择任务、填写要求，右侧复制完整提示词），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from huh7i5/AI-prompts-writing README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/ai-prompts-writing/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/ai-prompts-writing/official.webp",
       "sourceUrl": "https://github.com/huh7i5/AI-prompts-writing/blob/main/assets/workbench-preview.png"
     },
     "id": "ai-prompts-writing",
@@ -1454,7 +1454,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 ChicagoHAI/NeuriCo 官方仓库 README 实景示例（NeuriCo Demo），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from ChicagoHAI/NeuriCo README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/neurico/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/neurico/official.webp",
       "sourceUrl": "https://github.com/ChicagoHAI/NeuriCo/blob/main/assets/neurico-6x.gif"
     },
     "id": "neurico",
@@ -1473,7 +1473,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 wilbert-MD-PhD/medical-illustration 官方仓库 README 实景示例（第1页），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from wilbert-MD-PhD/medical-illustration README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/medical-illustration/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/medical-illustration/official.webp",
       "sourceUrl": "https://github.com/wilbert-MD-PhD/medical-illustration/blob/main/docs/showcase/wrist/pages/page-1.jpg"
     },
     "id": "medical-illustration",
@@ -1492,7 +1492,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 daydayup-xq/cns-skills 官方仓库 README 实景示例（Gated Attention cns-figure-skill Output），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from daydayup-xq/cns-skills README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/cns-skills/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/cns-skills/official.webp",
       "sourceUrl": "https://github.com/daydayup-xq/cns-skills/blob/main/examples/fig1_showcase/01_gated_attn_ours.png"
     },
     "id": "cns-skills",
@@ -1511,7 +1511,7 @@ export const OFFICIAL_CASE_DETAILS_BATCH2 = {
         "来自 Gaoyuan-0423/biomedical-paper-reader 官方仓库 README 实景示例（补图 S1 显示配对组和仅取原发灶的对照组），点击图片可全屏放大查看细节，或直达 GitHub 查看原始出处。",
         "Official example image from Gaoyuan-0423/biomedical-paper-reader README. Click to zoom in or inspect the original source on GitHub."
       ],
-      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@main/previews/biomedical-paper-reader/official.webp",
+      "image": "https://cdn.jsdelivr.net/gh/RiceAI88/shushu-cases-assets@v2-hd/previews/biomedical-paper-reader/official.webp",
       "sourceUrl": "https://github.com/Gaoyuan-0423/biomedical-paper-reader/blob/main/docs/screenshots/comparison-supplement.png"
     },
     "id": "biomedical-paper-reader",

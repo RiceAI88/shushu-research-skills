@@ -33,7 +33,7 @@ test("all 12 featured Skills have verified cases with pinned commits, prompts, o
     assert.ok(detail.meta?.client && detail.meta?.runtime, "reproducible environment meta");
     if (detail.official) {
       officialCount++;
-      assert.match(detail.official.image, /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@main\/previews\/.*\/official\.webp$/);
+      assert.match(detail.official.image, /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@v2-hd\/previews\/.*\/official\.webp$/);
       assert.match(detail.official.sourceUrl, /^https:\/\/github\.com\//);
     }
     if (sample.storage === "local") {
@@ -48,7 +48,7 @@ test("all 12 featured Skills have verified cases with pinned commits, prompts, o
         if (/\.(zip|pptx)$/.test(file)) assert.equal(bytes.toString("ascii", 0, 2), "PK");
       }
     } else {
-      assert.match(casePreviewUrl(sample, sample.pages[0]), /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@main\/previews\//);
+      assert.match(casePreviewUrl(sample, sample.pages[0]), /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@v2-hd\/previews\//);
       assert.match(caseDownloadUrl(sample, detail.output), /^https:\/\/github\.com\/RiceAI88\/shushu-cases-assets\/releases\/download\//);
     }
   }
@@ -90,7 +90,7 @@ test("Top 100 official-only cases map to real ranked repos with valid CDN WebP p
     const detail = outputCaseDetail(repo);
     assert.ok(sample && detail?.official, `case + official detail present: ${repo}`);
     assert.equal(sample.trustLevel, "official");
-    assert.match(detail.official.image, /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@main\/previews\/.*\/official\.webp$/);
+    assert.match(detail.official.image, /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@v2-hd\/previews\/.*\/official\.webp$/);
     assert.match(detail.official.sourceUrl, /^https:\/\/github\.com\//);
   }
   assert.ok(OFFICIAL_ONLY_REPOS.length >= 100, "100+ official-only cases indexed");
@@ -103,7 +103,7 @@ test("Top 100 official-only cases map to real ranked repos with valid CDN WebP p
     assert.equal(caseTrustInfo(sample, true).short, "官方案例");
     assert.match(
       detail.official.image,
-      /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@main\/previews\/.*\/official\.webp$/,
+      /^https:\/\/cdn\.jsdelivr\.net\/gh\/RiceAI88\/shushu-cases-assets@v2-hd\/previews\/.*\/official\.webp$/,
     );
     assert.match(detail.official.sourceUrl, /^https:\/\/github\.com\//);
   }
