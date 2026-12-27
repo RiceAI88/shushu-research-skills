@@ -539,19 +539,19 @@ export function SkillUsageGuide({
                   <span>
                     {rechargePitch.platform === "claude-code"
                       ? zh
-                        ? "Claude 装不上 / 注册秒封 / 绑卡拒付？查看排障与直充方案 →"
-                        : "Claude blocked or card declined? View fix & top-up →"
+                        ? "Claude 装不上、登录报错或网络不通？查看图文排障指南 →"
+                        : "Claude install failed or blocked? View troubleshooting guide →"
                       : rechargePitch.platform === "codex"
                         ? zh
-                          ? "卡在 Codex 手机验证或无 Plus 会员？查看排障与直充方案 →"
-                          : "Stuck on Codex OTP or need Plus? View fix & top-up →"
+                          ? "卡在 Codex 手机验证或登录报错？查看图文排障指南 →"
+                          : "Stuck on Codex phone verification? View troubleshooting guide →"
                         : rechargePitch.platform === "gemini"
                           ? zh
-                            ? "Google 扫码不过验证或装机报错？查看过验与直充方案 →"
-                            : "Google QR verify failed? View fix & top-up →"
+                            ? "Google 扫码不过验证或装机报错？查看图文排障指南 →"
+                            : "Google QR verification failed? View troubleshooting guide →"
                           : zh
-                            ? "装不上 / 连不上 GitHub / 缺稳定账号？查看排障与直充方案 →"
-                            : "Install failed or GitHub timeout? View fix & top-up →"}
+                            ? "装不上、连不上 GitHub 或终端报错？查看图文排障指南 →"
+                            : "Install failed or GitHub timeout? View troubleshooting guide →"}
                   </span>
                 </button>
               )}
