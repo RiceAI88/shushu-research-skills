@@ -2149,6 +2149,43 @@ html body .studio .guides-blog-card:hover .guides-blog-card-cover img,
 html body .studio .guides-featured-post:hover .guides-featured-cover img {
   transform: scale(1.024);
 }
+/* 修复 1：全量检索卡片 hover 彻底锁死零位移防抖动 + 右上角操作栏圆角融合平滑淡入 */
+html body .studio .repository-card,
+html body .studio .repository-card:hover,
+html body .studio .repository-card:active {
+  transform: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html body .studio .repository-card .repo-title {
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html body .studio .repository-card .card-actions {
+  background: var(--v1-soft-hover, #ececee) !important;
+  border-radius: 999px !important;
+  padding: 2px 4px !important;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease !important;
+}
+/* 修复 2：顶栏 5 项导航文字及其内部 span 统一平滑 transition（消除硬切） */
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn {
+  color: var(--v1-muted, #66686c) !important;
+  transition:
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn *,
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:hover *,
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn[aria-selected="true"] * {
+  color: inherit !important;
+  transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn:hover {
+  color: var(--v1-ink, #101010) !important;
+  background-color: color-mix(in srgb, var(--v1-ink, #101010) 4.5%, transparent) !important;
+}
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn[aria-selected="true"] {
+  color: var(--v1-ink, #101010) !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .dsk-bar { animation: none; }
   html body .studio *,
