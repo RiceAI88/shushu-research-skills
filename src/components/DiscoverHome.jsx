@@ -265,7 +265,7 @@ export default function DiscoverHome({
               }}
               placeholder={
                 zh
-                  ? "搜索工具、论文或科研任务，如「把多篇 PDF 整理成文献对比表」"
+                  ? "搜索工具、论文或科研任务"
                   : "Search tools, papers, or research tasks"
               }
               aria-label={zh ? "搜索科研 Skills" : "Search research Skills"}

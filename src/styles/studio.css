@@ -1961,3 +1961,51 @@ html body .studio .back-to-top {
   background: var(--v1-bg, #ffffff) !important;
   box-shadow: 0 6px 24px rgba(16, 16, 16, 0.08), 0 1px 3px rgba(16, 16, 16, 0.04) !important;
 }
+
+/* 9.8 精修：表格列头不折行、指南正文右侧边栏去渐变纯色扁平化、手机端顶栏去外框 */
+.studio .discover-home .case-thumb-table th {
+  white-space: nowrap;
+}
+html body .studio .agent-side-box {
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-ink, #101010) !important;
+}
+html body .studio .agent-side-box.is-recharge {
+  background: #101010 !important;
+  color: #ffffff !important;
+}
+html body .studio .agent-side-box .agent-side-box-btn {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html body .studio .agent-side-box.is-recharge .agent-side-box-btn {
+  background: var(--v1-orange-deep, #d63f00) !important;
+  color: #ffffff !important;
+}
+html body .studio .agent-side-box.is-paper .agent-side-box-btn {
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+}
+html body .studio .agent-side-box.is-mint .agent-side-box-btn {
+  background: #047857 !important;
+  color: #ffffff !important;
+}
+@media (max-width: 900px) {
+  html body .studio .site-nav {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html body .studio .nav-menu-toggle {
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: var(--v1-soft, #f6f6f7) !important;
+    box-shadow: none !important;
+  }
+}
