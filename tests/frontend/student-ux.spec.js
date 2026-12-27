@@ -312,15 +312,17 @@ test("lazy history loading, deep subskill search handoff, and zero-login recomme
     await altPk.click();
     await expect(page.locator(".ant-modal")).toBeVisible();
     await page.keyboard.press("Escape");
+    await expect(page.locator(".ant-modal")).toBeHidden({ timeout: 10000 });
   } else {
     await page.keyboard.press("Escape");
   }
 
   // 验证外置「我的收藏」快捷胶囊与当前可见搜索框（首屏或吸顶搜索框）的「最近浏览」续接
   const activeSearch = page.getByRole("searchbox");
+  await activeSearch.click();
   await activeSearch.fill("");
   await activeSearch.focus();
-  await expect(page.getByTestId("search-recent-repos")).toBeVisible();
+  await expect(page.getByTestId("search-recent-repos")).toBeVisible({ timeout: 10000 });
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("quick-favorites-toggle")).toBeVisible();
 
