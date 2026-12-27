@@ -1131,10 +1131,24 @@ html body .studio-detail :is(
 html body .studio-detail {
   --studio-hairline: rgba(23, 23, 23, 0.065);
   --studio-flat-bg: rgba(23, 23, 23, 0.028);
+  --v1-bg: #ffffff;
+  --v1-soft: #f6f6f7;
+  --v1-soft-hover: #ececee;
+  --v1-ink: #101010;
+  --v1-body: #242424;
+  --v1-muted: #66686c;
+  --v1-line: #e9eaec;
 }
 html[data-theme="dark"] body .studio-detail {
   --studio-hairline: rgba(255, 250, 245, 0.085);
-  --studio-flat-bg: rgba(255, 255, 255, 0.036);
+  --studio-flat-bg: rgba(255, 255, 255, 0.055);
+  --v1-bg: #141417;
+  --v1-soft: #1d1e22;
+  --v1-soft-hover: #27282e;
+  --v1-ink: #f4f4f5;
+  --v1-body: #e4e4e7;
+  --v1-muted: #a1a1aa;
+  --v1-line: rgba(255, 255, 255, 0.09);
 }
 
 /* 抽屉头去掉底部横线并收紧与中文简介的间距；抽屉尾保持极细 0.5px 分割线 */
@@ -1867,11 +1881,13 @@ html body .studio .workflow-pill.is-active,
 html body .studio .guides-filter-pill.is-active {
   border: 0 !important;
   border-radius: 999px !important;
-  background: var(--v1-ink, #101010) !important;
+  background: transparent !important;
   color: var(--v1-bg, #ffffff) !important;
   box-shadow: none !important;
 }
-html body .studio .workflow-pill-bg {
+html body .studio .workflow-pill-bg,
+html body .studio .guides-filter-pill-bg {
+  border-radius: 999px !important;
   background: var(--v1-ink, #101010) !important;
 }
 
@@ -2025,6 +2041,11 @@ html body .studio .agent-side-box.is-mint .agent-side-box-btn {
   color: #ffffff !important;
 }
 @media (max-width: 900px) {
+  html body .studio .site-header {
+    border: 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+  }
   html body .studio .site-nav {
     border: 0 !important;
     border-radius: 0 !important;
@@ -2036,6 +2057,14 @@ html body .studio .agent-side-box.is-mint .agent-side-box-btn {
     border-radius: 10px !important;
     background: var(--v1-soft, #f6f6f7) !important;
     box-shadow: none !important;
+  }
+}
+@media (max-width: 680px) {
+  html body .studio .shushu-mascot-dock {
+    right: 8px !important;
+    bottom: 10px !important;
+    transform: scale(0.8);
+    transform-origin: bottom right;
   }
 }
 
@@ -2276,6 +2305,53 @@ html body .studio .repository-card .card-subskill-hit .card-subskill-arrow {
   color: var(--v1-muted, #66686c);
   flex-shrink: 0;
   margin-left: -1px;
+}
+/* 暗色模式下详情抽屉按钮与提示词文字高对比修正 */
+html[data-theme="dark"] body .repository-drawer.studio-detail :is(
+  .ant-drawer-footer .ant-btn-default,
+  .case-prompt-copy,
+  .case-meta-pills span
+) {
+  color: var(--v1-ink, #f4f4f5) !important;
+  background: var(--v1-soft-hover, #27282e) !important;
+}
+html[data-theme="dark"] body .repository-drawer.studio-detail .case-prompt-box,
+html[data-theme="dark"] body .repository-drawer.studio-detail .case-prompt-box pre,
+html[data-theme="dark"] body .repository-drawer.studio-detail .case-prompt-box p,
+html[data-theme="dark"] body .repository-drawer.studio-detail .case-meta-strip {
+  color: var(--v1-body, #e4e4e7) !important;
+}
+/* 全量检索「列表视图（Table View）」同步无框化，与卡片视图和排行榜保持同源视觉语言 */
+html body .studio .ranking-table-wrap,
+html body .studio .ant-table-wrapper .ant-table,
+html body .studio .ant-table-wrapper .ant-table-container {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body .studio .ant-table-wrapper .ant-table-thead > tr > th {
+  background: transparent !important;
+  border-bottom: 1px solid var(--v1-line, #e9eaec) !important;
+  color: var(--v1-muted, #66686c) !important;
+  font-weight: 450 !important;
+}
+html body .studio .ant-table-wrapper .ant-table-thead > tr > th::before {
+  display: none !important;
+}
+html body .studio .ant-table-wrapper .ant-table-tbody > tr > td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--v1-line, #e9eaec) !important;
+  transition: background-color 160ms ease !important;
+}
+html body .studio .ant-table-wrapper .ant-table-tbody > tr:hover > td {
+  background: var(--v1-soft, #f6f6f7) !important;
+}
+html body .studio .ant-table-wrapper :is(.install-mode-badge, .table-task-chip, .discipline-tag, .ant-tag) {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-body, #242424) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .dsk-bar { animation: none; }

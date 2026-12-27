@@ -909,9 +909,30 @@
   .gm-info-col { max-height: 44vh; }
 }
 @media (max-width: 680px) {
-  .dome-scene { height: 480px; }
+  .showcase-dome-page { padding-top: 16px; }
+  .dome-cat-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .dome-cat-tabs::-webkit-scrollbar { display: none; }
+  .dome-cat-tab { flex-shrink: 0; }
+  .dome-scene { height: 470px; }
   .dome-tile { width: 170px; height: 112px; margin-left: -85px; margin-top: -56px; }
-  .dome-hud-title { max-width: 150px; }
+  .dome-bottom-hud.is-light-glass { gap: 10px; padding: 5px 8px 5px 12px; }
+  .dome-hud-left { min-width: 0; flex: 1 1 auto; }
+  .dome-hud-title { max-width: 145px; min-width: 0; }
+  .dome-hud-title strong {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dome-hud-title em { display: none; }
   .dome-hud-source { display: none; }
   .showcase-v1-grid { grid-template-columns: 1fr; }
   .dome-mini-search { width: 100%; }

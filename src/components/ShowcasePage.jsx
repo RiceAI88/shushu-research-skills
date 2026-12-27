@@ -574,7 +574,9 @@ function CinemaLightbox({
   zh,
 }) {
   const [zoomScale, setZoomScale] = useState(1);
-  const [darkroom, setDarkroom] = useState(false);
+  const [darkroom, setDarkroom] = useState(
+    () => typeof document !== "undefined" && document.documentElement.dataset.theme === "dark",
+  );
   const [phase, setPhase] = useState("entering"); // entering | open | closing
   const closeTimerRef = useRef(null);
   const railRef = useRef(null);
