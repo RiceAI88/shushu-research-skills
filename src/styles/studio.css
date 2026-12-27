@@ -263,59 +263,6 @@ html body .studio .compare-tray .compare-clear-btn.ant-btn:hover {
   background: var(--studio-tag-bg);
 }
 
-/* 凹槽双侧旋转轨道：陶瓷柔影 + 切图谱时优雅向外扩散淡出（缩放作用于内层圆环，避免外层突破视口产生横向滚动条） */
-.studio-orbits {
-  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1;
-  mask-image: linear-gradient(transparent, #000 12%, #000 83%, transparent);
-  transition: opacity 480ms var(--studio-ease);
-}
-.studio-orbits.is-receded {
-  opacity: 0;
-}
-.studio-orbits > div {
-  position: absolute; top: 50%; right: 76%; width: clamp(1100px, 78vw, 1450px); aspect-ratio: 1;
-  transform: translateY(-50%); border-radius: 50%;
-  background: var(--prs-bg);
-  box-shadow: inset -6px 0 8px -4px rgba(23, 23, 23, 0.09), 1px 0 rgba(255, 255, 255, 0.92);
-  transition: transform 560ms var(--studio-ease), filter 420ms ease;
-}
-.studio-orbits.is-receded > div {
-  transform: translateY(-50%) scale(1.06);
-  filter: blur(4px);
-}
-.studio-orbits.is-receded > div+div {
-  transform: translateY(-50%) scaleX(-1) scale(1.06);
-}
-[data-theme="dark"] .studio-orbits > div {
-  box-shadow: inset -6px 0 12px -4px rgba(0, 0, 0, 0.72), 1px 0 rgba(255, 250, 245, 0.06);
-}
-.studio-orbits > div::before,.studio-orbits > div::after {
-  content: ""; position: absolute; inset: 8%; border-radius: 50%; box-shadow: inherit;
-}
-.studio-orbits > div::after {inset: 16%}
-.studio-orbits > div+div {left: 76%; right: auto; transform: translateY(-50%) scaleX(-1)}
-.studio-wheel {position: absolute; inset: 0}
-.studio-wheel::before,.studio-wheel::after {
-  content: ""; position: absolute; inset: 8%; border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--prs-muted) 22%, transparent);
-  mask-image: repeating-conic-gradient(transparent 0deg, black 9deg, transparent 10deg 30deg);
-}
-.studio-wheel::after {inset: 16%; transform: rotate(15deg)}
-.studio-wheel > span {
-  position: absolute; left: 50%; top: 50%; width: 50%; height: 0; transform-origin: left center;
-}
-.studio-orbits .anticon {
-  position: absolute; right: 0; top: 0; transform: translate(50%, -50%);
-  width: 64px; height: 64px; display: grid; place-items: center;
-  color: color-mix(in srgb, var(--prs-muted) 62%, var(--prs-panel));
-  background: var(--prs-panel);
-  border: 1px solid var(--paper-edge);
-  border-radius: 10px;
-  box-shadow: var(--paper-shadow);
-  font-size: 28px;
-}
-.studio-orbits > div+div svg {transform: scaleX(-1)}
-
 /* 展开三维图谱态布局与入场动效 */
 html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered {align-items: start; text-align: left}
 html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered h1 {font-size: clamp(34px, 3.7vw, 54px)}
@@ -325,12 +272,6 @@ html body .studio .filters.single-filter-bar {margin-top: 12px}
 html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed=false] {background: var(--prs-panel) !important}
 
 @media (prefers-reduced-motion: no-preference) {
-  /* 对标 Agnos 舒缓双向对流转速 (~140s/圈) */
-  .studio-wheel {animation: studio-revolve 140s linear infinite}
-  .studio-orbits > div+div .studio-wheel {animation-direction: reverse}
-  @keyframes studio-revolve {to {transform: rotate(1turn)}}
-
-  /* 指标引导语轻量呼吸模糊显现（致敬 Agnos 批注动效） */
   .studio .hero-live-pill {
     animation: studio-blur-in 480ms var(--studio-ease) 90ms both;
   }
@@ -338,8 +279,6 @@ html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed=fa
     from {opacity: 0; filter: blur(6px); transform: translateY(6px)}
     to {opacity: 1; filter: blur(0); transform: none}
   }
-
-  /* 三维增长图谱丝滑入场 + 底部控制器错峰上浮 */
   .studio .atlas-art {
     animation: studio-atlas-in 560ms var(--studio-ease) both;
   }
@@ -357,24 +296,17 @@ html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed=fa
 }
 
 @media (max-width: 1100px) {
-  .studio-orbits > div {right: 82%}
-  .studio-orbits > div+div {left: 82%}
   html body .studio .site-nav.container {gap: 10px}
 }
 @media (max-width: 900px) {
   html body .studio .site-header {padding-top: 12px}
   html body .studio .site-nav.container {width: calc(100% - 28px); max-width: none; gap: 4px; padding: 6px 10px}
-  .studio-orbits .anticon {width: 42px; height: 42px; font-size: 20px}
   html body .studio.atlas-page .hero.hero-centered, html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered {align-items: center; text-align: center; min-height: 0; padding: 50px 0 36px}
   html body .studio.atlas-page:has(.atlas-art) .hero.hero-centered .hero-toolbar.hero-search-stage {width: min(100%, 510px)}
   .studio .atlas-art {top: 0}
 }
 @media (max-width: 700px) {
   html body .studio.atlas-page .hero.hero-centered h1 {font-size: clamp(32px, 10vw, 46px)}
-  .studio-orbits .anticon {width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--prs-muted) 32%, transparent); border: 0; box-shadow: none}
-  .studio-orbits .anticon svg {display: none}
-  .studio-orbits > div {right: 97%}
-  .studio-orbits > div+div {left: 97%}
   html body .studio.atlas-page .hero-live-pill {gap: 3px; margin-bottom: 18px}
   html body .studio.atlas-page .hero.hero-centered .hero-toolbar.hero-search-stage {width: 95%}
   .studio-tools button,
@@ -947,38 +879,7 @@ html body .studio .filters.single-filter-bar :is(.discipline-trigger, .toolbar-b
  *    统一去重边框（降至 --paper-edge 或无框）+ 轻盈字重（正文 400 / 标题 500）
  * ========================================================================== */
 
-/* ① 科研工作流页 & 排行榜页 */
-html body .studio :is(
-  .workflow-step-card,
-  .workflow-bottom-banner,
-  .leaderboard-row,
-  .data-transparency,
-  .agent-guides-back-btn,
-  .agent-finish-btn,
-  .workflow-step-cta,
-  .workflow-pill:not(.is-active)
-) {
-  border-color: var(--paper-edge) !important;
-}
-html body .studio :is(.workflow-step-card, .workflow-bottom-banner, .leaderboard-row) {
-  box-shadow: var(--paper-shadow);
-}
-html body .studio .workflow-step-card:hover,
-html body .studio .leaderboard-row:hover {
-  border-color: rgba(23, 23, 23, 0.08) !important;
-}
-html[data-theme="dark"] body .studio .workflow-step-card:hover,
-html[data-theme="dark"] body .studio .leaderboard-row:hover {
-  border-color: rgba(255, 250, 245, 0.12) !important;
-}
-html body .studio .workflow-step-cta {
-  background: var(--studio-surface-inset);
-  font-weight: 450 !important;
-}
-html body .studio .workflow-step-cta:hover {
-  border-color: rgba(23, 23, 23, 0.1) !important;
-  background: var(--prs-panel);
-}
+/* ① 科研工作流、排行榜与指南字重统一 */
 html body .studio :is(
   .workflow-page-header h2,
   .workflow-step-card h3,
@@ -986,60 +887,7 @@ html body .studio :is(
   .leaderboard-title-line strong,
   .leaderboard-stars,
   .leaderboard-rank,
-  .leaderboard-delta
-) {
-  font-weight: 500 !important;
-}
-html body .studio :is(
-  .workflow-pill,
-  .workflow-pill.is-active,
-  .workflow-step-stage,
-  .agent-guides-back-btn,
-  .agent-finish-btn,
-  .guides-blog-kicker
-) {
-  font-weight: 450 !important;
-}
-html body .studio .workflow-pill:not(.is-active) {
-  font-weight: 400 !important;
-}
-
-/* ② 新手指南列表页 & 单篇正文页 */
-html body .studio :is(
-  .guides-featured-post,
-  .guides-blog-card,
-  .guides-search-box,
-  .guides-filter-pill:not(.is-active),
-  .agent-guides-article,
-  .agent-guides-toc,
-  .guides-crumb-back,
-  .guide-callout,
-  .agent-guides-figure
-) {
-  border-color: var(--paper-edge) !important;
-}
-html body .studio :is(
-  .guides-featured-post,
-  .guides-blog-card,
-  .agent-guides-article,
-  .agent-guides-toc
-) {
-  box-shadow: var(--paper-shadow);
-}
-html body .studio .guides-featured-post:hover,
-html body .studio .guides-blog-card:hover {
-  border-color: rgba(23, 23, 23, 0.08) !important;
-}
-html[data-theme="dark"] body .studio .guides-featured-post:hover,
-html[data-theme="dark"] body .studio .guides-blog-card:hover {
-  border-color: rgba(255, 250, 245, 0.12) !important;
-}
-/* 右侧交流群/论文/代充卡片：去掉彩色重框线，用柔和淡底与轻影呈现 */
-html body .studio .agent-side-box {
-  border-color: transparent !important;
-  box-shadow: var(--paper-shadow);
-}
-html body .studio :is(
+  .leaderboard-delta,
   .guides-blog-header h2,
   .guides-featured-body h3,
   .guides-blog-card-body h3,
@@ -1053,6 +901,13 @@ html body .studio :is(
   font-weight: 500 !important;
 }
 html body .studio :is(
+  .workflow-pill,
+  .workflow-pill.is-active,
+  .workflow-step-stage,
+  .workflow-step-cta,
+  .agent-guides-back-btn,
+  .agent-finish-btn,
+  .guides-blog-kicker,
   .guides-filter-pill,
   .guides-crumb-back,
   .guides-blog-card-cta,
@@ -1061,7 +916,7 @@ html body .studio :is(
 ) {
   font-weight: 450 !important;
 }
-html body .studio .guides-filter-pill:not(.is-active) {
+html body .studio :is(.workflow-pill:not(.is-active), .guides-filter-pill:not(.is-active)) {
   font-weight: 400 !important;
 }
 
