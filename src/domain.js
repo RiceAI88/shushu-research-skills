@@ -698,9 +698,11 @@ export function filterItems(items, state) {
       result = eligible.filter(matches);
     }
   }
+  const isStudioBuild = import.meta?.env?.VITE_STUDIO === "true";
   const hasTask = (item) =>
     RESEARCH_TASKS.some((task) => matchesResearchTask(item, task));
-  const ranks = (a, b) => Number(!hasTask(a)) - Number(!hasTask(b)) || a.rank - b.rank;
+  const ranks = (a, b) =>
+    (isStudioBuild ? Number(!hasTask(a)) - Number(!hasTask(b)) : 0) || a.rank - b.rank;
   const scores = q && state.sort === "rank"
     ? new Map(result.map(item => [item, search.relevance(item, featuredTitles.get(item.repo.toLowerCase()))]))
     : null;
