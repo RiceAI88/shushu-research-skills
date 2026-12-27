@@ -91,39 +91,14 @@ const ShowcasePage = lazy(() => import("./components/ShowcasePage"));
 const WorkflowPage = lazy(loadWorkflow);
 const LeaderboardPage = lazy(loadLeaderboard);
 const CommunityDialog = lazy(() => import("./components/CommunityCard"));
-const preloadSection = (section) => {
-  if (section === "discover") loadDiscover();
-  else if (section === "workflow") loadWorkflow();
-  else if (section === "leaderboard") loadLeaderboard();
-  else if (section === "guides") loadGuides();
-};
+const preloadSection = (s) => ({ discover: loadDiscover, workflow: loadWorkflow, leaderboard: loadLeaderboard, guides: loadGuides }[s]?.());
 
-// 首页发现页同构无框骨架屏：刷新/弱网时稳稳托住页脚，彻底消除「正在加载...」跳动
-function DiscoverSkeleton() {
-  return (
-    <div className="discover-v1-skeleton" role="status" aria-busy="true">
-      <div className="dsk-hero">
-        <div className="dsk-bar dsk-title" />
-        <div className="dsk-bar dsk-sub" />
-        <div className="dsk-bar dsk-search" />
-      </div>
-      <div className="dsk-tasks">
-        {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} className="dsk-bar dsk-task" />
-        ))}
-      </div>
-      <div className="dsk-grid">
-        {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="dsk-card">
-            <div className="dsk-bar dsk-thumb" />
-            <div className="dsk-bar dsk-line-lg" />
-            <div className="dsk-bar dsk-line-sm" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+const discoverFallback = (
+  <div className="discover-v1-skeleton" role="status" aria-busy="true">
+    <div className="dsk-hero"><div className="dsk-bar dsk-title" /><div className="dsk-bar dsk-sub" /><div className="dsk-bar dsk-search" /></div>
+    <div className="dsk-grid"><div className="dsk-bar dsk-thumb" /><div className="dsk-bar dsk-thumb" /><div className="dsk-bar dsk-thumb" /></div>
+  </div>
+);
 const preloadCommunityQr = () => {
   import("./components/CommunityCard").then((m) => m.preloadCommunityQr?.());
 };
@@ -329,14 +304,12 @@ export default function App() {
       const fallbackHash = landingActiveRef.current ? landingHash : "";
       const restored = restoreState(storage, location.hash || fallbackHash, defaults, items);
       previousSection.current = restored.section;
-      React.startTransition(() => {
-        update((previous) => ({
-          ...restored,
-          favorites: previous.favorites,
-          recent: previous.recent,
-          compare: previous.compare,
-        }));
-      });
+      update((previous) => ({
+        ...restored,
+        favorites: previous.favorites,
+        recent: previous.recent,
+        compare: previous.compare,
+      }));
     };
     addEventListener("hashchange", change);
     addEventListener("popstate", change);
@@ -516,18 +489,16 @@ function Dashboard({ state, update, switchLang }) {
     };
   }, [langMenuOpen]);
 
-  // 返回纯净的「发现 Skills」主页，彻底清空二级分类页残留筛选条件（startTransition 防止页脚上顶闪烁）
+  // 返回纯净的「发现 Skills」主页，彻底清空二级分类页残留筛选条件
   const backToDiscover = useCallback(() => {
     discoveryDraft.current = "";
     setMobileMenuOpen(false);
-    React.startTransition(() => {
-      update((s) => ({
-        ...catalogState(s),
-        section: "discover",
-        repo: null,
-        guide: "",
-      }));
-    });
+    update((s) => ({
+      ...catalogState(s),
+      section: "discover",
+      repo: null,
+      guide: "",
+    }));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [update]);
 
@@ -1027,9 +998,7 @@ function Dashboard({ state, update, switchLang }) {
                           return;
                         }
                         setMobileMenuOpen(false);
-                        React.startTransition(() => {
-                          update((s) => ({ ...s, section }));
-                        });
+                        update((s) => ({ ...s, section }));
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                     >
@@ -1798,7 +1767,7 @@ function Dashboard({ state, update, switchLang }) {
         )}
         {state.section === "discover" && (
           <div data-clarity-mask="true" id="panel-discover" className="section-stage-enter" data-testid="panel-discover">
-            <DeferredFeature t={t} loadingFallback={<DiscoverSkeleton />}>
+            <DeferredFeature t={t} loadingFallback={discoverFallback}>
               <DiscoverHome
                 setup={growth.setup}
                 t={t}
