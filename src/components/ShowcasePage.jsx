@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import "./ShowcasePage.css";
 import { tabKeys } from "./tabKeys";
 import { trackEvent } from "../analytics";
@@ -17,14 +18,13 @@ function buildClientInstallPrompt(item, zh) {
     : `Please read the official documentation for ${item.repo} (${url}), tell me what local dependencies are required, and install/configure this research Skill following the official steps. Once installed, verify it is active and show me a quick test.`;
 }
 
-// 按「学生想做出什么成果」划分 5 大视觉画廊分类
 const SHOWCASE_CATEGORIES = [
-  { id: "all", zh: "全部成果", en: "All" },
-  { id: "figure", zh: "科研配图与架构", en: "Figures & Diagrams" },
-  { id: "writing", zh: "论文写作与排版", en: "Writing & Layout" },
-  { id: "literature", zh: "精读与文献矩阵", en: "Reading & Review" },
-  { id: "data", zh: "数据分析与实验", en: "Data & Experiments" },
-  { id: "slides", zh: "PPT 与学术海报", en: "Slides & Posters" },
+  { id: "all", zh: "全部", en: "All" },
+  { id: "figure", zh: "科研配图与架构", en: "Figures" },
+  { id: "writing", zh: "论文写作", en: "Writing" },
+  { id: "literature", zh: "精读矩阵", en: "Reading" },
+  { id: "data", zh: "数据分析", en: "Data" },
+  { id: "slides", zh: "PPT 海报", en: "Slides" },
 ];
 
 function classifyShowcase(item, sample, detail) {
@@ -64,7 +64,16 @@ function fmtStars(n) {
   return String(v);
 }
 
-// 轻量骨架占位缩略图
+// 清理冗长「官方案例 · xxx（...）」标题，让灯箱标题更干练高级
+function cleanDisplayTitle(rawTitle, item, zh) {
+  const clean = String(rawTitle || "")
+    .replace(/^(官方案例|Official Showcase)\s*[·•:\-]\s*/i, "")
+    .trim();
+  if (clean && clean.length <= 42) return clean;
+  const repoShort = item.repo.split("/")[1] || item.repo;
+  return zh && item.curated_use_zh ? `${repoShort} · ${item.curated_use_zh}` : repoShort;
+}
+
 function ShowcaseThumb({ src, alt, zh }) {
   const imgRef = useRef(null);
   const [status, setStatus] = useState("loading");
@@ -99,11 +108,7 @@ function ShowcaseThumb({ src, alt, zh }) {
 }
 
 // ============================================================================
-// 核心 3D 球形穹顶照片墙（Dome Gallery）：
-// - 默认优雅自转（~4.2°/s）
-// - 悬停任意瓦片自动暂停，移开无缝恢复
-// - 360° 鼠标/触摸物理阻尼惯性拖拽，支持滚轮驱动旋转
-// - 精准区分拖拽与点击，点中瓦片打开光学暗房检视台
+// 升级版 3D 球形穹顶（高密度无白边玻璃质感 + 同心经纬星轨背景 + 纯白磨砂底舱）
 // ============================================================================
 function DomeGallery({
   entries,
@@ -115,15 +120,16 @@ function DomeGallery({
   pageIndex,
   pageCount,
   onNextBatch,
+  trustFilter,
+  onChangeTrust,
 }) {
   const sceneRef = useRef(null);
   const sphereRef = useRef(null);
   const [hoveredEntry, setHoveredEntry] = useState(null);
 
-  // 球面物理状态全放 ref，通过 rAF 直接写 transform，保持 60-120fps 零重绘
   const phys = useRef({
-    rotX: -5,
-    rotY: 14,
+    rotX: -4,
+    rotY: 10,
     velX: 0,
     velY: 0,
     dragging: false,
@@ -132,21 +138,19 @@ function DomeGallery({
     lastY: 0,
     dragDist: 0,
     resumeAt: 0,
-    radius: 560,
+    radius: 540,
   });
 
-  // 按视口宽度自适应球体半径，兼容桌面与手机端
   useEffect(() => {
     const updateRadius = () => {
       const w = sceneRef.current?.clientWidth || window.innerWidth;
-      phys.current.radius = w < 640 ? 330 : w < 1024 ? 460 : 575;
+      phys.current.radius = w < 640 ? 310 : w < 1024 ? 440 : 535;
     };
     updateRadius();
     window.addEventListener("resize", updateRadius);
     return () => window.removeEventListener("resize", updateRadius);
   }, []);
 
-  // 主物理渲染循环：优雅自转 + 阻尼惯性滑行
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -156,15 +160,19 @@ function DomeGallery({
     const tick = () => {
       const p = phys.current;
       const now = performance.now();
-      const canSpin = autoRotate && !pausedByModal && !prefersReduced && !p.dragging && !p.hovered && now >= p.resumeAt;
+      const canSpin =
+        autoRotate &&
+        !pausedByModal &&
+        !prefersReduced &&
+        !p.dragging &&
+        !p.hovered &&
+        now >= p.resumeAt;
 
       if (!p.dragging) {
         if (canSpin) {
-          // 柔和趋向恒定自转角速度
-          p.velY += (0.075 - p.velY) * 0.04;
+          p.velY += (0.068 - p.velY) * 0.04;
           p.velX *= 0.9;
         } else {
-          // 松手后的物理阻尼惯性滑行
           p.velY *= 0.94;
           p.velX *= 0.92;
           if (Math.abs(p.velY) < 0.002) p.velY = 0;
@@ -175,7 +183,7 @@ function DomeGallery({
       }
 
       if (sphereRef.current) {
-        const zPull = p.radius < 400 ? -120 : -180;
+        const zPull = p.radius < 400 ? -80 : -110;
         sphereRef.current.style.transform = `translateZ(${zPull}px) rotateX(${p.rotX.toFixed(2)}deg) rotateY(${p.rotY.toFixed(2)}deg)`;
       }
       rafId = requestAnimationFrame(tick);
@@ -185,11 +193,11 @@ function DomeGallery({
     return () => cancelAnimationFrame(rafId);
   }, [autoRotate, pausedByModal]);
 
-  // 计算每面球面瓦片的经纬度坐标（中间主纬圈 lat=0 优先正对视野 lon=0°，再向南北两圈交错展开）
+  // 紧凑交错经纬排布：主纬圈 lon=0° 正对视野，保证饱满的高密度球面层次感
   const tiles = useMemo(() => {
     const count = entries.length;
     if (count === 0) return [];
-    const latBands = count <= 8 ? [0] : count <= 16 ? [0, -19] : [0, -23, 23];
+    const latBands = count <= 8 ? [0] : count <= 16 ? [0, -21] : [0, -24, 24];
     const perBand = Math.ceil(count / latBands.length);
     return entries.map((entry, idx) => {
       const bandIdx = Math.min(latBands.length - 1, Math.floor(idx / perBand));
@@ -205,7 +213,6 @@ function DomeGallery({
     });
   }, [entries]);
 
-  // 将拖拽移动与松手监听挂在 window 上，避免 setPointerCapture 吞掉瓦片按钮的 click 事件
   useEffect(() => {
     const onMove = (e) => {
       const p = phys.current;
@@ -267,8 +274,15 @@ function DomeGallery({
         role="region"
         aria-label={zh ? "3D 科研成果球形穹顶，可按住拖拽 360° 旋转" : "3D Research Output Dome Gallery"}
       >
+        {/* 极细天文仪器同心星轨装饰线 */}
+        <div className="dome-orbital-rings" aria-hidden="true">
+          <span className="dome-ring is-outer" />
+          <span className="dome-ring is-mid" />
+          <span className="dome-ring is-inner" />
+        </div>
+
         <div ref={sphereRef} className="dome-sphere">
-          {tiles.map(({ entry, lon, lat, idx }) => {
+          {tiles.map(({ entry, lon, lat }) => {
             const repoName = entry.item.repo.split("/")[1] || entry.item.repo;
             return (
               <article
@@ -294,6 +308,7 @@ function DomeGallery({
                   aria-label={entry.title}
                   onClick={(e) => {
                     e.stopPropagation();
+                    e.currentTarget.blur();
                     if (phys.current.dragDist >= 6) return;
                     onOpenLightbox(entry);
                   }}
@@ -301,11 +316,8 @@ function DomeGallery({
                   <div className="dome-tile-media">
                     <ShowcaseThumb src={entry.imageUrl} alt={entry.title} zh={zh} />
                   </div>
-                  <div className="dome-tile-cap">
-                    <span className="dome-tile-name">
-                      <em>{String(idx + 1).padStart(2, "0")}</em>
-                      {repoName}
-                    </span>
+                  <div className="dome-tile-float-cap">
+                    <span className="dome-tile-name">{repoName}</span>
                     <span className="dome-tile-stars">★ {fmtStars(entry.item.stars)}</span>
                   </div>
                 </button>
@@ -314,50 +326,64 @@ function DomeGallery({
           })}
         </div>
 
-        {/* 四周纯白/深黑柔化雾边 */}
+        {/* 四周纯白柔化雾边 */}
         <div className="dome-vignette" aria-hidden="true" />
 
-        {/* 底部悬浮精密遥测 HUD 胶囊 */}
-        <div className="dome-bottom-hud">
-          {hoveredEntry ? (
-            <>
-              <code className="dome-hud-tag">
-                {hoveredEntry.trust.id === "verified" ? "VERIFIED" : "OFFICIAL"}
-              </code>
-              <span className="dome-hud-title">{hoveredEntry.title}</span>
-              <span className="dome-hud-hint">{zh ? "点击全屏放大 ↗" : "Click to inspect ↗"}</span>
-            </>
-          ) : (
-            <>
-              <code className="dome-hud-tag">3D DOME</code>
+        {/* 底部纯白磨砂悬浮胶囊（与顶栏设计语言完全一致，摒弃厚重黑条） */}
+        <div className="dome-bottom-hud is-light-glass" onPointerDown={(e) => e.stopPropagation()}>
+          <div className="dome-hud-left">
+            <span className="dome-hud-dot" aria-hidden="true" />
+            {hoveredEntry ? (
               <span className="dome-hud-title">
-                {zh
-                  ? `按住拖拽 360° 旋转穹顶 · 悬停即停 · 点击任意成果全屏检视`
-                  : `Drag 360° to orbit · Hover to pause · Click any tile to inspect`}
+                <strong>{hoveredEntry.item.repo.split("/")[1]}</strong>
+                <em>{hoveredEntry.displayTitle}</em>
               </span>
-            </>
-          )}
-          {pageCount > 1 && (
-            <button
-              type="button"
-              className="dome-batch-btn"
-              onClick={(e) => {
-                e.stopPropagation();
-                onNextBatch();
-              }}
-            >
-              {zh
-                ? `换一批 (${pageIndex + 1}/${pageCount} · 共 ${totalFiltered} 款)`
-                : `Next batch (${pageIndex + 1}/${pageCount})`}
-            </button>
-          )}
+            ) : (
+              <span className="dome-hud-title">
+                {zh ? "拖拽 360° 探索科研穹顶 · 点击任意成果全屏检视" : "Drag 360° to orbit · Click any output to inspect"}
+              </span>
+            )}
+          </div>
+
+          <div className="dome-hud-right">
+            <div className="dome-hud-source" role="group" aria-label={zh ? "案例来源" : "Source"}>
+              {[
+                { id: "all", zh: "全部", en: "All" },
+                { id: "official", zh: "官方", en: "Official" },
+                { id: "verified", zh: "实测", en: "Verified" },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`dome-hud-seg${trustFilter === opt.id ? " is-active" : ""}`}
+                  onClick={() => onChangeTrust(opt.id)}
+                >
+                  {zh ? opt.zh : opt.en}
+                </button>
+              ))}
+            </div>
+            {pageCount > 1 && (
+              <button
+                type="button"
+                className="dome-batch-btn"
+                onClick={onNextBatch}
+              >
+                {zh
+                  ? `换一批 ${pageIndex + 1}/${pageCount}`
+                  : `Batch ${pageIndex + 1}/${pageCount}`}
+              </button>
+            )}
+            <span className="dome-hud-total">{totalFiltered}</span>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-// 光学暗房检视台（白昼/暗房切换 + 100%/150%/210% 缩放 + 胶片快切条 + 一键复制口令）
+// ============================================================================
+// 全新纯白无界画廊灯箱（默认清透纯白 #FFFFFF + 瑞士编辑部排版 + 可一键切暗房）
+// ============================================================================
 function CinemaLightbox({
   entries,
   activeIndex,
@@ -369,7 +395,7 @@ function CinemaLightbox({
   zh,
 }) {
   const [zoomScale, setZoomScale] = useState(1);
-  const [daylight, setDaylight] = useState(false);
+  const [darkroom, setDarkroom] = useState(false);
   const railRef = useRef(null);
   const entry = entries[activeIndex];
 
@@ -397,13 +423,12 @@ function CinemaLightbox({
   const isCopied = copiedRepo === entry.item.repo;
   const sourceUrl =
     entry.detail?.official?.sourceUrl || entry.item.url || `https://github.com/${entry.item.repo}`;
-  const captionText =
-    (entry.isOfficial && entry.detail?.official?.caption?.[zh ? 0 : 1]) ||
-    entry.detail?.summary?.[zh ? 0 : 1] ||
+  const conciseDesc =
     (zh ? entry.item.curated_use_zh : entry.item.description) ||
+    entry.detail?.summary?.[zh ? 0 : 1] ||
     entry.title;
 
-  return (
+  const modalNode = (
     <div
       className="cinema-lightbox-backdrop"
       data-testid="cinema-lightbox"
@@ -415,48 +440,50 @@ function CinemaLightbox({
       }}
     >
       <div
-        className={`cinema-lightbox-shell is-optical${daylight ? " is-daylight" : ""}`}
+        className={`gallery-modal-shell${darkroom ? " is-darkroom" : ""}`}
         data-testid="drawer-visual-preview"
       >
-        <div className="cinema-lightbox-stage">
-          <div className="optical-lb-topbar">
-            <span className="optical-lb-code">
-              FIG.{String(activeIndex + 1).padStart(3, "0")} / {entries.length} · {entry.item.repo}
+        {/* 左侧 70%：极净超大高清展台 */}
+        <div className="gm-stage-col">
+          <div className="gm-topbar">
+            <span className="gm-counter">
+              {String(activeIndex + 1).padStart(2, "0")} / {String(entries.length).padStart(2, "0")}
             </span>
-            <div className="optical-lb-controls">
-              {[1, 1.5, 2.1].map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className={`optical-lb-chip${zoomScale === s ? " is-active" : ""}`}
-                  onClick={() => setZoomScale(s)}
-                >
-                  {Math.round(s * 100)}%
-                </button>
-              ))}
+            <div className="gm-tools">
+              <div className="gm-zoom-group">
+                {[1, 1.5, 2.2].map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className={`gm-tool-btn${zoomScale === s ? " is-active" : ""}`}
+                    onClick={() => setZoomScale(s)}
+                  >
+                    {Math.round(s * 100)}%
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
-                className="optical-lb-chip"
-                onClick={() => setDaylight((v) => !v)}
+                className="gm-tool-btn"
+                onClick={() => setDarkroom((v) => !v)}
               >
-                {daylight ? (zh ? "☾ 暗房" : "☾ Dark") : (zh ? "☀ 白昼" : "☀ Light")}
+                {darkroom ? (zh ? "纯白底" : "Light") : (zh ? "暗房模式" : "Darkroom")}
               </button>
             </div>
           </div>
 
-          <div className="cinema-stage-canvas">
+          <div className="gm-canvas">
             <button
               type="button"
-              className="cinema-arrow is-prev"
+              className="gm-nav-arrow is-prev"
               aria-label={zh ? "上一张" : "Previous"}
               onClick={() => onChangeIndex((activeIndex - 1 + entries.length) % entries.length)}
             >
               ‹
             </button>
             <div
-              className={`cinema-img-frame${zoomScale > 1 ? " is-zoomed" : ""}`}
+              className={`gm-img-wrap${zoomScale > 1 ? " is-zoomed" : ""}`}
               onClick={() => setZoomScale((s) => (s === 1 ? 1.65 : 1))}
-              title={zh ? "点击切换放大" : "Click to toggle zoom"}
             >
               <img
                 src={entry.imageUrl}
@@ -467,7 +494,7 @@ function CinemaLightbox({
             </div>
             <button
               type="button"
-              className="cinema-arrow is-next"
+              className="gm-nav-arrow is-next"
               aria-label={zh ? "下一张" : "Next"}
               onClick={() => onChangeIndex((activeIndex + 1) % entries.length)}
             >
@@ -475,14 +502,14 @@ function CinemaLightbox({
             </button>
           </div>
 
-          <div className="cinema-filmstrip" ref={railRef} aria-label={zh ? "成果胶片缩略轨" : "Output filmstrip"}>
+          <div className="gm-filmstrip" ref={railRef} aria-label={zh ? "同系列成果切换" : "Output filmstrip"}>
             {entries.slice(0, 36).map((itemEntry, idx) => (
               <button
                 key={itemEntry.item.repo}
                 type="button"
-                className={`cinema-film-thumb${idx === activeIndex ? " is-active" : ""}`}
+                className={`gm-film-item${idx === activeIndex ? " is-active" : ""}`}
                 onClick={() => onChangeIndex(idx)}
-                title={itemEntry.title}
+                title={itemEntry.displayTitle}
               >
                 <img src={itemEntry.imageUrl} alt="" loading="lazy" />
               </button>
@@ -490,16 +517,16 @@ function CinemaLightbox({
           </div>
         </div>
 
-        <aside className="cinema-lightbox-inspector">
-          <div className="cinema-inspector-top">
-            <span className={`drawer-step-kicker is-${entry.trust.id}`} data-testid="case-trust-badge">
-              {entry.trust.id === "official"
-                ? `OFFICIAL SHOWCASE · ${entry.trust.short}`
-                : `VERIFIED CASE · ${entry.trust.short}`}
+        {/* 右侧 30%：瑞士编辑部极简信息舱 */}
+        <aside className="gm-info-col">
+          <div className="gm-info-head">
+            <span className={`case-trust-inline is-${entry.trust.id}`} data-testid="case-trust-badge">
+              <i className="case-trust-dot" aria-hidden="true" />
+              {entry.trust.label}
             </span>
             <button
               type="button"
-              className="cinema-close-btn"
+              className="gm-close-btn"
               aria-label={zh ? "关闭灯箱" : "Close lightbox"}
               onClick={onClose}
             >
@@ -507,51 +534,57 @@ function CinemaLightbox({
             </button>
           </div>
 
-          <h3 className="cinema-inspector-title">{entry.title}</h3>
-          <div className="cinema-inspector-repo">
-            <code>{entry.item.repo}</code>
-            <span>★ {fmtStars(entry.item.stars)}</span>
-          </div>
-          <p className="cinema-inspector-desc">{captionText}</p>
+          <div className="gm-info-main">
+            <h3 className="gm-title">{entry.displayTitle}</h3>
+            <p className="gm-desc">{conciseDesc}</p>
 
-          <div className="cinema-inspector-cta-card">
-            <span className="cinema-cta-label">
-              {zh ? `一键安装同款 · ${repoShort}` : `Install ${repoShort}`}
-            </span>
+            <div className="gm-meta-card">
+              <div className="gm-meta-row">
+                <span>{zh ? "开源仓库" : "Repository"}</span>
+                <strong>{entry.item.repo}</strong>
+              </div>
+              <div className="gm-meta-row">
+                <span>{zh ? "社区星标" : "GitHub Stars"}</span>
+                <strong>★ {fmtStars(entry.item.stars)}</strong>
+              </div>
+              <div className="gm-meta-row">
+                <span>{zh ? "成果分类" : "Category"}</span>
+                <strong>{entry.label}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="gm-actions">
             <button
               type="button"
-              className={`showcase-orange-cta is-full${isCopied ? " is-copied" : ""}`}
+              className={`gm-btn-primary${isCopied ? " is-copied" : ""}`}
               onClick={() => onCopyInstall(entry.item)}
             >
               {isCopied
                 ? zh ? "已复制客户端安装口令 ✓" : "Install prompt copied ✓"
-                : zh ? "复制客户端安装口令" : "Copy client install prompt"}
+                : zh ? `一键复制 ${repoShort} 安装口令` : `Copy ${repoShort} install prompt`}
             </button>
             <button
               type="button"
-              className="showcase-ghost-cta is-full"
+              className="gm-btn-secondary"
               data-testid="cinema-open-full-guide"
               onClick={() => {
                 onClose();
                 onOpenDrawer(entry.item.repo);
               }}
             >
-              {zh ? "打开完整安装与提示词指南 →" : "Open full guide & prompts →"}
+              {zh ? "打开完整安装与提示词指南 ↗" : "Open full guide & prompts ↗"}
             </button>
-          </div>
-
-          <div className="cinema-inspector-foot">
-            <a href={sourceUrl} target="_blank" rel="noreferrer">
+            <a className="gm-source-link" href={sourceUrl} target="_blank" rel="noreferrer">
               {zh ? "查看 GitHub 官方原图出处 ↗" : "View original source on GitHub ↗"}
             </a>
-            <span className="cinema-counter">
-              {activeIndex + 1} / {entries.length}
-            </span>
           </div>
         </aside>
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(modalNode, document.body) : modalNode;
 }
 
 const PAGE_SIZE = 24;
@@ -594,6 +627,7 @@ export default function ShowcasePage({
         : sample.title || [item.curated_use_zh || item.repo, item.description || item.repo];
 
       const catId = classifyShowcase(item, sample, detail);
+      const rawTitle = titlePair[zh ? 0 : 1];
       list.push({
         item,
         sample,
@@ -602,7 +636,8 @@ export default function ShowcasePage({
         isOfficial,
         imageUrl,
         label: labelPair[zh ? 0 : 1],
-        title: titlePair[zh ? 0 : 1],
+        title: rawTitle,
+        displayTitle: cleanDisplayTitle(rawTitle, item, zh),
         catId,
         searchBlob: `${item.repo} ${item.curated_use_zh || ""} ${item.description || ""} ${titlePair[0]} ${titlePair[1]} ${labelPair[0]}`.toLowerCase(),
       });
@@ -674,61 +709,12 @@ export default function ShowcasePage({
     <section
       className="showcase-page showcase-dome-page"
       data-testid="showcase-page"
-      aria-labelledby="showcase-heading"
+      aria-label={zh ? "科研成果墙" : "Research Showcase"}
     >
-      {/* 极薄精密仪器感抬头 */}
-      <header className="dome-hud-header">
-        <div>
-          <div className="dome-telemetry">
-            <span className="dome-live-dot" aria-hidden="true" />
-            <span>RESEARCH DOME ARCHIVE · {allEntries.length} VERIFIED OUTPUTS · 360° INTERACTIVE</span>
-          </div>
-          <h2 id="showcase-heading">
-            {zh ? `科研成果穹顶 · ${allEntries.length} 款真实产出` : `Research Dome · ${allEntries.length} Real Outputs`}
-          </h2>
-        </div>
-
-        <div className="dome-mode-controls">
-          {viewMode === "dome" && (
-            <button
-              type="button"
-              className={`dome-ctrl-pill${autoRotate ? " is-active" : ""}`}
-              aria-pressed={autoRotate}
-              onClick={() => setAutoRotate((v) => !v)}
-            >
-              {autoRotate ? (zh ? "❚❚ 暂停自转" : "❚❚ Pause") : (zh ? "▶ 开启自转" : "▶ Orbit")}
-            </button>
-          )}
-          <div className="dome-mode-switch" role="group" aria-label={zh ? "切换展示形态" : "Switch layout"}>
-            <button
-              type="button"
-              className={`dome-switch-btn${viewMode === "dome" ? " is-active" : ""}`}
-              onClick={() => setViewMode("dome")}
-            >
-              {zh ? "3D 球形穹顶" : "3D Dome"}
-            </button>
-            <button
-              type="button"
-              className={`dome-switch-btn${viewMode === "grid" ? " is-active" : ""}`}
-              onClick={() => setViewMode("grid")}
-            >
-              {zh ? "平铺画廊" : "Grid"}
-            </button>
-          </div>
-          <button
-            type="button"
-            className="agent-guides-back-btn"
-            onClick={() => onOpenCatalog({ casesOnly: true })}
-          >
-            {zh ? `全部 ${allEntries.length} 款 ↗` : `All ${allEntries.length} ↗`}
-          </button>
-        </div>
-      </header>
-
-      {/* 极净悬浮筛选控制条 */}
-      <div className="showcase-toolbar dome-toolbar">
+      {/* 极净单行悬浮控制栏：彻底告别 4 层按钮堆砌，把 85% 整屏还给 3D 科研穹顶 */}
+      <div className="dome-minimal-bar">
         <div
-          className="workflow-tab-strip showcase-cat-strip"
+          className="dome-cat-tabs"
           role="tablist"
           onKeyDown={tabKeys}
           aria-label={zh ? "成果类型筛选" : "Filter by output type"}
@@ -743,44 +729,19 @@ export default function ShowcasePage({
                 role="tab"
                 aria-selected={isActive}
                 tabIndex={isActive ? 0 : -1}
-                className={`workflow-pill${isActive ? " is-active" : ""}`}
+                className={`dome-cat-tab${isActive ? " is-active" : ""}`}
                 onClick={() => handleSelectCat(cat.id)}
               >
-                <span className="workflow-pill-label">
-                  {zh ? cat.zh : cat.en}
-                  <em className="showcase-pill-count">{count}</em>
-                </span>
+                <span>{zh ? cat.zh : cat.en}</span>
+                <em>{count}</em>
               </button>
             );
           })}
         </div>
 
-        <div className="showcase-subfilters">
-          <div className="showcase-trust-pills" role="group" aria-label={zh ? "案例来源" : "Source"}>
-            {[
-              { id: "all", zh: "全部来源", en: "All" },
-              { id: "official", zh: "官方案例", en: "Official" },
-              { id: "verified", zh: "鼠鼠实测", en: "Verified" },
-            ].map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                className={`showcase-trust-chip${trustFilter === opt.id ? " is-active" : ""}`}
-                onClick={() => {
-                  setTrustFilter(opt.id);
-                  setDomePage(0);
-                  setVisibleCount(PAGE_SIZE);
-                }}
-              >
-                {opt.id === "official" && <i className="case-trust-dot is-blue" aria-hidden="true" />}
-                {opt.id === "verified" && <i className="case-trust-dot is-green" aria-hidden="true" />}
-                {zh ? opt.zh : opt.en}
-              </button>
-            ))}
-          </div>
-
-          <label className="showcase-search-box">
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <div className="dome-bar-right">
+          <label className="dome-mini-search">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <circle cx="9" cy="9" r="6" />
               <path d="M13.8 13.8L17.5 17.5" strokeLinecap="round" />
             </svg>
@@ -792,17 +753,46 @@ export default function ShowcasePage({
                 setDomePage(0);
                 setVisibleCount(PAGE_SIZE);
               }}
-              placeholder={zh ? "搜图表、论文、PPT 或仓库名…" : "Filter figures, papers, PPT…"}
+              placeholder={zh ? "筛选成果…" : "Filter…"}
               aria-label={zh ? "筛选成果墙" : "Filter showcase"}
             />
           </label>
+
+          {viewMode === "dome" && (
+            <button
+              type="button"
+              className={`dome-icon-pill${autoRotate ? " is-spinning" : ""}`}
+              aria-pressed={autoRotate}
+              aria-label={autoRotate ? (zh ? "暂停自转" : "Pause orbit") : (zh ? "开启自转" : "Start orbit")}
+              onClick={() => setAutoRotate((v) => !v)}
+            >
+              {autoRotate ? (zh ? "❚❚ 暂停自转" : "❚❚ Pause") : (zh ? "▶ 开启自转" : "▶ Orbit")}
+            </button>
+          )}
+
+          <div className="dome-mode-switch" role="group" aria-label={zh ? "切换展示形态" : "Switch layout"}>
+            <button
+              type="button"
+              className={`dome-switch-btn${viewMode === "dome" ? " is-active" : ""}`}
+              onClick={() => setViewMode("dome")}
+            >
+              {zh ? "穹顶" : "Dome"}
+            </button>
+            <button
+              type="button"
+              className={`dome-switch-btn${viewMode === "grid" ? " is-active" : ""}`}
+              onClick={() => setViewMode("grid")}
+            >
+              {zh ? "平铺" : "Grid"}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* 主展示区：默认 3D 球形穹顶 / 可切换平铺画廊 */}
+      {/* 主展示区 */}
       {filtered.length === 0 ? (
         <div className="showcase-empty">
-          <p>{zh ? "没有匹配的科研成果图，试试换个关键词或切回「全部成果」。" : "No matching showcase outputs found."}</p>
+          <p>{zh ? "没有匹配的科研成果图，试试换个关键词或切回「全部」。" : "No matching outputs found."}</p>
           <button
             type="button"
             className="showcase-load-more-btn"
@@ -826,6 +816,12 @@ export default function ShowcasePage({
           pageIndex={safeDomePage}
           pageCount={domePageCount}
           onNextBatch={() => setDomePage((p) => (p + 1) % domePageCount)}
+          trustFilter={trustFilter}
+          onChangeTrust={(next) => {
+            setTrustFilter(next);
+            setDomePage(0);
+            setVisibleCount(PAGE_SIZE);
+          }}
         />
       ) : (
         <>
@@ -847,7 +843,7 @@ export default function ShowcasePage({
                   <div className="showcase-card-body">
                     <div className="showcase-v1-title-row">
                       <h3 className="showcase-card-title" onClick={() => openLightboxFor(entry)}>
-                        {entry.title}
+                        {entry.displayTitle}
                       </h3>
                       <span className={`case-trust-inline is-${entry.trust.id}`}>
                         <i className="case-trust-dot" aria-hidden="true" />
