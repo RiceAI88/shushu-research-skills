@@ -162,11 +162,13 @@ export default function ShopPage({
   }, [activeCat]);
 
   const handleCopyWechat = async () => {
-    const ok = await copyText(shopData.wechat);
-    if (ok) {
+    try {
+      await copyText(shopData.wechat);
       setCopiedWx(true);
       trackEvent("copy_shop_wechat", { slot: "shop_page" });
       setTimeout(() => setCopiedWx(false), 2200);
+    } catch {
+      // 忽略剪贴板受限异常
     }
   };
 
@@ -185,9 +187,15 @@ export default function ShopPage({
             {zh ? "科研 AI 账号与订阅商城" : "Research AI Plans & Top-up"}
           </h1>
           <p className="shop-hero-sub">
-            {zh
-              ? "专为使用 Claude Code、Codex 与 Antigravity 跑科研 Skills 的高校师生整理：正规 VISA / iOS 个人号直充，无需折腾海外卡，支持咨询客服免手续费与开具凭证。"
-              : "Official personal-account top-ups for Claude Code, Codex, and Antigravity research workflows. Safe channels, 30-day warranty, no gray cards."}
+            {zh ? (
+              <>
+                专为使用 Claude Code、Codex 与 Antigravity 的科研人整理。
+                <br />
+                支持咨询客服免手续费与开具发票。
+              </>
+            ) : (
+              "Curated for researchers using Claude Code, Codex, and Antigravity. Contact support for zero-fee top-ups and official invoices."
+            )}
           </p>
           <div className="shop-hero-actions">
             <a
@@ -197,16 +205,17 @@ export default function ShopPage({
               rel="sponsored noopener noreferrer"
               onClick={() => trackEvent("click_shop_all", { slot: "shop_hero" })}
             >
-              {zh ? "前往云猫发卡总店 ↗" : "Visit Full Storefront ↗"}
+              {zh ? "前往订阅商店 ↗" : "Visit Subscription Store ↗"}
             </a>
             <button
               type="button"
               className="shop-btn-secondary"
               onClick={handleCopyWechat}
+              title={zh ? "点击复制鼠鼠微信号" : "Click to copy WeChat ID"}
             >
               {copiedWx
-                ? zh ? `已复制客服微信 ${shopData.wechat} ✓` : `Copied WeChat ${shopData.wechat} ✓`
-                : zh ? `客服微信：${shopData.wechat}（备注代充免手续费）` : `WeChat: ${shopData.wechat}`}
+                ? zh ? `已复制微信号 ${shopData.wechat} ✓` : `Copied WeChat ${shopData.wechat} ✓`
+                : zh ? `鼠鼠微信：${shopData.wechat}` : `WeChat: ${shopData.wechat}`}
             </button>
           </div>
         </div>
