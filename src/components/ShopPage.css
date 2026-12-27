@@ -248,6 +248,17 @@
   background: rgba(255, 99, 33, 0.12);
   color: #d63f00;
 }
+.shop-card-badge.is-out {
+  background: rgba(16, 16, 16, 0.06);
+  color: var(--v1-muted, #66686c);
+}
+[data-theme="dark"] .shop-card-badge.is-out {
+  background: rgba(255, 255, 255, 0.08);
+  color: #a1a1aa;
+}
+.shop-card.is-out-of-stock {
+  opacity: 0.78;
+}
 [data-theme="dark"] .shop-card-badge.is-hot {
   color: #ff8a54;
 }
@@ -321,6 +332,12 @@
   border-radius: 50%;
   background: #10b981;
 }
+.shop-stock-line.is-out {
+  color: var(--v1-muted, #66686c);
+}
+.shop-stock-line.is-out i {
+  background: #9ca3af;
+}
 .shop-buy-btn {
   display: inline-flex;
   align-items: center;
@@ -338,6 +355,16 @@
 .shop-buy-btn:hover {
   background: #d63f00;
   color: #ffffff;
+}
+.shop-buy-btn.is-disabled,
+.shop-inline-buy.is-disabled {
+  background: var(--v1-line, #e5e7eb);
+  color: var(--v1-muted, #66686c);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.shop-inline-price span.is-out {
+  color: var(--v1-muted, #66686c);
 }
 
 /* ==========================================================================

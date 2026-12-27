@@ -103,23 +103,31 @@ export function ShopInlineShelf({
               <div className="shop-inline-price">
                 <em>¥</em>
                 <strong>{item.price}</strong>
-                <span>{zh ? "现货" : "In stock"}</span>
+                <span className={item.inStock === false ? "is-out" : ""}>
+                  {item.inStock === false ? (zh ? "缺货" : "Out") : (zh ? "现货" : "In stock")}
+                </span>
               </div>
-              <a
-                className="shop-inline-buy"
-                href={item.url}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                onClick={() =>
-                  trackEvent("click_shop_item", {
-                    slot: "guide_inline",
-                    item: item.id,
-                    price: item.price,
-                  })
-                }
-              >
-                {zh ? "立即购买 ↗" : "Buy now ↗"}
-              </a>
+              {item.inStock === false ? (
+                <span className="shop-inline-buy is-disabled" aria-disabled="true">
+                  {zh ? "暂时缺货" : "Sold out"}
+                </span>
+              ) : (
+                <a
+                  className="shop-inline-buy"
+                  href={item.url}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("click_shop_item", {
+                      slot: "guide_inline",
+                      item: item.id,
+                      price: item.price,
+                    })
+                  }
+                >
+                  {zh ? "立即购买 ↗" : "Buy now ↗"}
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -267,11 +275,16 @@ export default function ShopPage({
 
       {/* 现货商品选品网格：点击单品直达对应三方付款页 */}
       <div className="shop-grid" data-testid="shop-product-grid">
-        {visibleItems.map((item) => (
-          <article key={item.id} className="shop-card" data-testid="shop-product-card">
+        {visibleItems.map((item) => {
+          const isOut = item.inStock === false;
+          const deliveryText = zh
+            ? item.deliveryLabel_zh || "24h 自动发货"
+            : item.deliveryLabel_en || "Instant";
+          return (
+          <article key={item.id} className={`shop-card${isOut ? " is-out-of-stock" : ""}`} data-testid="shop-product-card">
             <div className="shop-card-top">
               <span className="shop-card-cat">{zh ? item.tag_zh : item.tag_en}</span>
-              <span className={`shop-card-badge${item.featured ? " is-hot" : ""}`}>
+              <span className={`shop-card-badge${isOut ? " is-out" : item.featured ? " is-hot" : ""}`}>
                 {zh ? item.badge_zh : item.badge_en}
               </span>
             </div>
@@ -291,29 +304,38 @@ export default function ShopPage({
                   <em>¥</em>
                   <strong>{item.price}</strong>
                 </div>
-                <span className="shop-stock-line">
+                <span className={`shop-stock-line${isOut ? " is-out" : ""}`}>
                   <i aria-hidden="true" />
-                  {zh ? `${item.soldLabel_zh} · 24h 自动发货` : `${item.soldLabel_en} · Instant`}
+                  {isOut
+                    ? zh ? `${item.soldLabel_zh} · 暂时缺货` : `${item.soldLabel_en} · Out of stock`
+                    : zh ? `${item.soldLabel_zh} · ${deliveryText}` : `${item.soldLabel_en} · ${deliveryText}`}
                 </span>
               </div>
-              <a
-                className="shop-buy-btn"
-                href={item.url}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                onClick={() =>
-                  trackEvent("click_shop_item", {
-                    slot: "shop_grid",
-                    item: item.id,
-                    price: item.price,
-                  })
-                }
-              >
-                {zh ? "立即购买 ↗" : "Order now ↗"}
-              </a>
+              {isOut ? (
+                <span className="shop-buy-btn is-disabled" aria-disabled="true">
+                  {zh ? "暂时缺货" : "Sold out"}
+                </span>
+              ) : (
+                <a
+                  className="shop-buy-btn"
+                  href={item.url}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("click_shop_item", {
+                      slot: "shop_grid",
+                      item: item.id,
+                      price: item.price,
+                    })
+                  }
+                >
+                  {zh ? "立即购买 ↗" : "Order now ↗"}
+                </a>
+              )}
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
