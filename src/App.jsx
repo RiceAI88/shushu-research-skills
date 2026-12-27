@@ -2022,8 +2022,9 @@ function Dashboard({ state, update, switchLang }) {
             </React.Suspense>
           )}
         </div>
-        <DataTransparency t={t} base={base} lang={state.lang}>
-          {state.section === "ranking" && (
+        {state.section !== "showcase" && (
+          <DataTransparency t={t} base={base} lang={state.lang}>
+            {state.section === "ranking" && (
             <div className="ranking-data-line" data-testid="ranking-data-line">
               <UpdateStatus
                 generatedAt={dataset.metadata?.generated_at}
@@ -2100,6 +2101,7 @@ function Dashboard({ state, update, switchLang }) {
             </div>
           )}
         </DataTransparency>
+        )}
       </main>
       <Reveal as="footer" className="site-footer container">
         <span>

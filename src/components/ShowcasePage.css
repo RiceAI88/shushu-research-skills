@@ -92,6 +92,9 @@
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   transition: background-color 180ms ease, color 180ms ease;
 }
 .dome-icon-pill:hover {
@@ -124,22 +127,21 @@
   box-shadow: 0 1px 4px rgba(16, 16, 16, 0.08);
 }
 
-/* 2) 升级版 3D 球形穹顶舞台：全画幅高密度无白边卡片 + 同心经纬轨道线 */
+/* 2) 升级版 3D 球形穹顶舞台：中心极淡微灰托底、四周 100% 融回纯白无界画布 */
 .dome-stage-wrap {
   position: relative;
   width: 100%;
-  border-radius: 24px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 48%, #ffffff 42%, #f4f5f7 100%);
+  background: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(244, 245, 247, 0.72) 0%, rgba(255, 255, 255, 0) 74%);
 }
 [data-theme="dark"] .dome-stage-wrap {
-  background: radial-gradient(circle at 50% 48%, #131316 38%, #09090b 100%);
+  background: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(30, 30, 36, 0.55) 0%, rgba(14, 14, 16, 0) 74%);
 }
 .dome-scene {
   position: relative;
   width: 100%;
-  height: clamp(600px, 78vh, 800px);
-  perspective: 1120px;
+  height: clamp(620px, 80vh, 820px);
+  perspective: 1260px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -180,12 +182,13 @@
 }
 .dome-tile {
   position: absolute;
-  width: 248px;
-  height: 162px;
-  margin-left: -124px;
-  margin-top: -81px;
+  width: 232px;
+  height: 150px;
+  margin-left: -116px;
+  margin-top: -75px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  will-change: opacity;
 }
 .dome-tile-btn {
   position: relative;
@@ -196,7 +199,7 @@
   outline: none;
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 12px 34px rgba(16, 16, 16, 0.08), 0 0 0 0.5px rgba(16, 16, 16, 0.06);
+  box-shadow: 0 12px 32px rgba(16, 16, 16, 0.075), 0 0 0 0.5px rgba(16, 16, 16, 0.06);
   overflow: hidden;
   cursor: pointer;
   transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -219,9 +222,18 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: var(--v1-soft, #f6f6f7);
+  padding: 6px;
+  background: #ffffff;
+  box-sizing: border-box;
 }
-/* 仅悬停时轻柔浮现的纯白磨砂微角标，默认态 100% 满幅呈现科研真图 */
+[data-theme="dark"] .dome-tile-media {
+  background: #18181c;
+}
+.dome-tile-media .showcase-thumb-img {
+  object-fit: contain;
+  border-radius: 8px;
+}
+/* 仅正中央 C 位焦点卡或悬停时轻柔浮现的纯白磨砂微角标，兼顾呼吸叙事感与纯图呼吸感 */
 .dome-tile-float-cap {
   position: absolute;
   left: 8px;
@@ -229,7 +241,7 @@
   bottom: 8px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   color: #101010;
   font-size: 11px;
@@ -240,13 +252,15 @@
   gap: 8px;
   opacity: 0;
   transform: translateY(4px);
-  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
+  box-shadow: 0 2px 10px rgba(16, 16, 16, 0.06);
 }
 [data-theme="dark"] .dome-tile-float-cap {
   background: rgba(20, 20, 24, 0.88);
   color: #f5f5f7;
 }
+.dome-tile.is-center-focus .dome-tile-float-cap,
 .dome-tile-btn:hover .dome-tile-float-cap {
   opacity: 1;
   transform: translateY(0);
@@ -274,11 +288,11 @@
   background: radial-gradient(circle at 50% 50%, transparent 54%, rgba(14, 14, 16, 0.78) 88%, #0e0e10 100%);
 }
 
-/* 3) 底部纯白磨砂悬浮底舱（与顶栏同源，彻底摒弃厚重黑条） */
+/* 3) 底部纯白磨砂悬浮底舱（位于球体安全区下方，不压住下排卡片） */
 .dome-bottom-hud.is-light-glass {
   position: absolute;
   left: 50%;
-  bottom: 22px;
+  bottom: 12px;
   transform: translateX(-50%);
   z-index: 25;
   max-width: calc(100% - 32px);

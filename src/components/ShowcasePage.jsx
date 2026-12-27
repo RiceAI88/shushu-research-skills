@@ -20,7 +20,7 @@ function buildClientInstallPrompt(item, zh) {
 
 const SHOWCASE_CATEGORIES = [
   { id: "all", zh: "全部", en: "All" },
-  { id: "figure", zh: "科研配图与架构", en: "Figures" },
+  { id: "figure", zh: "科研配图", en: "Figures" },
   { id: "writing", zh: "论文写作", en: "Writing" },
   { id: "literature", zh: "精读矩阵", en: "Reading" },
   { id: "data", zh: "数据分析", en: "Data" },
@@ -107,8 +107,47 @@ function ShowcaseThumb({ src, alt, zh }) {
   );
 }
 
+// 视觉策展排序权重：优先把高辨识度的科研图表/架构图/三线表/PPT/鼠鼠实测排在首屏第一批，
+// 将黑底 CLI 终端截图或纯命令行工具自然沉到后几批，提升第一眼科研美学质感
+function visualCuratedScore(entry) {
+  const repo = String(entry.item.repo || "").toLowerCase();
+  const blob = entry.searchBlob || "";
+  const stars = Number(entry.item.stars || 0);
+  let score = Math.log10(Math.max(10, stars)) * 18;
+
+  // 鼠鼠实测多为高清科研表格、论文图表、PPT 幻灯片与润色对比，优先前置
+  if (!entry.isOfficial) score += 46;
+
+  // 强视觉科研产物加权（图表/架构/论文/PPT/三线表/医学/生信可视化）
+  if (entry.catId === "figure") score += 24;
+  else if (entry.catId === "slides") score += 20;
+  else if (entry.catId === "data") score += 16;
+  else if (entry.catId === "literature") score += 14;
+  else if (entry.catId === "writing") score += 12;
+
+  // 纯终端 / CLI / 通用编程壳 / 代理框架等黑底窗口截图降权沉底
+  if (
+    /(claude-code|codex-cli|agent-brain|gbrain|openclaw|harness|terminal|cli-tool|mcp-server|paper-search-mcp|zotero-mcp|awesome-)/.test(
+      repo,
+    ) ||
+    /(终端|命令行|cli 界面|terminal screenshot|command line)/.test(blob)
+  ) {
+    score -= 58;
+  }
+
+  // 知名高颜值科研视觉标杆定向置顶
+  if (
+    /(figures4papers|paperbanana|nature-skills|academic-research-skills|codex-ppt-skill|paper2poster|vivid-illustration|docx-skill-4-cn-paper|auto-empirical|academic-humanizer|easyread|mathmodelagent)/.test(
+      repo,
+    )
+  ) {
+    score += 36;
+  }
+  return score;
+}
+
 // ============================================================================
-// 升级版 3D 球形穹顶（高密度无白边玻璃质感 + 同心经纬星轨背景 + 纯白磨砂底舱）
+// 升级版 3D 球形穹顶（30卡高密度球面 + 实时连续景深衰减 + 正中焦点呼吸联动）
 // ============================================================================
 function DomeGallery({
   entries,
@@ -125,11 +164,14 @@ function DomeGallery({
 }) {
   const sceneRef = useRef(null);
   const sphereRef = useRef(null);
+  const tileElsRef = useRef([]);
+  const lastCenterIdxRef = useRef(0);
   const [hoveredEntry, setHoveredEntry] = useState(null);
+  const [centerIdx, setCenterIdx] = useState(0);
 
   const phys = useRef({
-    rotX: -4,
-    rotY: 10,
+    rotX: -2,
+    rotY: 0,
     velX: 0,
     velY: 0,
     dragging: false,
@@ -138,66 +180,14 @@ function DomeGallery({
     lastY: 0,
     dragDist: 0,
     resumeAt: 0,
-    radius: 540,
+    radius: 565,
   });
 
-  useEffect(() => {
-    const updateRadius = () => {
-      const w = sceneRef.current?.clientWidth || window.innerWidth;
-      phys.current.radius = w < 640 ? 310 : w < 1024 ? 440 : 535;
-    };
-    updateRadius();
-    window.addEventListener("resize", updateRadius);
-    return () => window.removeEventListener("resize", updateRadius);
-  }, []);
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    let rafId = 0;
-
-    const tick = () => {
-      const p = phys.current;
-      const now = performance.now();
-      const canSpin =
-        autoRotate &&
-        !pausedByModal &&
-        !prefersReduced &&
-        !p.dragging &&
-        !p.hovered &&
-        now >= p.resumeAt;
-
-      if (!p.dragging) {
-        if (canSpin) {
-          p.velY += (0.068 - p.velY) * 0.04;
-          p.velX *= 0.9;
-        } else {
-          p.velY *= 0.94;
-          p.velX *= 0.92;
-          if (Math.abs(p.velY) < 0.002) p.velY = 0;
-          if (Math.abs(p.velX) < 0.002) p.velX = 0;
-        }
-        p.rotY += p.velY;
-        p.rotX = Math.max(-28, Math.min(28, p.rotX + p.velX));
-      }
-
-      if (sphereRef.current) {
-        const zPull = p.radius < 400 ? -80 : -110;
-        sphereRef.current.style.transform = `translateZ(${zPull}px) rotateX(${p.rotX.toFixed(2)}deg) rotateY(${p.rotY.toFixed(2)}deg)`;
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [autoRotate, pausedByModal]);
-
-  // 紧凑交错经纬排布：主纬圈 lon=0° 正对视野，保证饱满的高密度球面层次感
+  // 紧凑交错 3 纬圈排布（倾角收敛至 ±18.5°，确保 3 圈完整悬浮、绝不上下腰斩或撞底舱）
   const tiles = useMemo(() => {
     const count = entries.length;
     if (count === 0) return [];
-    const latBands = count <= 8 ? [0] : count <= 16 ? [0, -21] : [0, -24, 24];
+    const latBands = count <= 10 ? [0] : count <= 20 ? [0, -17] : [0, -18.5, 18.5];
     const perBand = Math.ceil(count / latBands.length);
     return entries.map((entry, idx) => {
       const bandIdx = Math.min(latBands.length - 1, Math.floor(idx / perBand));
@@ -212,6 +202,112 @@ function DomeGallery({
       return { entry, lon, lat, idx };
     });
   }, [entries]);
+
+  const tilesRef = useRef(tiles);
+  tilesRef.current = tiles;
+
+  useEffect(() => {
+    lastCenterIdxRef.current = 0;
+    setCenterIdx(0);
+  }, [entries]);
+
+  useEffect(() => {
+    const updateRadius = () => {
+      const w = sceneRef.current?.clientWidth || window.innerWidth;
+      phys.current.radius = w < 640 ? 310 : w < 1024 ? 455 : 565;
+    };
+    updateRadius();
+    window.addEventListener("resize", updateRadius);
+    return () => window.removeEventListener("resize", updateRadius);
+  }, []);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    let rafId = 0;
+    const DEG = Math.PI / 180;
+
+    const tick = () => {
+      const p = phys.current;
+      const now = performance.now();
+      const canSpin =
+        autoRotate &&
+        !pausedByModal &&
+        !prefersReduced &&
+        !p.dragging &&
+        !p.hovered &&
+        now >= p.resumeAt;
+
+      if (!p.dragging) {
+        if (canSpin) {
+          p.velY += (0.058 - p.velY) * 0.04;
+          p.velX *= 0.9;
+        } else {
+          p.velY *= 0.94;
+          p.velX *= 0.92;
+          if (Math.abs(p.velY) < 0.002) p.velY = 0;
+          if (Math.abs(p.velX) < 0.002) p.velX = 0;
+        }
+        p.rotY += p.velY;
+        p.rotX = Math.max(-22, Math.min(22, p.rotX + p.velX));
+      }
+
+      if (sphereRef.current) {
+        const zPull = p.radius < 400 ? -125 : p.radius < 500 ? -160 : -190;
+        const yLift = p.radius < 400 ? -12 : -22;
+        sphereRef.current.style.transform = `translate3d(0, ${yLift}px, ${zPull}px) rotateX(${p.rotX.toFixed(2)}deg) rotateY(${p.rotY.toFixed(2)}deg)`;
+      }
+
+      // 实时计算每张卡片朝向观察者的球面法线夹角，驱动连续 3D 景深衰减 + 识别正中央 C 位焦点卡
+      const list = tilesRef.current;
+      const els = tileElsRef.current;
+      const rx = p.rotX * DEG;
+      const ry = p.rotY * DEG;
+      const cosRx = Math.cos(rx);
+      const sinRx = Math.sin(rx);
+      let bestIdx = 0;
+      let bestDot = -2;
+
+      for (let i = 0; i < list.length; i++) {
+        const t = list[i];
+        const el = els[i];
+        if (!el) continue;
+        const lonRad = t.lon * DEG + ry;
+        const latRad = t.lat * DEG;
+        const cosLat = Math.cos(latRad);
+        const sinLat = Math.sin(latRad);
+        // 卡片法线经 rotateY(lon+rotY) 再经 rotateX(rotX) 后的 Z 分量（1=正对用户，0=侧切，-1=背面）
+        const zAfterY = cosLat * Math.cos(lonRad);
+        const yAfterY = -sinLat;
+        const zView = zAfterY * cosRx - yAfterY * sinRx;
+
+        if (zView > bestDot) {
+          bestDot = zView;
+          bestIdx = i;
+        }
+
+        // 正面 1.0，两侧平滑衰减至 0.14，背面彻底隐藏防穿透干扰
+        let depthOpacity = 0;
+        if (zView > 0.04) {
+          const tNorm = Math.min(1, Math.max(0, (zView - 0.04) / 0.92));
+          depthOpacity = 0.14 + Math.pow(tNorm, 1.35) * 0.86;
+        }
+        el.style.opacity = depthOpacity.toFixed(3);
+        el.style.pointerEvents = zView > 0.22 ? "auto" : "none";
+      }
+
+      if (bestIdx !== lastCenterIdxRef.current) {
+        lastCenterIdxRef.current = bestIdx;
+        setCenterIdx(bestIdx);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [autoRotate, pausedByModal]);
 
   useEffect(() => {
     const onMove = (e) => {
@@ -282,12 +378,16 @@ function DomeGallery({
         </div>
 
         <div ref={sphereRef} className="dome-sphere">
-          {tiles.map(({ entry, lon, lat }) => {
+          {tiles.map(({ entry, lon, lat, idx }) => {
             const repoName = entry.item.repo.split("/")[1] || entry.item.repo;
+            const isCenterFocus = !hoveredEntry && idx === centerIdx;
             return (
               <article
                 key={entry.item.repo}
-                className="dome-tile"
+                ref={(el) => {
+                  tileElsRef.current[idx] = el;
+                }}
+                className={`dome-tile${isCenterFocus ? " is-center-focus" : ""}`}
                 data-testid="showcase-card"
                 style={{
                   transform: `rotateY(${lon}deg) rotateX(${lat}deg) translateZ(${radius}px)`,
@@ -329,20 +429,26 @@ function DomeGallery({
         {/* 四周纯白柔化雾边 */}
         <div className="dome-vignette" aria-hidden="true" />
 
-        {/* 底部纯白磨砂悬浮胶囊（与顶栏设计语言完全一致，摒弃厚重黑条） */}
+        {/* 底部纯白磨砂悬浮胶囊：自动联动正中央 C 位焦点卡（鼠标悬停时优先显示悬停卡） */}
         <div className="dome-bottom-hud is-light-glass" onPointerDown={(e) => e.stopPropagation()}>
           <div className="dome-hud-left">
             <span className="dome-hud-dot" aria-hidden="true" />
-            {hoveredEntry ? (
-              <span className="dome-hud-title">
-                <strong>{hoveredEntry.item.repo.split("/")[1]}</strong>
-                <em>{hoveredEntry.displayTitle}</em>
-              </span>
-            ) : (
-              <span className="dome-hud-title">
-                {zh ? "拖拽 360° 探索科研穹顶 · 点击任意成果全屏检视" : "Drag 360° to orbit · Click any output to inspect"}
-              </span>
-            )}
+            {(() => {
+              const activeHudEntry = hoveredEntry || tiles[centerIdx]?.entry || null;
+              if (activeHudEntry) {
+                return (
+                  <span className="dome-hud-title">
+                    <strong>{activeHudEntry.item.repo.split("/")[1]}</strong>
+                    <em>{activeHudEntry.displayTitle}</em>
+                  </span>
+                );
+              }
+              return (
+                <span className="dome-hud-title">
+                  {zh ? "拖拽 360° 探索科研穹顶 · 点击任意成果全屏检视" : "Drag 360° to orbit · Click any output to inspect"}
+                </span>
+              );
+            })()}
           </div>
 
           <div className="dome-hud-right">
@@ -587,7 +693,7 @@ function CinemaLightbox({
   return typeof document !== "undefined" ? createPortal(modalNode, document.body) : modalNode;
 }
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 30;
 
 export default function ShowcasePage({
   items,
@@ -642,7 +748,7 @@ export default function ShowcasePage({
         searchBlob: `${item.repo} ${item.curated_use_zh || ""} ${item.description || ""} ${titlePair[0]} ${titlePair[1]} ${labelPair[0]}`.toLowerCase(),
       });
     }
-    return list.sort((a, b) => (b.item.stars || 0) - (a.item.stars || 0));
+    return list.sort((a, b) => visualCuratedScore(b) - visualCuratedScore(a));
   }, [items, zh]);
 
   const categoryCounts = useMemo(() => {
@@ -766,7 +872,17 @@ export default function ShowcasePage({
               aria-label={autoRotate ? (zh ? "暂停自转" : "Pause orbit") : (zh ? "开启自转" : "Start orbit")}
               onClick={() => setAutoRotate((v) => !v)}
             >
-              {autoRotate ? (zh ? "❚❚ 暂停自转" : "❚❚ Pause") : (zh ? "▶ 开启自转" : "▶ Orbit")}
+              {autoRotate ? (
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                  <line x1="5.5" y1="3.5" x2="5.5" y2="12.5" />
+                  <line x1="10.5" y1="3.5" x2="10.5" y2="12.5" />
+                </svg>
+              ) : (
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+                  <polygon points="5,3.5 12.5,8 5,12.5" />
+                </svg>
+              )}
+              <span>{autoRotate ? (zh ? "暂停自转" : "Pause") : (zh ? "开启自转" : "Orbit")}</span>
             </button>
           )}
 

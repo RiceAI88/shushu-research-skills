@@ -341,9 +341,9 @@ test("Showcase gallery displays 100+ real outputs on 3D dome, filters by output 
   await page.getByTestId("tab-showcase").click();
   await expect(page).toHaveURL(/section=showcase/);
   await expect(page.getByTestId("showcase-page")).toBeVisible();
-  await expect(page.getByTestId("showcase-card")).toHaveCount(24);
+  await expect(page.getByTestId("showcase-card")).toHaveCount(30);
   await page.getByRole("button", { name: /暂停自转/ }).click();
-  await page.getByRole("tab", { name: /科研配图与架构/ }).click();
+  await page.getByRole("tab", { name: /科研配图/ }).click();
   const countAfterFilter = await page.getByTestId("showcase-card").count();
   expect(countAfterFilter).toBeGreaterThan(5);
   await page.getByTestId("showcase-card").first().locator(".showcase-card-btn").click();
