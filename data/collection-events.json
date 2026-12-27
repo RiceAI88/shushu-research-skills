@@ -1,81 +1,6 @@
 [
   {
     "at": "2026-10-28T05:46:43Z",
-    "repo": "poco-ai/agentero",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "poemswe/co-researcher",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "pouriarouzrokh/lattereview",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "qjhwc/paperforge",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "quenithai/video-generation-paper-list",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "rayxbuilds/deep-learning-papers-reading-roadmap",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "realxiaoze/humanoid-motion-intelligence",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "rss3208/visiomaster",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "samuelschmidgall/agentlaboratory",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "scrapecreators/social-media-research-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "secdr/research-method",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "shengyp/doing_the_phd",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "shibing624/ai-paper-analysis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "siriusfzh/novaforge",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "skyming/awesome-ai-agent",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
     "repo": "snl-ucsb/literature-survey-skill",
     "action": "added"
   },
@@ -5424,6 +5349,109 @@
   {
     "at": "2026-12-26T08:30:29Z",
     "repo": "ne1ther/equationlab",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "ne1ther/equationlab",
+    "action": "removed",
+    "reasons": [
+      "latex",
+      "引用",
+      "missing_skill_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "nigmat-future/sci-vector",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "codex",
+      "paper",
+      "papers",
+      "scientific",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "spectrai-initiative/innoscale",
+    "action": "removed",
+    "reasons": [
+      "below_min_stars",
+      "research",
+      "scientific",
+      "missing_skill_signal",
+      "missing_high_confidence_academic_signal"
+    ]
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "xiaoguai23/cad-operations-skill",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "mcp",
+      "论文",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "qhy991/awesome-llm-kernel-agent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "caimingshuo/ai-research-agent-stack",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "hajibabaie/combinatorial-optimization-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "snowmanzhuang/yixueaiganhuo-ppt",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "yuyangsunshine/bioprobench",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "d11hub/autoleaf",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "johanfourieza/econtools",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "fuchuanpro/aigckiller",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "scadastrangelove/rust-in-peace",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "svvord/fastccc",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-27T08:37:44Z",
+    "repo": "firecrawl/firecrawl-mcp-server",
     "action": "added"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "repos": {
     "k-dense-ai/scientific-agent-skills": [
       325150,
@@ -137,6 +137,10 @@
       9489,
       "pypi_30d"
     ],
+    "wentorai/research-plugins": [
+      9275,
+      "skills_cli"
+    ],
     "learningcircuit/local-deep-research": [
       9075,
       "pypi_30d"
@@ -245,6 +249,10 @@
       2248,
       "skills_cli"
     ],
+    "shzhao27208/aut_sci_write": [
+      2238,
+      "skills_cli"
+    ],
     "pedrohcgs/claude-code-my-workflow": [
       2226,
       "skills_cli"
@@ -289,9 +297,17 @@
       1468,
       "pypi_30d"
     ],
+    "siril9/presentation-skill": [
+      1437,
+      "github_releases"
+    ],
     "lylll9436/paper-polish-workflow-skill": [
       1385,
       "skills_cli"
+    ],
+    "digitalarchivst/open-genealogy": [
+      1378,
+      "github_releases"
     ],
     "ar9av/paperorchestra": [
       1291,
@@ -300,6 +316,10 @@
     "hughyau/academicforge": [
       1182,
       "skills_cli"
+    ],
+    "zakeryzhu/agent-for-research": [
+      1176,
+      "github_releases"
     ],
     "keemanxp/slr-prisma": [
       1140,
@@ -389,6 +409,10 @@
       691,
       "npm_30d"
     ],
+    "jihe520/sci-box": [
+      691,
+      "skills_cli"
+    ],
     "aipoch/medical-research-skills": [
       662,
       "skills_cli"
@@ -477,6 +501,10 @@
       397,
       "pypi_30d"
     ],
+    "wooly99/geng-academic-fraud-detector": [
+      379,
+      "skills_cli"
+    ],
     "aiming-lab/autoresearchclaw": [
       370,
       "skills_cli"
@@ -515,6 +543,10 @@
     ],
     "torolex/research-os-studio": [
       314,
+      "skills_cli"
+    ],
+    "dylantmoore/stata-skill": [
+      301,
       "skills_cli"
     ],
     "synthetic-sciences/openscience": [
@@ -625,6 +657,10 @@
       165,
       "github_releases"
     ],
+    "sliday/genealogy-research": [
+      162,
+      "skills_cli"
+    ],
     "trae1oung/paper-plot-skills": [
       156,
       "skills_cli"
@@ -709,6 +745,10 @@
       87,
       "github_releases"
     ],
+    "snowmanzhuang/yixueaiganhuo-ppt": [
+      80,
+      "github_releases"
+    ],
     "alchaincyf/huashu-report": [
       79,
       "skills_cli"
@@ -729,6 +769,10 @@
       67,
       "skills_cli"
     ],
+    "lucaswangzcx/literature-downloader-skill": [
+      65,
+      "skills_cli"
+    ],
     "hang-jin/editaplot": [
       63,
       "skills_cli"
@@ -743,6 +787,14 @@
     ],
     "spark-to-paper-skills/spark-to-paper-skills": [
       61,
+      "skills_cli"
+    ],
+    "handsomezr-netizen/mathmodel-skill": [
+      59,
+      "skills_cli"
+    ],
+    "ymx10086/researchclaw": [
+      59,
       "skills_cli"
     ],
     "trahloff/aldine": [
@@ -813,6 +865,10 @@
       31,
       "skills_cli"
     ],
+    "rimagination/good-question": [
+      29,
+      "skills_cli"
+    ],
     "wenyuchiou/academic-writing-skills": [
       28,
       "github_releases"
@@ -837,6 +893,10 @@
       25,
       "skills_cli"
     ],
+    "yadnuses/academic-detective": [
+      24,
+      "skills_cli"
+    ],
     "baojie/shiji-kb": [
       23,
       "skills_cli"
@@ -850,6 +910,10 @@
       "skills_cli"
     ],
     "rimagination/instsci": [
+      22,
+      "skills_cli"
+    ],
+    "deepshare-official/ccf-figure": [
       22,
       "skills_cli"
     ],
@@ -893,6 +957,10 @@
       16,
       "skills_cli"
     ],
+    "hrdzhu/modelviz-skill": [
+      16,
+      "skills_cli"
+    ],
     "honeymeta/ai-check-skills": [
       15,
       "skills_cli"
@@ -900,6 +968,10 @@
     "bahayonghang/academic-writing-skills": [
       15,
       "github_releases"
+    ],
+    "yuanchen-home/cumcm-step-review": [
+      15,
+      "skills_cli"
     ],
     "chenruishuo/posterly": [
       14,
@@ -950,6 +1022,14 @@
       "skills_cli"
     ],
     "yzy1996/english-writing": [
+      7,
+      "skills_cli"
+    ],
+    "ysyecust/lecture-to-notes": [
+      7,
+      "skills_cli"
+    ],
+    "openraiser/paperfit": [
       7,
       "skills_cli"
     ],

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-26",
+  "reviewed_at": "2026-12-27",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6485,6 +6485,83 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-26",
+      "evidence": true
+    },
+    "snowmanzhuang/yixueaiganhuo-ppt": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-27",
+      "evidence": true
+    },
+    "yuyangsunshine/bioprobench": {
+      "disciplines": [
+        "medicine",
+        "engineering"
+      ],
+      "majors": [
+        "bioinformatics",
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-27",
+      "evidence": true
+    },
+    "d11hub/autoleaf": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-27",
+      "evidence": true
+    },
+    "johanfourieza/econtools": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-27",
+      "evidence": true
+    },
+    "fuchuanpro/aigckiller": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-27",
+      "evidence": true
+    },
+    "consensus-nlp/consensus-mcp": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-27",
+      "evidence": true
+    },
+    "scadastrangelove/rust-in-peace": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-27",
+      "evidence": true
+    },
+    "svvord/fastccc": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-27",
+      "evidence": true
+    },
+    "hajibabaie/combinatorial-optimization-skills": {
+      "disciplines": [
+        "management"
+      ],
+      "majors": [
+        "business"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-27",
       "evidence": true
     }
   }

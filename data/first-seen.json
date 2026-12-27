@@ -746,6 +746,11 @@
       "first_seen_at": "2026-11-27T06:39:35Z",
       "first_seen_is_baseline": false
     },
+    "caimingshuo/ai-research-agent-stack": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
+      "first_seen_is_baseline": false
+    },
     "calix-l/awesome-latex-skills": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
@@ -1078,6 +1083,11 @@
     "cz600/autodocxproofread": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "d11hub/autoleaf": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
       "first_seen_is_baseline": false
     },
     "d6t/d6tflow": {
@@ -1665,6 +1675,11 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "firecrawl/firecrawl-mcp-server": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
+      "first_seen_is_baseline": false
+    },
     "firefly-hefeng/scientific-figures": {
       "first_seen_date": "2026-12-15",
       "first_seen_at": "2026-12-15T22:06:03Z",
@@ -1742,6 +1757,11 @@
     "frypan05/philosopher-okf": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "fuchuanpro/aigckiller": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
       "first_seen_is_baseline": false
     },
     "fujincheng-01/research-figure-pipeline": {
@@ -2011,6 +2031,11 @@
     "haipenglai/treasure-questions": {
       "first_seen_date": "2026-11-01",
       "first_seen_at": "2026-11-01T09:32:53Z",
+      "first_seen_is_baseline": false
+    },
+    "hajibabaie/combinatorial-optimization-skills": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
       "first_seen_is_baseline": false
     },
     "hajimi-kun/latex-to-word-workflow": {
@@ -2589,6 +2614,11 @@
     "jmrplens/libgen-mcp": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "johanfourieza/econtools": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
       "first_seen_is_baseline": false
     },
     "johnson7788/meta-analysis-assistant": {
@@ -4001,6 +4031,11 @@
       "first_seen_at": "2026-11-25T16:14:32Z",
       "first_seen_is_baseline": false
     },
+    "qhy991/awesome-llm-kernel-agent": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
+      "first_seen_is_baseline": false
+    },
     "qianjinydx/research-drawio-skill": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
@@ -4320,6 +4355,11 @@
       "first_seen_at": "2026-11-20T10:32:13Z",
       "first_seen_is_baseline": false
     },
+    "scadastrangelove/rust-in-peace": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
+      "first_seen_is_baseline": false
+    },
     "scdenney/open-science-skills": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
@@ -4572,6 +4612,11 @@
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
     },
+    "snowmanzhuang/yixueaiganhuo-ppt": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
+      "first_seen_is_baseline": false
+    },
     "socialcatalystlab/ape-papers": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
@@ -4707,6 +4752,11 @@
     "sustech-genai/awesome-researchclaw": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "svvord/fastccc": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
       "first_seen_is_baseline": false
     },
     "swaruplab/operon": {
@@ -5583,6 +5633,11 @@
     "yushui2022/mathmodel-skill": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T05:55:35Z",
+      "first_seen_is_baseline": false
+    },
+    "yuyangsunshine/bioprobench": {
+      "first_seen_date": "2026-12-27",
+      "first_seen_at": "2026-12-27T09:17:57Z",
       "first_seen_is_baseline": false
     },
     "yuyaoge/awesome-vibe-coding": {

@@ -6451,5 +6451,86 @@
     "source_sha": "1b0e0bb42cd6f25164b70956413b85cd51167e93",
     "reviewed_at": "2026-12-26",
     "review_kind": "documentation_only"
+  },
+  "snowmanzhuang/yixueaiganhuo-ppt": {
+    "use_zh": "支持学术汇报 PPT 制作、科研配图与数据可视化、前沿论文合集与研读清单的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "把医学论文、PDF、Figure、截图和参考资料自动整理成医学学术 PPT。 默认同时交付 **图片型 PPTX** 和 **对象级可编辑 PPTX**，并写入每页中文 speaker notes。",
+    "source_url": "https://github.com/snowmanzhuang/yixueAIganhuo-PPT/blob/main/README.md",
+    "source_sha": "3dd716804458e2682a3aeed9de8734880d6dd612",
+    "reviewed_at": "2026-12-27",
+    "review_kind": "documentation_only"
+  },
+  "yuyangsunshine/bioprobench": {
+    "use_zh": "生物信息与组学：实验设计与复现评测技能",
+    "use_en": "Bioinformatics and omics analysis; AI and machine learning research",
+    "source_quote": "**BioProBench** (*ICML 2026*) is the first large-scale, integrated multi-task corpus and benchmark designed specifically for Large Language Models (LLMs) and autonomous scientific agents in the life sciences…",
+    "source_url": "https://github.com/YuyangSunshine/bioprobench/blob/main/README.md",
+    "source_sha": "2a9f277c7c403c6ca0b6eb74af8e570e7ecce04a",
+    "reviewed_at": "2026-12-27",
+    "review_kind": "documentation_only"
+  },
+  "d11hub/autoleaf": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Vibe LaTeX Is All You Need.",
+    "source_url": "https://github.com/d11Hub/AutoLeaf/blob/main/README.md",
+    "source_sha": "2ea85451dd5b53d7f874e8a1dc4271a41fe1922b",
+    "reviewed_at": "2026-12-27",
+    "review_kind": "documentation_only"
+  },
+  "johanfourieza/econtools": {
+    "use_zh": "支持模拟审稿与返修回复的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Diebolt creates a panel of independent referee agents — each with a distinct subspecialisation, personality, and fictitious university affiliation — who review your paper in isolation, with strict information…",
+    "source_url": "https://github.com/johanfourieza/econtools/blob/main/README.md",
+    "source_sha": "3f2cb534234b3267cb2e4293b39d0997502ce69a",
+    "reviewed_at": "2026-12-27",
+    "review_kind": "documentation_only"
+  },
+  "fuchuanpro/aigckiller": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "**合规与效果声明**：本工具旨在通过深度句法重构、段落去模板化与自然书面表达提升论文写作质量，不篡改专业术语、研究数据与参考文献，不提供伪造第三方检测报告或修改文件时间戳的功能，亦不对任何第三方检测平台的最终检测分值或通过率作承诺。",
+    "source_url": "https://github.com/FuChuanPro/AIGCkiller/blob/main/README.md",
+    "source_sha": "2daa0c582a4f67da4bbef04613c41ec88b84d825",
+    "reviewed_at": "2026-12-27",
+    "review_kind": "documentation_only"
+  },
+  "consensus-nlp/consensus-mcp": {
+    "use_zh": "临床与生物医学：系统性文献综述、前沿论文合集与研读清单技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Consensus MCP Server: Scientific Literature Search for Claude, ChatGPT and Cursor",
+    "source_url": "https://github.com/Consensus-NLP/consensus-mcp/blob/main/README.md",
+    "source_sha": "3bd348ac154fe854f4a1b5aa818fef50589a75da",
+    "reviewed_at": "2026-12-27",
+    "review_kind": "documentation_only"
+  },
+  "scadastrangelove/rust-in-peace": {
+    "use_zh": "面向人工智能与深度学习的科研辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Public disclosure record · Start a review · Run the pipeline · Documentation",
+    "source_url": "https://github.com/scadastrangelove/rust-in-peace/blob/main/README.md",
+    "source_sha": "1b09ae0f691325d067b46a6b4de419aad4387942",
+    "reviewed_at": "2026-12-27",
+    "review_kind": "documentation_only"
+  },
+  "svvord/fastccc": {
+    "use_zh": "面向单细胞转录组的科研辅助技能",
+    "use_en": "Bioinformatics and omics analysis",
+    "source_quote": "Cell–cell communication analysis for single-cell RNA-seq that tells you what is different from healthy tissue.** FastCCC infers ligand–receptor signalling between cell types without permutations, so a million…",
+    "source_url": "https://github.com/Svvord/FastCCC/blob/main/README.md",
+    "source_sha": "8f7bd63eb36c6fef9e867c1a1ed647f2a75b7b14",
+    "reviewed_at": "2026-12-27",
+    "review_kind": "documentation_only"
+  },
+  "hajibabaie/combinatorial-optimization-skills": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Business and management research",
+    "source_quote": "This collection covers combinatorial optimization end to end: MILP modeling and decomposition methods, 22 metaheuristic algorithm families, encodings and operators, 17 classic problem classes, Python tooling f…",
+    "source_url": "https://github.com/hajibabaie/combinatorial-optimization-skills/blob/main/README.md",
+    "source_sha": "6d37c42a54d4d29cbc003ac375f2d176177e32bb",
+    "reviewed_at": "2026-12-27",
+    "review_kind": "documentation_only"
   }
 }
