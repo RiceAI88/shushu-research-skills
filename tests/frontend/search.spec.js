@@ -74,6 +74,7 @@ test("repository suggestion opens its detail without changing filters and preser
   await page.goto("./#view=table&sort=updated");
   const search = page.getByRole("searchbox");
   await search.fill("润色");
+  await expect(page.locator(".ranking-table mark").first()).toBeVisible();
   const option = page.locator('[data-suggestion-kind="repo"]').first();
   const repo = await option.getAttribute("data-suggestion-repo");
   expect(expected.some((x) => x.repo === repo)).toBe(true);
@@ -81,8 +82,7 @@ test("repository suggestion opens its detail without changing filters and preser
   await expect(actual.locator(".description-clamp")).toHaveText(
     data.items.find((x) => x.repo === repo).description,
   );
-  await expect(page.locator(".ranking-table mark").first()).toBeVisible();
-  await option.click();
+  await page.locator(`[data-suggestion-kind="repo"][data-suggestion-repo="${repo}"]`).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.locator(".drawer-repo")).toHaveText(repo);
   await expect(page).toHaveURL(/sort=updated/);
