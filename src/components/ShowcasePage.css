@@ -3,16 +3,16 @@
    按需随 ShowcasePage 懒加载，0 首屏体积负担
    ========================================================================== */
 .showcase-dome-page {
-  padding: 8px 0 40px;
+  padding: 28px 0 40px;
 }
 
-/* 0) 极简一行展厅导语（瑞士编辑部风格，轻量不压舞台） */
+/* 0) 极简一行展厅导语（瑞士编辑部风格，与顶部导航留足呼吸感） */
 .dome-page-intro {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px 14px;
-  padding: 2px 0 10px;
+  padding: 0 0 14px;
 }
 .dome-page-title {
   margin: 0;
@@ -200,7 +200,7 @@
 .dome-scene {
   position: relative;
   width: 100%;
-  height: clamp(620px, 80vh, 820px);
+  height: clamp(590px, 75vh, 780px);
   perspective: 1260px;
   display: flex;
   align-items: center;
