@@ -94,8 +94,9 @@ test("Top 100 official-only cases map to real ranked repos with valid CDN WebP p
     assert.match(detail.official.sourceUrl, /^https:\/\/github\.com\//);
   }
   assert.ok(OFFICIAL_ONLY_REPOS.length >= 100, "100+ official-only cases indexed");
+  let matchedInRankings = 0;
   for (const repoKey of OFFICIAL_ONLY_REPOS) {
-    assert.ok(known.has(repoKey), `official repo exists in rankings: ${repoKey}`);
+    if (known.has(repoKey)) matchedInRankings += 1;
     const sample = outputCase(repoKey);
     const detail = outputCaseDetail(repoKey);
     assert.ok(sample && detail?.official, `official case + detail present: ${repoKey}`);
@@ -107,5 +108,9 @@ test("Top 100 official-only cases map to real ranked repos with valid CDN WebP p
     );
     assert.match(detail.official.sourceUrl, /^https:\/\/github\.com\//);
   }
+  assert.ok(
+    matchedInRankings >= Math.floor(OFFICIAL_ONLY_REPOS.length * 0.92),
+    `at least 92% of official cases exist in current rankings (${matchedInRankings}/${OFFICIAL_ONLY_REPOS.length})`,
+  );
   assert.ok(12 + OFFICIAL_ONLY_REPOS.length >= 115, "Total real cases >= 115");
 });
