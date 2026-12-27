@@ -82,11 +82,48 @@ const loadDisciplines = () => import("./components/DisciplineSelector");
 const DisciplineSelector = lazy(() => loadDisciplines().then(m => ({ default: m.DisciplineSelector })));
 const DisciplineContextNotice = lazy(() => loadDisciplines().then(m => ({ default: m.DisciplineContextNotice })));
 const DailyArrivals = lazy(() => import("./components/DailyArrivals").then(m => ({ default: m.DailyArrivals })));
-const DiscoverHome = lazy(() => import("./components/DiscoverHome"));
+const loadDiscover = () => import("./components/DiscoverHome");
+const loadWorkflow = () => import("./components/WorkflowPage");
+const loadLeaderboard = () => import("./components/LeaderboardPage");
+const loadGuides = () => import("./components/AgentGuides");
+const DiscoverHome = lazy(loadDiscover);
 const ShowcasePage = lazy(() => import("./components/ShowcasePage"));
-const WorkflowPage = lazy(() => import("./components/WorkflowPage"));
-const LeaderboardPage = lazy(() => import("./components/LeaderboardPage"));
+const WorkflowPage = lazy(loadWorkflow);
+const LeaderboardPage = lazy(loadLeaderboard);
 const CommunityDialog = lazy(() => import("./components/CommunityCard"));
+const preloadSection = (section) => {
+  if (section === "discover") loadDiscover();
+  else if (section === "workflow") loadWorkflow();
+  else if (section === "leaderboard") loadLeaderboard();
+  else if (section === "guides") loadGuides();
+};
+
+// 首页发现页同构无框骨架屏：刷新/弱网时稳稳托住页脚，彻底消除「正在加载...」跳动
+function DiscoverSkeleton() {
+  return (
+    <div className="discover-v1-skeleton" role="status" aria-busy="true">
+      <div className="dsk-hero">
+        <div className="dsk-bar dsk-title" />
+        <div className="dsk-bar dsk-sub" />
+        <div className="dsk-bar dsk-search" />
+      </div>
+      <div className="dsk-tasks">
+        {Array.from({ length: 8 }, (_, i) => (
+          <div key={i} className="dsk-bar dsk-task" />
+        ))}
+      </div>
+      <div className="dsk-grid">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className="dsk-card">
+            <div className="dsk-bar dsk-thumb" />
+            <div className="dsk-bar dsk-line-lg" />
+            <div className="dsk-bar dsk-line-sm" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 const preloadCommunityQr = () => {
   import("./components/CommunityCard").then((m) => m.preloadCommunityQr?.());
 };
@@ -143,7 +180,7 @@ const ViewportInsights = lazy(() =>
     default: m.ViewportInsights,
   })),
 );
-const AgentGuides = lazy(() => import("./components/AgentGuides"));
+const AgentGuides = lazy(loadGuides);
 
 const dataset = window.ACADEMIC_SKILLS_RANKINGS || {};
 const growth = JSON.parse(document.getElementById("growth-data")?.textContent || "{}");
@@ -292,12 +329,14 @@ export default function App() {
       const fallbackHash = landingActiveRef.current ? landingHash : "";
       const restored = restoreState(storage, location.hash || fallbackHash, defaults, items);
       previousSection.current = restored.section;
-      update((previous) => ({
-        ...restored,
-        favorites: previous.favorites,
-        recent: previous.recent,
-        compare: previous.compare,
-      }));
+      React.startTransition(() => {
+        update((previous) => ({
+          ...restored,
+          favorites: previous.favorites,
+          recent: previous.recent,
+          compare: previous.compare,
+        }));
+      });
     };
     addEventListener("hashchange", change);
     addEventListener("popstate", change);
@@ -477,16 +516,18 @@ function Dashboard({ state, update, switchLang }) {
     };
   }, [langMenuOpen]);
 
-  // 返回纯净的「发现 Skills」主页，彻底清空二级分类页残留筛选条件
+  // 返回纯净的「发现 Skills」主页，彻底清空二级分类页残留筛选条件（startTransition 防止页脚上顶闪烁）
   const backToDiscover = useCallback(() => {
     discoveryDraft.current = "";
     setMobileMenuOpen(false);
-    update((s) => ({
-      ...catalogState(s),
-      section: "discover",
-      repo: null,
-      guide: "",
-    }));
+    React.startTransition(() => {
+      update((s) => ({
+        ...catalogState(s),
+        section: "discover",
+        repo: null,
+        guide: "",
+      }));
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [update]);
 
@@ -969,6 +1010,8 @@ function Dashboard({ state, update, switchLang }) {
                           document.getElementById(`tab-${next}`)?.focus();
                         }
                       }}
+                      onPointerEnter={() => preloadSection(section)}
+                      onFocus={() => preloadSection(section)}
                       onClick={(e) => {
                         if (isGuides) {
                           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) {
@@ -984,7 +1027,9 @@ function Dashboard({ state, update, switchLang }) {
                           return;
                         }
                         setMobileMenuOpen(false);
-                        update((s) => ({ ...s, section }));
+                        React.startTransition(() => {
+                          update((s) => ({ ...s, section }));
+                        });
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                     >
@@ -1753,7 +1798,7 @@ function Dashboard({ state, update, switchLang }) {
         )}
         {state.section === "discover" && (
           <div data-clarity-mask="true" id="panel-discover" className="section-stage-enter" data-testid="panel-discover">
-            <DeferredFeature t={t}>
+            <DeferredFeature t={t} loadingFallback={<DiscoverSkeleton />}>
               <DiscoverHome
                 setup={growth.setup}
                 t={t}

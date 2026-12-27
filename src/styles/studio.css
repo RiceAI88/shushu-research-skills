@@ -2023,3 +2023,136 @@ html body .studio .agent-side-box.is-mint .agent-side-box-btn {
     box-shadow: none !important;
   }
 }
+
+/* ==========================================================================
+ * 9.9 刷新/切页骨架屏（彻底消除「正在加载...」与页脚上顶塌陷）+ 全站丝滑 hover 过渡
+ * ========================================================================== */
+.discover-v1-skeleton {
+  min-height: 74vh;
+  padding: 46px 0 40px;
+}
+.studio .overlay-skeleton {
+  min-height: 68vh;
+}
+.dsk-bar {
+  border-radius: 12px;
+  background: linear-gradient(100deg, var(--v1-soft, #f6f6f7) 30%, #ededf0 50%, var(--v1-soft, #f6f6f7) 70%);
+  background-size: 200% 100%;
+  animation: dskShimmer 1.5s ease-in-out infinite;
+}
+[data-theme="dark"] .dsk-bar {
+  background: linear-gradient(100deg, #18181b 30%, #242429 50%, #18181b 70%);
+  background-size: 200% 100%;
+}
+.dsk-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 42px;
+}
+.dsk-title { width: min(520px, 78%); height: 54px; border-radius: 14px; }
+.dsk-sub { width: min(320px, 56%); height: 18px; border-radius: 999px; }
+.dsk-search { width: min(720px, 100%); height: 60px; border-radius: 999px; margin-top: 8px; }
+.dsk-tasks {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 54px;
+}
+.dsk-task { height: 84px; border-radius: 14px; }
+.dsk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.dsk-card { display: flex; flex-direction: column; gap: 10px; }
+.dsk-thumb { width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; }
+.dsk-line-lg { width: 62%; height: 18px; border-radius: 6px; }
+.dsk-line-sm { width: 88%; height: 14px; border-radius: 6px; }
+@keyframes dskShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (max-width: 900px) {
+  .dsk-tasks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dsk-grid { grid-template-columns: 1fr; }
+}
+
+/* 全站统一丝滑 hover 过渡动效（180ms–220ms cubic-bezier，覆盖所有按钮/卡片/链接/图标，不动成果墙） */
+html body .studio :is(
+  .site-nav .ant-btn,
+  .site-nav .nav-lang-trigger,
+  .site-nav .nav-menu-toggle,
+  .site-nav .brand,
+  .discover-search-box,
+  .discover-search-submit,
+  .discover-quick-chip,
+  .discover-task-tile,
+  .discover-view-all,
+  .discover-save-btn,
+  .discover-explore-btn,
+  .discover-wf-card,
+  .discover-guide-card,
+  .filters.single-filter-bar :is(.discipline-trigger, .toolbar-btn, .popover-trigger, .view-toggle, .ant-btn),
+  .catalog-back-btn,
+  .agent-guides-back-btn,
+  .guides-crumb-back,
+  .repository-card,
+  .sponsor-banner-card.is-banana-card,
+  .workflow-pill,
+  .workflow-step-card,
+  .workflow-step-cta,
+  .workflow-bottom-banner,
+  .agent-finish-btn,
+  .leaderboard-row,
+  .guides-filter-pill,
+  .guides-featured-post,
+  .guides-blog-card,
+  .guides-search-box input,
+  .agent-side-box-btn,
+  .data-transparency,
+  .back-to-top,
+  footer a
+),
+html body .repository-drawer.studio-detail :is(
+  .ant-drawer-footer .ant-btn,
+  .drawer-nav-pager button,
+  .case-view-tabs button,
+  .install-method-tabs button,
+  .install-client-select .ant-select-selector,
+  .client-install-copy-btn,
+  .usage-copy-prompt-btn,
+  .case-prompt-copy,
+  .case-zoom,
+  .recharge-notice a
+) {
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html body .studio :is(
+  .discover-guide-thumb img,
+  .guides-blog-card-cover img,
+  .guides-featured-cover img,
+  .case-thumb-media img,
+  .discover-task-icon img,
+  .banana-ad-art img
+) {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease !important;
+}
+html body .studio .guides-blog-card:hover .guides-blog-card-cover img,
+html body .studio .guides-featured-post:hover .guides-featured-cover img {
+  transform: scale(1.024);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsk-bar { animation: none; }
+  html body .studio *,
+  html body .repository-drawer.studio-detail * {
+    transition-duration: 0.01ms !important;
+  }
+}
