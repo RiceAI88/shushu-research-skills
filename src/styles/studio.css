@@ -1731,10 +1731,15 @@ html body .studio .studio-orbits {height:385px}
  *    注：按约定不动成果墙（ShowcasePage），专注清理其余全部页面旧风格遗留
  * ========================================================================== */
 
-/* 9.1 顶栏：移除全量检索子页时「发现 Skills」左侧多出的旧橙点 */
+/* 9.1 顶栏与首屏搜索提交箭头：移除子页多余左橙点，确保鲜橙圆键内箭头为纯白 */
 html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn[data-subpage="catalog"]::before {
   display: none !important;
   content: none !important;
+}
+html body .studio .discover-hero-studio .discover-search-submit,
+html body .studio .discover-hero-studio .discover-search-submit svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
 }
 
 /* 9.2 全量检索页：筛选控件、按钮全部去硬描边，列表卡片改零边框 #F6F6F7 轻平面 */
