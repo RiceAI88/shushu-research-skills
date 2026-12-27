@@ -1725,3 +1725,234 @@ html body .studio .studio-orbits {height:385px}
   .studio .discover-home .discover-live-row {font-size:11px;gap:3px}
   .studio .discover-home .discover-task-icon {width:36px;height:36px}
 }
+
+/* ==========================================================================
+ * 9. 视觉语言 v1.0 全站终极清扫层（覆盖 studio.css 旧边框、旧暖灰与旧圆点）
+ *    注：按约定不动成果墙（ShowcasePage），专注清理其余全部页面旧风格遗留
+ * ========================================================================== */
+
+/* 9.1 顶栏：移除全量检索子页时「发现 Skills」左侧多出的旧橙点 */
+html body .studio .site-nav .nav-page-tabs.is-four-tabs .ant-btn[data-subpage="catalog"]::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* 9.2 全量检索页：筛选控件、按钮全部去硬描边，列表卡片改零边框 #F6F6F7 轻平面 */
+html body .studio .filters.single-filter-bar :is(
+  .discipline-trigger,
+  .toolbar-btn,
+  .popover-trigger,
+  .view-toggle,
+  .ant-btn:not(.ant-btn-primary)
+),
+html body .studio .catalog-back-btn,
+html body .studio .agent-guides-back-btn,
+html body .studio .guides-crumb-back {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-body, #242424) !important;
+  box-shadow: none !important;
+}
+html body .studio .filters.single-filter-bar :is(
+  .discipline-trigger,
+  .toolbar-btn,
+  .popover-trigger,
+  .ant-btn:not(.ant-btn-primary)
+):hover,
+html body .studio .catalog-back-btn:hover,
+html body .studio .agent-guides-back-btn:hover,
+html body .studio .guides-crumb-back:hover {
+  background: var(--v1-soft-hover, #ececee) !important;
+  color: var(--v1-ink, #101010) !important;
+}
+html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed="true"],
+html body .studio .filters.single-filter-bar .ant-btn-primary {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+  box-shadow: none !important;
+}
+html body .studio .repository-card {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  box-shadow: none !important;
+}
+html body .studio .repository-card:hover {
+  background: var(--v1-soft-hover, #ececee) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body .studio .repository-card .case-trust-badge,
+html body .studio .workflow-step-card .case-trust-badge,
+html body .studio .leaderboard-row .case-trust-badge {
+  background: transparent !important;
+  padding-inline: 0 !important;
+}
+
+/* 9.3 科研工作流页：4 步卡片、底部提示条、榜单与数据说明全部去外边框改 #F6F6F7 平面块 */
+html body .studio :is(
+  .workflow-step-card,
+  .workflow-bottom-banner,
+  .data-transparency
+) {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  box-shadow: none !important;
+}
+html body .studio .workflow-step-card:hover {
+  border: 0 !important;
+  background: var(--v1-soft-hover, #ececee) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html body .studio .workflow-step-cta,
+html body .studio .agent-finish-btn {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-bg, #ffffff) !important;
+  color: var(--v1-ink, #101010) !important;
+  box-shadow: none !important;
+}
+html body .studio .workflow-step-cta:hover,
+html body .studio .agent-finish-btn:hover {
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+}
+html body .studio .workflow-pill:not(.is-active),
+html body .studio .guides-filter-pill:not(.is-active) {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  box-shadow: none !important;
+}
+html body .studio .workflow-pill.is-active,
+html body .studio .guides-filter-pill.is-active {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+  box-shadow: none !important;
+}
+html body .studio .workflow-pill-bg {
+  background: var(--v1-ink, #101010) !important;
+}
+
+/* 9.4 排行榜页：去独立白卡描边，改为纯白连续列表 + 极细 #E9EAEC 底部分隔线 */
+html body .studio .leaderboard-list {
+  gap: 0 !important;
+}
+html body .studio .leaderboard-row {
+  border: 0 !important;
+  border-bottom: 1px solid var(--v1-line, #e9eaec) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-inline: 14px !important;
+}
+html body .studio .leaderboard-row:hover {
+  border-color: transparent !important;
+  border-bottom-color: var(--v1-line, #e9eaec) !important;
+  border-radius: 10px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* 9.5 新手指南列表与正文页：头图大块无框 #F6F6F7，3 列文章卡脱壳裸出 16:10 封面 */
+html body .studio .guides-featured-post {
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  box-shadow: none !important;
+}
+html body .studio .guides-featured-post:hover {
+  border: 0 !important;
+  background: var(--v1-soft-hover, #ececee) !important;
+  box-shadow: none !important;
+}
+html body .studio .guides-blog-card {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+html body .studio .guides-blog-card:hover {
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html body .studio .guides-blog-card-cover {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  overflow: hidden;
+}
+html body .studio .guides-blog-card-body {
+  padding: 13px 0 0 !important;
+}
+html body .studio .guides-search-box,
+html body .studio .guides-search-box input {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  box-shadow: none !important;
+}
+html body .studio :is(.agent-guides-article, .agent-guides-toc, .guide-callout) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body .studio :is(.agent-guides-toc, .guide-callout) {
+  background: var(--v1-soft, #f6f6f7) !important;
+  border-radius: 14px !important;
+}
+
+/* 9.6 详情抽屉（限定 .studio-detail）：全面去按钮/下拉/切换条/底栏 1px 硬边框 */
+html body .repository-drawer.studio-detail :is(
+  .ant-drawer-footer .ant-btn,
+  .drawer-nav-pager,
+  .drawer-nav-pager button,
+  .usage-scenario-tag,
+  .case-view-tabs button,
+  .install-client-select .ant-select-selector,
+  .install-method-tabs button,
+  .install-method-toolbar .ant-btn
+) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body .repository-drawer.studio-detail :is(
+  .ant-drawer-footer .ant-btn-default,
+  .drawer-nav-pager,
+  .usage-scenario-tag,
+  .case-view-tabs button:not(.is-active),
+  .install-client-select .ant-select-selector,
+  .install-method-tabs button:not(.is-active)
+) {
+  background: var(--v1-soft, #f6f6f7) !important;
+  border-radius: 999px !important;
+}
+html body .repository-drawer.studio-detail :is(
+  .case-view-tabs button.is-active,
+  .install-method-tabs button.is-active
+) {
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+  border-radius: 999px !important;
+}
+html body .repository-drawer.studio-detail .ant-drawer-footer .ant-btn-default:hover {
+  background: var(--v1-soft-hover, #ececee) !important;
+}
+
+/* 9.7 回到顶部悬浮胶囊：去硬描边，改轻柔弥散阴影 */
+html body .studio .back-to-top {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-bg, #ffffff) !important;
+  box-shadow: 0 6px 24px rgba(16, 16, 16, 0.08), 0 1px 3px rgba(16, 16, 16, 0.04) !important;
+}
