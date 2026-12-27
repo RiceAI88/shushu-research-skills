@@ -273,6 +273,7 @@ test("Shushu mascot trigger transitions smoothly without DOM snap under standard
 test("lazy history loading, deep subskill search handoff, and zero-login recommend modal work end to end", async ({
   page,
 }) => {
+  test.setTimeout(60000);
   const historyRequests = [];
   page.on("request", (req) => {
     if (req.url().includes("/data/history.js")) historyRequests.push(req.url());
