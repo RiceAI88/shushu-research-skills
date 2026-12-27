@@ -699,7 +699,7 @@ export function filterItems(items, state) {
     }
   }
   const hasTask = (item) =>
-    Array.isArray(item.tasks) && item.tasks.some((t) => t && t !== "unclassified" && t !== "other");
+    RESEARCH_TASKS.some((task) => matchesResearchTask(item, task));
   const ranks = (a, b) => Number(!hasTask(a)) - Number(!hasTask(b)) || a.rank - b.rank;
   const scores = q && state.sort === "rank"
     ? new Map(result.map(item => [item, search.relevance(item, featuredTitles.get(item.repo.toLowerCase()))]))

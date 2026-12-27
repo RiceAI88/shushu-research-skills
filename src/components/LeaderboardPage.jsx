@@ -2,6 +2,7 @@ import { tabKeys } from "./tabKeys";
 import React, { useMemo } from "react";
 import { motion } from "motion/react";
 import { trackEvent } from "../analytics";
+import { RESEARCH_TASKS, matchesResearchTask } from "../domain";
 import { outputCase, caseTrustInfo } from "../outputCases";
 
 function fmtNum(n) {
@@ -29,6 +30,7 @@ export default function LeaderboardPage({
       .slice(0, 15);
 
     const topStars = [...skillsOnly]
+      .filter((it) => RESEARCH_TASKS.some((task) => matchesResearchTask(it, task)))
       .sort((a, b) => (b.stars || 0) - (a.stars || 0))
       .slice(0, 15);
 
