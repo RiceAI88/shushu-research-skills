@@ -1058,7 +1058,7 @@ function Dashboard({ state, update, switchLang }) {
                   }
                 }}
               >
-                {state.lang === "zh" ? "推荐 Skill ↗" : "Suggest Skill ↗"}
+                {state.lang === "zh" ? "推荐 Skill" : "Suggest a Skill"}
               </Button>
             </div>
             <span className="nav-sep-line" aria-hidden="true" />

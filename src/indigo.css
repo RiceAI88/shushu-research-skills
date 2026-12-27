@@ -15529,6 +15529,10 @@ html body .studio .site-nav .nav-suggest-primary:not(:disabled):hover {
 html body .studio .site-nav .nav-suggest-primary:not(:disabled):hover {
   opacity: 0.86;
 }
+html body .studio .site-nav .nav-suggest-primary::after {
+  content: " ↗";
+  font-size: 12px;
+}
 html body .studio .site-nav .nav-lang-trigger {
   border: 0 !important;
   background: transparent !important;
@@ -15952,41 +15956,41 @@ html body .studio .sponsor-section .sponsor-banner-card.is-banana-card:hover {
   box-shadow: none !important;
 }
 
-/* 8.7 详情抽屉与内部推广条：纯白无层层套卡，高对比实心扁平按钮 */
-html body .repository-drawer .ant-drawer-content {
+/* 8.7 详情抽屉与内部推广条（限定 .studio-detail 作用域）：纯白无层层套卡，高对比实心扁平按钮 */
+html body .repository-drawer.studio-detail .ant-drawer-content {
   background: var(--v1-bg, #ffffff) !important;
 }
-html body .repository-drawer .client-install-copy-btn {
+html body .repository-drawer.studio-detail .client-install-copy-btn {
   border: 0 !important;
   border-radius: 999px !important;
   background: var(--v1-orange-deep, #d63f00) !important;
   box-shadow: none !important;
 }
-html body .repository-drawer .usage-copy-prompt-btn {
+html body .repository-drawer.studio-detail .usage-copy-prompt-btn {
   border: 0 !important;
   border-radius: 999px !important;
   background: var(--v1-ink, #101010) !important;
   color: var(--v1-bg, #ffffff) !important;
   box-shadow: none !important;
 }
-html body .repository-drawer .usage-prompt-card,
-html body .repository-drawer .recharge-notice,
-html body .repository-drawer .case-prompt-box,
-html body .repository-drawer .case-meta-strip,
-html body .repository-drawer .case-slide-note {
+html body .repository-drawer.studio-detail .usage-prompt-card,
+html body .repository-drawer.studio-detail .recharge-notice,
+html body .repository-drawer.studio-detail .case-prompt-box,
+html body .repository-drawer.studio-detail .case-meta-strip,
+html body .repository-drawer.studio-detail .case-slide-note {
   border: 0 !important;
   border-radius: 12px !important;
   background: var(--v1-soft, #f6f6f7) !important;
   box-shadow: none !important;
 }
-html body .repository-drawer .case-zoom {
+html body .repository-drawer.studio-detail .case-zoom {
   border: 0 !important;
   border-radius: 14px !important;
   background: var(--v1-soft, #f6f6f7) !important;
   padding: 10px !important;
 }
-html body .repository-drawer .case-meta-pills span,
-html body .repository-drawer .case-prompt-copy {
+html body .repository-drawer.studio-detail .case-meta-pills span,
+html body .repository-drawer.studio-detail .case-prompt-copy {
   border: 0 !important;
   background: var(--v1-bg, #ffffff) !important;
   border-radius: 999px !important;
