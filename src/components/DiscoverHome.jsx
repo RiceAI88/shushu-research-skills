@@ -437,7 +437,8 @@ export default function DiscoverHome({
                         ) : sample.displayMode === "slides" && sample.pages.length >= 3 ? (
                           <div className="case-thumb-media is-wide-figure">
                             <img
-                              loading="lazy"
+                              loading="eager"
+                              decoding="async"
                               src={caseFile(sample, sample.pages[0])}
                               alt={sample.title[zh ? 0 : 1]}
                             />
@@ -448,7 +449,8 @@ export default function DiscoverHome({
                         ) : (
                           <div className="case-thumb-media is-wide-figure">
                             <img
-                              loading="lazy"
+                              loading="eager"
+                              decoding="async"
                               src={caseFile(sample, sample.pages[0])}
                               alt={sample.title[zh ? 0 : 1]}
                             />

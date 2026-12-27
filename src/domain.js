@@ -13,36 +13,41 @@ function repoInstallCount(item) {
   const pair = installCounts?.repos?.[String(item?.repo || "").toLowerCase()];
   return Array.isArray(pair) && Number.isFinite(pair[0]) ? pair[0] : 0;
 }
+export const NON_RESEARCH_DEMOTED_REPOS = new Set([
+  "asgeirtj/system_prompts_leaks",
+  "garrytan/gbrain",
+]);
+
 export const RESEARCH_TASKS = [
   {
     id: "find",
-    categories: ["literature-review"],
+    categories: ["literature-review", "deep-research"],
     pattern:
-      /\b(?:literature[ -](?:search|retrieval|discovery)|paper[ -](?:search|finder|discovery)|academic[ -]search|semantic[ -]scholar|zotero|pubmed|arxiv|cnki)\b|文献.{0,4}(?:检索|搜索|查找|发现)|(?:搜索|检索|查找).{0,4}(?:论文|文献)|知网/i,
+      /\b(?:literature[ -](?:search|retrieval|discovery|review)|paper[ -](?:search|finder|discovery|daily)|academic[ -]search|deep[ -]research|semantic[ -]scholar|zotero|pubmed|arxiv|cnki|survey)\b|文献.{0,4}(?:检索|搜索|查找|发现|综述|调研)|(?:搜索|检索|查找|追踪).{0,4}(?:论文|文献)|深度研究|知网/i,
   },
   {
     id: "read",
     categories: ["literature-review"],
     pattern:
-      /\b(?:read(?:ing|er)?|summari[sz](?:e|ation|ing)|translat(?:e|ion|ing)|zotero)\b|读论文|论文.{0,4}(?:解读|阅读|翻译)|文献阅读/i,
+      /\b(?:read(?:ing|er)?|summari[sz](?:e|ation|ing)|translat(?:e|ion|ing)|paper[ -]daily|zotero)\b|读论文|论文.{0,4}(?:解读|阅读|精读|翻译|追踪)|文献阅读|双语精读/i,
   },
   {
     id: "write",
     categories: ["paper-writing"],
     pattern:
-      /\b(?:academic[ -]writing|paper[ -]writing|latex|proofread(?:ing)?|manuscript)\b|论文写作|学术写作|论文润色|论文撰写/i,
+      /\b(?:academic[ -]writing|paper[ -]writing|english[ -]writing|latex|proofread(?:ing)?|manuscript|thesis|dissertation|docx|humaniz(?:e|er))\b|论文写作|学术写作|英文写作|论文润色|论文撰写|论文排版|毕业论文|去\s*AI\s*味/i,
   },
   {
     id: "figures",
     categories: [],
     pattern:
-      /\b(?:figures?|plots?|plotting|visuali[sz](?:ation|e)|illustrations?|diagrams?|charts?|figures4papers)\b|科研绘图|论文配图|科学绘图|图表|画图|绘制/i,
+      /\b(?:figures?|plots?|plotting|visuali[sz](?:ation|e)|illustrations?|diagrams?|charts?|figures4papers|ppt|pptx|slides?|poster)\b|科研绘图|论文配图|科学绘图|架构图|图表|画图|绘制|组会\s*PPT|海报/i,
   },
   {
     id: "reproduce",
     categories: ["experiment-reproducibility"],
     pattern:
-      /\b(?:reproduc(?:e|ibility|tion)|replicat(?:e|ion)|benchmark(?:ing)?|experiment(?:al|s)?|ablation)\b|实验复现|实验设计|复现实验|基准测试|消融/i,
+      /\b(?:reproduc(?:e|ibility|tion)|replicat(?:e|ion)|benchmark(?:ing)?|experiment(?:al|s)?|ablation|autoresearch|evoscientist|nanoresearch|ccfa[ -]skills|research[ -]workflow)\b|实验复现|实验设计|复现实验|基准测试|消融|科研工作流|研究工作流|自动化科研/i,
   },
   {
     id: "review",
@@ -50,7 +55,7 @@ export const RESEARCH_TASKS = [
     pattern:
       /\b(?:peer[ -]review|reviewers?|referee|rebuttal|submission|revision|revise|review[ -](?:paper|manuscript)|pre[ -]submission)\b|审稿|评审|投稿|返修|回复审稿/i,
   },
-  { id:'analyze', categories:[], pattern:/single[ -]cell|scRNA|genomics|bioinformatics|econometrics|stata|statistics|statistical|data analysis|meta.analysis|计量|统计分析|数据分析|生物信息|数学建模|单细胞/i },
+  { id:'analyze', categories:[], pattern:/single[ -]cell|scRNA|genomics|bioinformatics|econometrics|stata|statistics|statistical|data analysis|meta.analysis|anomaly.detection|计量|统计分析|数据分析|生物信息|数学建模|单细胞|实证/i },
   { id:'compute', categories:[], pattern:/scientific computing|simulation|mathematical model|theoretical.physics|molecular|numerical|研究计算|科研计算|数值计算|数学建模|仿真|分子/i },
 
 ];
@@ -591,12 +596,13 @@ export function serializeState(state, defaultSection = "ranking") {
   return p.size ? "#" + p.toString() : "";
 }
 export function matchesResearchTask(item, task) {
+  if (NON_RESEARCH_DEMOTED_REPOS.has(String(item.repo || "").toLowerCase())) return false;
   const reviewed=reviewedUsage[item.repo];
   if (reviewed?.reviewed_at && Array.isArray(reviewed.tasks)) return reviewed.tasks.includes(task.id);
   return (
     task.categories.includes(item.category?.id) ||
     task.pattern.test(
-      [item.repo, item.description, ...(item.topics || [])].join(" "),
+      [item.repo, item.description, item.curated_use_zh, ...(item.topics || [])].join(" "),
     )
   );
 }
@@ -699,10 +705,11 @@ export function filterItems(items, state) {
     }
   }
   const isStudioBuild = import.meta?.env?.VITE_STUDIO === "true";
-  const hasTask = (item) =>
-    RESEARCH_TASKS.some((task) => matchesResearchTask(item, task));
+  const isDemoted = (item) =>
+    NON_RESEARCH_DEMOTED_REPOS.has(String(item.repo || "").toLowerCase()) ||
+    !RESEARCH_TASKS.some((task) => matchesResearchTask(item, task));
   const ranks = (a, b) =>
-    (isStudioBuild ? Number(!hasTask(a)) - Number(!hasTask(b)) : 0) || a.rank - b.rank;
+    (isStudioBuild ? Number(isDemoted(a)) - Number(isDemoted(b)) : 0) || a.rank - b.rank;
   const scores = q && state.sort === "rank"
     ? new Map(result.map(item => [item, search.relevance(item, featuredTitles.get(item.repo.toLowerCase()))]))
     : null;

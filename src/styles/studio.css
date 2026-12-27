@@ -2208,6 +2208,81 @@ html body .studio .ant-table-wrapper :is(.install-mode-badge, .table-task-chip, 
   background: var(--v1-soft, #f6f6f7) !important;
   color: var(--v1-body, #242424) !important;
 }
+
+/* 鼠鼠 AI 选工具顾问弹窗：去粗黑边框改 v1.0 无框轻胶囊，并解决与「回到顶部」重叠 */
+html body .studio .shushu-bot-panel {
+  border: 0 !important;
+  border-radius: 20px !important;
+  background: var(--v1-bg, #ffffff) !important;
+  box-shadow: 0 24px 64px rgba(16, 16, 16, 0.14), 0 2px 8px rgba(16, 16, 16, 0.04) !important;
+}
+html[data-theme="dark"] body .studio .shushu-bot-panel {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56), 0 0 0 0.5px rgba(255, 255, 255, 0.08) !important;
+}
+html body .studio .shushu-bot-panel :is(.shushu-bot-header, .shushu-bot-input-row, .shushu-bot-sponsor) {
+  border-color: var(--v1-line, #e9eaec) !important;
+  background: transparent !important;
+}
+html body .studio .shushu-bot-panel .shushu-bot-sample-btn,
+html body .studio .shushu-bot-panel .shushu-bot-chips button {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  transition: background-color 160ms ease !important;
+}
+html body .studio .shushu-bot-panel .shushu-bot-sample-btn:hover,
+html body .studio .shushu-bot-panel .shushu-bot-chips button:hover {
+  background: var(--v1-soft-hover, #ececee) !important;
+}
+html body .studio .shushu-bot-panel .shushu-bot-input-row input {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-ink, #101010) !important;
+  padding: 0 14px !important;
+  box-shadow: none !important;
+}
+html body .studio .shushu-bot-panel .shushu-bot-input-row input:focus {
+  background: var(--v1-soft-hover, #ececee) !important;
+  box-shadow: 0 0 0 1.5px rgba(255, 99, 33, 0.4) !important;
+}
+html body .studio .shushu-bot-panel .shushu-bot-input-row button {
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+}
+html body .studio .back-to-top {
+  right: 22px !important;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html body:has(.back-to-top) .studio .shushu-mascot-dock {
+  right: 22px !important;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* 抽屉 STEP 02/03 遗留 1px 细边框清扫（下拉框、自动替换输入框、复制提示词按钮） */
+html body .repository-drawer.studio-detail :is(
+  .client-select-trigger,
+  .usage-copy-prompt-btn,
+  .usage-placeholder-input,
+  .usage-prompt-card input
+) {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-ink, #101010) !important;
+  box-shadow: none !important;
+}
+html body .repository-drawer.studio-detail .usage-prompt-card input,
+html body .repository-drawer.studio-detail .usage-placeholder-input {
+  border-radius: 8px !important;
+  background: var(--v1-bg, #ffffff) !important;
+}
+
+/* 英文模式筛选栏防挤压：All 胶囊保持圆润宽度，任务列表流畅横向滚动不截断单词 */
+html body .studio .filters.single-filter-bar .task-list .ant-btn {
+  min-width: 44px;
+  flex-shrink: 0;
+}
 @media (prefers-reduced-motion: reduce) {
   .dsk-bar { animation: none; }
   html body .studio *,

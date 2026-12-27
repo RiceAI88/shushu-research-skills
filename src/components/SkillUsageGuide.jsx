@@ -767,8 +767,8 @@ export function SkillUsageGuide({
                     }
                   >
                     {zh
-                      ? "智一刻 AI 一键生成开题与论文初稿（免费无限改稿 · 不达标直接退）↗"
-                      : "Zhi1ke AI for instant outlines & first drafts (free unlimited revisions) ↗"}
+                      ? "智一刻 AI 一键生成开题与论文初稿（免费无限改稿）\u00A0↗"
+                      : "Zhi1ke AI for instant outlines & first drafts\u00A0↗"}
                   </a>
                 </span>
               </div>
