@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./ShowcasePage.css";
 import { tabKeys } from "./tabKeys";
@@ -56,6 +56,71 @@ function classifyShowcase(item, sample, detail) {
     return "writing";
   }
   return "figure";
+}
+
+// 轻量物理滑块测量 Hook：自动跟踪当前激活项位置与宽高，实现 0 抖动丝滑滑动过渡
+function useSlidingPill(activeKey, depsKey = "") {
+  const containerRef = useRef(null);
+  const itemRefs = useRef(new Map());
+  const [pill, setPill] = useState({ x: 0, y: 0, w: 0, h: 0, ready: false });
+
+  const register = useCallback(
+    (key) => (el) => {
+      if (el) itemRefs.current.set(key, el);
+      else itemRefs.current.delete(key);
+    },
+    [],
+  );
+
+  const measure = useCallback(() => {
+    const el = itemRefs.current.get(activeKey);
+    const box = containerRef.current;
+    if (!el || !box) return;
+    setPill((prev) => {
+      const next = {
+        x: el.offsetLeft,
+        y: el.offsetTop,
+        w: el.offsetWidth,
+        h: el.offsetHeight,
+        ready: true,
+      };
+      if (prev.ready && prev.x === next.x && prev.y === next.y && prev.w === next.w && prev.h === next.h) {
+        return prev;
+      }
+      return next;
+    });
+  }, [activeKey]);
+
+  useLayoutEffect(() => {
+    measure();
+  }, [measure, depsKey]);
+
+  useEffect(() => {
+    const box = containerRef.current;
+    if (!box) return;
+    const onResize = () => measure();
+    window.addEventListener("resize", onResize);
+    let ro;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(onResize);
+      ro.observe(box);
+    }
+    return () => {
+      window.removeEventListener("resize", onResize);
+      ro?.disconnect();
+    };
+  }, [measure]);
+
+  const thumbStyle = pill.ready
+    ? {
+        width: `${pill.w}px`,
+        height: `${pill.h}px`,
+        transform: `translate3d(${pill.x}px, ${pill.y}px, 0)`,
+        opacity: 1,
+      }
+    : { opacity: 0 };
+
+  return { containerRef, register, thumbStyle };
 }
 
 function fmtStars(n) {
@@ -168,6 +233,7 @@ function DomeGallery({
   const lastCenterIdxRef = useRef(0);
   const [hoveredEntry, setHoveredEntry] = useState(null);
   const [centerIdx, setCenterIdx] = useState(0);
+  const trustSlider = useSlidingPill(trustFilter, zh ? "zh" : "en");
 
   const phys = useRef({
     rotX: -2,
@@ -452,7 +518,13 @@ function DomeGallery({
           </div>
 
           <div className="dome-hud-right">
-            <div className="dome-hud-source" role="group" aria-label={zh ? "案例来源" : "Source"}>
+            <div
+              ref={trustSlider.containerRef}
+              className="dome-hud-source has-sliding-pill"
+              role="group"
+              aria-label={zh ? "案例来源" : "Source"}
+            >
+              <span className="sliding-pill-thumb is-white-thumb" style={trustSlider.thumbStyle} aria-hidden="true" />
               {[
                 { id: "all", zh: "全部", en: "All" },
                 { id: "official", zh: "官方", en: "Official" },
@@ -460,6 +532,7 @@ function DomeGallery({
               ].map((opt) => (
                 <button
                   key={opt.id}
+                  ref={trustSlider.register(opt.id)}
                   type="button"
                   className={`dome-hud-seg${trustFilter === opt.id ? " is-active" : ""}`}
                   onClick={() => onChangeTrust(opt.id)}
@@ -502,8 +575,27 @@ function CinemaLightbox({
 }) {
   const [zoomScale, setZoomScale] = useState(1);
   const [darkroom, setDarkroom] = useState(false);
+  const [phase, setPhase] = useState("entering"); // entering | open | closing
+  const closeTimerRef = useRef(null);
   const railRef = useRef(null);
+  const zoomSlider = useSlidingPill(String(zoomScale), `${activeIndex}`);
   const entry = entries[activeIndex];
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setPhase("open"));
+    return () => {
+      cancelAnimationFrame(raf);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  const requestClose = useCallback(() => {
+    if (phase === "closing") return;
+    setPhase("closing");
+    closeTimerRef.current = setTimeout(() => {
+      onClose();
+    }, 200);
+  }, [phase, onClose]);
 
   useEffect(() => {
     setZoomScale(1);
@@ -511,13 +603,13 @@ function CinemaLightbox({
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") requestClose();
       else if (e.key === "ArrowRight") onChangeIndex((activeIndex + 1) % entries.length);
       else if (e.key === "ArrowLeft") onChangeIndex((activeIndex - 1 + entries.length) % entries.length);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex, entries.length, onChangeIndex, onClose]);
+  }, [activeIndex, entries.length, onChangeIndex, requestClose]);
 
   useEffect(() => {
     const el = railRef.current?.children?.[activeIndex];
@@ -536,17 +628,17 @@ function CinemaLightbox({
 
   const modalNode = (
     <div
-      className="cinema-lightbox-backdrop"
+      className={`cinema-lightbox-backdrop is-${phase}`}
       data-testid="cinema-lightbox"
       role="dialog"
       aria-modal="true"
       aria-label={entry.title}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) requestClose();
       }}
     >
       <div
-        className={`gallery-modal-shell${darkroom ? " is-darkroom" : ""}`}
+        className={`gallery-modal-shell is-${phase}${darkroom ? " is-darkroom" : ""}`}
         data-testid="drawer-visual-preview"
       >
         {/* 左侧 70%：极净超大高清展台 */}
@@ -556,10 +648,12 @@ function CinemaLightbox({
               {String(activeIndex + 1).padStart(2, "0")} / {String(entries.length).padStart(2, "0")}
             </span>
             <div className="gm-tools">
-              <div className="gm-zoom-group">
+              <div ref={zoomSlider.containerRef} className="gm-zoom-group has-sliding-pill">
+                <span className="sliding-pill-thumb is-white-thumb" style={zoomSlider.thumbStyle} aria-hidden="true" />
                 {[1, 1.5, 2.2].map((s) => (
                   <button
                     key={s}
+                    ref={zoomSlider.register(String(s))}
                     type="button"
                     className={`gm-tool-btn${zoomScale === s ? " is-active" : ""}`}
                     onClick={() => setZoomScale(s)}
@@ -634,7 +728,7 @@ function CinemaLightbox({
               type="button"
               className="gm-close-btn"
               aria-label={zh ? "关闭灯箱" : "Close lightbox"}
-              onClick={onClose}
+              onClick={requestClose}
             >
               ×
             </button>
@@ -668,7 +762,11 @@ function CinemaLightbox({
             >
               {isCopied
                 ? zh ? "已复制客户端安装口令 ✓" : "Install prompt copied ✓"
-                : zh ? `一键复制 ${repoShort} 安装口令` : `Copy ${repoShort} install prompt`}
+                : zh
+                  ? repoShort.length <= 18
+                    ? `一键复制 ${repoShort} 安装口令`
+                    : "一键复制同款安装口令"
+                  : "Copy install prompt"}
             </button>
             <button
               type="button"
@@ -711,6 +809,8 @@ export default function ShowcasePage({
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIdx, setLightboxIdx] = useState(-1);
   const [copiedRepo, setCopiedRepo] = useState("");
+  const catSlider = useSlidingPill(activeCat, `${zh ? "zh" : "en"}-${items.length}`);
+  const modeSlider = useSlidingPill(viewMode, zh ? "zh" : "en");
 
   const allEntries = useMemo(() => {
     const list = [];
@@ -817,20 +917,33 @@ export default function ShowcasePage({
       data-testid="showcase-page"
       aria-label={zh ? "科研成果墙" : "Research Showcase"}
     >
-      {/* 极净单行悬浮控制栏：彻底告别 4 层按钮堆砌，把 85% 整屏还给 3D 科研穹顶 */}
+      {/* 极简一行展厅导语：一眼看懂本页定位，不挤压下方 3D 穹顶主舞台 */}
+      <header className="dome-page-intro">
+        <h1 className="dome-page-title">{zh ? "科研成果墙" : "Research Output Showcase"}</h1>
+        <p className="dome-page-sub">
+          {zh
+            ? `收录 ${allEntries.length} 款科研 Skills 真实产出 · 先看图、表格与 PPT 效果，再决定是否安装`
+            : `${allEntries.length} verified real outputs from research Skills — inspect figures, tables & slides before installing`}
+        </p>
+      </header>
+
+      {/* 极净单行悬浮控制栏：全部采用丝滑物理滑块切换 */}
       <div className="dome-minimal-bar">
         <div
-          className="dome-cat-tabs"
+          ref={catSlider.containerRef}
+          className="dome-cat-tabs has-sliding-pill"
           role="tablist"
           onKeyDown={tabKeys}
           aria-label={zh ? "成果类型筛选" : "Filter by output type"}
         >
+          <span className="sliding-pill-thumb is-ink-thumb" style={catSlider.thumbStyle} aria-hidden="true" />
           {SHOWCASE_CATEGORIES.map((cat) => {
             const isActive = activeCat === cat.id;
             const count = categoryCounts[cat.id] || 0;
             return (
               <button
                 key={cat.id}
+                ref={catSlider.register(cat.id)}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
@@ -886,8 +999,15 @@ export default function ShowcasePage({
             </button>
           )}
 
-          <div className="dome-mode-switch" role="group" aria-label={zh ? "切换展示形态" : "Switch layout"}>
+          <div
+            ref={modeSlider.containerRef}
+            className="dome-mode-switch has-sliding-pill"
+            role="group"
+            aria-label={zh ? "切换展示形态" : "Switch layout"}
+          >
+            <span className="sliding-pill-thumb is-white-thumb" style={modeSlider.thumbStyle} aria-hidden="true" />
             <button
+              ref={modeSlider.register("dome")}
               type="button"
               className={`dome-switch-btn${viewMode === "dome" ? " is-active" : ""}`}
               onClick={() => setViewMode("dome")}
@@ -895,6 +1015,7 @@ export default function ShowcasePage({
               {zh ? "穹顶" : "Dome"}
             </button>
             <button
+              ref={modeSlider.register("grid")}
               type="button"
               className={`dome-switch-btn${viewMode === "grid" ? " is-active" : ""}`}
               onClick={() => setViewMode("grid")}
