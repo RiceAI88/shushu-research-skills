@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./ShowcasePage.css";
-import { motion } from "motion/react";
 import { tabKeys } from "./tabKeys";
 import { trackEvent } from "../analytics";
 import {
@@ -26,54 +25,6 @@ const SHOWCASE_CATEGORIES = [
   { id: "literature", zh: "精读与文献矩阵", en: "Reading & Review" },
   { id: "data", zh: "数据分析与实验", en: "Data & Experiments" },
   { id: "slides", zh: "PPT 与学术海报", en: "Slides & Posters" },
-];
-
-// 顶部 3D 弧形主舞台优先精选的高视觉张力代表作
-const HERO_SPOTLIGHT_REPOS = [
-  "mikubaka88/ccfa-skills",
-  "hang-jin/editaplot",
-  "wubing2023/paperspine",
-  "aiming-lab/autoresearchclaw",
-  "yjz211/vivid-illustration-skill",
-  "zsyggg/paper-craft-skills",
-  "paper2poster/paper2poster",
-  "hkustdial/supervisor-skills",
-  "k-dense-ai/scientific-agent-skills",
-  "cynicalight/neoread",
-  "jihe520/mathmodelagent",
-  "trae1oung/paper-plot-skills",
-];
-
-// 杂志风不对称 Bento 循环节奏（每 6 张为一组）
-const BENTO_PATTERN = [
-  "is-bento-7x2",
-  "is-bento-5x1",
-  "is-bento-5x1",
-  "is-bento-4x2",
-  "is-bento-8x1",
-  "is-bento-8x1",
-];
-
-// Cosmos 无界画布的错落坐标布局（最多呈现 18 张）
-const SPATIAL_SLOTS = [
-  { x: 920, y: 520, w: 380 },
-  { x: 500, y: 310, w: 340 },
-  { x: 1370, y: 330, w: 345 },
-  { x: 580, y: 740, w: 295 },
-  { x: 1360, y: 760, w: 385 },
-  { x: 940, y: 170, w: 350 },
-  { x: 180, y: 520, w: 350 },
-  { x: 1730, y: 530, w: 330 },
-  { x: 960, y: 940, w: 355 },
-  { x: 210, y: 890, w: 330 },
-  { x: 1710, y: 900, w: 340 },
-  { x: 200, y: 180, w: 330 },
-  { x: 1690, y: 170, w: 335 },
-  { x: 580, y: 1120, w: 330 },
-  { x: 1350, y: 1130, w: 340 },
-  { x: 600, y: 40, w: 310 },
-  { x: 1330, y: 40, w: 315 },
-  { x: 950, y: 1240, w: 345 },
 ];
 
 function classifyShowcase(item, sample, detail) {
@@ -113,70 +64,23 @@ function fmtStars(n) {
   return String(v);
 }
 
-// 画廊缩略图：微光骨架占位 + 可选 2.5× 光学微距放大镜
-function ShowcaseThumb({ src, alt, zh, loupeEnabled = false }) {
-  const stageRef = useRef(null);
+// 轻量骨架占位缩略图
+function ShowcaseThumb({ src, alt, zh }) {
   const imgRef = useRef(null);
-  const lensRef = useRef(null);
   const [status, setStatus] = useState("loading");
-  const [peeking, setPeeking] = useState(false);
 
   useEffect(() => {
     const el = imgRef.current;
-    if (el && el.complete && el.naturalWidth > 0) {
-      setStatus("loaded");
-    } else {
-      setStatus("loading");
-    }
+    if (el && el.complete && el.naturalWidth > 0) setStatus("loaded");
+    else setStatus("loading");
   }, [src]);
 
-  const handleMouseMove = (e) => {
-    if (!loupeEnabled || status !== "loaded" || !stageRef.current || !lensRef.current) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const zoom = 2.4;
-    const lens = lensRef.current;
-    lens.style.left = `${x}px`;
-    lens.style.top = `${y}px`;
-    lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
-    lens.style.backgroundPosition = `${-(x * zoom - 80)}px ${-(y * zoom - 80)}px`;
-  };
-
   return (
-    <div
-      ref={stageRef}
-      className={`showcase-thumb-stage is-${status}${loupeEnabled && status === "loaded" ? " has-loupe" : ""}${peeking ? " is-peeking" : ""}`}
-      onMouseEnter={() => {
-        if (loupeEnabled && status === "loaded") setPeeking(true);
-      }}
-      onMouseLeave={() => setPeeking(false)}
-      onMouseMove={handleMouseMove}
-    >
-      {status === "loading" && (
-        <div className="case-img-placeholder" aria-hidden="true">
-          <svg
-            className="case-img-placeholder-icon"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="3" y="4" width="18" height="16" rx="2.5" />
-            <circle cx="8.5" cy="9.5" r="1.4" />
-            <path d="M21 15.5l-4.8-4.5a1.4 1.4 0 0 0-2 0L6.5 19" />
-          </svg>
-        </div>
-      )}
+    <div className={`showcase-thumb-stage is-${status}`}>
+      {status === "loading" && <div className="case-img-placeholder" aria-hidden="true" />}
       {status === "error" && (
         <div className="case-img-placeholder is-error" aria-hidden="true">
-          <span className="case-img-placeholder-text">
-            {zh ? "点击卡片查看原图出处" : "Open card to view source"}
-          </span>
+          <span className="case-img-placeholder-text">{zh ? "点击查看原图" : "Open source"}</span>
         </div>
       )}
       <img
@@ -185,263 +89,275 @@ function ShowcaseThumb({ src, alt, zh, loupeEnabled = false }) {
         alt={alt}
         loading="lazy"
         decoding="async"
+        draggable={false}
         className={`showcase-thumb-img${status === "loaded" ? " is-loaded" : ""}`}
         onLoad={() => setStatus("loaded")}
         onError={() => setStatus("error")}
       />
-      {loupeEnabled && status === "loaded" && (
-        <div
-          ref={lensRef}
-          className="showcase-optical-lens"
-          style={{ backgroundImage: `url("${src}")` }}
-          aria-hidden="true"
-        />
-      )}
     </div>
   );
 }
 
-// 顶部 3D 弧形策展主舞台（CoverFlow Stage）
-function HeroCoverFlow({ entries, zh, onOpenLightbox, onCopyInstall, copiedRepo }) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const stageRef = useRef(null);
-  const wheelLock = useRef(false);
-  const count = entries.length;
+// ============================================================================
+// 核心 3D 球形穹顶照片墙（Dome Gallery）：
+// - 默认优雅自转（~4.2°/s）
+// - 悬停任意瓦片自动暂停，移开无缝恢复
+// - 360° 鼠标/触摸物理阻尼惯性拖拽，支持滚轮驱动旋转
+// - 精准区分拖拽与点击，点中瓦片打开光学暗房检视台
+// ============================================================================
+function DomeGallery({
+  entries,
+  zh,
+  autoRotate,
+  pausedByModal,
+  onOpenLightbox,
+  totalFiltered,
+  pageIndex,
+  pageCount,
+  onNextBatch,
+}) {
+  const sceneRef = useRef(null);
+  const sphereRef = useRef(null);
+  const [hoveredEntry, setHoveredEntry] = useState(null);
 
-  const step = useCallback(
-    (delta) => {
-      if (!count) return;
-      setActiveIdx((i) => (i + delta + count) % count);
-    },
-    [count],
-  );
+  // 球面物理状态全放 ref，通过 rAF 直接写 transform，保持 60-120fps 零重绘
+  const phys = useRef({
+    rotX: -5,
+    rotY: 14,
+    velX: 0,
+    velY: 0,
+    dragging: false,
+    hovered: false,
+    lastX: 0,
+    lastY: 0,
+    dragDist: 0,
+    resumeAt: 0,
+    radius: 560,
+  });
 
-  // 优雅自动呼吸轮播（悬停时暂停，尊重 prefers-reduced-motion）
+  // 按视口宽度自适应球体半径，兼容桌面与手机端
   useEffect(() => {
-    if (paused || count <= 1) return undefined;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const timer = window.setInterval(() => step(1), 5200);
-    return () => window.clearInterval(timer);
-  }, [paused, count, step]);
-
-  const handleWheel = (e) => {
-    if (Math.abs(e.deltaX) > 14) {
-      e.preventDefault();
-      if (wheelLock.current) return;
-      wheelLock.current = true;
-      step(e.deltaX > 0 ? 1 : -1);
-      window.setTimeout(() => {
-        wheelLock.current = false;
-      }, 280);
-    }
-  };
-
-  if (!count) return null;
-  const current = entries[activeIdx % count];
-  const isCopied = copiedRepo === current.item.repo;
-
-  return (
-    <div
-      className="showcase-hero-stage-wrap"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <div
-        ref={stageRef}
-        className="showcase-coverflow-stage"
-        onWheel={handleWheel}
-        aria-label={zh ? "精选科研成果 3D 策展舞台" : "Featured research outputs 3D showcase"}
-      >
-        {entries.map((entry, idx) => {
-          let diff = idx - activeIdx;
-          if (diff > count / 2) diff -= count;
-          if (diff < -count / 2) diff += count;
-          const abs = Math.abs(diff);
-          const visible = abs <= 3;
-          const style = visible
-            ? {
-                opacity: diff === 0 ? 1 : Math.max(0.28, 0.88 - abs * 0.22),
-                zIndex: 20 - abs,
-                filter: diff === 0 ? "none" : `blur(${abs * 0.45}px)`,
-                transform: `translateX(${diff * 250}px) translateZ(${-abs * 145}px) rotateY(${diff * -26}deg) scale(${diff === 0 ? 1 : Math.max(0.72, 1 - abs * 0.11)})`,
-                pointerEvents: "auto",
-              }
-            : {
-                opacity: 0,
-                zIndex: 1,
-                transform: `translateX(${diff > 0 ? 680 : -680}px) translateZ(-420px) scale(0.6)`,
-                pointerEvents: "none",
-              };
-
-          return (
-            <button
-              key={entry.item.repo}
-              type="button"
-              className={`showcase-cf-card${diff === 0 ? " is-center" : ""}`}
-              style={style}
-              tabIndex={diff === 0 ? 0 : -1}
-              aria-label={entry.title}
-              onClick={() => {
-                if (diff === 0) onOpenLightbox(entry);
-                else setActiveIdx(idx);
-              }}
-            >
-              <img
-                src={entry.imageUrl}
-                alt={entry.title}
-                loading={abs <= 1 ? "eager" : "lazy"}
-                decoding="async"
-              />
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="showcase-cf-dock">
-        <div className="showcase-cf-dock-info">
-          <div className="showcase-cf-dock-title">
-            <span className={`case-trust-badge is-${current.trust.id} is-compact`}>
-              <i className="case-trust-dot" aria-hidden="true" />
-              {current.trust.short}
-            </span>
-            <strong>{current.title}</strong>
-          </div>
-          <span className="showcase-cf-dock-sub">
-            {current.item.repo} · ★ {fmtStars(current.item.stars)}
-          </span>
-        </div>
-        <div className="showcase-cf-dock-actions">
-          <button
-            type="button"
-            className="showcase-circle-btn"
-            aria-label={zh ? "上一张成果" : "Previous output"}
-            onClick={() => step(-1)}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className="showcase-circle-btn"
-            aria-label={zh ? "下一张成果" : "Next output"}
-            onClick={() => step(1)}
-          >
-            ›
-          </button>
-          <button
-            type="button"
-            className={`showcase-orange-cta${isCopied ? " is-copied" : ""}`}
-            onClick={() => onCopyInstall(current.item)}
-          >
-            {isCopied
-              ? zh ? "已复制口令 ✓" : "Copied ✓"
-              : zh ? "复制同款安装口令" : "Copy install prompt"}
-          </button>
-          <button
-            type="button"
-            className="showcase-ghost-cta"
-            onClick={() => onOpenLightbox(current)}
-          >
-            {zh ? "沉浸大图" : "Inspect"}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Cosmos 无界微点阵空间自由画布
-function SpatialCanvas({ entries, zh, onOpenLightbox }) {
-  const viewportRef = useRef(null);
-  const planeRef = useRef(null);
-  const dragRef = useRef({ dragging: false, moved: false, startX: 0, startY: 0, tx: 0, ty: 0, mx: 0, my: 0, px: 0, py: 0 });
-  const nodes = entries.slice(0, SPATIAL_SLOTS.length);
-
-  useEffect(() => {
-    let rafId = 0;
-    const tick = () => {
-      const d = dragRef.current;
-      d.px += (d.tx + d.mx - d.px) * 0.1;
-      d.py += (d.ty + d.my - d.py) * 0.1;
-      if (planeRef.current) {
-        planeRef.current.style.transform = `translate3d(${d.px.toFixed(1)}px, ${d.py.toFixed(1)}px, 0)`;
-      }
-      rafId = window.requestAnimationFrame(tick);
+    const updateRadius = () => {
+      const w = sceneRef.current?.clientWidth || window.innerWidth;
+      phys.current.radius = w < 640 ? 330 : w < 1024 ? 460 : 575;
     };
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    updateRadius();
+    window.addEventListener("resize", updateRadius);
+    return () => window.removeEventListener("resize", updateRadius);
   }, []);
 
-  const handleMouseDown = (e) => {
-    const d = dragRef.current;
-    d.dragging = true;
-    d.moved = false;
-    d.startX = e.clientX - d.tx;
-    d.startY = e.clientY - d.ty;
-  };
-  const handleMouseUp = () => {
-    dragRef.current.dragging = false;
-  };
-  const handleMouseMove = (e) => {
-    const d = dragRef.current;
-    if (d.dragging) {
-      const nx = e.clientX - d.startX;
-      const ny = e.clientY - d.startY;
-      if (Math.hypot(nx - d.tx, ny - d.ty) > 5) d.moved = true;
-      d.tx = Math.max(-580, Math.min(580, nx));
-      d.ty = Math.max(-420, Math.min(420, ny));
-    } else if (viewportRef.current) {
-      const r = viewportRef.current.getBoundingClientRect();
-      d.mx = ((e.clientX - r.left) / r.width - 0.5) * -85;
-      d.my = ((e.clientY - r.top) / r.height - 0.5) * -65;
-    }
+  // 主物理渲染循环：优雅自转 + 阻尼惯性滑行
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    let rafId = 0;
+
+    const tick = () => {
+      const p = phys.current;
+      const now = performance.now();
+      const canSpin = autoRotate && !pausedByModal && !prefersReduced && !p.dragging && !p.hovered && now >= p.resumeAt;
+
+      if (!p.dragging) {
+        if (canSpin) {
+          // 柔和趋向恒定自转角速度
+          p.velY += (0.075 - p.velY) * 0.04;
+          p.velX *= 0.9;
+        } else {
+          // 松手后的物理阻尼惯性滑行
+          p.velY *= 0.94;
+          p.velX *= 0.92;
+          if (Math.abs(p.velY) < 0.002) p.velY = 0;
+          if (Math.abs(p.velX) < 0.002) p.velX = 0;
+        }
+        p.rotY += p.velY;
+        p.rotX = Math.max(-28, Math.min(28, p.rotX + p.velX));
+      }
+
+      if (sphereRef.current) {
+        const zPull = p.radius < 400 ? -120 : -180;
+        sphereRef.current.style.transform = `translateZ(${zPull}px) rotateX(${p.rotX.toFixed(2)}deg) rotateY(${p.rotY.toFixed(2)}deg)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [autoRotate, pausedByModal]);
+
+  // 计算每面球面瓦片的经纬度坐标（中间主纬圈 lat=0 优先正对视野 lon=0°，再向南北两圈交错展开）
+  const tiles = useMemo(() => {
+    const count = entries.length;
+    if (count === 0) return [];
+    const latBands = count <= 8 ? [0] : count <= 16 ? [0, -19] : [0, -23, 23];
+    const perBand = Math.ceil(count / latBands.length);
+    return entries.map((entry, idx) => {
+      const bandIdx = Math.min(latBands.length - 1, Math.floor(idx / perBand));
+      const inBand = idx - bandIdx * perBand;
+      const bandSize =
+        bandIdx === latBands.length - 1
+          ? Math.max(1, count - bandIdx * perBand)
+          : perBand;
+      const phaseOffset = bandIdx === 0 ? 0 : bandIdx % 2 === 1 ? 180 / bandSize : -180 / bandSize;
+      const lon = (inBand / bandSize) * 360 + phaseOffset;
+      const lat = latBands[bandIdx];
+      return { entry, lon, lat, idx };
+    });
+  }, [entries]);
+
+  // 将拖拽移动与松手监听挂在 window 上，避免 setPointerCapture 吞掉瓦片按钮的 click 事件
+  useEffect(() => {
+    const onMove = (e) => {
+      const p = phys.current;
+      if (!p.dragging) return;
+      const dx = e.clientX - p.lastX;
+      const dy = e.clientY - p.lastY;
+      p.dragDist += Math.hypot(dx, dy);
+      p.rotY += dx * 0.24;
+      p.rotX = Math.max(-28, Math.min(28, p.rotX - dy * 0.18));
+      p.velY = dx * 0.16;
+      p.velX = -dy * 0.12;
+      p.lastX = e.clientX;
+      p.lastY = e.clientY;
+    };
+    const onUp = () => {
+      const p = phys.current;
+      if (!p.dragging) return;
+      p.dragging = false;
+      p.resumeAt = performance.now() + 1600;
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, []);
+
+  const handlePointerDown = (e) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    const p = phys.current;
+    p.dragging = true;
+    p.lastX = e.clientX;
+    p.lastY = e.clientY;
+    p.dragDist = 0;
+    p.velX = 0;
+    p.velY = 0;
   };
 
+  const handleWheel = (e) => {
+    if (Math.abs(e.deltaX) + Math.abs(e.deltaY) < 2) return;
+    const p = phys.current;
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    p.velY += delta * 0.012;
+    p.resumeAt = performance.now() + 1400;
+  };
+
+  const radius = phys.current.radius;
+
   return (
-    <div
-      ref={viewportRef}
-      className="showcase-spatial-viewport"
-      data-testid="showcase-spatial-canvas"
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseUp}
-      onMouseMove={handleMouseMove}
-    >
-      <div ref={planeRef} className="showcase-spatial-plane">
-        {nodes.map((entry, idx) => {
-          const slot = SPATIAL_SLOTS[idx];
-          return (
+    <div className="dome-stage-wrap" data-testid="showcase-grid">
+      <div
+        ref={sceneRef}
+        className="dome-scene"
+        onPointerDown={handlePointerDown}
+        onWheel={handleWheel}
+        role="region"
+        aria-label={zh ? "3D 科研成果球形穹顶，可按住拖拽 360° 旋转" : "3D Research Output Dome Gallery"}
+      >
+        <div ref={sphereRef} className="dome-sphere">
+          {tiles.map(({ entry, lon, lat, idx }) => {
+            const repoName = entry.item.repo.split("/")[1] || entry.item.repo;
+            return (
+              <article
+                key={entry.item.repo}
+                className="dome-tile"
+                data-testid="showcase-card"
+                style={{
+                  transform: `rotateY(${lon}deg) rotateX(${lat}deg) translateZ(${radius}px)`,
+                }}
+                onPointerEnter={() => {
+                  phys.current.hovered = true;
+                  setHoveredEntry(entry);
+                }}
+                onPointerLeave={() => {
+                  phys.current.hovered = false;
+                  phys.current.resumeAt = performance.now() + 700;
+                  setHoveredEntry((cur) => (cur?.item.repo === entry.item.repo ? null : cur));
+                }}
+              >
+                <button
+                  type="button"
+                  className="showcase-card-btn dome-tile-btn"
+                  aria-label={entry.title}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (phys.current.dragDist >= 6) return;
+                    onOpenLightbox(entry);
+                  }}
+                >
+                  <div className="dome-tile-media">
+                    <ShowcaseThumb src={entry.imageUrl} alt={entry.title} zh={zh} />
+                  </div>
+                  <div className="dome-tile-cap">
+                    <span className="dome-tile-name">
+                      <em>{String(idx + 1).padStart(2, "0")}</em>
+                      {repoName}
+                    </span>
+                    <span className="dome-tile-stars">★ {fmtStars(entry.item.stars)}</span>
+                  </div>
+                </button>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* 四周纯白/深黑柔化雾边 */}
+        <div className="dome-vignette" aria-hidden="true" />
+
+        {/* 底部悬浮精密遥测 HUD 胶囊 */}
+        <div className="dome-bottom-hud">
+          {hoveredEntry ? (
+            <>
+              <code className="dome-hud-tag">
+                {hoveredEntry.trust.id === "verified" ? "VERIFIED" : "OFFICIAL"}
+              </code>
+              <span className="dome-hud-title">{hoveredEntry.title}</span>
+              <span className="dome-hud-hint">{zh ? "点击全屏放大 ↗" : "Click to inspect ↗"}</span>
+            </>
+          ) : (
+            <>
+              <code className="dome-hud-tag">3D DOME</code>
+              <span className="dome-hud-title">
+                {zh
+                  ? `按住拖拽 360° 旋转穹顶 · 悬停即停 · 点击任意成果全屏检视`
+                  : `Drag 360° to orbit · Hover to pause · Click any tile to inspect`}
+              </span>
+            </>
+          )}
+          {pageCount > 1 && (
             <button
-              key={entry.item.repo}
               type="button"
-              className="showcase-spatial-node"
-              style={{ left: `${slot.x}px`, top: `${slot.y}px`, width: `${slot.w}px` }}
-              onClick={() => {
-                if (!dragRef.current.moved) onOpenLightbox(entry);
+              className="dome-batch-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                onNextBatch();
               }}
             >
-              <img src={entry.imageUrl} alt={entry.title} loading="lazy" decoding="async" />
-              <div className="showcase-spatial-caption">
-                <strong>{entry.title}</strong>
-                <span className={`case-trust-badge is-${entry.trust.id} is-compact`}>
-                  <i className="case-trust-dot" aria-hidden="true" />
-                  {entry.trust.short}
-                </span>
-              </div>
+              {zh
+                ? `换一批 (${pageIndex + 1}/${pageCount} · 共 ${totalFiltered} 款)`
+                : `Next batch (${pageIndex + 1}/${pageCount})`}
             </button>
-          );
-        })}
-      </div>
-      <div className="showcase-spatial-hud">
-        {zh
-          ? `✦ 按住拖拽自由漫游（当前展示前 ${nodes.length} 款代表成果）· 悬停磁吸放大 · 点击开灯箱`
-          : `✦ Drag to pan (${nodes.length} featured outputs) · Hover to focus · Click to inspect`}
+          )}
+        </div>
       </div>
     </div>
   );
 }
 
-// 电影级胶片灯箱（Cinema Lightbox）：左 74% 超清画布+底部胶片轨，右 26% 拿同款面板
+// 光学暗房检视台（白昼/暗房切换 + 100%/150%/210% 缩放 + 胶片快切条 + 一键复制口令）
 function CinemaLightbox({
   entries,
   activeIndex,
@@ -452,51 +368,83 @@ function CinemaLightbox({
   copiedRepo,
   zh,
 }) {
-  const [zoomed, setZoomed] = useState(false);
+  const [zoomScale, setZoomScale] = useState(1);
+  const [daylight, setDaylight] = useState(false);
   const railRef = useRef(null);
   const entry = entries[activeIndex];
 
   useEffect(() => {
-    setZoomed(false);
+    setZoomScale(1);
   }, [activeIndex]);
 
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
-      else if (e.key === "ArrowLeft") onChangeIndex((activeIndex - 1 + entries.length) % entries.length);
       else if (e.key === "ArrowRight") onChangeIndex((activeIndex + 1) % entries.length);
+      else if (e.key === "ArrowLeft") onChangeIndex((activeIndex - 1 + entries.length) % entries.length);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [activeIndex, entries.length, onChangeIndex, onClose]);
 
   useEffect(() => {
-    const activeThumb = railRef.current?.querySelector(".is-active");
-    activeThumb?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    const el = railRef.current?.children?.[activeIndex];
+    el?.scrollIntoView?.({ behavior: "smooth", inline: "center", block: "nearest" });
   }, [activeIndex]);
 
   if (!entry) return null;
-  const isCopied = copiedRepo === entry.item.repo;
-  const captionText = entry.isOfficial && entry.detail.official?.caption
-    ? entry.detail.official.caption[zh ? 0 : 1]
-    : entry.detail.result?.[zh ? 0 : 1] || entry.item.curated_use_zh || entry.item.description || "";
-  const sourceUrl = entry.detail.official?.sourceUrl || entry.item.url || `https://github.com/${entry.item.repo}`;
   const repoShort = entry.item.repo.split("/")[1] || entry.item.repo;
+  const isCopied = copiedRepo === entry.item.repo;
+  const sourceUrl =
+    entry.detail?.official?.sourceUrl || entry.item.url || `https://github.com/${entry.item.repo}`;
+  const captionText =
+    (entry.isOfficial && entry.detail?.official?.caption?.[zh ? 0 : 1]) ||
+    entry.detail?.summary?.[zh ? 0 : 1] ||
+    (zh ? entry.item.curated_use_zh : entry.item.description) ||
+    entry.title;
 
   return (
     <div
       className="cinema-lightbox-backdrop"
+      data-testid="cinema-lightbox"
       role="dialog"
       aria-modal="true"
       aria-label={entry.title}
-      data-testid="cinema-lightbox"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="cinema-lightbox-shell">
+      <div
+        className={`cinema-lightbox-shell is-optical${daylight ? " is-daylight" : ""}`}
+        data-testid="drawer-visual-preview"
+      >
         <div className="cinema-lightbox-stage">
-          <div className="cinema-stage-canvas" data-testid="drawer-visual-preview">
+          <div className="optical-lb-topbar">
+            <span className="optical-lb-code">
+              FIG.{String(activeIndex + 1).padStart(3, "0")} / {entries.length} · {entry.item.repo}
+            </span>
+            <div className="optical-lb-controls">
+              {[1, 1.5, 2.1].map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className={`optical-lb-chip${zoomScale === s ? " is-active" : ""}`}
+                  onClick={() => setZoomScale(s)}
+                >
+                  {Math.round(s * 100)}%
+                </button>
+              ))}
+              <button
+                type="button"
+                className="optical-lb-chip"
+                onClick={() => setDaylight((v) => !v)}
+              >
+                {daylight ? (zh ? "☾ 暗房" : "☾ Dark") : (zh ? "☀ 白昼" : "☀ Light")}
+              </button>
+            </div>
+          </div>
+
+          <div className="cinema-stage-canvas">
             <button
               type="button"
               className="cinema-arrow is-prev"
@@ -506,11 +454,16 @@ function CinemaLightbox({
               ‹
             </button>
             <div
-              className={`cinema-img-scroll${zoomed ? " is-zoomed" : ""}`}
-              onClick={() => setZoomed((v) => !v)}
-              title={zh ? "点击切换 2× 放大" : "Click to toggle 2x zoom"}
+              className={`cinema-img-frame${zoomScale > 1 ? " is-zoomed" : ""}`}
+              onClick={() => setZoomScale((s) => (s === 1 ? 1.65 : 1))}
+              title={zh ? "点击切换放大" : "Click to toggle zoom"}
             >
-              <img src={entry.imageUrl} alt={entry.title} decoding="async" />
+              <img
+                src={entry.imageUrl}
+                alt={entry.title}
+                decoding="async"
+                style={{ transform: `scale(${zoomScale})` }}
+              />
             </div>
             <button
               type="button"
@@ -519,15 +472,6 @@ function CinemaLightbox({
               onClick={() => onChangeIndex((activeIndex + 1) % entries.length)}
             >
               ›
-            </button>
-            <button
-              type="button"
-              className="cinema-zoom-pill"
-              onClick={() => setZoomed((v) => !v)}
-            >
-              {zoomed
-                ? zh ? "200% · 点击还原" : "200% · Reset"
-                : zh ? "100% · 点击 2× 放大" : "100% · Click for 2x"}
             </button>
           </div>
 
@@ -621,14 +565,14 @@ export default function ShowcasePage({
   const zh = lang === "zh";
   const [activeCat, setActiveCat] = useState("all");
   const [trustFilter, setTrustFilter] = useState("all");
-  const [viewMode, setViewMode] = useState("bento"); // bento | spatial
-  const [loupeEnabled, setLoupeEnabled] = useState(true);
+  const [viewMode, setViewMode] = useState("dome"); // dome | grid
+  const [autoRotate, setAutoRotate] = useState(true);
+  const [domePage, setDomePage] = useState(0);
   const [keyword, setKeyword] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIdx, setLightboxIdx] = useState(-1);
   const [copiedRepo, setCopiedRepo] = useState("");
 
-  // 汇总全站所有带真实产出案例的 Skills
   const allEntries = useMemo(() => {
     const list = [];
     for (const item of items) {
@@ -666,12 +610,6 @@ export default function ShowcasePage({
     return list.sort((a, b) => (b.item.stars || 0) - (a.item.stars || 0));
   }, [items, zh]);
 
-  const heroEntries = useMemo(() => {
-    const map = new Map(allEntries.map((e) => [e.item.repo.toLowerCase(), e]));
-    const picked = HERO_SPOTLIGHT_REPOS.map((r) => map.get(r)).filter(Boolean);
-    return picked.length >= 6 ? picked : allEntries.slice(0, 12);
-  }, [allEntries]);
-
   const categoryCounts = useMemo(() => {
     const counts = { all: allEntries.length };
     for (const e of allEntries) {
@@ -691,80 +629,104 @@ export default function ShowcasePage({
     });
   }, [allEntries, activeCat, trustFilter, keyword]);
 
+  const domePageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safeDomePage = domePage % domePageCount;
+  const domeEntries = useMemo(
+    () => filtered.slice(safeDomePage * PAGE_SIZE, (safeDomePage + 1) * PAGE_SIZE),
+    [filtered, safeDomePage],
+  );
+  const gridEntries = filtered.slice(0, visibleCount);
+  const remaining = Math.max(0, filtered.length - gridEntries.length);
   const contextRepos = useMemo(() => filtered.map((e) => e.item), [filtered]);
-  const visibleEntries = filtered.slice(0, visibleCount);
-  const remaining = Math.max(0, filtered.length - visibleEntries.length);
 
   const handleCopyInstall = useCallback(
     async (item) => {
-      try {
-        await copyText(buildClientInstallPrompt(item, zh));
+      const prompt = buildClientInstallPrompt(item, zh);
+      const ok = await copyText(prompt);
+      if (ok) {
         setCopiedRepo(item.repo);
         trackEvent("copy_showcase_install", { repo: item.repo });
-        window.setTimeout(() => {
-          setCopiedRepo((cur) => (cur === item.repo ? "" : cur));
-        }, 1800);
-      } catch {
-        setCopiedRepo("");
+        setTimeout(() => {
+          setCopiedRepo((prev) => (prev === item.repo ? "" : prev));
+        }, 2200);
       }
     },
-    [lang],
+    [zh],
   );
 
   const openLightboxFor = useCallback(
     (entry) => {
       const idx = filtered.findIndex((e) => e.item.repo === entry.item.repo);
-      if (idx >= 0) {
-        setLightboxIdx(idx);
-      } else {
-        // 如果点击的是主舞台卡片但当前筛选过滤掉了它，自动切回全部成果并打开灯箱
-        setActiveCat("all");
-        setTrustFilter("all");
-        setKeyword("");
-        const allIdx = allEntries.findIndex((e) => e.item.repo === entry.item.repo);
-        setLightboxIdx(Math.max(0, allIdx));
-      }
+      setLightboxIdx(Math.max(0, idx));
       trackEvent("open_showcase_case", { repo: entry.item.repo, category: entry.catId });
     },
-    [filtered, allEntries],
+    [filtered],
   );
 
   const handleSelectCat = (id) => {
     setActiveCat(id);
+    setDomePage(0);
     setVisibleCount(PAGE_SIZE);
     trackEvent("filter_showcase_category", { category: id });
   };
 
   return (
     <section
-      className="showcase-page"
+      className="showcase-page showcase-dome-page"
       data-testid="showcase-page"
       aria-labelledby="showcase-heading"
     >
-      <header className="workflow-page-header showcase-header">
+      {/* 极薄精密仪器感抬头 */}
+      <header className="dome-hud-header">
         <div>
+          <div className="dome-telemetry">
+            <span className="dome-live-dot" aria-hidden="true" />
+            <span>RESEARCH DOME ARCHIVE · {allEntries.length} VERIFIED OUTPUTS · 360° INTERACTIVE</span>
+          </div>
           <h2 id="showcase-heading">
-            {zh
-              ? `科研成果墙 · ${allEntries.length} 款真实产出`
-              : `Research Showcase · ${allEntries.length} Real Outputs`}
+            {zh ? `科研成果穹顶 · ${allEntries.length} 款真实产出` : `Research Dome · ${allEntries.length} Real Outputs`}
           </h2>
-          <p>
-            {zh
-              ? "先看真实科研图表、论文样张与汇报成品，再一键获取同款 Skill；点击任意作品全屏放大检验细节。"
-              : "Inspect real figures, paper layouts, and slides first—click any output to zoom in and copy the matching Skill."}
-          </p>
         </div>
-        <button
-          type="button"
-          className="agent-guides-back-btn"
-          onClick={() => onOpenCatalog({ casesOnly: true })}
-        >
-          {zh ? `去列表筛选全部 ${allEntries.length} 款 ↗` : `View all ${allEntries.length} in catalog ↗`}
-        </button>
+
+        <div className="dome-mode-controls">
+          {viewMode === "dome" && (
+            <button
+              type="button"
+              className={`dome-ctrl-pill${autoRotate ? " is-active" : ""}`}
+              aria-pressed={autoRotate}
+              onClick={() => setAutoRotate((v) => !v)}
+            >
+              {autoRotate ? (zh ? "❚❚ 暂停自转" : "❚❚ Pause") : (zh ? "▶ 开启自转" : "▶ Orbit")}
+            </button>
+          )}
+          <div className="dome-mode-switch" role="group" aria-label={zh ? "切换展示形态" : "Switch layout"}>
+            <button
+              type="button"
+              className={`dome-switch-btn${viewMode === "dome" ? " is-active" : ""}`}
+              onClick={() => setViewMode("dome")}
+            >
+              {zh ? "3D 球形穹顶" : "3D Dome"}
+            </button>
+            <button
+              type="button"
+              className={`dome-switch-btn${viewMode === "grid" ? " is-active" : ""}`}
+              onClick={() => setViewMode("grid")}
+            >
+              {zh ? "平铺画廊" : "Grid"}
+            </button>
+          </div>
+          <button
+            type="button"
+            className="agent-guides-back-btn"
+            onClick={() => onOpenCatalog({ casesOnly: true })}
+          >
+            {zh ? `全部 ${allEntries.length} 款 ↗` : `All ${allEntries.length} ↗`}
+          </button>
+        </div>
       </header>
 
-      {/* 极简筛选控制条（作品大于操作栏） */}
-      <div className="showcase-toolbar">
+      {/* 极净悬浮筛选控制条 */}
+      <div className="showcase-toolbar dome-toolbar">
         <div
           className="workflow-tab-strip showcase-cat-strip"
           role="tablist"
@@ -784,13 +746,6 @@ export default function ShowcasePage({
                 className={`workflow-pill${isActive ? " is-active" : ""}`}
                 onClick={() => handleSelectCat(cat.id)}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="showcase-cat-pill-bg"
-                    className="workflow-pill-bg"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                  />
-                )}
                 <span className="workflow-pill-label">
                   {zh ? cat.zh : cat.en}
                   <em className="showcase-pill-count">{count}</em>
@@ -801,7 +756,7 @@ export default function ShowcasePage({
         </div>
 
         <div className="showcase-subfilters">
-          <div className="showcase-trust-pills" role="group" aria-label={zh ? "案例来源与模式" : "Source and view mode"}>
+          <div className="showcase-trust-pills" role="group" aria-label={zh ? "案例来源" : "Source"}>
             {[
               { id: "all", zh: "全部来源", en: "All" },
               { id: "official", zh: "官方案例", en: "Official" },
@@ -813,6 +768,7 @@ export default function ShowcasePage({
                 className={`showcase-trust-chip${trustFilter === opt.id ? " is-active" : ""}`}
                 onClick={() => {
                   setTrustFilter(opt.id);
+                  setDomePage(0);
                   setVisibleCount(PAGE_SIZE);
                 }}
               >
@@ -821,17 +777,6 @@ export default function ShowcasePage({
                 {zh ? opt.zh : opt.en}
               </button>
             ))}
-
-            <span className="showcase-filter-divider" aria-hidden="true" />
-
-            <button
-              type="button"
-              className={`showcase-trust-chip is-loupe-toggle${loupeEnabled ? " is-active" : ""}`}
-              aria-pressed={loupeEnabled}
-              onClick={() => setLoupeEnabled((v) => !v)}
-            >
-              {zh ? "2.5× 微距镜" : "2.5x Loupe"}
-            </button>
           </div>
 
           <label className="showcase-search-box">
@@ -844,6 +789,7 @@ export default function ShowcasePage({
               value={keyword}
               onChange={(e) => {
                 setKeyword(e.target.value);
+                setDomePage(0);
                 setVisibleCount(PAGE_SIZE);
               }}
               placeholder={zh ? "搜图表、论文、PPT 或仓库名…" : "Filter figures, papers, PPT…"}
@@ -853,8 +799,8 @@ export default function ShowcasePage({
         </div>
       </div>
 
-      {/* 下半屏：杂志 Bento 画册 或 Cosmos 无界空间画布 */}
-      {visibleEntries.length === 0 ? (
+      {/* 主展示区：默认 3D 球形穹顶 / 可切换平铺画廊 */}
+      {filtered.length === 0 ? (
         <div className="showcase-empty">
           <p>{zh ? "没有匹配的科研成果图，试试换个关键词或切回「全部成果」。" : "No matching showcase outputs found."}</p>
           <button
@@ -869,45 +815,38 @@ export default function ShowcasePage({
             {zh ? "重置筛选" : "Reset filters"}
           </button>
         </div>
-      ) : viewMode === "spatial" ? (
-        <SpatialCanvas
-          entries={filtered}
+      ) : viewMode === "dome" ? (
+        <DomeGallery
+          entries={domeEntries}
           zh={zh}
+          autoRotate={autoRotate}
+          pausedByModal={lightboxIdx >= 0}
           onOpenLightbox={openLightboxFor}
+          totalFiltered={filtered.length}
+          pageIndex={safeDomePage}
+          pageCount={domePageCount}
+          onNextBatch={() => setDomePage((p) => (p + 1) % domePageCount)}
         />
       ) : (
         <>
-          <div className="showcase-bento-grid showcase-v1-grid" data-testid="showcase-grid">
-            {visibleEntries.map((entry) => {
+          <div className="showcase-v1-grid" data-testid="showcase-grid">
+            {gridEntries.map((entry) => {
               const repoName = entry.item.repo.split("/")[1] || entry.item.repo;
               const ownerName = entry.item.repo.split("/")[0] || "";
               const isCopied = copiedRepo === entry.item.repo;
               return (
-                <article
-                  key={entry.item.repo}
-                  className="showcase-card showcase-v1-card"
-                  data-testid="showcase-card"
-                >
+                <article key={entry.item.repo} className="showcase-card showcase-v1-card" data-testid="showcase-card">
                   <button
                     type="button"
                     className="showcase-card-btn showcase-bento-media-btn"
                     onClick={() => openLightboxFor(entry)}
                     aria-label={entry.title}
                   >
-                    <ShowcaseThumb
-                      src={entry.imageUrl}
-                      alt={entry.title}
-                      zh={zh}
-                      loupeEnabled={loupeEnabled}
-                    />
+                    <ShowcaseThumb src={entry.imageUrl} alt={entry.title} zh={zh} />
                   </button>
-
                   <div className="showcase-card-body">
                     <div className="showcase-v1-title-row">
-                      <h3
-                        className="showcase-card-title"
-                        onClick={() => openLightboxFor(entry)}
-                      >
+                      <h3 className="showcase-card-title" onClick={() => openLightboxFor(entry)}>
                         {entry.title}
                       </h3>
                       <span className={`case-trust-inline is-${entry.trust.id}`}>
@@ -921,27 +860,22 @@ export default function ShowcasePage({
                         <em>{ownerName}</em>
                         <span className="showcase-stars">☆ {fmtStars(entry.item.stars)}</span>
                       </span>
-                      <div className="showcase-card-actions">
-                        <button
-                          type="button"
-                          className={`showcase-mini-copy${isCopied ? " is-copied" : ""}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleCopyInstall(entry.item);
-                          }}
-                        >
-                          {isCopied
-                            ? zh ? "已复制 ✓" : "Copied ✓"
-                            : zh ? "同款口令" : "Copy"}
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        className={`showcase-mini-copy${isCopied ? " is-copied" : ""}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleCopyInstall(entry.item);
+                        }}
+                      >
+                        {isCopied ? (zh ? "已复制 ✓" : "Copied ✓") : (zh ? "同款口令" : "Copy")}
+                      </button>
                     </div>
                   </div>
                 </article>
               );
             })}
           </div>
-
           {remaining > 0 && (
             <div className="showcase-load-more-wrap">
               <button
@@ -950,16 +884,13 @@ export default function ShowcasePage({
                 data-testid="showcase-load-more"
                 onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
               >
-                {zh
-                  ? `加载更多科研成果（还有 ${remaining} 款）`
-                  : `Load more outputs (${remaining} remaining)`}
+                {zh ? `加载更多科研成果（还有 ${remaining} 款）` : `Load more (${remaining} remaining)`}
               </button>
             </div>
           )}
         </>
       )}
 
-      {/* 电影级胶片灯箱 */}
       {lightboxIdx >= 0 && (
         <CinemaLightbox
           entries={filtered}
