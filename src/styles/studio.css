@@ -2283,6 +2283,68 @@ html body .studio .filters.single-filter-bar .task-list .ant-btn {
   min-width: 44px;
   flex-shrink: 0;
 }
+
+/* 顶栏新权重：推荐 Skill 退为低调文字链，右上角实心黑主按钮归属「• AI商城」 */
+html body .studio .site-nav .nav-suggest-secondary {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--v1-muted, #66686c) !important;
+  font-size: 13.5px !important;
+  font-weight: 450 !important;
+  padding: 0 8px !important;
+  height: 34px !important;
+  transition: color 180ms ease !important;
+}
+html body .studio .site-nav .nav-suggest-secondary:hover {
+  color: var(--v1-ink, #101010) !important;
+  background: transparent !important;
+}
+html body .studio .site-nav .nav-shop-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: opacity 180ms ease, transform 180ms ease !important;
+}
+html body .studio .site-nav .nav-shop-primary:hover {
+  opacity: 0.88;
+  color: var(--v1-bg, #ffffff) !important;
+}
+html body .studio .site-nav .nav-shop-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--v1-orange, #ff6321);
+  flex-shrink: 0;
+}
+
+/* 详情抽屉痛点钩子按钮（取代冗长内联排障答案，直接跳《新手排障》带货文章） */
+html body .repository-drawer.studio-detail .install-hook-btn {
+  width: 100%;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-ink, #101010) !important;
+  padding: 9px 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 450 !important;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease !important;
+}
+html body .repository-drawer.studio-detail .install-hook-btn:hover {
+  background: var(--v1-soft-hover, #ececee) !important;
+  color: #d63f00 !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .dsk-bar { animation: none; }
   html body .studio *,

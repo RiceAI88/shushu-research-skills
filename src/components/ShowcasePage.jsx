@@ -921,7 +921,7 @@ export default function ShowcasePage({
     >
       {/* 极简一行展厅导语：一眼看懂本页定位，不挤压下方 3D 穹顶主舞台 */}
       <header className="dome-page-intro">
-        <h1 className="dome-page-title">{zh ? "科研成果墙" : "Research Output Showcase"}</h1>
+        <h1 className="dome-page-title">{zh ? "科研案例" : "Research Cases"}</h1>
         <p className="dome-page-sub">
           {zh
             ? `收录 ${allEntries.length} 款科研 Skills 真实产出 · 先看图、表格与 PPT 效果，再决定是否安装`

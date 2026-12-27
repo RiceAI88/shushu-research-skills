@@ -41,6 +41,7 @@ export function RepositoryDrawerDialog({
   toggleCompare,
   onQuickCompare,
   onOpenGuide,
+  onOpenShop,
   t,
   fmt,
 }) {
@@ -249,6 +250,7 @@ export function RepositoryDrawerDialog({
             update={update}
             onQuickCompare={onQuickCompare}
             onOpenGuide={onOpenGuide}
+            onOpenShop={onOpenShop}
             t={t}
             fmt={fmt}
           />

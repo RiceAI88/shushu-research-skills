@@ -1,0 +1,479 @@
+/* ==========================================================================
+   站内「AI商城」选品页 + 《新手排障》文章内嵌现货商品货架
+   严格遵循 v1.0 无框浅灰 #F6F6F7 平面块与物理滑块设计语言
+   ========================================================================== */
+.shop-page {
+  padding: 28px 0 56px;
+}
+
+.shop-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 32px;
+}
+.shop-hero-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.shop-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--v1-muted, #66686c);
+}
+.shop-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+.shop-hero-title {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--v1-ink, #101010);
+}
+.shop-hero-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--v1-muted, #66686c);
+  max-width: 580px;
+}
+.shop-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.shop-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--v1-ink, #101010);
+  color: var(--v1-bg, #ffffff);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 180ms ease;
+}
+.shop-btn-primary:hover {
+  opacity: 0.88;
+  color: var(--v1-bg, #ffffff);
+}
+.shop-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--v1-soft, #f6f6f7);
+  color: var(--v1-ink, #101010);
+  font-size: 13px;
+  font-weight: 450;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.shop-btn-secondary:hover {
+  background: var(--v1-soft-hover, #ececee);
+}
+
+/* 右侧装机排障自助台（信任背书） */
+.shop-workbench-card {
+  border-radius: 18px;
+  background: var(--v1-soft, #f6f6f7);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.shop-wb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.shop-wb-head strong {
+  color: var(--v1-ink, #101010);
+  font-weight: 600;
+}
+.shop-wb-head span {
+  font-size: 12px;
+  color: var(--v1-muted, #66686c);
+}
+.shop-wb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.shop-wb-item {
+  border: 0;
+  border-radius: 12px;
+  background: var(--v1-bg, #ffffff);
+  padding: 12px 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.shop-wb-item:hover {
+  background: var(--v1-soft-hover, #ececee);
+}
+.shop-wb-item strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--v1-ink, #101010);
+}
+.shop-wb-item span {
+  font-size: 11.5px;
+  color: var(--v1-muted, #66686c);
+}
+
+/* 分类物理滑块栏 */
+.shop-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.shop-cat-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.shop-cat-tabs .sliding-pill-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--v1-ink, #101010);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+.shop-cat-tab {
+  position: relative;
+  z-index: 1;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--v1-muted, #66686c);
+  font-size: 13px;
+  font-weight: 450;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 180ms ease, color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shop-cat-tab:hover:not(.is-active) {
+  background: var(--v1-soft, #f6f6f7);
+  color: var(--v1-ink, #101010);
+}
+.shop-cat-tab.is-active {
+  color: var(--v1-bg, #ffffff);
+  font-weight: 500;
+}
+.shop-cat-tab em {
+  font-style: normal;
+  font-size: 11px;
+  opacity: 0.6;
+}
+.shop-deposit-note {
+  font-size: 12.5px;
+  color: var(--v1-muted, #66686c);
+}
+
+/* 商品选品网格 */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.shop-card {
+  border-radius: 16px;
+  background: var(--v1-soft, #f6f6f7);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 180ms ease;
+}
+.shop-card:hover {
+  background: var(--v1-soft-hover, #ececee);
+}
+.shop-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shop-card-cat {
+  font-size: 12px;
+  color: var(--v1-muted, #66686c);
+  font-weight: 500;
+}
+.shop-card-badge {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--v1-bg, #ffffff);
+  color: var(--v1-muted, #66686c);
+}
+.shop-card-badge.is-hot {
+  background: rgba(255, 99, 33, 0.12);
+  color: #d63f00;
+}
+[data-theme="dark"] .shop-card-badge.is-hot {
+  color: #ff8a54;
+}
+.shop-card-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--v1-ink, #101010);
+}
+.shop-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--v1-muted, #66686c);
+  flex: 1;
+}
+.shop-card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.shop-card-specs span {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--v1-bg, #ffffff);
+  color: var(--v1-body, #242424);
+}
+.shop-card-foot {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--v1-line, #e9eaec);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shop-price-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.shop-price-val {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--v1-ink, #101010);
+}
+.shop-price-val em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+}
+.shop-price-val strong {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.shop-stock-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: #059669;
+}
+.shop-stock-line i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+.shop-buy-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--v1-ink, #101010);
+  color: var(--v1-bg, #ffffff);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+.shop-buy-btn:hover {
+  background: #d63f00;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   《新手排障》文章内嵌现货商品货架
+   ========================================================================== */
+.shop-inline-shelf {
+  margin: 26px 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--v1-soft, #f6f6f7);
+}
+.shop-inline-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.shop-inline-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #d63f00;
+  margin-bottom: 4px;
+}
+.shop-inline-head h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--v1-ink, #101010);
+}
+.shop-inline-more {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--v1-muted, #66686c);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.shop-inline-more:hover {
+  color: var(--v1-ink, #101010);
+}
+.shop-inline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.shop-inline-card {
+  border-radius: 12px;
+  background: var(--v1-bg, #ffffff);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shop-inline-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+}
+.shop-inline-tag {
+  color: var(--v1-muted, #66686c);
+  font-weight: 500;
+}
+.shop-inline-sold {
+  color: #d63f00;
+  font-weight: 500;
+}
+.shop-inline-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--v1-ink, #101010);
+}
+.shop-inline-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--v1-muted, #66686c);
+  flex: 1;
+}
+.shop-inline-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--v1-line, #e9eaec);
+}
+.shop-inline-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.shop-inline-price em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--v1-ink, #101010);
+}
+.shop-inline-price strong {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--v1-ink, #101010);
+}
+.shop-inline-price span {
+  margin-left: 4px;
+  font-size: 11px;
+  color: #059669;
+}
+.shop-inline-buy {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--v1-ink, #101010);
+  color: var(--v1-bg, #ffffff);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+.shop-inline-buy:hover {
+  background: #d63f00;
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .shop-hero-grid { grid-template-columns: 1fr; }
+  .shop-grid, .shop-inline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .shop-grid, .shop-inline-grid, .shop-wb-grid { grid-template-columns: 1fr; }
+}

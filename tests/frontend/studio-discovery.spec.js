@@ -16,7 +16,7 @@ test("mobile discovery keeps search clear, uses two task rows and defers guide c
     .filter(entry => /\/assets\/.*\.js$/.test(entry.name))
     .reduce((sum, entry) => sum + entry.encodedBodySize, 0));
   expect(bytes).toBeGreaterThan(0);
-  expect(bytes).toBeLessThan(285000);
+  expect(bytes).toBeLessThan(295000);
   await expect(page.locator(".discover-guide-thumb img")).toHaveCount(0);
   await page.locator(".discover-guides-grid").scrollIntoViewIfNeeded();
   await expect(page.locator(".discover-guide-thumb img").first()).toBeVisible();

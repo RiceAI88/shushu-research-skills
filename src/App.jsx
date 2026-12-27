@@ -86,12 +86,14 @@ const loadDiscover = () => import("./components/DiscoverHome");
 const loadWorkflow = () => import("./components/WorkflowPage");
 const loadLeaderboard = () => import("./components/LeaderboardPage");
 const loadGuides = () => import("./components/AgentGuides");
+const loadShop = () => import("./components/ShopPage");
 const DiscoverHome = lazy(loadDiscover);
 const ShowcasePage = lazy(() => import("./components/ShowcasePage"));
 const WorkflowPage = lazy(loadWorkflow);
 const LeaderboardPage = lazy(loadLeaderboard);
+const ShopPage = lazy(loadShop);
 const CommunityDialog = lazy(() => import("./components/CommunityCard"));
-const preloadSection = (s) => ({ discover: loadDiscover, workflow: loadWorkflow, leaderboard: loadLeaderboard, guides: loadGuides }[s]?.());
+const preloadSection = (s) => ({ discover: loadDiscover, workflow: loadWorkflow, leaderboard: loadLeaderboard, guides: loadGuides, shop: loadShop }[s]?.());
 
 const discoverFallback = (
   <div className="discover-v1-skeleton" role="status" aria-busy="true">
@@ -454,6 +456,21 @@ function Dashboard({ state, update, switchLang }) {
   const message = useFeedback();
   const [recommendRequested, setRecommendRequested] = useState(false);
   const [recommendOpen, setRecommendOpen] = useState(false);
+  const [shopCategory, setShopCategory] = useState("all");
+  const openShop = useCallback((platform = "all") => {
+    const cat =
+      platform === "claude-code" || platform === "claude"
+        ? "claude"
+        : platform === "gemini" || platform === "antigravity"
+          ? "gemini"
+          : platform === "codex" || platform === "chatgpt"
+            ? "chatgpt"
+            : "all";
+    setShopCategory(cat);
+    setMobileMenuOpen(false);
+    update((s) => ({ ...s, repo: null, section: "shop" }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const discoveryDraft = useRef("");
@@ -1008,8 +1025,8 @@ function Dashboard({ state, update, switchLang }) {
                           : "Discover"
                         : section === "showcase"
                           ? state.lang === "zh"
-                            ? "成果墙"
-                            : "Showcase"
+                            ? "科研案例"
+                            : "Cases"
                           : section === "workflow"
                             ? state.lang === "zh"
                               ? "科研工作流"
@@ -1023,8 +1040,8 @@ function Dashboard({ state, update, switchLang }) {
                                 : section === "insights"
                                   ? t("insightsTitle")
                                   : state.lang === "zh"
-                                    ? "新手指南"
-                                    : "Starter Guide"}
+                                    ? studioPreview ? "新手排障" : "新手指南"
+                                    : studioPreview ? "Setup & Fixes" : "Starter Guide"}
                     </Button>
                   );
                 })}
@@ -1043,37 +1060,73 @@ function Dashboard({ state, update, switchLang }) {
               >
                 {state.lang === "zh" ? "交流群" : "Community"}
               </Button>
-              <Button
-                className="nav-recharge-entry"
-                href="https://catfk.com/shop/1991"
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  trackEvent("click_recharge", { slot: "nav" });
-                }}
-              >
-                <span>{state.lang === "zh" ? "AI代充" : "AI Top-up"}</span>
-                <span className="nav-recharge-badge" aria-hidden="true">
-                  {state.lang === "zh" ? "推荐" : "Pick"}
-                </span>
-              </Button>
-              <Button
-                className="nav-suggest-primary"
-                href={`${REPOSITORY_URL}/issues/new?template=recommend-repo.yml`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    setRecommendRequested(true);
-                    setRecommendOpen(true);
-                  }
-                }}
-              >
-                {state.lang === "zh" ? "推荐 Skill" : "Suggest a Skill"}
-              </Button>
+              {studioPreview ? (
+                <>
+                  <Button
+                    className="nav-suggest-secondary"
+                    href={`${REPOSITORY_URL}/issues/new?template=recommend-repo.yml`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        setMobileMenuOpen(false);
+                        setRecommendRequested(true);
+                        setRecommendOpen(true);
+                      }
+                    }}
+                  >
+                    {state.lang === "zh" ? "推荐 Skill" : "Suggest a Skill"}
+                  </Button>
+                  <Button
+                    className={`nav-shop-primary${state.section === "shop" ? " is-active" : ""}`}
+                    data-testid="nav-ai-shop"
+                    onPointerEnter={() => preloadSection("shop")}
+                    onFocus={() => preloadSection("shop")}
+                    onClick={() => {
+                      trackEvent("click_recharge", { slot: "nav_shop" });
+                      openShop("all");
+                    }}
+                  >
+                    <span className="nav-shop-dot" aria-hidden="true" />
+                    <span>{state.lang === "zh" ? "AI商城" : "AI Shop"}</span>
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button
+                    className="nav-recharge-entry"
+                    href="https://catfk.com/shop/1991"
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      trackEvent("click_recharge", { slot: "nav" });
+                    }}
+                  >
+                    <span>{state.lang === "zh" ? "AI代充" : "AI Top-up"}</span>
+                    <span className="nav-recharge-badge" aria-hidden="true">
+                      {state.lang === "zh" ? "推荐" : "Pick"}
+                    </span>
+                  </Button>
+                  <Button
+                    className="nav-suggest-primary"
+                    href={`${REPOSITORY_URL}/issues/new?template=recommend-repo.yml`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        setMobileMenuOpen(false);
+                        setRecommendRequested(true);
+                        setRecommendOpen(true);
+                      }
+                    }}
+                  >
+                    {state.lang === "zh" ? "推荐 Skill" : "Suggest a Skill"}
+                  </Button>
+                </>
+              )}
             </div>
             <span className="nav-sep-line" aria-hidden="true" />
             <div className="nav-utility-group">
@@ -1860,6 +1913,24 @@ function Dashboard({ state, update, switchLang }) {
                   update((s) => ({ ...s, section: "ranking", guide: "" }))
                 }
                 onOpenCommunity={openCommunity}
+                onOpenShop={openShop}
+              />
+            </DeferredFeature>
+          </div>
+        )}
+        {state.section === "shop" && (
+          <div id="panel-shop" className="section-stage-enter" data-testid="panel-shop">
+            <DeferredFeature
+              t={t}
+              loadingFallback={<OverlaySkeleton lang={state.lang} />}
+            >
+              <ShopPage
+                lang={state.lang}
+                initialCategory={shopCategory}
+                onOpenGuide={(slug) => {
+                  update((s) => ({ ...s, section: "guides", guide: slug || "" }));
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
               />
             </DeferredFeature>
           </div>
@@ -2022,7 +2093,7 @@ function Dashboard({ state, update, switchLang }) {
             </React.Suspense>
           )}
         </div>
-        {state.section !== "showcase" && (
+        {state.section !== "showcase" && state.section !== "shop" && (
           <DataTransparency t={t} base={base} lang={state.lang}>
             {state.section === "ranking" && (
             <div className="ranking-data-line" data-testid="ranking-data-line">
@@ -2141,6 +2212,7 @@ function Dashboard({ state, update, switchLang }) {
             const targetGuide = typeof slug === "string" ? slug : "";
             update((s) => ({ ...s, repo: null, section: "guides", guide: targetGuide }));
           }}
+          onOpenShop={openShop}
         />
       )}
       {state.compare.length > 0 && (

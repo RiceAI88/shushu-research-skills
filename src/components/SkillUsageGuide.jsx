@@ -65,6 +65,7 @@ export function SkillUsageGuide({
   preferredAgent = "all",
   detailsInfo = {},
   onOpenGuide,
+  onOpenShop,
   activeSubskill = null,
   onClearSubskill,
 }) {
@@ -514,68 +515,46 @@ export function SkillUsageGuide({
           {!isReference && (
             <div className="install-help-row">
               <SetupCheck key={item.repo} {...{item, zh, savedClient, clients, sample}} />
-              <details className="install-troubleshoot-fold" data-testid="install-troubleshoot">
-                <summary>
+              {onOpenGuide && (
+                <button
+                  type="button"
+                  className="install-hook-btn"
+                  data-testid="install-troubleshoot"
+                  onClick={() => {
+                    const targetSlug =
+                      rechargePitch.platform === "claude-code"
+                        ? "claude-code-setup"
+                        : rechargePitch.platform === "codex"
+                          ? "codex-phone-verification-and-otp"
+                          : rechargePitch.platform === "gemini"
+                            ? "google-login-qr-verification"
+                            : "network-and-account-safety";
+                    trackEvent("click_troubleshoot_hook", {
+                      repo: item?.repo,
+                      targetSlug,
+                    });
+                    onOpenGuide(targetSlug);
+                  }}
+                >
                   <span>
-                    {zh
-                      ? "装不上或连不上 GitHub？3 秒自查"
-                      : "Install failed or GitHub timeout? Quick check"}
+                    {rechargePitch.platform === "claude-code"
+                      ? zh
+                        ? "Claude 装不上 / 注册秒封 / 绑卡拒付？查看排障与直充方案 →"
+                        : "Claude blocked or card declined? View fix & top-up →"
+                      : rechargePitch.platform === "codex"
+                        ? zh
+                          ? "卡在 Codex 手机验证或无 Plus 会员？查看排障与直充方案 →"
+                          : "Stuck on Codex OTP or need Plus? View fix & top-up →"
+                        : rechargePitch.platform === "gemini"
+                          ? zh
+                            ? "Google 扫码不过验证或装机报错？查看过验与直充方案 →"
+                            : "Google QR verify failed? View fix & top-up →"
+                          : zh
+                            ? "装不上 / 连不上 GitHub / 缺稳定账号？查看排障与直充方案 →"
+                            : "Install failed or GitHub timeout? View fix & top-up →"}
                   </span>
-                  <svg
-                    className="dropdown-caret"
-                    width="11"
-                    height="11"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M2.5 4.5L6 8l3.5-3.5" />
-                  </svg>
-                </summary>
-                <ul className="install-troubleshoot-list">
-                  <li>
-                    {zh
-                      ? "下载超时 / 连不上 GitHub：打开代理工具的 TUN（虚拟网卡/全局）模式并重启客户端，或直接点仓库右上角 Code → Download ZIP 手动解压。"
-                      : "GitHub timeout: enable TUN / global proxy mode and restart your client, or download the ZIP from GitHub."}
-                  </li>
-                  <li>
-                    {zh
-                      ? "找不到 .claude / .agents 文件夹：macOS 按 Command + Shift + . 显示隐藏文件；Windows 在文件夹顶部「查看 → 显示 → 隐藏的项目」勾选。"
-                      : "Can't see .claude / .agents folder: press Cmd+Shift+. on macOS or enable Hidden Items in Windows File Explorer."}
-                  </li>
-                  <li>
-                    {zh
-                      ? "客户端弹出权限提示：点击 Allow / Approve 允许写入技能目录即可。"
-                      : "Client permission prompt: click Allow / Approve to let it mount the skill."}
-                  </li>
-                </ul>
-                {onOpenGuide && (
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-                    <button
-                      type="button"
-                      className="install-troubleshoot-link"
-                      onClick={() => onOpenGuide("network-and-account-safety")}
-                    >
-                      {zh
-                        ? "查看《外网怎么用不封号》›"
-                        : "Read: Network & Account Safety ›"}
-                    </button>
-                    <button
-                      type="button"
-                      className="install-troubleshoot-link"
-                      onClick={() => onOpenGuide("github-beginner-guide")}
-                    >
-                      {zh
-                        ? "查看《GitHub 零基础上手》›"
-                        : "Read: GitHub Beginner Guide ›"}
-                    </button>
-                  </div>
-                )}
-              </details>
+                </button>
+              )}
             </div>
           )}
           {supportHints.needsAgentAccess && (
@@ -589,21 +568,41 @@ export function SkillUsageGuide({
                 <strong>{rechargePitch.title}</strong>
                 <span>{rechargePitch.body}</span>
               </div>
-              <a
-                className="usage-support-tip-cta"
-                href="https://catfk.com/shop/1991"
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                onClick={() =>
-                  trackEvent("click_recharge", {
-                    slot: "drawer_install",
-                    platform: rechargePitch.platform,
-                    repo: item?.repo,
-                  })
-                }
-              >
-                {rechargePitch.cta}
-              </a>
+              {onOpenShop ? (
+                <a
+                  className="usage-support-tip-cta"
+                  href="#section=shop"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      trackEvent("click_recharge", {
+                        slot: "drawer_install",
+                        platform: rechargePitch.platform,
+                        repo: item?.repo,
+                      });
+                      onOpenShop(rechargePitch.platform);
+                    }
+                  }}
+                >
+                  {zh ? "进 AI 商城选型 →" : "Open AI Shop →"}
+                </a>
+              ) : (
+                <a
+                  className="usage-support-tip-cta"
+                  href="https://catfk.com/shop/1991"
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("click_recharge", {
+                      slot: "drawer_install",
+                      platform: rechargePitch.platform,
+                      repo: item?.repo,
+                    })
+                  }
+                >
+                  {rechargePitch.cta}
+                </a>
+              )}
             </div>
           )}
         </div>

@@ -5,6 +5,7 @@ import { copyText } from "../clipboard";
 import { useFeedback } from "./FeedbackProvider";
 import { trackEvent } from "../analytics";
 import { emitRechargeIntent } from "../usageGuide";
+import { ShopInlineShelf } from "./ShopPage";
 
 // 自动扫描 content/guides/*.md：后续新增或修改教程仅需往该目录放入 Markdown 文件即可自动上线
 const rawGuideModules = import.meta.glob("../../content/guides/*.md", {
@@ -285,6 +286,7 @@ export default function AgentGuides({
   onSelectSlug,
   onBackToRanking,
   onOpenCommunity,
+  onOpenShop,
 }) {
   const zh = lang === "zh";
   const message = useFeedback();
@@ -452,13 +454,13 @@ export default function AgentGuides({
               </span>
               <h2 id="agent-guides-heading">
                 {zh
-                  ? "新手指南"
-                  : "Starter Guides"}
+                  ? "新手排障"
+                  : "Setup & Fixes"}
               </h2>
               <p>
                 {zh
-                  ? "涵盖外网代理设置、GitHub 入门以及各款 AI 桌面客户端的安装与配置。"
-                  : "From network setup and GitHub basics to installing desktop AI clients for your research."}
+                  ? "解决装机报错、外网防封、手机接码验证以及各款 AI 科研客户端的稳定配置与选型。"
+                  : "Fix network bans, OTP verification, GitHub timeouts, and set up AI research clients smoothly."}
               </p>
             </div>
             <button
@@ -838,6 +840,19 @@ export default function AgentGuides({
           )}
 
           <div className="agent-article-body">
+            <ShopInlineShelf
+              platform={
+                /claude/i.test(current.slug)
+                  ? "claude-code"
+                  : /google|antigravity|gemini/i.test(current.slug)
+                    ? "gemini"
+                    : /codex|chatgpt|gpt/i.test(current.slug)
+                      ? "codex"
+                      : "general"
+              }
+              lang={lang}
+              onOpenShop={onOpenShop}
+            />
             {current.blocks.map((b, idx) => {
               if (b.type === "heading") {
                 return b.level === 2 ? (

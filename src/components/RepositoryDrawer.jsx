@@ -20,6 +20,7 @@ export function RepositoryDrawer({
   update,
   onQuickCompare,
   onOpenGuide,
+  onOpenShop,
   t,
   fmt,
 }) {
@@ -175,6 +176,7 @@ export function RepositoryDrawer({
         preferredAgent={state.agent}
         detailsInfo={installationDetails[item.repo]}
         onOpenGuide={onOpenGuide}
+        onOpenShop={onOpenShop}
         activeSubskill={activeSubskill}
         onClearSubskill={() => setActiveSubskill(null)}
       />
