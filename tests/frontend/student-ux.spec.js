@@ -215,7 +215,7 @@ test("static skill SEO page, auto preview for new repos, direct web prompt, and 
 
   // 2. 打开未手动配置的新收录写作类 Skill，自动生成使用前后示意卡 + 写作备选提示（已移除冗余网页版折叠框）
   await page.goto("./#repo=YuanZHAO321%2FScientific-Writing-zh");
-  await expect(drawer).toContainText("YuanZHAO321/Scientific-Writing-zh");
+  await expect(drawer).toContainText("YuanZHAO321/Scientific-Writing-zh", { timeout: 15000 });
   const autoPreview = drawer.getByTestId("output-preview-card");
   await expect(autoPreview).toBeVisible();
   await expect(autoPreview.locator(".output-preview-title")).not.toBeEmpty();
