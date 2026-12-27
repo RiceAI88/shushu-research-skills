@@ -1785,7 +1785,22 @@ html body .studio .guides-crumb-back:hover {
   background: var(--v1-soft-hover, #ececee) !important;
   color: var(--v1-ink, #101010) !important;
 }
-html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed="true"],
+html body .studio .filters.single-filter-bar .task-selection-indicator {
+  border-radius: 999px !important;
+  background: var(--v1-ink, #101010) !important;
+  height: 30px !important;
+}
+html body .studio .filters.single-filter-bar .task-list .ant-btn {
+  border-radius: 999px !important;
+  padding: 0 13px !important;
+}
+html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed="true"] {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--v1-bg, #ffffff) !important;
+  box-shadow: none !important;
+}
 html body .studio .filters.single-filter-bar .ant-btn-primary {
   border: 0 !important;
   border-radius: 999px !important;
@@ -2196,6 +2211,71 @@ html body .studio .site-footer a:hover {
   color: var(--v1-ink, #101010) !important;
   text-decoration: underline !important;
   text-underline-offset: 3px;
+}
+/* 搜索卡片「命中子技能」无框轻胶囊 + 长名称优雅省略防截断 */
+html body .studio .repository-card .card-subskill-hit {
+  margin: -4px 0 10px !important;
+  max-width: 100%;
+  min-width: 0;
+}
+html body .studio .repository-card .card-subskill-hit .card-subskill-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-width: 0;
+  height: 24px;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: var(--v1-body, #242424) !important;
+  font-size: 11.5px !important;
+  font-weight: 450 !important;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(16, 16, 16, 0.04);
+}
+html[data-theme="dark"] body .studio .repository-card .card-subskill-hit .card-subskill-pill {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e4e4e7 !important;
+  box-shadow: none;
+}
+html body .studio .repository-card .card-subskill-hit .card-subskill-pill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--v1-orange, #ff6321);
+  flex-shrink: 0;
+}
+html body .studio .repository-card .card-subskill-hit .card-subskill-label {
+  font-style: normal;
+  color: var(--v1-muted, #66686c);
+  flex-shrink: 0;
+}
+html body .studio .repository-card .card-subskill-hit .card-subskill-name {
+  display: block;
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--v1-ink, #101010);
+}
+html[data-theme="dark"] body .studio .repository-card .card-subskill-hit .card-subskill-name {
+  color: #f4f4f5;
+}
+html body .studio .repository-card .card-subskill-hit .card-subskill-more {
+  font-style: normal;
+  color: var(--v1-muted, #66686c);
+  flex-shrink: 0;
+}
+html body .studio .repository-card .card-subskill-hit .card-subskill-arrow {
+  font-style: normal;
+  color: var(--v1-muted, #66686c);
+  flex-shrink: 0;
+  margin-left: -1px;
 }
 @media (prefers-reduced-motion: reduce) {
   .dsk-bar { animation: none; }

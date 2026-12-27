@@ -424,10 +424,17 @@ export function RepositoryViews({
                   const firstHit = hits[0].n;
                   return (
                     <div className="card-subskill-hit" data-testid="card-subskill-hit">
-                      <span>
-                        {state.lang === "zh"
-                          ? `命中子技能：${firstHit}${hits.length > 1 ? ` 等 ${hits.length} 项` : ""} ›`
-                          : `Matched sub-skill: ${firstHit}${hits.length > 1 ? ` +${hits.length - 1}` : ""} ›`}
+                      <span className="card-subskill-pill">
+                        <em className="card-subskill-label">
+                          {state.lang === "zh" ? "命中子技能" : "Matched"}
+                        </em>
+                        <strong className="card-subskill-name">{firstHit}</strong>
+                        {hits.length > 1 && (
+                          <em className="card-subskill-more">
+                            {state.lang === "zh" ? `等 ${hits.length} 项` : `+${hits.length - 1}`}
+                          </em>
+                        )}
+                        <i className="card-subskill-arrow" aria-hidden="true">›</i>
                       </span>
                     </div>
                   );

@@ -2103,23 +2103,36 @@ body:has(.back-to-top) .shushu-bot-panel { bottom: calc(156px + env(safe-area-in
 .card-subskill-hit {
   margin: -2px 0 8px;
 }
-.card-subskill-hit span {
+.card-subskill-hit .card-subskill-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   max-width: 100%;
+  min-width: 0;
   padding: 2px 9px;
   border-radius: 6px;
   border: 1px solid rgb(var(--prs-primary-rgb) / 0.32);
   background: var(--prs-tint);
   color: var(--prs-primary);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
+}
+.card-subskill-hit .card-subskill-label,
+.card-subskill-hit .card-subskill-more,
+.card-subskill-hit .card-subskill-arrow {
+  font-style: normal;
+  flex-shrink: 0;
+}
+.card-subskill-hit .card-subskill-name {
+  display: block;
+  min-width: 0;
+  flex: 0 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-weight: 600;
 }
-[data-theme="dark"] .card-subskill-hit span {
+[data-theme="dark"] .card-subskill-hit .card-subskill-pill {
   background: rgb(var(--prs-primary-rgb) / 0.14);
 }
 
