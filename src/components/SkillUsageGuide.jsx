@@ -760,7 +760,7 @@ export function SkillUsageGuide({
                 </>
               )}
             </div>
-            {supportHints.needsAgentAccess && (
+            {!studioPreview && supportHints.needsAgentAccess && (
               <div
                 className="usage-support-tip"
                 data-testid="drawer-recharge-tip"
