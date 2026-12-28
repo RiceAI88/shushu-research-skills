@@ -48,7 +48,7 @@ export default function LeaderboardPage({
         id: "rising",
         label_zh: "本周飙升榜",
         label_en: "Weekly Rising",
-        desc_zh: "近 7 天 GitHub 星标净增最快的活跃科研 Skills，紧跟学术圈最新好工具。",
+        desc_zh: "按近 7 天 GitHub 新增 Stars 从高到低排序。",
         desc_en: "Fastest-growing active research Skills over the past 7 days.",
         sortKey: "delta7",
         list: rising,
@@ -66,7 +66,7 @@ export default function LeaderboardPage({
         id: "newest",
         label_zh: "最新收录榜",
         label_en: "Newly Added",
-        desc_zh: "近期刚通过审核入库的新鲜科研 Skills，抢先体验新思路。",
+        desc_zh: "按本站收录时间从新到旧排序。",
         desc_en: "Recently verified research Skills added to the directory.",
         sortKey: "newest",
         list: newest,
@@ -85,7 +85,7 @@ export default function LeaderboardPage({
       <header className="workflow-page-header">
         <div>
           <span className="guides-blog-kicker">
-            {zh ? "风向标榜单 · 每日同步" : "LEADERBOARD · UPDATED DAILY"}
+            {zh ? "每日更新" : "LEADERBOARD · UPDATED DAILY"}
           </span>
           <h2 id="leaderboard-heading">
             {zh ? "科研 Skills 排行榜" : "Research Skills Leaderboard"}

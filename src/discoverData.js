@@ -106,7 +106,7 @@ export const FEATURED_DISCOVER_SKILLS = [
     repo: "MLNLP-World/Paper-Rebuttal-Tips",
     title_zh: "审稿意见 Rebuttal 回复",
     title_en: "Peer-Review Rebuttal Drafting",
-    desc_zh: "逐条拆解审稿人质疑，生成礼貌专业、带修订定位的返修回复信。",
+    desc_zh: "按审稿意见逐条整理 Rebuttal 回复，并标注正文修改位置。",
     desc_en: "Draft structured point-by-point rebuttals with exact revision pointers.",
     task: "review",
     platform: "Codex",
@@ -117,7 +117,7 @@ export const FEATURED_DISCOVER_SKILLS = [
     repo: "cookjohn/cnki-skills",
     title_zh: "知网中文文献检索整理",
     title_en: "CNKI Chinese Literature Search",
-    desc_zh: "直连中文高校核心文献检索场景，快速筛选题录与整理研究脉络。",
+    desc_zh: "检索知网中文文献，按主题筛选论文并导出题录。",
     desc_en: "Search and organize Chinese academic literature and citations.",
     task: "find",
     platform: "Claude Code",
@@ -137,9 +137,9 @@ export const FEATURED_DISCOVER_SKILLS = [
   },
   {
     repo: "K-Dense-AI/scientific-agent-skills",
-    title_zh: "生信与多学科科研全家桶",
+    title_zh: "生信与多学科科研工具集",
     title_en: "Bio & Scientific Skills Suite",
-    desc_zh: "内置 130+ 专业子技能，覆盖 PubMed、单细胞生信与专业数据库。",
+    desc_zh: "包含 130+ 个子技能，支持 PubMed 检索、单细胞分析与生物数据库查询。",
     desc_en: "130+ sub-skills spanning PubMed, single-cell omics, and lab databases.",
     task: "analyze",
     platform: "Antigravity",
@@ -199,7 +199,7 @@ export const RESEARCH_WORKFLOWS = [
     id: "sci",
     name_zh: "SCI 英文投稿与大修返修",
     name_en: "SCI Submission & Rebuttal",
-    tagline_zh: "面向冲刺 SCI / 顶会的硕博生：双语精读标杆文、画顶刊图、降 AI 味与点对点返修。",
+    tagline_zh: "适用于英文期刊与会议投稿：文献双语精读、矢量图绘制、英文润色与审稿回复。",
     tagline_en: "Built for journal & conference submissions: deep reading, figures, de-AI polish, and rebuttals.",
     steps: [
       {
@@ -244,7 +244,7 @@ export const RESEARCH_WORKFLOWS = [
     id: "econ",
     name_zh: "经管 / 社科实证论文",
     name_en: "Econometrics & Social Science",
-    tagline_zh: "涵盖实证文献脉络、Stata/R 因果识别回归、机制图与严谨学术表达。",
+    tagline_zh: "适用于经管与社科实证：文献梳理、Stata/R 回归检验、机制图绘制与三线表导出。",
     tagline_en: "Literature synthesis, Stata/R causal identification, mechanism plots, and rigorous prose.",
     steps: [
       {
@@ -275,12 +275,12 @@ export const RESEARCH_WORKFLOWS = [
         action_en: "Turn theoretical frameworks into editable Visio diagrams.",
       },
       {
-        stage_zh: "Step 4 · 因果表述纠偏与降重",
+        stage_zh: "Step 4 · 学术表达修改与降重",
         stage_en: "Step 4 · Rigorous Rewrite",
         repo: "Moonlit-Pages/AIGC-Detector-Rewriter-Skill",
         title_zh: "中文学术去模板化改写",
         title_en: "Academic De-AI Rewriter",
-        action_zh: "消除公文排比与过度因果断言，逐句核对结论与证据。",
+        action_zh: "删减模板化排比与绝对化因果表述，核对结论与实证结果。",
         action_en: "Tighten causal wording and strip formulaic expressions.",
       },
     ],
@@ -289,7 +289,7 @@ export const RESEARCH_WORKFLOWS = [
     id: "biomed",
     name_zh: "医学文献、生信与 Meta 分析",
     name_en: "Biomedical, Omics & Meta-Analysis",
-    tagline_zh: "围绕 PubMed 检索、Zotero 文献管理、生信组学分析与临床医学投稿全环节。",
+    tagline_zh: "覆盖 PubMed 文献检索、Zotero 管理、生信与 Meta 分析及医学论文排版。",
     tagline_en: "PubMed retrieval, Zotero synthesis, single-cell/omics workflows, and clinical writing.",
     steps: [
       {
@@ -305,7 +305,7 @@ export const RESEARCH_WORKFLOWS = [
         stage_zh: "Step 2 · 生信数据库与分析",
         stage_en: "Step 2 · Omics & Databases",
         repo: "K-Dense-AI/scientific-agent-skills",
-        title_zh: "生信与多学科科研全家桶",
+        title_zh: "生信与多学科科研工具集",
         title_en: "Scientific Agent Skills",
         action_zh: "调用内置单细胞、通路富集、PubMed 等 130+ 专业子技能跑通分析。",
         action_en: "Use 130+ biomedical sub-skills for omics and database pipelines.",

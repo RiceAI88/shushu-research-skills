@@ -80,7 +80,7 @@ export function OutputPreviewCard({ item, lang = "zh" }) {
 
       {takeaway && (
         <p className="output-preview-takeaway">
-          <strong>{zh ? "核心价值：" : "Why it helps: "}</strong>
+          <strong>{zh ? "主要作用：" : "Why it helps: "}</strong>
           {takeaway}
         </p>
       )}

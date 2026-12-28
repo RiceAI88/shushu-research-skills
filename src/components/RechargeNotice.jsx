@@ -42,7 +42,7 @@ function noticeCopyFor(platform, reason, zh) {
     return {
       title,
       desc: zh
-        ? "装机和验证流程都看完了？需要稳定高配账号直接开干，鼠鼠推荐正规代充：拒绝黑充、质保 30 天订阅。"
+        ? "如需 ChatGPT / Claude / Gemini 订阅或成品号，可前往 AI 商城选购：正规渠道、30 天质保，支持开发票。"
         : "Finished the setup guide? Get a stable subscription with 30-day warranty and invoices available.",
     };
   }

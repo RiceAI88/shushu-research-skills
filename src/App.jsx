@@ -1236,7 +1236,7 @@ function Dashboard({ state, update, switchLang }) {
                   <h1 tabIndex={-1} className="catalog-compact-title">
                     {state.query.trim() || visible.length !== scopeItems.length
                       ? (state.lang === "zh" ? "搜索结果" : "Search results")
-                      : (state.lang === "zh" ? "全量科研 Skills" : "All Research Skills")}
+                      : (state.lang === "zh" ? "全部科研 Skills" : "All Research Skills")}
                   </h1>
                   <span className="catalog-compact-stats">
                     {state.query.trim() || visible.length !== scopeItems.length ? (

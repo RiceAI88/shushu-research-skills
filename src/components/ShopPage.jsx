@@ -70,12 +70,12 @@ export function ShopInlineShelf({
       <div className="shop-inline-head">
         <div>
           <span className="shop-inline-kicker">
-            {zh ? "免折腾直通方案 · 24h 自动发卡" : "INSTANT TOP-UP · 24/7 AUTO DELIVERY"}
+            {zh ? "个人号直充与成品号 · 24h 发卡" : "INSTANT TOP-UP · 24/7 AUTO DELIVERY"}
           </span>
           <h3>
             {heading ||
               (zh
-                ? "不想折腾海外卡或怕封号？直接选对应正规直充"
+                ? "不便绑定海外银行卡？可选对应正规直充方案"
                 : "Skip card declines & bans — pick a verified plan")}
           </h3>
         </div>

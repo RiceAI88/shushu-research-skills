@@ -227,23 +227,23 @@ export function RepositoryDrawer({
           className="drawer-alternatives"
           data-testid="drawer-alternatives"
           aria-label={
-            state.lang === "zh" ? "同场景高分替代推荐" : "Similar verified Skills"
+            state.lang === "zh" ? "同类工具" : "Similar verified Skills"
           }
         >
           <div className="drawer-alternatives-head">
             <div className="drawer-alternatives-title-stack">
               <span className="drawer-step-kicker">
-                {state.lang === "zh" ? "ALTERNATIVES · 同场景替代" : "ALTERNATIVES"}
+                {state.lang === "zh" ? "ALTERNATIVES · 同类工具" : "ALTERNATIVES"}
               </span>
               <h4>
                 {state.lang === "zh"
-                  ? "同场景高分替代推荐"
+                  ? "同类工具"
                   : "Similar Verified Skills"}
               </h4>
             </div>
             <span>
               {state.lang === "zh"
-                ? "当前配置偏复杂？可一键切换同方向热门方案"
+                ? "功能相近的其他开源 Skills"
                 : "Switch to another verified Skill for the same workflow"}
             </span>
           </div>

@@ -617,7 +617,7 @@ export function SkillUsageGuide({
             </span>
             <div className="usage-step-title-stack">
               <span className="drawer-step-kicker">
-                {zh ? "STEP 03 · 开箱即用" : "STEP 03 · QUICK PROMPT"}
+                {zh ? "STEP 03 · 使用示例" : "STEP 03 · QUICK PROMPT"}
               </span>
               <h3>
                 {zh
@@ -656,10 +656,10 @@ export function SkillUsageGuide({
                     </>
                   ) : example.isCurated ? (
                     zh
-                      ? "本项目实战示例"
+                      ? "提示词示例"
                       : "Tailored example"
                   ) : zh ? (
-                    "科研场景示范模板"
+                    "提示词模板"
                   ) : (
                     "Research prompt template"
                   )}
@@ -752,7 +752,7 @@ export function SkillUsageGuide({
               <div className="usage-zhi1ke-tip" data-testid="drawer-zhi1ke-tip">
                 <span>
                   {zh
-                    ? "赶时间不想自己折腾环境？可用合作工作台 "
+                    ? "不便配置本地环境？可使用在线工具 "
                     : "Short on time? Try partner studio "}
                   <a
                     href="https://zhi1ke.com?pic=6PEB"
@@ -766,7 +766,7 @@ export function SkillUsageGuide({
                     }
                   >
                     {zh
-                      ? "智一刻 AI 一键生成开题与论文初稿（免费无限改稿）\u00A0↗"
+                      ? "智一刻 AI 生成开题报告与论文初稿（免费无限改稿）\u00A0↗"
                       : "Zhi1ke AI for instant outlines & first drafts\u00A0↗"}
                   </a>
                 </span>

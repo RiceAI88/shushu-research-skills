@@ -459,7 +459,7 @@ export default function AgentGuides({
               </h2>
               <p>
                 {zh
-                  ? "解决装机报错、外网防封、手机接码验证以及各款 AI 科研客户端的稳定配置与选型。"
+                  ? "客户端安装、网络连接、手机号与扫码验证等常见问题的图文教程。"
                   : "Fix network bans, OTP verification, GitHub timeouts, and set up AI research clients smoothly."}
               </p>
             </div>
@@ -1112,7 +1112,7 @@ export default function AgentGuides({
 
           <div className="agent-side-box is-paper">
             <strong>急交开题或初稿？</strong>
-            <p>来不及装桌面客户端，可用合作工作台 <b>智一刻 AI</b> 在线生成带引文的论文提纲与初稿。</p>
+            <p>不便配置本地环境？可使用在线工具 <b>智一刻 AI</b> 生成开题报告与论文初稿。</p>
             <a
               href="https://zhi1ke.com?pic=6PEB"
               target="_blank"

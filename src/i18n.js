@@ -183,7 +183,7 @@ export const translations = {
     exportFav: "导出收藏",
     tableTitle: "今日榜单",
     tableHint:
-      "精准过滤：必须同时命中学术研究信号与 Skill/Agent/Workflow 信号。点击任意行查看详情。",
+      "每日更新，仅收录科研与论文相关的开源项目，点击条目查看安装说明。",
     downloadJson: "下载 JSON",
     downloadCsv: "下载 CSV",
     repo: "仓库",

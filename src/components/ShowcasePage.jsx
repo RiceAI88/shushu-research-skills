@@ -22,7 +22,7 @@ const SHOWCASE_CATEGORIES = [
   { id: "all", zh: "全部", en: "All" },
   { id: "figure", zh: "科研配图", en: "Figures" },
   { id: "writing", zh: "论文写作", en: "Writing" },
-  { id: "literature", zh: "精读矩阵", en: "Reading" },
+  { id: "literature", zh: "文献精读", en: "Reading" },
   { id: "data", zh: "数据分析", en: "Data" },
   { id: "slides", zh: "PPT 海报", en: "Slides" },
 ];
@@ -511,7 +511,7 @@ function DomeGallery({
               }
               return (
                 <span className="dome-hud-title">
-                  {zh ? "拖拽 360° 探索科研穹顶 · 点击任意成果全屏检视" : "Drag 360° to orbit · Click any output to inspect"}
+                  {zh ? "拖动可旋转视图 · 点击卡片查看大图" : "Drag 360° to orbit · Click any output to inspect"}
                 </span>
               );
             })()}
@@ -746,11 +746,11 @@ function CinemaLightbox({
                 <strong>{entry.item.repo}</strong>
               </div>
               <div className="gm-meta-row">
-                <span>{zh ? "社区星标" : "GitHub Stars"}</span>
+                <span>{zh ? "GitHub Stars" : "GitHub Stars"}</span>
                 <strong>★ {fmtStars(entry.item.stars)}</strong>
               </div>
               <div className="gm-meta-row">
-                <span>{zh ? "成果分类" : "Category"}</span>
+                <span>{zh ? "案例分类" : "Category"}</span>
                 <strong>{entry.label}</strong>
               </div>
             </div>
@@ -763,11 +763,11 @@ function CinemaLightbox({
               onClick={() => onCopyInstall(entry.item)}
             >
               {isCopied
-                ? zh ? "已复制客户端安装口令 ✓" : "Install prompt copied ✓"
+                ? zh ? "已复制安装命令 ✓" : "Install prompt copied ✓"
                 : zh
                   ? repoShort.length <= 18
-                    ? `一键复制 ${repoShort} 安装口令`
-                    : "一键复制同款安装口令"
+                    ? `复制 ${repoShort} 安装命令`
+                    : "复制安装命令"
                   : "Copy install prompt"}
             </button>
             <button
@@ -924,7 +924,7 @@ export default function ShowcasePage({
         <h1 className="dome-page-title">{zh ? "科研案例" : "Research Cases"}</h1>
         <p className="dome-page-sub">
           {zh
-            ? `收录 ${allEntries.length} 款科研 Skills 真实产出 · 先看图、表格与 PPT 效果，再决定是否安装`
+            ? `展示 ${allEntries.length} 款科研 Skills 生成的图表、论文排版与 PPT 实例`
             : `${allEntries.length} verified real outputs from research Skills — inspect figures, tables & slides before installing`}
         </p>
       </header>
@@ -974,7 +974,7 @@ export default function ShowcasePage({
                 setDomePage(0);
                 setVisibleCount(PAGE_SIZE);
               }}
-              placeholder={zh ? "筛选成果…" : "Filter…"}
+              placeholder={zh ? "搜索案例或仓库名…" : "Filter…"}
               aria-label={zh ? "筛选成果墙" : "Filter showcase"}
             />
           </label>
@@ -1014,7 +1014,7 @@ export default function ShowcasePage({
               className={`dome-switch-btn${viewMode === "dome" ? " is-active" : ""}`}
               onClick={() => setViewMode("dome")}
             >
-              {zh ? "穹顶" : "Dome"}
+              {zh ? "球面" : "Dome"}
             </button>
             <button
               ref={modeSlider.register("grid")}
@@ -1103,7 +1103,7 @@ export default function ShowcasePage({
                           handleCopyInstall(entry.item);
                         }}
                       >
-                        {isCopied ? (zh ? "已复制 ✓" : "Copied ✓") : (zh ? "同款口令" : "Copy")}
+                        {isCopied ? (zh ? "已复制 ✓" : "Copied ✓") : (zh ? "复制安装命令" : "Copy")}
                       </button>
                     </div>
                   </div>

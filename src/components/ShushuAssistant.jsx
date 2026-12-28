@@ -262,11 +262,11 @@ export default function ShushuAssistant({
           </span>
           <div>
             <h2 id="shushu-bot-title">
-              {zh ? "鼠鼠 AI 选工具顾问" : "Hamster AI Skill Advisor"}
+              {zh ? "鼠鼠选工具助手" : "Hamster AI Skill Advisor"}
             </h2>
             <span>
               {zh
-                ? `基于本站 ${verifiedFloor}+ 真实收录库推荐 · 零幻觉编造`
+                ? "仅从本站已收录的开源 Skills 中匹配推荐"
                 : `Grounded in ${verifiedFloor}+ verified Skills on site`}
             </span>
           </div>
@@ -305,7 +305,7 @@ export default function ShushuAssistant({
           <div className="shushu-bot-welcome">
             <p>
               {zh
-                ? "告诉我你的【专业方向 + 当前论文/实验任务】，我直接帮你挑最省事的 2～3 款科研 Skill："
+                ? "输入你的专业方向与具体任务（如：经管实证跑 DID），匹配 2～3 款适用工具："
                 : "Tell me your discipline and current research task, and I'll pick 2–3 verified Skills:"}
             </p>
             <div className="shushu-bot-starters">

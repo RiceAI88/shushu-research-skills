@@ -350,7 +350,7 @@ export default function DiscoverHome({
             <h2 id="discover-featured-heading">{zh ? "精选科研 Skills" : "Featured Research Skills"}</h2>
             <span>
               {zh
-                ? `按高频任务严选 ${featuredCards.length} 款 · 预览产出示例`
+                ? `${featuredCards.length} 款精选科研 Skills · 附效果预览`
                 : `${featuredCards.length} curated picks with sample outputs`}
             </span>
           </div>
@@ -374,7 +374,7 @@ export default function DiscoverHome({
               data-testid="discover-view-all"
               onClick={() => onOpenCatalog({})}
             >
-              <span>{zh ? `浏览全量 ${totalSkillsCount} 款` : `Browse all ${totalSkillsCount}`}</span>
+              <span>{zh ? `查看全部 ${totalSkillsCount} 款` : `Browse all ${totalSkillsCount}`}</span>
               <span className="discover-arrow" aria-hidden="true">→</span>
             </button>
           </div>
@@ -514,7 +514,7 @@ export default function DiscoverHome({
             className="discover-explore-btn"
             onClick={() => onOpenCatalog({})}
           >
-            {zh ? `探索全部 ${totalSkillsCount} 款 Skills ↗` : `Explore all ${totalSkillsCount} Skills ↗`}
+            {zh ? `查看全部 ${totalSkillsCount} 款 Skills ↗` : `Explore all ${totalSkillsCount} Skills ↗`}
           </button>
         </div>
       </section>
@@ -523,15 +523,15 @@ export default function DiscoverHome({
       <section className="discover-strip-section" aria-labelledby="discover-wf-heading">
         <div className="discover-section-head">
           <div className="discover-section-title">
-            <h2 id="discover-wf-heading">{zh ? "按论文工序成套配置" : "End-to-End Paper Workflows"}</h2>
-            <span>{zh ? "四条标准化科研流水线 · 支持一键复制整套客户端挂载口令" : "Step-by-step Skill recipes for your paper"}</span>
+            <h2 id="discover-wf-heading">{zh ? "按论文流程成套搭配" : "End-to-End Paper Workflows"}</h2>
+            <span>{zh ? "4 套常见论文工具组合，按步骤查看效果与安装方式" : "Step-by-step Skill recipes for your paper"}</span>
           </div>
           <button
             type="button"
             className="discover-view-all"
             onClick={() => onOpenWorkflow()}
           >
-            <span>{zh ? "查看完整工序" : "All workflows"}</span>
+            <span>{zh ? "查看全部流程" : "All workflows"}</span>
             <span className="discover-arrow" aria-hidden="true">→</span>
           </button>
         </div>
@@ -563,8 +563,8 @@ export default function DiscoverHome({
       <section className="discover-strip-section" aria-labelledby="discover-guides-heading">
         <div className="discover-section-head">
           <div className="discover-section-title">
-            <h2 id="discover-guides-heading">{zh ? "装机与账号验证指南" : "Setup & Verification Guides"}</h2>
-            <span>{zh ? "全部配真实界面实录截图 · 解决外网配置与客户端验证卡点" : "Real screenshot tutorials for proxy, setup, and login checks"}</span>
+            <h2 id="discover-guides-heading">{zh ? "新手装机与排障指南" : "Setup & Verification Guides"}</h2>
+            <span>{zh ? "客户端安装、网络连接与账号验证常见报错的图文说明" : "Real screenshot tutorials for proxy, setup, and login checks"}</span>
           </div>
           <button
             type="button"

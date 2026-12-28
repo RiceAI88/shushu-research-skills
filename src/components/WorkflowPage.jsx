@@ -38,14 +38,14 @@ export default function WorkflowPage({
       <header className="workflow-page-header">
         <div>
           <span className="guides-blog-kicker">
-            {zh ? "科研工作流 · 按工序配齐" : "RESEARCH WORKFLOWS"}
+            {zh ? "科研工作流" : "RESEARCH WORKFLOWS"}
           </span>
           <h2 id="workflow-page-heading">
             {zh ? "写一篇论文，每一步该用哪款 Skill？" : "Step-by-Step Skill Recipes for Your Paper"}
           </h2>
           <p>
             {zh
-              ? "挑选你当前所处的论文场景，按步骤点开任意工具即可先看效果预览、一键复制安装口令与提示词。"
+              ? "按论文类型整理常用工具，点击任意步骤可查看效果预览、安装方式与提示词。"
               : "Choose your paper track below. Click any step to preview outputs and copy setup prompts."}
           </p>
         </div>

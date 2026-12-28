@@ -125,8 +125,8 @@ export default function RecommendSkillModal({
           <p className="recommend-done-desc">
             {zh ? (
               <>
-                已记录仓库 <strong>{submittedRepo}</strong>，每日自动巡检流水线将核验其{" "}
-                <code>SKILL.md</code> 与维护状态后纳入榜单。
+                已记录该仓库 <strong>{submittedRepo}</strong>，系统每日核验{" "}
+                <code>SKILL.md</code> 与维护状态后收录。
               </>
             ) : (
               <>
