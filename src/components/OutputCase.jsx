@@ -5,15 +5,23 @@ import {
   caseDownloadUrl,
   casePreviewUrl,
   caseTrustInfo,
+  previewFallbackUrls,
 } from "../outputCases";
 import { outputCaseDetail } from "../outputCaseDetails";
 import { copyText } from "../clipboard";
 
-// 案例图片懒加载 + 骨架占位 + 失败重试（避免未加载前容器塌陷成细缝）
+// 案例图片懒加载 + 骨架占位 + 4 线路 CDN 自动容灾回退 + 手动重试
 function CaseLazyImage({ src, alt, zh }) {
   const imgRef = useRef(null);
+  const candidates = previewFallbackUrls(src);
+  const [mirrorIdx, setMirrorIdx] = useState(0);
   const [status, setStatus] = useState("loading");
   const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    setMirrorIdx(0);
+    setStatus("loading");
+  }, [src]);
 
   useEffect(() => {
     const el = imgRef.current;
@@ -22,9 +30,16 @@ function CaseLazyImage({ src, alt, zh }) {
     } else {
       setStatus("loading");
     }
-  }, [src, retry]);
+  }, [src, mirrorIdx, retry]);
 
-  const finalSrc = retry > 0 ? `${src}${src.includes("?") ? "&" : "?"}r=${retry}` : src;
+  const activeBase = candidates[mirrorIdx] || src;
+  const finalSrc = retry > 0 ? `${activeBase}${activeBase.includes("?") ? "&" : "?"}r=${retry}` : activeBase;
+
+  const triggerRetry = (e) => {
+    e?.stopPropagation?.();
+    setMirrorIdx(0);
+    setRetry((n) => n + 1);
+  };
 
   return (
     <div className={`case-img-stage is-${status}`}>
@@ -53,7 +68,7 @@ function CaseLazyImage({ src, alt, zh }) {
       {status === "error" && (
         <div
           className="case-img-placeholder is-error"
-          onClick={(e) => e.stopPropagation()}
+          onClick={triggerRetry}
         >
           <span className="case-img-placeholder-text">
             {zh ? "预览图加载较慢，可点此重试或查看下方 GitHub 原图" : "Preview failed to load. Retry or open GitHub source below."}
@@ -62,15 +77,11 @@ function CaseLazyImage({ src, alt, zh }) {
             role="button"
             tabIndex={0}
             className="case-img-retry"
-            onClick={(e) => {
-              e.stopPropagation();
-              setRetry((n) => n + 1);
-            }}
+            onClick={triggerRetry}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                e.stopPropagation();
-                setRetry((n) => n + 1);
+                triggerRetry(e);
               }
             }}
           >
@@ -86,7 +97,13 @@ function CaseLazyImage({ src, alt, zh }) {
         decoding="async"
         className={`case-lazy-img${status === "loaded" ? " is-loaded" : ""}`}
         onLoad={() => setStatus("loaded")}
-        onError={() => setStatus("error")}
+        onError={() => {
+          if (mirrorIdx + 1 < candidates.length) {
+            setMirrorIdx((i) => i + 1);
+          } else {
+            setStatus("error");
+          }
+        }}
       />
     </div>
   );

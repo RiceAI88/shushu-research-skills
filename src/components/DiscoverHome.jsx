@@ -1,4 +1,4 @@
-import { outputCase, caseFile, caseTrustInfo } from "../outputCases";
+import { outputCase, caseFile, caseTrustInfo, previewFallbackUrls } from "../outputCases";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { StarFilled, StarOutlined } from "@ant-design/icons";
 import {
@@ -441,6 +441,14 @@ export default function DiscoverHome({
                               decoding="async"
                               src={caseFile(sample, sample.pages[0])}
                               alt={sample.title[zh ? 0 : 1]}
+                              onError={(e) => {
+                                const list = previewFallbackUrls(caseFile(sample, sample.pages[0]));
+                                const nextIdx = Number(e.currentTarget.dataset.fbIdx || "0") + 1;
+                                if (nextIdx < list.length) {
+                                  e.currentTarget.dataset.fbIdx = String(nextIdx);
+                                  e.currentTarget.src = list[nextIdx];
+                                }
+                              }}
                             />
                             <span className="case-thumb-count" aria-hidden="true">
                               {sample.pages.length} {zh ? "页" : "slides"}
@@ -453,6 +461,14 @@ export default function DiscoverHome({
                               decoding="async"
                               src={caseFile(sample, sample.pages[0])}
                               alt={sample.title[zh ? 0 : 1]}
+                              onError={(e) => {
+                                const list = previewFallbackUrls(caseFile(sample, sample.pages[0]));
+                                const nextIdx = Number(e.currentTarget.dataset.fbIdx || "0") + 1;
+                                if (nextIdx < list.length) {
+                                  e.currentTarget.dataset.fbIdx = String(nextIdx);
+                                  e.currentTarget.src = list[nextIdx];
+                                }
+                              }}
                             />
                             {sample.pages.length > 1 && (
                               <span className="case-thumb-count" aria-hidden="true">

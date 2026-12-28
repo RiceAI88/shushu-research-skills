@@ -296,3 +296,18 @@ export function caseFile(sample, file) {
   }
   return caseDownloadUrl(sample, file);
 }
+
+// 为 jsDelivr 预览图生成多线路自动容灾列表（解决国内校园网/部分运营商拦截 cdn.jsdelivr.net 导致裂图的问题）
+export function previewFallbackUrls(src) {
+  const url = String(src || "").trim();
+  if (!url) return [];
+  const m = url.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/([^/]+\/[^/@]+)@([^/]+)\/(.+)$/);
+  if (!m) return [url];
+  const [, repo, ref, filePath] = m;
+  return [
+    url,
+    `https://fastly.jsdelivr.net/gh/${repo}@${ref}/${filePath}`,
+    `https://gcore.jsdelivr.net/gh/${repo}@${ref}/${filePath}`,
+    `https://raw.githubusercontent.com/${repo}/${ref}/${filePath}`,
+  ];
+}

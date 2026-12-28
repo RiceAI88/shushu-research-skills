@@ -7,6 +7,7 @@ import {
   outputCase,
   casePreviewUrl,
   caseTrustInfo,
+  previewFallbackUrls,
 } from "../outputCases";
 import { outputCaseDetail } from "../outputCaseDetails";
 import { copyText } from "../clipboard";
@@ -141,13 +142,21 @@ function cleanDisplayTitle(rawTitle, item, zh) {
 
 function ShowcaseThumb({ src, alt, zh }) {
   const imgRef = useRef(null);
+  const candidates = previewFallbackUrls(src);
+  const [mirrorIdx, setMirrorIdx] = useState(0);
   const [status, setStatus] = useState("loading");
+
+  useEffect(() => {
+    setMirrorIdx(0);
+  }, [src]);
 
   useEffect(() => {
     const el = imgRef.current;
     if (el && el.complete && el.naturalWidth > 0) setStatus("loaded");
     else setStatus("loading");
-  }, [src]);
+  }, [src, mirrorIdx]);
+
+  const activeSrc = candidates[mirrorIdx] || src;
 
   return (
     <div className={`showcase-thumb-stage is-${status}`}>
@@ -159,14 +168,20 @@ function ShowcaseThumb({ src, alt, zh }) {
       )}
       <img
         ref={imgRef}
-        src={src}
+        src={activeSrc}
         alt={alt}
         loading="lazy"
         decoding="async"
         draggable={false}
         className={`showcase-thumb-img${status === "loaded" ? " is-loaded" : ""}`}
         onLoad={() => setStatus("loaded")}
-        onError={() => setStatus("error")}
+        onError={() => {
+          if (mirrorIdx + 1 < candidates.length) {
+            setMirrorIdx((i) => i + 1);
+          } else {
+            setStatus("error");
+          }
+        }}
       />
     </div>
   );
