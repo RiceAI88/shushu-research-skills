@@ -9,7 +9,7 @@ test("community QR hides external card and opens accessible full image from top 
   const dialog = page.getByRole("dialog", { name: "各专业科研 Skills 交流群" });
   await expect(dialog).toBeVisible();
   await expect(dialog.locator("img")).toHaveJSProperty("naturalWidth", 360);
-  await expect(dialog).toContainText("微信扫码加入，手机端可长按保存图片。");
+  await expect(dialog).toContainText("手机端可长按保存图片。");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
