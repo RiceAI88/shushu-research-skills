@@ -3,9 +3,12 @@ import { createPortal } from "react-dom";
 import { CloseOutlined } from "@ant-design/icons";
 import qrImage from "../../assets/research-community-2027-01-04.png";
 import { REPOSITORY_URL, beijingDay } from "../domain";
+import { copyText } from "../clipboard";
+import { trackEvent } from "../analytics";
 
 export const COMMUNITY_EVENT = "ars-open-community";
 export const COMMUNITY_QR_VALID_UNTIL = "2027-01-04";
+const SHUSHU_WECHAT = "dbh202010";
 
 function resolveQrSrc() {
   if (
@@ -39,6 +42,7 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
   const imgRef = useRef(null);
   const qrSrc = resolveQrSrc();
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [copiedWx, setCopiedWx] = useState(false);
 
   useLayoutEffect(() => {
     const el = imgRef.current;
@@ -96,6 +100,11 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
           <CloseOutlined aria-hidden="true" />
         </button>
       </div>
+      <div className="community-perks">
+        <span>{zh ? "顶刊绘图 & 润色实测 Prompt 速查" : "Curated academic prompts"}</span>
+        <span>{zh ? "装机报错与扫码验证答疑" : "Setup & verification help"}</span>
+        <span>{zh ? "同专业科研工具交流" : "Peer research exchange"}</span>
+      </div>
       <div className={`community-qr-stage${imgLoaded ? " is-loaded" : " is-loading"}`}>
         {!imgLoaded && (
           <div
@@ -152,11 +161,33 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
             </>
           )
         ) : zh ? (
-          "微信扫码加入，手机端可长按保存图片。"
+          "微信扫码进群免费领资料，手机端可长按保存图片。"
         ) : (
-          "Scan with WeChat, or save the image on your phone."
+          "Scan with WeChat to join, or save the image on your phone."
         )}
       </p>
+      <button
+        type="button"
+        className="community-wechat-fallback"
+        onClick={async () => {
+          try {
+            await copyText(SHUSHU_WECHAT);
+            setCopiedWx(true);
+            trackEvent("copy_community_wechat", { slot: "community_dialog" });
+            window.setTimeout(() => setCopiedWx(false), 2400);
+          } catch {
+            // 忽略剪贴板受限异常
+          }
+        }}
+      >
+        {copiedWx
+          ? zh
+            ? `已复制鼠鼠微信 ${SHUSHU_WECHAT} ✓（备注“进群”秒拉）`
+            : `Copied WeChat ${SHUSHU_WECHAT} ✓`
+          : zh
+            ? `扫码不便？点此复制鼠鼠微信：${SHUSHU_WECHAT}`
+            : `Can't scan? Copy WeChat ID: ${SHUSHU_WECHAT}`}
+      </button>
     </dialog>
   );
   return typeof document !== "undefined"

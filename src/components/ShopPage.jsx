@@ -1,8 +1,133 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import shopData from "../../config/ai-shop.json";
 import { trackEvent } from "../analytics";
 import { copyText } from "../clipboard";
 import "./ShopPage.css";
+
+// 站内 3 秒安心下单确认双通道弹窗：填平跳转第三方发卡网的信任断层，同时开放微信免手续费/开发票直充
+function ShopCheckoutModal({ item, zh, slot = "shop_grid", onClose }) {
+  const [copiedWx, setCopiedWx] = useState(false);
+
+  useEffect(() => {
+    if (!item) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [item, onClose]);
+
+  if (!item) return null;
+
+  const deliveryText = zh
+    ? item.deliveryLabel_zh || "24h 自动发货"
+    : item.deliveryLabel_en || "24/7 Instant";
+
+  const handleCopyWx = async () => {
+    try {
+      await copyText(shopData.wechat);
+      setCopiedWx(true);
+      trackEvent("copy_shop_wechat", { slot: `${slot}_checkout_modal`, item: item.id });
+      window.setTimeout(() => setCopiedWx(false), 2400);
+    } catch {
+      // 忽略剪贴板受限异常
+    }
+  };
+
+  return createPortal(
+    <div
+      className="shop-checkout-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="shop-checkout-title"
+      data-testid="shop-checkout-modal"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose?.();
+      }}
+    >
+      <div className="shop-checkout-card">
+        <div className="shop-checkout-head">
+          <span className="shop-checkout-kicker">
+            {zh ? "科研鼠鼠 · 安心下单确认" : "Verified Checkout"}
+          </span>
+          <button
+            type="button"
+            className="shop-checkout-close"
+            aria-label={zh ? "关闭确认窗口" : "Close"}
+            onClick={onClose}
+          >
+            ×
+          </button>
+        </div>
+
+        <h3 id="shop-checkout-title" className="shop-checkout-title">
+          {zh ? item.title_zh : item.title_en}
+        </h3>
+        <div className="shop-checkout-price-row">
+          <span className="shop-checkout-price">
+            <em>¥</em>
+            <strong>{item.price}</strong>
+          </span>
+          <span className="shop-checkout-delivery">{deliveryText}</span>
+          <span className="shop-checkout-sold">{zh ? item.soldLabel_zh : item.soldLabel_en}</span>
+        </div>
+
+        <ul className="shop-checkout-guarantees">
+          <li>
+            <strong>{zh ? "正规渠道：" : "Verified channel: "}</strong>
+            {zh ? item.desc_zh : item.desc_en}
+          </li>
+          <li>
+            <strong>{zh ? "售后质保：" : "Warranty: "}</strong>
+            {zh
+              ? "平台已缴保证金，支持核验官方账单，订阅期内遇异常优先售后处理。"
+              : "Deposit-backed store with billing verification and active warranty support."}
+          </li>
+          <li>
+            <strong>{zh ? "免手续费 / 开发票：" : "Zero fee & invoice: "}</strong>
+            {zh
+              ? `需要科研报销发票或想免发卡平台手续费，直接加鼠鼠微信 ${shopData.wechat} 一对一办理。`
+              : `Contact WeChat ${shopData.wechat} for zero-fee top-ups or official invoices.`}
+          </li>
+        </ul>
+
+        <div className="shop-checkout-actions">
+          <a
+            className="shop-checkout-primary"
+            href={item.url}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            onClick={() => {
+              trackEvent("click_shop_checkout_confirm", {
+                slot,
+                item: item.id,
+                price: item.price,
+              });
+              onClose?.();
+            }}
+          >
+            {zh ? "前往官方发卡页自助下单 ↗" : "Proceed to Store Checkout ↗"}
+          </a>
+          <button
+            type="button"
+            className="shop-checkout-secondary"
+            onClick={handleCopyWx}
+          >
+            {copiedWx
+              ? zh
+                ? `已复制鼠鼠微信 ${shopData.wechat} ✓（打开微信添加即可）`
+                : `Copied WeChat ${shopData.wechat} ✓`
+              : zh
+                ? `复制鼠鼠微信 ${shopData.wechat}（免手续费 / 开发票）`
+                : `Copy WeChat ${shopData.wechat} (Zero fee / Invoice)`}
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
 
 function useShopSlider(activeKey, depsKey = "") {
   const containerRef = useRef(null);
@@ -56,6 +181,8 @@ export function ShopInlineShelf({
   heading,
 }) {
   const zh = lang === "zh";
+  const [checkoutItem, setCheckoutItem] = useState(null);
+  const [restockCopiedId, setRestockCopiedId] = useState("");
   const matched = useMemo(() => {
     const cat = mapPlatformToCategory(platform);
     const list = shopData.items || [];
@@ -64,6 +191,17 @@ export function ShopInlineShelf({
     const others = list.filter((it) => it.category !== cat && it.featured);
     return [...primary, ...others].slice(0, 3);
   }, [platform]);
+
+  const handleRestockNotify = async (item) => {
+    try {
+      await copyText(shopData.wechat);
+      setRestockCopiedId(item.id);
+      trackEvent("click_shop_restock_wechat", { slot: "guide_inline", item: item.id });
+      window.setTimeout(() => setRestockCopiedId((cur) => (cur === item.id ? "" : cur)), 2400);
+    } catch {
+      // 忽略剪贴板受限异常
+    }
+  };
 
   return (
     <section className="shop-inline-shelf" data-testid="shop-inline-shelf">
@@ -108,30 +246,41 @@ export function ShopInlineShelf({
                 </span>
               </div>
               {item.inStock === false ? (
-                <span className="shop-inline-buy is-disabled" aria-disabled="true">
-                  {zh ? "暂时缺货" : "Sold out"}
-                </span>
+                <button
+                  type="button"
+                  className="shop-inline-buy is-restock"
+                  onClick={() => handleRestockNotify(item)}
+                >
+                  {restockCopiedId === item.id
+                    ? zh ? "已复制微信 ✓" : "WeChat copied ✓"
+                    : zh ? "补货微信通知" : "Notify on WeChat"}
+                </button>
               ) : (
-                <a
+                <button
+                  type="button"
                   className="shop-inline-buy"
-                  href={item.url}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  onClick={() =>
+                  onClick={() => {
                     trackEvent("click_shop_item", {
                       slot: "guide_inline",
                       item: item.id,
                       price: item.price,
-                    })
-                  }
+                    });
+                    setCheckoutItem(item);
+                  }}
                 >
-                  {zh ? "立即购买 ↗" : "Buy now ↗"}
-                </a>
+                  {zh ? "立即购买 →" : "Buy now →"}
+                </button>
               )}
             </div>
           </article>
         ))}
       </div>
+      <ShopCheckoutModal
+        item={checkoutItem}
+        zh={zh}
+        slot="guide_inline"
+        onClose={() => setCheckoutItem(null)}
+      />
     </section>
   );
 }
@@ -147,6 +296,8 @@ export default function ShopPage({
     shopData.categories.some((c) => c.id === initialCategory) ? initialCategory : "all",
   );
   const [copiedWx, setCopiedWx] = useState(false);
+  const [checkoutItem, setCheckoutItem] = useState(null);
+  const [restockCopiedId, setRestockCopiedId] = useState("");
 
   useEffect(() => {
     if (shopData.categories.some((c) => c.id === initialCategory)) {
@@ -321,31 +472,54 @@ export default function ShopPage({
                 </span>
               </div>
               {isOut ? (
-                <span className="shop-buy-btn is-disabled" aria-disabled="true">
-                  {zh ? "暂时缺货" : "Sold out"}
-                </span>
+                <button
+                  type="button"
+                  className="shop-buy-btn is-restock"
+                  onClick={async () => {
+                    try {
+                      await copyText(shopData.wechat);
+                      setRestockCopiedId(item.id);
+                      trackEvent("click_shop_restock_wechat", { slot: "shop_grid", item: item.id });
+                      window.setTimeout(
+                        () => setRestockCopiedId((cur) => (cur === item.id ? "" : cur)),
+                        2600,
+                      );
+                    } catch {
+                      // 忽略剪贴板受限异常
+                    }
+                  }}
+                >
+                  {restockCopiedId === item.id
+                    ? zh ? `已复制微信 ${shopData.wechat} ✓` : "WeChat copied ✓"
+                    : zh ? "补货微信通知" : "Restock notify"}
+                </button>
               ) : (
-                <a
+                <button
+                  type="button"
                   className="shop-buy-btn"
-                  href={item.url}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  onClick={() =>
+                  onClick={() => {
                     trackEvent("click_shop_item", {
                       slot: "shop_grid",
                       item: item.id,
                       price: item.price,
-                    })
-                  }
+                    });
+                    setCheckoutItem(item);
+                  }}
                 >
-                  {zh ? "立即购买 ↗" : "Order now ↗"}
-                </a>
+                  {zh ? "立即购买 →" : "Order now →"}
+                </button>
               )}
             </div>
           </article>
           );
         })}
       </div>
+      <ShopCheckoutModal
+        item={checkoutItem}
+        zh={zh}
+        slot="shop_grid"
+        onClose={() => setCheckoutItem(null)}
+      />
     </section>
   );
 }

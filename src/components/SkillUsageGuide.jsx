@@ -72,6 +72,7 @@ export function SkillUsageGuide({
   const zh = lang === "zh";
   const message = useFeedback();
   const [copiedKey, setCopiedKey] = useState("");
+  const [postCopyTip, setPostCopyTip] = useState(false);
   const [manual, setManual] = useState("");
   const [slotValues, setSlotValues] = useState({});
   const [installTab, setInstallTab] = useState("client");
@@ -82,6 +83,7 @@ export function SkillUsageGuide({
   useEffect(() => {
     setManual("");
     setInstallTab("client");
+    setPostCopyTip(false);
   }, [item?.repo]);
 
   const installation = installationFor(item);
@@ -154,6 +156,9 @@ export function SkillUsageGuide({
       await copyText(text);
       setManual("");
       setCopiedKey(key);
+      if (studioPreview && (key === "client-install" || key === "mirror-cmd")) {
+        setPostCopyTip(true);
+      }
       message.success(successMsg);
       window.setTimeout(() => {
         setCopiedKey((current) => (current === key ? "" : current));
@@ -547,6 +552,63 @@ export function SkillUsageGuide({
           )}
           {manual && <textarea readOnly data-clarity-mask="true" aria-label={zh ? "手动复制" : "Copy manually"}
             style={{width:"100%"}} value={manual} onFocus={e => e.target.select()} />}
+          {studioPreview && postCopyTip && !isReference && (
+            <div className="post-copy-coach" role="status" data-testid="post-copy-coach">
+              <div className="post-copy-coach-top">
+                <span className="post-copy-coach-text">
+                  <strong>{zh ? "✓ 指令已复制！" : "✓ Copied!"}</strong>{" "}
+                  {zh
+                    ? "粘贴到客户端即可安装。如缺稳定账号或卡在验证："
+                    : "Paste into your AI client. Need a stable account or setup fix?"}
+                </span>
+                <button
+                  type="button"
+                  className="post-copy-coach-close"
+                  aria-label={zh ? "关闭提示" : "Dismiss"}
+                  onClick={() => setPostCopyTip(false)}
+                >
+                  ×
+                </button>
+              </div>
+              <div className="post-copy-coach-actions">
+                {onOpenGuide && (
+                  <button
+                    type="button"
+                    className="post-copy-coach-btn"
+                    onClick={() => {
+                      const targetSlug =
+                        rechargePitch.platform === "claude-code"
+                          ? "claude-code-setup"
+                          : rechargePitch.platform === "codex"
+                            ? "codex-phone-verification-and-otp"
+                            : rechargePitch.platform === "gemini"
+                              ? "google-login-qr-verification"
+                              : "network-and-account-safety";
+                      trackEvent("click_post_copy_guide", { repo: item?.repo, targetSlug });
+                      onOpenGuide(targetSlug);
+                    }}
+                  >
+                    {zh ? "3 分钟排障指南" : "Setup guide"}
+                  </button>
+                )}
+                {onOpenShop && (
+                  <button
+                    type="button"
+                    className="post-copy-coach-btn is-primary"
+                    onClick={() => {
+                      trackEvent("click_post_copy_shop", {
+                        repo: item?.repo,
+                        platform: rechargePitch.platform,
+                      });
+                      onOpenShop(rechargePitch.platform);
+                    }}
+                  >
+                    {zh ? "正规个人号直充 / 成品号 →" : "Verified AI Plans →"}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
           {!isReference && (
             <div className="install-help-row">
               <SetupCheck key={item.repo} {...{item, zh, savedClient, clients, sample}} />

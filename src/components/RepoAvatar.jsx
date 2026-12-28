@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import { LOCAL_AVATARS } from "../localAvatars";
 
-// GitHub 作者头像：加载失败（离线、被墙、组织无头像）时回退为首字母方块
+// GitHub 作者头像：热门 66 位作者优先走同域本地轻图（零 GitHub 跨域阻塞），其余回退远程头像与首字母方块
 export function RepoAvatar({ owner = "", size = 40, className = "" }) {
   const [failed, setFailed] = useState(false);
   const letter = (owner.replace(/[^A-Za-z0-9]/g, "")[0] || owner[0] || "?").toUpperCase();
@@ -12,10 +13,15 @@ export function RepoAvatar({ owner = "", size = 40, className = "" }) {
       </span>
     );
   }
+  const ownerKey = owner.toLowerCase();
+  const baseUrl = import.meta.env?.BASE_URL || "/";
+  const src = LOCAL_AVATARS.has(ownerKey)
+    ? `${baseUrl}assets/avatars/${encodeURIComponent(ownerKey)}.jpg`
+    : `https://avatars.githubusercontent.com/${encodeURIComponent(owner)}?s=${size * 2}`;
   return (
     <img
       className={cls}
-      src={`https://avatars.githubusercontent.com/${encodeURIComponent(owner)}?s=${size * 2}`}
+      src={src}
       alt=""
       width={size}
       height={size}
