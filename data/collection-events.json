@@ -1,41 +1,6 @@
 [
   {
     "at": "2026-10-28T05:46:43Z",
-    "repo": "snl-ucsb/literature-survey-skill",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "spthole/coexistai",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "src-d/awesome-machine-learning-on-source-code",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "steven-jianhao-li/zotero-ai-butler",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "syntaxsmith/nature-writing-skill",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "synthetic-sciences/openscience",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "sysu-scc/sysu-thesis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
     "repo": "sysuselab/academic-writing-guide",
     "action": "added"
   },
@@ -5452,6 +5417,41 @@
   {
     "at": "2026-12-27T08:37:44Z",
     "repo": "firecrawl/firecrawl-mcp-server",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-28T09:39:26Z",
+    "repo": "dsadd4/agentfiguregallery",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-28T09:39:26Z",
+    "repo": "ye622065-hub/multi-agent-cooperative-academic-writing",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-28T09:39:26Z",
+    "repo": "mdbabumiamssm/llms-universal-life-science-and-clinical-skills-",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-28T09:39:26Z",
+    "repo": "haipingxu/social-science-claude-scholar",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-28T09:39:26Z",
+    "repo": "chizkiyahuohayon/cvpr-figure",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-28T09:39:26Z",
+    "repo": "yeshenpy/awesome-evolutionary-reinforcement-learning",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-28T09:39:26Z",
+    "repo": "insogao/a-stock-quark",
     "action": "added"
   }
 ]

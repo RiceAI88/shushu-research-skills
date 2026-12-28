@@ -6532,5 +6532,50 @@
     "source_sha": "6d37c42a54d4d29cbc003ac375f2d176177e32bb",
     "reviewed_at": "2026-12-27",
     "review_kind": "documentation_only"
+  },
+  "dsadd4/agentfiguregallery": {
+    "use_zh": "生物信息与组学：科研配图与数据可视化技能",
+    "use_en": "Bioinformatics and omics analysis",
+    "source_quote": "1. Spatial Transcriptomics (`2+3` Asymmetric 5-Panel Magazine Grid · 3 inspect rounds → `0 FIX / 0 WARN`) **Prompt** *(translated verbatim)*: *\"Using `AgentFigureGallery` and `~/.agentfiguregallery/LIVING_STYL…",
+    "source_url": "https://github.com/Dsadd4/AgentFigureGallery/blob/main/README.md",
+    "source_sha": "ba598c34ded33bc160979f7558baef419ebd61e4",
+    "reviewed_at": "2026-12-28",
+    "review_kind": "documentation_only"
+  },
+  "quzhiii/thesis-skills": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Deterministic thesis workflow tools for citation sync, format checks, review handoff, and pre-submission readiness.**",
+    "source_url": "https://github.com/quzhiii/thesis-skills/blob/main/README.md",
+    "source_sha": "0f9404f925bd20d14837a40a0df75c6b4f46229d",
+    "reviewed_at": "2026-12-28",
+    "review_kind": "documentation_only"
+  },
+  "chizkiyahuohayon/cvpr-figure": {
+    "use_zh": "人工智能与深度学习：学术汇报 PPT 制作、可编辑科研图表制作技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "The installer copies the skill, runs a self-test, and reports which optional converters it found. The project is CVPR-Figure, but the installed skill id is `cvpr-figure` in lowercase. Claude Code skill ids are…",
+    "source_url": "https://github.com/ChizkiyahuOhayon/CVPR-Figure/blob/main/README.md",
+    "source_sha": "ab4b3a82fe2445a29a9f0f047861f99eb9cd2d3f",
+    "reviewed_at": "2026-12-28",
+    "review_kind": "documentation_only"
+  },
+  "mdbabumiamssm/llms-universal-life-science-and-clinical-skills-": {
+    "use_zh": "面向单细胞转录组的科研辅助技能",
+    "use_en": "Bioinformatics and omics analysis; Clinical medical research",
+    "source_quote": "The repository supports translational research, clinical informatics, genomics, spatial and single-cell analysis, digital pathology, drug discovery, research automation, and modern agentic AI infrastructure. I…",
+    "source_url": "https://github.com/mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-/blob/main/README.md",
+    "source_sha": "f08000005da9c770e5b24e8b2fa724e385e208eb",
+    "reviewed_at": "2026-12-28",
+    "review_kind": "documentation_only"
+  },
+  "haipingxu/social-science-claude-scholar": {
+    "use_zh": "面向计量经济与因果推断的科研辅助技能",
+    "use_en": "Economics and econometric analysis; Political science and public policy",
+    "source_quote": "Built on Galaxy-Dawn/claude-scholar, extended with patterns from pedrohcgs/claude-code-my-workflow. Specialized for social science research: causal inference, paper writing, and replication workflows.",
+    "source_url": "https://github.com/HaipingXu/social-science-claude-scholar/blob/main/README.md",
+    "source_sha": "1bda6c5be9af628e6f6ebfdcc2f9b4a343549bb7",
+    "reviewed_at": "2026-12-28",
+    "review_kind": "documentation_only"
   }
 }

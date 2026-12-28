@@ -889,6 +889,11 @@
       "first_seen_at": "2026-11-22T07:41:21Z",
       "first_seen_is_baseline": false
     },
+    "chizkiyahuohayon/cvpr-figure": {
+      "first_seen_date": "2026-12-28",
+      "first_seen_at": "2026-12-28T10:19:18Z",
+      "first_seen_is_baseline": false
+    },
     "chrisblattman/claudeblattman": {
       "first_seen_date": "2026-10-30",
       "first_seen_at": "2026-10-30T02:03:55Z",
@@ -1389,6 +1394,11 @@
     "drpwchen/paper-review-and-digest": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
+      "first_seen_is_baseline": false
+    },
+    "dsadd4/agentfiguregallery": {
+      "first_seen_date": "2026-12-28",
+      "first_seen_at": "2026-12-28T10:19:18Z",
       "first_seen_is_baseline": false
     },
     "dsxiangli/decryptprompt": {
@@ -2033,6 +2043,11 @@
       "first_seen_at": "2026-11-01T09:32:53Z",
       "first_seen_is_baseline": false
     },
+    "haipingxu/social-science-claude-scholar": {
+      "first_seen_date": "2026-12-28",
+      "first_seen_at": "2026-12-28T10:19:18Z",
+      "first_seen_is_baseline": false
+    },
     "hajibabaie/combinatorial-optimization-skills": {
       "first_seen_date": "2026-12-27",
       "first_seen_at": "2026-12-27T09:17:57Z",
@@ -2373,6 +2388,11 @@
     "imnmv/clauder": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
+      "first_seen_is_baseline": false
+    },
+    "insogao/a-stock-quark": {
+      "first_seen_date": "2026-12-28",
+      "first_seen_at": "2026-12-28T10:19:18Z",
       "first_seen_is_baseline": false
     },
     "instadeepai/nucleotide-transformer": {
@@ -3306,6 +3326,11 @@
     },
     "maxwell2732/paper-replicate-agent-demo": {
       "first_seen_date": "2026-09-28",
+      "first_seen_is_baseline": false
+    },
+    "mdbabumiamssm/llms-universal-life-science-and-clinical-skills-": {
+      "first_seen_date": "2026-12-28",
+      "first_seen_at": "2026-12-28T10:19:18Z",
       "first_seen_is_baseline": false
     },
     "mdhewei/bioinfor-claw": {
@@ -5471,9 +5496,19 @@
       "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
+    "ye622065-hub/multi-agent-cooperative-academic-writing": {
+      "first_seen_date": "2026-12-28",
+      "first_seen_at": "2026-12-28T10:19:18Z",
+      "first_seen_is_baseline": false
+    },
     "yerbapage/awesome-repo-level-code-generation": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
+      "first_seen_is_baseline": false
+    },
+    "yeshenpy/awesome-evolutionary-reinforcement-learning": {
+      "first_seen_date": "2026-12-28",
+      "first_seen_at": "2026-12-28T10:19:18Z",
       "first_seen_is_baseline": false
     },
     "yeti-791/awesome-offensive-ai-agentic-landscape": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-27",
+  "reviewed_at": "2026-12-28",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6562,6 +6562,61 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-27",
+      "evidence": true
+    },
+    "dsadd4/agentfiguregallery": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-28",
+      "evidence": true
+    },
+    "quzhiii/thesis-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-28",
+      "evidence": true
+    },
+    "chizkiyahuohayon/cvpr-figure": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-28",
+      "evidence": true
+    },
+    "mdbabumiamssm/llms-universal-life-science-and-clinical-skills-": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics",
+        "clinical",
+        "pharmacy"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-28",
+      "evidence": true
+    },
+    "haipingxu/social-science-claude-scholar": {
+      "disciplines": [
+        "economics",
+        "law"
+      ],
+      "majors": [
+        "economics",
+        "politics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-28",
       "evidence": true
     }
   }
