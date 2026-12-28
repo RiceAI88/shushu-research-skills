@@ -2506,6 +2506,81 @@ html body .repository-drawer.studio-detail .output-case .drawer-visual-head {
   margin-bottom: 8px;
 }
 
+/* 终端命令与国内镜像 Tab：彻底统一为与「客户端自动装」一致的 #F6F6F7 无框平面风格 + 胶囊橙按钮 */
+html body .repository-drawer.studio-detail .install-method-toolbar {
+  min-height: 32px;
+}
+
+html body .repository-drawer.studio-detail .install-command-block:not(.client-install-strip) {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  box-shadow: none !important;
+  padding: 12px 14px !important;
+  overflow: hidden;
+}
+
+html body .repository-drawer.studio-detail .install-command-block:not(.client-install-strip) .install-command-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 0 10px 0 !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+}
+
+html body .repository-drawer.studio-detail .install-command-block:not(.client-install-strip) .install-command-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--v1-ink, #101010);
+}
+
+html body .repository-drawer.studio-detail .install-command-block:not(.client-install-strip) .ant-btn-primary {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+html body .repository-drawer.studio-detail .install-command-block:not(.client-install-strip) .install-command {
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--v1-bg, #ffffff) !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  color: var(--v1-ink, #101010) !important;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+html body .repository-drawer.studio-detail .installation-actions.installation-details {
+  gap: 6px;
+}
+
+html body .repository-drawer.studio-detail .installation-actions.installation-details .ant-space {
+  margin-top: 2px;
+}
+
+html body .repository-drawer.studio-detail .installation-actions.installation-details .ant-btn-link {
+  padding: 0 2px !important;
+  height: auto !important;
+  font-size: 12px !important;
+  color: var(--v1-muted, #66686c) !important;
+}
+
+html body .repository-drawer.studio-detail .installation-actions.installation-details .ant-btn-link:hover {
+  color: var(--v1-ink, #101010) !important;
+}
+
 html body .repository-drawer.studio-detail .usage-support-tip {
   margin-top: 12px;
 }
