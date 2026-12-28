@@ -536,7 +536,7 @@ export function SkillUsageGuide({
             style={{width:"100%"}} value={manual} onFocus={e => e.target.select()} />}
           {!isReference && (
             <div className="install-help-row">
-              {!studioPreview && <SetupCheck key={item.repo} {...{item, zh, savedClient, clients, sample}} />}
+              <SetupCheck key={item.repo} {...{item, zh, savedClient, clients, sample}} />
               {onOpenGuide && (
                 <button
                   type="button"

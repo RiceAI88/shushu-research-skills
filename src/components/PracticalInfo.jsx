@@ -51,15 +51,18 @@ export function SummaryText({ item, t, query = "", full = false, lang = "" }) {
       className={`practical-description${showCuratedZh ? " has-curated-use" : ""}`}
     >
       {showCuratedZh && (
-        <div
-          className="curated-use-line"
-          data-testid="card-cn-summary"
-          title={full ? undefined : curatedZh}
-        >
-          <SearchHighlight
-            text={query ? curatedZh : polishZhSpacing(curatedZh)}
-            query={query}
-          />
+        <div className={inlineOriginalToggle ? "curated-use-row-inline" : undefined}>
+          <div
+            className="curated-use-line"
+            data-testid="card-cn-summary"
+            title={full ? undefined : curatedZh}
+            style={inlineOriginalToggle ? { display: "inline" } : undefined}
+          >
+            <SearchHighlight
+              text={query ? curatedZh : polishZhSpacing(curatedZh)}
+              query={query}
+            />
+          </div>
           {inlineOriginalToggle && (
             <button
               type="button"
