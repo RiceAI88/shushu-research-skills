@@ -68,3 +68,43 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow (Bing / Search Engines)
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const host = "riceai985.cc";
+            const key = "f4a8c92e7b1d4e6093a5c8f12d6b47e9";
+            const keyLocation = `https://${host}/${key}.txt`;
+            // 等待 GitHub Pages CDN 生效密钥文件（最多 30 秒）
+            let keyReady = false;
+            for (let i = 0; i < 6; i++) {
+              try {
+                const check = await fetch(keyLocation);
+                if (check.ok && (await check.text()).trim() === key) {
+                  keyReady = true;
+                  break;
+                }
+              } catch {}
+              await new Promise((r) => setTimeout(r, 5000));
+            }
+            if (!keyReady) {
+              core.warning("IndexNow key file not propagated yet; skipping ping.");
+              return;
+            }
+            const smRes = await fetch(`https://${host}/sitemap.xml`);
+            if (!smRes.ok) {
+              core.warning(`Failed to fetch sitemap.xml: HTTP ${smRes.status}`);
+              return;
+            }
+            const xml = await smRes.text();
+            const urlList = [...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()))]
+              .filter((u) => u.startsWith(`https://${host}/`))
+              .slice(0, 10000);
+            const pushRes = await fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+              body: JSON.stringify({ host, key, keyLocation, urlList }),
+            });
+            core.info(`IndexNow submitted ${urlList.length} URLs -> HTTP ${pushRes.status}`);
