@@ -24,6 +24,22 @@ export function startAnalytics() {
   }
   const entryURL = location.pathname + (campaign.size ? "?" + campaign : "");
 
+  // 探测访客本地语言与东八区时区，用于区分「国内挂 VPN 的中文用户」与「真实海外/爬虫流量」
+  const primaryLang = String(navigator.language || "").slice(0, 16) || "unknown";
+  const isZhBrowser =
+    /^zh\b/i.test(primaryLang) ||
+    (Array.isArray(navigator.languages) && navigator.languages.some((l) => /^zh\b/i.test(String(l))));
+  let tzName = "";
+  try {
+    tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  } catch {
+    tzName = "";
+  }
+  const isUtc8 =
+    new Date().getTimezoneOffset() === -480 ||
+    /^Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Hong_Kong|Macau|Taipei)$/i.test(tzName);
+  const visitorOrigin = isZhBrowser || isUtc8 ? "cn_env" : "non_cn_env";
+
   // 1. Microsoft Clarity（录屏回放 + 点击/滚动热力图 + 转化事件标记）
   if (CLARITY_PROJECT_ID) {
     window.clarity =
@@ -32,6 +48,9 @@ export function startAnalytics() {
         (window.clarity.q = window.clarity.q || []).push(arguments);
       };
     window.clarity("set", "entry_url", entryURL);
+    window.clarity("set", "visitor_origin", visitorOrigin);
+    window.clarity("set", "browser_lang", primaryLang);
+    window.clarity("set", "tz_utc8", isUtc8 ? "yes" : "no");
     if (document.referrer) {
       window.clarity("set", "entry_referrer", new URL(document.referrer).origin);
     }
@@ -59,6 +78,13 @@ export function startAnalytics() {
             ck: LA_CK || LA_ID,
             autoTrack: true,
             hashMode: false,
+          });
+          // 上报访客本地语言与东八区标记，在 51LA 事件报表可无视 VPN 归属地统计真实中文环境访客
+          window.LA?.track?.("visitor_env", {
+            origin: visitorOrigin,
+            zh_browser: isZhBrowser ? "yes" : "no",
+            tz_utc8: isUtc8 ? "yes" : "no",
+            browser_lang: primaryLang,
           });
         } catch {
           /* 统计初始化异常绝不阻断正常浏览 */
