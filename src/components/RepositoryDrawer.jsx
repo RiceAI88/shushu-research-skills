@@ -234,21 +234,36 @@ export function RepositoryDrawer({
           }
         >
           <div className="drawer-alternatives-head">
-            <div className="drawer-alternatives-title-stack">
-              <span className="drawer-step-kicker">
-                {state.lang === "zh" ? "ALTERNATIVES · 同类工具" : "ALTERNATIVES"}
-              </span>
-              <h4>
-                {state.lang === "zh"
-                  ? "同类工具"
-                  : "Similar Verified Skills"}
-              </h4>
-            </div>
-            <span>
-              {state.lang === "zh"
-                ? "功能相近的其他开源 Skills"
-                : "Switch to another verified Skill for the same workflow"}
-            </span>
+            {studioPreview ? (
+              <div className="studio-step-heading">
+                <span className="studio-step-pill">
+                  {state.lang === "zh" ? "同类工具" : "SIMILAR"}
+                </span>
+                <h4 className="studio-step-title">
+                  {state.lang === "zh"
+                    ? "功能相近的其他开源 Skills"
+                    : "Similar Verified Skills"}
+                </h4>
+              </div>
+            ) : (
+              <>
+                <div className="drawer-alternatives-title-stack">
+                  <span className="drawer-step-kicker">
+                    {state.lang === "zh" ? "ALTERNATIVES · 同类工具" : "ALTERNATIVES"}
+                  </span>
+                  <h4>
+                    {state.lang === "zh"
+                      ? "同类工具"
+                      : "Similar Verified Skills"}
+                  </h4>
+                </div>
+                <span>
+                  {state.lang === "zh"
+                    ? "功能相近的其他开源 Skills"
+                    : "Switch to another verified Skill for the same workflow"}
+                </span>
+              </>
+            )}
           </div>
           <div className="drawer-alternatives-grid">
             {similarSkills.map(({ cand }) => (

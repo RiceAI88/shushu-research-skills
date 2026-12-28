@@ -5,6 +5,7 @@ import { trackEvent } from "../analytics";
 import { useFeedback } from "./FeedbackProvider";
 import { formatCompactCount } from "../practical";
 import { loadSubskillsCatalog, matchSubskillsForItem } from "../subskillsLoader";
+import { studioPreview } from "../palette";
 
 /**
  * 面向多技能合集仓库的子技能目录浏览器：支持毫秒级搜索、点选复制调用词与直达官方 SKILL.md
@@ -101,14 +102,27 @@ export function SubskillsExplorer({
     >
       <div className="subskills-header">
         <div className="subskills-title">
-          <span className="drawer-step-kicker">
-            {zh ? "SUB-SKILLS · 子技能目录" : "SUB-SKILLS · DIRECTORY"}
-          </span>
-          <strong>
-            {zh
-              ? `内含 ${totalCount} 个子技能`
-              : `Includes ${totalCount} sub-skills`}
-          </strong>
+          {studioPreview ? (
+            <div className="studio-step-heading">
+              <span className="studio-step-pill">SUB-SKILLS</span>
+              <strong className="studio-step-title">
+                {zh
+                  ? `内含 ${totalCount} 个子技能`
+                  : `Includes ${totalCount} sub-skills`}
+              </strong>
+            </div>
+          ) : (
+            <>
+              <span className="drawer-step-kicker">
+                {zh ? "SUB-SKILLS · 子技能目录" : "SUB-SKILLS · DIRECTORY"}
+              </span>
+              <strong>
+                {zh
+                  ? `内含 ${totalCount} 个子技能`
+                  : `Includes ${totalCount} sub-skills`}
+              </strong>
+            </>
+          )}
           <span>
             {zh ? "点名称一键复制专属调用词" : "Click any sub-skill to copy its prompt"}
           </span>

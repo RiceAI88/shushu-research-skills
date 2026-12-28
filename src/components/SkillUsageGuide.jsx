@@ -191,28 +191,8 @@ export function SkillUsageGuide({
         <OutputPreviewCard item={item} lang={lang} />
       )}
 
-      {/* Studio 模式：适用平台与环境门槛收成一行极简胶囊，砍掉占高度的 STEP 01 折叠块 */}
-      {studioPreview ? (
-        <div className="drawer-slim-env-row">
-          <PlatformTags item={item} t={t} maxVisible={4} />
-          {thresholds.length > 0 && (
-            <div
-              className="setup-threshold-strip"
-              data-testid="setup-thresholds"
-              aria-label={zh ? "环境与使用门槛提示" : "Setup threshold hints"}
-            >
-              {thresholds.map((badge) => (
-                <span
-                  key={badge.id}
-                  className={`threshold-pill threshold-${badge.tone}`}
-                >
-                  {badge.label}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      ) : (
+      {/* 非 Studio 模式保留运行环境折叠块；Studio 模式已移除效果图下方的平台胶囊行 */}
+      {!studioPreview && (
       <EnvironmentStep className="usage-step drawer-module-card">
         <EnvironmentHeading className="usage-step-header">
           <span className="usage-step-num" aria-hidden="true">
@@ -282,47 +262,77 @@ export function SkillUsageGuide({
 
       {/* 第 1 步（Studio） / 第 2 步（非 Studio）：执行安装 */}
       <div className="usage-step drawer-module-card">
-        <div className="usage-step-header">
-          <span className="usage-step-num" aria-hidden="true">
-            {studioPreview ? 1 : 2}
-          </span>
-          <div className="usage-step-title-stack">
-            <span className="drawer-step-kicker">
-              {isReference
-                ? zh ? "STEP 01 · 官方资料" : "STEP 01 · OFFICIAL DOCS"
-                : studioPreview
-                  ? zh ? "STEP 01 · 安装" : "STEP 01 · INSTALL"
-                  : zh ? "STEP 02 · 一键安装" : "STEP 02 · INSTALL"}
-            </span>
-            <h3>
-              {isReference
-                ? zh
-                  ? "查阅官方资料"
-                  : "Browse official resource"
-                : zh
-                  ? "安装到你的 AI Agent"
-                  : "Install into your AI Agent"}
+        {studioPreview ? (
+          <div className="usage-step-header is-studio-step">
+            <h3 className="studio-step-heading">
+              <span className="studio-step-pill">STEP 01</span>
+              <span className="studio-step-title">
+                {isReference
+                  ? zh
+                    ? "查阅官方资料"
+                    : "Browse official resource"
+                  : zh
+                    ? "安装到你的 AI Agent"
+                    : "Install into your AI Agent"}
+              </span>
             </h3>
+            {thresholds.length > 0 && (
+              <div
+                className="setup-threshold-strip"
+                data-testid="setup-thresholds"
+                aria-label={zh ? "环境与使用门槛提示" : "Setup threshold hints"}
+              >
+                {thresholds.map((badge) => (
+                  <span
+                    key={badge.id}
+                    className={`threshold-pill threshold-${badge.tone}`}
+                  >
+                    {badge.label}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
-          {/* 非 Studio 模式保留标题行徽标；Studio 模式环境胶囊已前置到顶部单行 */}
-          {!studioPreview && !isReference && rawCmd && <InstallationMode item={item} t={t} />}
-          {!studioPreview && thresholds.length > 0 && (
-            <div
-              className="setup-threshold-strip"
-              data-testid="setup-thresholds"
-              aria-label={zh ? "环境与使用门槛提示" : "Setup threshold hints"}
-            >
-              {thresholds.map((badge) => (
-                <span
-                  key={badge.id}
-                  className={`threshold-pill threshold-${badge.tone}`}
-                >
-                  {badge.label}
-                </span>
-              ))}
+        ) : (
+          <div className="usage-step-header">
+            <span className="usage-step-num" aria-hidden="true">
+              2
+            </span>
+            <div className="usage-step-title-stack">
+              <span className="drawer-step-kicker">
+                {isReference
+                  ? zh ? "STEP 01 · 官方资料" : "STEP 01 · OFFICIAL DOCS"
+                  : zh ? "STEP 02 · 一键安装" : "STEP 02 · INSTALL"}
+              </span>
+              <h3>
+                {isReference
+                  ? zh
+                    ? "查阅官方资料"
+                    : "Browse official resource"
+                  : zh
+                    ? "安装到你的 AI Agent"
+                    : "Install into your AI Agent"}
+              </h3>
             </div>
-          )}
-        </div>
+            {!isReference && rawCmd && <InstallationMode item={item} t={t} />}
+            {thresholds.length > 0 && (
+              <div
+                className="setup-threshold-strip"
+                data-testid="setup-thresholds"
+                aria-label={zh ? "环境与使用门槛提示" : "Setup threshold hints"}
+              >
+                {thresholds.map((badge) => (
+                  <span
+                    key={badge.id}
+                    className={`threshold-pill threshold-${badge.tone}`}
+                  >
+                    {badge.label}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
         <div className="usage-step-body">
           {!isReference && rawCmd ? (
             <div className="install-method-switcher">
@@ -585,24 +595,36 @@ export function SkillUsageGuide({
       {/* 第 2 步（Studio） / 第 3 步（非 Studio）：装完怎么用（直接可抄的提示词案例） */}
       {!isReference && (
         <div className="usage-step usage-step-highlight drawer-module-card">
-          <div className="usage-step-header">
-            <span className="usage-step-num" aria-hidden="true">
-              {studioPreview ? 2 : 3}
-            </span>
-            <div className="usage-step-title-stack">
-              <span className="drawer-step-kicker">
-                {studioPreview
-                  ? zh ? "STEP 02 · 开始使用" : "STEP 02 · QUICK PROMPT"
-                  : zh ? "STEP 03 · 使用示例" : "STEP 03 · QUICK PROMPT"}
-              </span>
-              <h3>
-                {zh
-                  ? "装好后，发送这段话开始使用"
-                  : "How to use: Prompt example"}
+          {studioPreview ? (
+            <div className="usage-step-header is-studio-step">
+              <h3 className="studio-step-heading">
+                <span className="studio-step-pill">STEP 02</span>
+                <span className="studio-step-title">
+                  {zh
+                    ? "装好后，发送这段话开始使用"
+                    : "How to use: Prompt example"}
+                </span>
               </h3>
+              <span className="usage-scenario-tag">{example.scenario}</span>
             </div>
-            <span className="usage-scenario-tag">{example.scenario}</span>
-          </div>
+          ) : (
+            <div className="usage-step-header">
+              <span className="usage-step-num" aria-hidden="true">
+                3
+              </span>
+              <div className="usage-step-title-stack">
+                <span className="drawer-step-kicker">
+                  {zh ? "STEP 03 · 使用示例" : "STEP 03 · QUICK PROMPT"}
+                </span>
+                <h3>
+                  {zh
+                    ? "装好后，发送这段话开始使用"
+                    : "How to use: Prompt example"}
+                </h3>
+              </div>
+              <span className="usage-scenario-tag">{example.scenario}</span>
+            </div>
+          )}
           <div className="usage-step-body">
             {!studioPreview && (
             <p className="usage-how-intro">

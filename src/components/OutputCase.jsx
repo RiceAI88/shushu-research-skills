@@ -205,9 +205,10 @@ export default function OutputCase({ sample, repo, zh }) {
                 ? `VERIFIED CASE · ${trust.short}`
                 : trust.short}
           </span>
-          <strong>{showingOfficial ? t(official.title) : t(merged.title)}</strong>
         </div>
-        <span className="usage-scenario-tag">{t(merged.label)}</span>
+        {!isOfficialOnly && (
+          <span className="usage-scenario-tag">{t(merged.label)}</span>
+        )}
       </div>
 
       {hasOfficial && !isOfficialOnly && (
@@ -307,12 +308,9 @@ export default function OutputCase({ sample, repo, zh }) {
       {paging}
 
       {showingOfficial ? (
-        <div className="case-slim-foot">
-          <div className="case-links">
-            <a href={official.sourceUrl} target="_blank" rel="noreferrer">
-              {zh ? "查看 GitHub 官方原图 ↗" : "Official source ↗"}
-            </a>
-            {!isOfficialOnly && (
+        !isOfficialOnly && (
+          <div className="case-slim-foot">
+            <div className="case-links">
               <button
                 type="button"
                 className="case-switch-back-link"
@@ -320,9 +318,9 @@ export default function OutputCase({ sample, repo, zh }) {
               >
                 {zh ? "切回实测与下载 →" : "Repro & downloads →"}
               </button>
-            )}
+            </div>
           </div>
-        </div>
+        )
       ) : (
         <div className="case-slim-foot">
           <div className="case-slim-bar">

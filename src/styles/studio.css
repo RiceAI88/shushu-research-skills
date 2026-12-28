@@ -2448,7 +2448,62 @@ html body .repository-drawer.studio-detail .usage-prompt-slot-hint {
 }
 
 html body .repository-drawer.studio-detail .usage-step {
+  margin-top: 18px;
+  margin-bottom: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--v1-line, #ececef);
+}
+
+html body .repository-drawer.studio-detail .subskills-explorer,
+html body .repository-drawer.studio-detail .drawer-alternatives {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--v1-line, #ececef);
+}
+
+html body .repository-drawer.studio-detail .usage-step-header.is-studio-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
   margin-bottom: 12px;
+}
+
+html body .repository-drawer.studio-detail .studio-step-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+}
+
+html body .repository-drawer.studio-detail .studio-step-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--v1-orange, #ff571a);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+html body .repository-drawer.studio-detail .studio-step-title {
+  color: #d94100;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+html body .repository-drawer.studio-detail .output-case .drawer-visual-head {
+  align-items: center;
+  margin-bottom: 8px;
 }
 
 html body .repository-drawer.studio-detail .usage-support-tip {
