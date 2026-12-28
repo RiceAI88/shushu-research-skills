@@ -2665,21 +2665,95 @@ html body .repository-drawer.studio-detail .post-copy-coach-btn.is-primary:hover
   background: #e04810;
 }
 
-/* 微信群弹窗：硬通货资料钩子与微信号一键复制兜底 */
-.community-perks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 12px;
+/* 微信群弹窗：PDF 资料封面临摹卡 + 裁剪白边紧凑二维码 + 微信号兜底 */
+.community-dialog {
+  width: min(410px, calc(100vw - 32px)) !important;
+  padding: 18px 20px 20px !important;
+  border-radius: 18px !important;
 }
-.community-perks span {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 87, 26, 0.09);
-  color: #c73b00;
+.community-gift-card {
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--v1-soft, #f6f6f7);
+  text-align: left;
+}
+.community-gift-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.community-gift-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--v1-orange, #ff571a);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.community-gift-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.community-gift-meta strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--v1-ink, #101010);
+}
+.community-gift-meta span {
   font-size: 11.5px;
+  color: #d94100;
   font-weight: 500;
+}
+.community-gift-toc {
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--v1-line, #e8e9ec);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.community-gift-toc li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--v1-muted, #55575c);
+}
+.community-gift-toc em {
+  font-style: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--v1-orange, #ff571a);
+  flex-shrink: 0;
+}
+.community-dialog .community-qr-stage {
+  max-height: 296px;
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+}
+.community-dialog .community-qr-stage img {
+  width: 238px;
+  height: auto;
+  object-fit: cover;
+  margin: -16px 0 -16px;
 }
 .community-wechat-fallback {
   margin-top: 8px;
@@ -2689,7 +2763,7 @@ html body .repository-drawer.studio-detail .post-copy-coach-btn.is-primary:hover
   border-radius: 999px;
   background: var(--v1-soft, #f6f6f7);
   color: var(--v1-ink, #101010);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease;

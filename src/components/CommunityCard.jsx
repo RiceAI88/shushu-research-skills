@@ -70,7 +70,7 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
   const zh = lang === "zh";
   const hasCustomQr = qrSrc !== qrImage;
   const qrExpired = !hasCustomQr && beijingDay() > COMMUNITY_QR_VALID_UNTIL;
-  const title = zh ? "各专业科研 Skills 交流群" : "Research Skills Community";
+  const title = zh ? "扫码进群 · 领 50 条科研 Prompt" : "Join & Get 50 Research Prompts";
   const loadingLabel = zh ? "正在加载群二维码…" : "Loading group QR code…";
   const modal = (
     <dialog
@@ -100,10 +100,32 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
           <CloseOutlined aria-hidden="true" />
         </button>
       </div>
-      <div className="community-perks">
-        <span>{zh ? "顶刊绘图 & 润色实测 Prompt 速查" : "Curated academic prompts"}</span>
-        <span>{zh ? "装机报错与扫码验证答疑" : "Setup & verification help"}</span>
-        <span>{zh ? "同专业科研工具交流" : "Peer research exchange"}</span>
+      <div className="community-gift-card">
+        <div className="community-gift-head">
+          <span className="community-gift-badge">PDF</span>
+          <div className="community-gift-meta">
+            <strong>
+              {zh
+                ? "《2026 顶刊绘图 & 论文去 AI 味 50 条实测 Prompt》"
+                : "2026 Top-Journal Figures & Academic Polish (50 Prompts)"}
+            </strong>
+            <span>{zh ? "PDF 电子版 · 进群看公告直接保存" : "Free PDF · Pinned in group notice"}</span>
+          </div>
+        </div>
+        <ul className="community-gift-toc">
+          <li>
+            <em>01</em>
+            <span>{zh ? "顶刊折线/柱状/SVG 架构图脚本指令（20 条）" : "Publication-ready figures & SVG diagrams (20)"}</span>
+          </li>
+          <li>
+            <em>02</em>
+            <span>{zh ? "论文去 AI 味、降重与审稿 Rebuttal 模板（20 条）" : "De-AI polishing & reviewer rebuttal templates (20)"}</span>
+          </li>
+          <li>
+            <em>03</em>
+            <span>{zh ? "文献综述对照矩阵 & Stata / R 三线表（10 条）" : "Literature matrices & Stata/R tables (10)"}</span>
+          </li>
+        </ul>
       </div>
       <div className={`community-qr-stage${imgLoaded ? " is-loaded" : " is-loading"}`}>
         {!imgLoaded && (
@@ -161,9 +183,9 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
             </>
           )
         ) : zh ? (
-          "微信扫码进群免费领资料，手机端可长按保存图片。"
+          "微信扫码进群，群公告直接领 PDF；手机端可长按保存图片。"
         ) : (
-          "Scan with WeChat to join, or save the image on your phone."
+          "Scan with WeChat to grab the PDF from group notice, or save the image on your phone."
         )}
       </p>
       <button
@@ -182,11 +204,11 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
       >
         {copiedWx
           ? zh
-            ? `已复制鼠鼠微信 ${SHUSHU_WECHAT} ✓（备注“进群”秒拉）`
+            ? `已复制鼠鼠微信 ${SHUSHU_WECHAT} ✓（备注“领手册”）`
             : `Copied WeChat ${SHUSHU_WECHAT} ✓`
           : zh
-            ? `扫码不便？点此复制鼠鼠微信：${SHUSHU_WECHAT}`
-            : `Can't scan? Copy WeChat ID: ${SHUSHU_WECHAT}`}
+            ? `复制鼠鼠微信：${SHUSHU_WECHAT}（备注“领手册”）`
+            : `Copy WeChat ID: ${SHUSHU_WECHAT}`}
       </button>
     </dialog>
   );
