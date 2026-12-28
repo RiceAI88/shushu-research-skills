@@ -414,7 +414,7 @@ export function SkillUsageGuide({
                   >
                     {copiedKey === "client-install"
                       ? zh
-                        ? "✓ 已复制"
+                        ? studioPreview ? "✓ 已复制" : "✓ 已复制口令"
                         : "✓ Copied"
                       : zh
                         ? "复制安装指令"
@@ -503,7 +503,6 @@ export function SkillUsageGuide({
                     type="primary"
                     className={`client-install-copy-btn${copiedKey === "client-install" ? " is-copied" : ""}`}
                     data-testid="copy-client-install"
-                    data-install={item?.repo}
                     onClick={() => {
                       trackEvent("copy_client_auto_install", { repo: item?.repo });
                       emitRechargeIntent({
@@ -522,7 +521,7 @@ export function SkillUsageGuide({
                   >
                     {copiedKey === "client-install"
                       ? zh
-                        ? "✓ 已复制"
+                        ? studioPreview ? "✓ 已复制" : "✓ 已复制口令"
                         : "✓ Copied"
                       : zh
                         ? "复制安装指令"
