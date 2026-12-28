@@ -1,3 +1,4 @@
+import { studioPreview } from "../palette";
 import { DisciplineEvidence } from "./DisciplineEvidence";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import installationDetails from "../../config/installation-details.json";
@@ -189,6 +190,7 @@ export function RepositoryDrawer({
           onSelectSubskill={setActiveSubskill}
         />
       )}
+      {!studioPreview && (
       <dl className="drawer-health drawer-overview-metrics drawer-module-card">
         <div>
           <dt>Stars</dt>
@@ -221,7 +223,8 @@ export function RepositoryDrawer({
           </dd>
         </div>
       </dl>
-      <DisciplineEvidence item={item} state={state} />
+      )}
+      {!studioPreview && <DisciplineEvidence item={item} state={state} />}
       {similarSkills.length > 0 && (
         <section
           className="drawer-alternatives"

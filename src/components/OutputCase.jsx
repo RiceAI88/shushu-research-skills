@@ -307,11 +307,10 @@ export default function OutputCase({ sample, repo, zh }) {
       {paging}
 
       {showingOfficial ? (
-        <>
-          <p className="case-result-summary">{t(official.caption)}</p>
+        <div className="case-slim-foot">
           <div className="case-links">
             <a href={official.sourceUrl} target="_blank" rel="noreferrer">
-              {zh ? "查看 GitHub 官方原图出处 ↗" : "View official image on GitHub ↗"}
+              {zh ? "查看 GitHub 官方原图 ↗" : "Official source ↗"}
             </a>
             {!isOfficialOnly && (
               <button
@@ -319,76 +318,40 @@ export default function OutputCase({ sample, repo, zh }) {
                 className="case-switch-back-link"
                 onClick={() => setSourceTab("verified")}
               >
-                {zh ? "切回复现示例与文件下载 →" : "Switch to repro & downloads →"}
+                {zh ? "切回实测与下载 →" : "Repro & downloads →"}
               </button>
             )}
           </div>
-        </>
+        </div>
       ) : (
-        <>
-          {currentNote && (
-            <div className="case-slide-note" data-testid="case-slide-note">
-              <span className="case-slide-note-label">
-                {zh ? `第 ${index + 1} 页配套讲稿` : `Slide ${index + 1} speaker note`}
-              </span>
-              <p>{currentNote}</p>
-            </div>
-          )}
-
-          <p className="case-result-summary">{t(merged.result)}</p>
-
-          {meta && (
-            <div className="case-meta-strip" data-testid="case-meta-strip">
-              <div className="case-meta-pills">
-                {meta.client && <span>{meta.client}</span>}
-                {meta.runtime && <span>{meta.runtime}</span>}
-                {meta.duration && <span>{t(meta.duration)}</span>}
-                {meta.cost && <span>{t(meta.cost)}</span>}
-              </div>
-              {meta.caveat && (
-                <div className="case-meta-caveat">
-                  {zh ? "注意：" : "Note: "}
-                  {t(meta.caveat)}
-                </div>
+        <div className="case-slim-foot">
+          <div className="case-slim-bar">
+            <div className="case-links">
+              <a download={output} href={download(output)}>
+                {zh ? "下载" : "Download"} {output.split(".").pop().toUpperCase()}
+              </a>
+              <a download={input} href={download(input)}>
+                {zh ? "原始输入" : "Input"} · {input.split(".").pop().toUpperCase()}
+              </a>
+              {script && (
+                <a download={script.replace(/\.txt$/, "")} href={download(script)}>
+                  {scriptLabel}
+                </a>
               )}
             </div>
-          )}
-
-          {promptText && (
-            <div className="case-prompt-box" data-testid="case-prompt-box">
-              <div className="case-prompt-head">
-                <span>{zh ? "本次实测完整指令（可直接复用）" : "Reproducible prompt"}</span>
-                <button
-                  type="button"
-                  className={`case-prompt-copy${copiedPrompt ? " is-copied" : ""}`}
-                  data-testid="copy-case-prompt"
-                  onClick={handleCopyPrompt}
-                >
-                  {copiedPrompt
-                    ? zh ? "已复制 ✓" : "Copied ✓"
-                    : zh ? "复制同款指令" : "Copy prompt"}
-                </button>
-              </div>
-              <p className="case-prompt-text">{promptText}</p>
-            </div>
-          )}
-
-          <div className="case-links">
-            <a download={output} href={download(output)}>
-              {zh ? "下载" : "Download"} {output.split(".").pop().toUpperCase()}
-            </a>
-            <a download={input} href={download(input)}>
-              {zh ? "原始输入" : "Input"} · {input.split(".").pop().toUpperCase()}
-            </a>
-            {script && (
-              <a download={script.replace(/\.txt$/, "")} href={download(script)}>
-                {scriptLabel}
-              </a>
-            )}
           </div>
 
-          <details>
-            <summary>{zh ? "论文来源与制作方法" : "Papers, procedure and version"}</summary>
+          <details className="case-slim-details">
+            <summary>{zh ? "复现详情与论文出处" : "Papers, procedure and version"}</summary>
+            {merged.result && <p className="case-result-summary">{t(merged.result)}</p>}
+            {currentNote && (
+              <div className="case-slide-note" data-testid="case-slide-note">
+                <span className="case-slide-note-label">
+                  {zh ? `第 ${index + 1} 页配套讲稿` : `Slide ${index + 1} speaker note`}
+                </span>
+                <p>{currentNote}</p>
+              </div>
+            )}
             <p>{t(merged.task)}</p>
             <div className="case-links">
               {isImageNetLocal ? (
@@ -429,7 +392,7 @@ export default function OutputCase({ sample, repo, zh }) {
             </a>{" "}
             · {merged.testedAt || "2026-12-25"} UTC
           </details>
-        </>
+        </div>
       )}
 
       <dialog

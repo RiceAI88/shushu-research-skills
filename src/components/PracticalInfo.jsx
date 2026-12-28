@@ -24,6 +24,10 @@ function polishZhSpacing(str) {
 }
 
 export function SummaryText({ item, t, query = "", full = false, lang = "" }) {
+  const [showOrig, setShowOrig] = React.useState(false);
+  React.useEffect(() => {
+    setShowOrig(false);
+  }, [item?.repo]);
   const rawDesc = item.description || "";
   const curatedZh = item.curated_use_zh || "";
   const showCuratedZh =
@@ -41,6 +45,7 @@ export function SummaryText({ item, t, query = "", full = false, lang = "" }) {
         />
       </p>
   );
+  const inlineOriginalToggle = Boolean(studioPreview && showCuratedZh && full && description);
   return (
     <div
       className={`practical-description${showCuratedZh ? " has-curated-use" : ""}`}
@@ -55,13 +60,20 @@ export function SummaryText({ item, t, query = "", full = false, lang = "" }) {
             text={query ? curatedZh : polishZhSpacing(curatedZh)}
             query={query}
           />
+          {inlineOriginalToggle && (
+            <button
+              type="button"
+              className="studio-original-inline-btn"
+              aria-expanded={showOrig}
+              onClick={() => setShowOrig((v) => !v)}
+            >
+              {showOrig ? "收起原文" : "原文 +"}
+            </button>
+          )}
         </div>
       )}
-      {studioPreview && showCuratedZh && full && description ? (
-        <details className="studio-original">
-          <summary>项目原文</summary>
-          {description}
-        </details>
+      {inlineOriginalToggle ? (
+        showOrig ? <div className="studio-original-expanded">{description}</div> : null
       ) : description}
     </div>
   );

@@ -191,7 +191,28 @@ export function SkillUsageGuide({
         <OutputPreviewCard item={item} lang={lang} />
       )}
 
-      {/* 第 1 步：准备 AI Agent 与运行环境 */}
+      {/* Studio 模式：适用平台与环境门槛收成一行极简胶囊，砍掉占高度的 STEP 01 折叠块 */}
+      {studioPreview ? (
+        <div className="drawer-slim-env-row">
+          <PlatformTags item={item} t={t} maxVisible={4} />
+          {thresholds.length > 0 && (
+            <div
+              className="setup-threshold-strip"
+              data-testid="setup-thresholds"
+              aria-label={zh ? "环境与使用门槛提示" : "Setup threshold hints"}
+            >
+              {thresholds.map((badge) => (
+                <span
+                  key={badge.id}
+                  className={`threshold-pill threshold-${badge.tone}`}
+                >
+                  {badge.label}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
       <EnvironmentStep className="usage-step drawer-module-card">
         <EnvironmentHeading className="usage-step-header">
           <span className="usage-step-num" aria-hidden="true">
@@ -257,18 +278,21 @@ export function SkillUsageGuide({
           )}
         </div>
       </EnvironmentStep>
+      )}
 
-      {/* 第 2 步：执行安装（三合一分段切换：客户端一句话 / 命令行 / 国内镜像） */}
+      {/* 第 1 步（Studio） / 第 2 步（非 Studio）：执行安装 */}
       <div className="usage-step drawer-module-card">
         <div className="usage-step-header">
           <span className="usage-step-num" aria-hidden="true">
-            2
+            {studioPreview ? 1 : 2}
           </span>
           <div className="usage-step-title-stack">
             <span className="drawer-step-kicker">
               {isReference
-                ? zh ? "STEP 02 · 官方资料" : "STEP 02 · OFFICIAL DOCS"
-                : zh ? "STEP 02 · 一键安装" : "STEP 02 · INSTALL"}
+                ? zh ? "STEP 01 · 官方资料" : "STEP 01 · OFFICIAL DOCS"
+                : studioPreview
+                  ? zh ? "STEP 01 · 安装" : "STEP 01 · INSTALL"
+                  : zh ? "STEP 02 · 一键安装" : "STEP 02 · INSTALL"}
             </span>
             <h3>
               {isReference
@@ -280,9 +304,9 @@ export function SkillUsageGuide({
                   : "Install into your AI Agent"}
             </h3>
           </div>
-          {/* 安装方式徽标常驻标题行：切换页签时不丢失「命令安装 / 需手动安装」等核验结论 */}
-          {!isReference && rawCmd && <InstallationMode item={item} t={t} />}
-          {thresholds.length > 0 && (
+          {/* 非 Studio 模式保留标题行徽标；Studio 模式环境胶囊已前置到顶部单行 */}
+          {!studioPreview && !isReference && rawCmd && <InstallationMode item={item} t={t} />}
+          {!studioPreview && thresholds.length > 0 && (
             <div
               className="setup-threshold-strip"
               data-testid="setup-thresholds"
@@ -352,10 +376,8 @@ export function SkillUsageGuide({
                         ? `粘贴到 ${clientName} 对话框`
                         : `Paste into ${clientName} chat`}
                     </strong>
-                    <span>
-                      {zh
-                        ? "让客户端按项目说明安装；执行前请确认目录与权限"
-                        : "Review the target folder and permissions before running."}
+                    <span className="client-install-prompt-preview" title={clientAutoInstallPrompt}>
+                      {clientAutoInstallPrompt}
                     </span>
                   </div>
                   <Button
@@ -375,17 +397,17 @@ export function SkillUsageGuide({
                         "client-install",
                         clientAutoInstallPrompt,
                         zh
-                          ? "已复制客户端安装口令，直接粘贴到 AI 客户端对话框发送即可"
+                          ? "已复制安装指令，直接粘贴到 AI 客户端对话框发送即可"
                           : "Client setup prompt copied—paste into your AI client chat",
                       );
                     }}
                   >
                     {copiedKey === "client-install"
                       ? zh
-                        ? "✓ 已复制口令"
+                        ? "✓ 已复制"
                         : "✓ Copied"
                       : zh
-                        ? "复制客户端口令"
+                        ? "复制安装指令"
                         : "Copy client prompt"}
                   </Button>
                 </div>
@@ -514,7 +536,7 @@ export function SkillUsageGuide({
             style={{width:"100%"}} value={manual} onFocus={e => e.target.select()} />}
           {!isReference && (
             <div className="install-help-row">
-              <SetupCheck key={item.repo} {...{item, zh, savedClient, clients, sample}} />
+              {!studioPreview && <SetupCheck key={item.repo} {...{item, zh, savedClient, clients, sample}} />}
               {onOpenGuide && (
                 <button
                   type="button"
@@ -557,82 +579,38 @@ export function SkillUsageGuide({
               )}
             </div>
           )}
-          {supportHints.needsAgentAccess && (
-            <div
-              className="usage-support-tip"
-              data-testid="drawer-recharge-tip"
-              data-platform={rechargePitch.platform}
-            >
-              <div className="usage-support-tip-main">
-                <span className="usage-support-tip-badge">{rechargePitch.badge}</span>
-                <strong>{rechargePitch.title}</strong>
-                <span>{rechargePitch.body}</span>
-              </div>
-              {onOpenShop ? (
-                <a
-                  className="usage-support-tip-cta"
-                  href="#section=shop"
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                      e.preventDefault();
-                      trackEvent("click_recharge", {
-                        slot: "drawer_install",
-                        platform: rechargePitch.platform,
-                        repo: item?.repo,
-                      });
-                      onOpenShop(rechargePitch.platform);
-                    }
-                  }}
-                >
-                  {zh ? "进 AI 商城选型 →" : "Open AI Shop →"}
-                </a>
-              ) : (
-                <a
-                  className="usage-support-tip-cta"
-                  href="https://catfk.com/shop/1991"
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("click_recharge", {
-                      slot: "drawer_install",
-                      platform: rechargePitch.platform,
-                      repo: item?.repo,
-                    })
-                  }
-                >
-                  {rechargePitch.cta}
-                </a>
-              )}
-            </div>
-          )}
         </div>
       </div>
 
-      {/* 第 3 步：装完怎么用（直接可抄的提示词案例） */}
+      {/* 第 2 步（Studio） / 第 3 步（非 Studio）：装完怎么用（直接可抄的提示词案例） */}
       {!isReference && (
         <div className="usage-step usage-step-highlight drawer-module-card">
           <div className="usage-step-header">
             <span className="usage-step-num" aria-hidden="true">
-              3
+              {studioPreview ? 2 : 3}
             </span>
             <div className="usage-step-title-stack">
               <span className="drawer-step-kicker">
-                {zh ? "STEP 03 · 使用示例" : "STEP 03 · QUICK PROMPT"}
+                {studioPreview
+                  ? zh ? "STEP 02 · 开始使用" : "STEP 02 · QUICK PROMPT"
+                  : zh ? "STEP 03 · 使用示例" : "STEP 03 · QUICK PROMPT"}
               </span>
               <h3>
                 {zh
-                  ? "装完怎么用：提示词案例"
+                  ? "装好后，发送这段话开始使用"
                   : "How to use: Prompt example"}
               </h3>
             </div>
             <span className="usage-scenario-tag">{example.scenario}</span>
           </div>
           <div className="usage-step-body">
+            {!studioPreview && (
             <p className="usage-how-intro">
               {zh
                 ? "打开你的 AI Agent 并进入论文或实验数据目录，直接发送下面这段话（把高亮【】替换成你的文件名或课题）："
                 : "Open your AI Agent in your paper or data folder and send the prompt below (replace highlighted [brackets] with your own files or topic):"}
             </p>
+            )}
             <div
               className="usage-prompt-card"
               data-testid="usage-prompt-example"
@@ -706,48 +684,108 @@ export function SkillUsageGuide({
                   (tok) => slotInputRefs.current[tok]?.focus(),
                 )}
               </p>
-              {editableSlots.length > 0 && (
-                <div className="usage-prompt-slots" data-testid="usage-prompt-slots">
-                  <span className="usage-prompt-slots-label">
-                    {zh ? "填入自动替换：" : "Fill to replace:"}
-                  </span>
-                  {editableSlots.map((slot) => (
-                    <input
-                      key={slot.token}
-                      ref={(el) => {
-                        slotInputRefs.current[slot.token] = el;
-                      }}
-                      type="text"
-                      className="prompt-slot-input"
-                      data-testid="prompt-slot-input"
-                      maxLength={100}
-                      value={slotValues[slot.token] || ""}
-                      placeholder={slot.inner}
-                      aria-label={slot.inner}
-                      onChange={(e) =>
-                        setSlotValues((prev) => ({
-                          ...prev,
-                          [slot.token]: e.target.value,
-                        }))
-                      }
-                    />
-                  ))}
-                  {hasFilledSlot && (
-                    <button
-                      type="button"
-                      className="prompt-slot-reset"
-                      onClick={() => setSlotValues({})}
-                    >
-                      {zh ? "清空" : "Reset"}
-                    </button>
+              {studioPreview ? (
+                editableSlots.length > 0 && (
+                  <p className="usage-prompt-slot-hint">
+                    {zh
+                      ? "提示：把高亮【】里的内容替换成你自己的文件名或课题即可"
+                      : "Replace highlighted [brackets] with your own file or topic."}
+                  </p>
+                )
+              ) : (
+                <>
+                  {editableSlots.length > 0 && (
+                    <div className="usage-prompt-slots" data-testid="usage-prompt-slots">
+                      <span className="usage-prompt-slots-label">
+                        {zh ? "填入自动替换：" : "Fill to replace:"}
+                      </span>
+                      {editableSlots.map((slot) => (
+                        <input
+                          key={slot.token}
+                          ref={(el) => {
+                            slotInputRefs.current[slot.token] = el;
+                          }}
+                          type="text"
+                          className="prompt-slot-input"
+                          data-testid="prompt-slot-input"
+                          maxLength={100}
+                          value={slotValues[slot.token] || ""}
+                          placeholder={slot.inner}
+                          aria-label={slot.inner}
+                          onChange={(e) =>
+                            setSlotValues((prev) => ({
+                              ...prev,
+                              [slot.token]: e.target.value,
+                            }))
+                          }
+                        />
+                      ))}
+                      {hasFilledSlot && (
+                        <button
+                          type="button"
+                          className="prompt-slot-reset"
+                          onClick={() => setSlotValues({})}
+                        >
+                          {zh ? "清空" : "Reset"}
+                        </button>
+                      )}
+                    </div>
                   )}
-                </div>
+                  <div className="usage-prompt-output">
+                    <strong>{zh ? "预期产出：" : "Expected output: "}</strong>
+                    <span>{example.output}</span>
+                  </div>
+                </>
               )}
-              <div className="usage-prompt-output">
-                <strong>{zh ? "预期产出：" : "Expected output: "}</strong>
-                <span>{example.output}</span>
-              </div>
             </div>
+            {supportHints.needsAgentAccess && (
+              <div
+                className="usage-support-tip"
+                data-testid="drawer-recharge-tip"
+                data-platform={rechargePitch.platform}
+              >
+                <div className="usage-support-tip-main">
+                  <span className="usage-support-tip-badge">{rechargePitch.badge}</span>
+                  <strong>{rechargePitch.title}</strong>
+                  <span>{rechargePitch.body}</span>
+                </div>
+                {onOpenShop ? (
+                  <a
+                    className="usage-support-tip-cta"
+                    href="#section=shop"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        trackEvent("click_recharge", {
+                          slot: "drawer_install",
+                          platform: rechargePitch.platform,
+                          repo: item?.repo,
+                        });
+                        onOpenShop(rechargePitch.platform);
+                      }
+                    }}
+                  >
+                    {zh ? "进 AI 商城选型 →" : "Open AI Shop →"}
+                  </a>
+                ) : (
+                  <a
+                    className="usage-support-tip-cta"
+                    href="https://catfk.com/shop/1991"
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("click_recharge", {
+                        slot: "drawer_install",
+                        platform: rechargePitch.platform,
+                        repo: item?.repo,
+                      })
+                    }
+                  >
+                    {rechargePitch.cta}
+                  </a>
+                )}
+              </div>
+            )}
             {supportHints.isPaperWritingFlow && (
               <div className="usage-zhi1ke-tip" data-testid="drawer-zhi1ke-tip">
                 <span>
