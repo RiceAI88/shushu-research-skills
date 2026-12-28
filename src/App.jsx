@@ -1233,11 +1233,26 @@ function Dashboard({ state, update, switchLang }) {
                   {state.lang === "zh" ? "← 返回发现" : "← Discover"}
                 </button>
                 <div className="catalog-compact-title-wrap">
-                  <h1 tabIndex={-1} className="catalog-compact-title">
-                    {state.query.trim() || visible.length !== scopeItems.length
-                      ? (state.lang === "zh" ? "搜索结果" : "Search results")
-                      : (state.lang === "zh" ? "全部科研 Skills" : "All Research Skills")}
-                  </h1>
+                  {(() => {
+                    const isSkillLanding = Boolean(selected && typeof location !== "undefined" && location.pathname.startsWith("/skills/"));
+                    const customTopicH1 =
+                      state.lang === "zh" &&
+                      typeof window !== "undefined" &&
+                      window.__ARS_CUSTOM_H1 &&
+                      typeof location !== "undefined" &&
+                      (/^\/(?:topics|disciplines)\//.test(location.pathname))
+                        ? window.__ARS_CUSTOM_H1
+                        : "";
+                    const HeadingTag = isSkillLanding ? "h2" : "h1";
+                    return (
+                      <HeadingTag tabIndex={-1} className="catalog-compact-title">
+                        {customTopicH1 ||
+                          (state.query.trim() || visible.length !== scopeItems.length
+                            ? (state.lang === "zh" ? "搜索结果" : "Search results")
+                            : (state.lang === "zh" ? "全部科研 Skills" : "All Research Skills"))}
+                      </HeadingTag>
+                    );
+                  })()}
                   <span className="catalog-compact-stats">
                     {state.query.trim() || visible.length !== scopeItems.length ? (
                       <b>{fmt(visible.length)} {state.lang === "zh" ? "款匹配" : "matches"}</b>

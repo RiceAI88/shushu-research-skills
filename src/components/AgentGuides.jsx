@@ -596,16 +596,22 @@ export default function AgentGuides({
                 )}
               </div>
               <h3>
-                <button
-                  type="button"
+                <a
+                  href={`/guides/${featured.slug}/`}
                   className="guides-post-title-btn"
+                  style={{ textDecoration: "none", color: "inherit" }}
                   onClick={(e) => {
-                    e.stopPropagation();
-                    onSelectSlug(featured.slug);
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onSelectSlug(featured.slug);
+                    } else {
+                      e.stopPropagation();
+                    }
                   }}
                 >
                   {featured.title}
-                </button>
+                </a>
               </h3>
               <p className="guides-post-summary">{featured.summary}</p>
               <div className="guides-post-foot">
@@ -668,16 +674,22 @@ export default function AgentGuides({
                   )}
                 </div>
                 <h3>
-                  <button
-                    type="button"
+                  <a
+                    href={`/guides/${post.slug}/`}
                     className="guides-post-title-btn"
+                    style={{ textDecoration: "none", color: "inherit" }}
                     onClick={(e) => {
-                      e.stopPropagation();
-                      onSelectSlug(post.slug);
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onSelectSlug(post.slug);
+                      } else {
+                        e.stopPropagation();
+                      }
                     }}
                   >
                     {post.title}
-                  </button>
+                  </a>
                 </h3>
                 <p className="guides-post-summary">{post.summary}</p>
                 <div className="guides-post-foot">

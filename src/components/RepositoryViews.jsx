@@ -350,9 +350,22 @@ export function RepositoryViews({
                         query={state.query}
                       />
                     </button>
-                    <span className="repository-owner">
+                    <a
+                      className="repository-owner"
+                      href={`/skills/${item.repo}/`}
+                      style={{ textDecoration: "none" }}
+                      onClick={(event) => {
+                        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0) {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          open(item);
+                        } else {
+                          event.stopPropagation();
+                        }
+                      }}
+                    >
                       {item.repo.split("/")[0]}
-                    </span>
+                    </a>
                   </div>
                   <div className="card-top">
                     <div className="card-rank-group">

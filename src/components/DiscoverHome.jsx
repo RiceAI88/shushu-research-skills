@@ -470,9 +470,20 @@ export default function DiscoverHome({
                   <div className="discover-card-header">
                     <div className="discover-card-heading">
                       <h3>
-                        <button type="button" className="discover-title-action">
+                        <a
+                          href={`/skills/${card.repo}/`}
+                          className="discover-title-action"
+                          style={{ textDecoration: "none", color: "inherit" }}
+                          onClick={(e) => {
+                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                              e.preventDefault();
+                            } else {
+                              e.stopPropagation();
+                            }
+                          }}
+                        >
                           {zh ? card.title_zh : card.title_en}
-                        </button>
+                        </a>
                       </h3>
                     </div>
                     <button
@@ -577,11 +588,17 @@ export default function DiscoverHome({
         </div>
         <div ref={guideGrid} className="discover-guides-grid">
           {STARTER_GUIDES_HOOK.map((g) => (
-            <button
+            <a
               key={g.slug}
-              type="button"
+              href={`/guides/${g.slug}/`}
               className="discover-guide-card"
-              onClick={() => onOpenGuide(g.slug)}
+              style={{ textDecoration: "none", color: "inherit" }}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  onOpenGuide(g.slug);
+                }
+              }}
             >
               <div className="discover-guide-thumb">
                 {loadCovers && <img src={g.cover} alt="" decoding="async" />}
@@ -594,7 +611,7 @@ export default function DiscoverHome({
                 <strong>{zh ? g.title_zh : g.title_en}</strong>
                 <p>{zh ? g.desc_zh : g.desc_en}</p>
               </div>
-            </button>
+            </a>
           ))}
         </div>
       </section>

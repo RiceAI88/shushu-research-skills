@@ -167,14 +167,25 @@ export function RepositoryDrawerDialog({
             </div>
             <div className="drawer-title-bar">
               {studioPreview && <ProjectIcon repo={activeItem.repo} />}
-              <span className="drawer-repo">
-                <span className="drawer-repo-owner">
-                  {activeItem.repo.split("/")[0]}{!studioPreview && "/"}
-                </span>
-                <strong className="drawer-repo-name">
-                  {activeItem.repo.split("/").slice(1).join("/")}
-                </strong>
-              </span>
+              {(() => {
+                const isSkillLanding =
+                  typeof location !== "undefined" &&
+                  location.pathname.startsWith("/skills/");
+                const RepoHeading = isSkillLanding ? "h1" : "span";
+                return (
+                  <RepoHeading
+                    className="drawer-repo"
+                    style={isSkillLanding ? { margin: 0, fontSize: "inherit", fontWeight: "inherit" } : undefined}
+                  >
+                    <span className="drawer-repo-owner">
+                      {activeItem.repo.split("/")[0]}{!studioPreview && "/"}
+                    </span>
+                    <strong className="drawer-repo-name">
+                      {activeItem.repo.split("/").slice(1).join("/")}
+                    </strong>
+                  </RepoHeading>
+                );
+              })()}
             </div>
           </div>
         ) : (

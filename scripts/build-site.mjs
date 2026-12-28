@@ -376,7 +376,7 @@ for (const page of landingPages) {
       `<noscript><section><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.description)}</p><ol>${listHtml}</ol><nav aria-label="全站科研专题导航"><p><a href="/">返回科研鼠鼠 · Skills 导航站总榜</a> · ${crossNavLinks}</p></nav></section></noscript>`,
   );
 
-  const bootScript = `<script>window.__ARS_INITIAL_HASH=${JSON.stringify(page.initialHash)};window.__ARS_CUSTOM_TITLE=${JSON.stringify(page.title)};</script>`;
+  const bootScript = `<script>window.__ARS_INITIAL_HASH=${JSON.stringify(page.initialHash)};window.__ARS_CUSTOM_TITLE=${JSON.stringify(page.title)};window.__ARS_CUSTOM_H1=${JSON.stringify(page.h1)};</script>`;
   html = html.replace(
     /(<script\b[^>]*\bsrc="\/data\/rankings\.js)/,
     `${bootScript}\n    $1`,
@@ -395,10 +395,10 @@ for (const page of landingPages) {
 }
 console.log(`Generated ${landingPages.length} static SEO discipline & topic landing pages.`);
 
-// 为全部已验证 Skill（上限 600）生成独立静态 SEO 落地页 (/skills/<owner>/<repo>/)，承接长尾名称检索并打通站内内链闭环
+// 为全部已验证 Skill（上限 1200）生成独立静态 SEO 落地页 (/skills/<owner>/<repo>/)，覆盖全站已收录项目避免末尾页面被挤出报 404
 const seoSkillItems = ranking.items
   .filter((item) => hasStaticSkillPage(item))
-  .slice(0, 600);
+  .slice(0, 1200);
 
 for (let idx = 0; idx < seoSkillItems.length; idx++) {
   const item = seoSkillItems[idx];
@@ -528,13 +528,19 @@ for (const gf of guideFiles) {
 }
 guideEntries.sort((a, b) => a.order - b.order);
 
-const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash, h1, bodyText }) => {
+const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash, h1, bodyText, updated, isArticle = false }) => {
   let html = await readFile("dist/index.html", "utf8");
   const canonicalUrl = `${SITE_ORIGIN}/${outSubdir ? `${outSubdir}/` : ""}`;
+  // 清除继承自首页的根路径 hreflang，防止教程页把中文权重指回首页
+  html = html.replace(/\s*<link\b[^>]*\bhreflang="[^"]+"[^>]*>/g, "");
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(pageTitle)}</title>`);
   html = html.replace(
     /<meta\b[^>]*\bname="description"[^>]*>/,
     `<meta name="description" content="${escapeHtml(pageDesc)}" />`,
+  );
+  html = html.replace(
+    /<meta\b[^>]*\bname="keywords"[^>]*>/,
+    `<meta name="keywords" content="${escapeHtml(`${h1}, Claude Code, Codex, Antigravity, 科研 AI 排障, 科研鼠鼠`)}" />`,
   );
   html = html.replace(
     /<link\b[^>]*\brel="canonical"[^>]*>/,
@@ -552,6 +558,32 @@ const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash,
     /<meta\b[^>]*\bproperty="og:description"[^>]*>/,
     `<meta property="og:description" content="${escapeHtml(pageDesc)}" />`,
   );
+  html = html.replace(
+    /<meta\b[^>]*\bname="twitter:title"[^>]*>/,
+    `<meta name="twitter:title" content="${escapeHtml(pageTitle)}" />`,
+  );
+  html = html.replace(
+    /<meta\b[^>]*\bname="twitter:description"[^>]*>/,
+    `<meta name="twitter:description" content="${escapeHtml(pageDesc)}" />`,
+  );
+  if (isArticle) {
+    const articleSchema = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: h1,
+      description: pageDesc,
+      url: canonicalUrl,
+      inLanguage: "zh-CN",
+      dateModified: updated || String(ranking.metadata?.generated_at || "").slice(0, 10) || "2026-12-28",
+      author: { "@type": "Organization", name: "科研鼠鼠" },
+      publisher: { "@type": "Organization", name: "科研鼠鼠 · Skills 导航站", url: SITE_ORIGIN },
+    };
+    const articleJson = JSON.stringify(articleSchema).replace(/</g, "\\u003c");
+    html = html.replace(
+      /(<script type="application\/ld\+json" id="ld-json">)[\s\S]*?(<\/script>)/,
+      (_, open, close) => open + articleJson + close,
+    );
+  }
   const guideNav = guideEntries
     .map((g) => `<li><a href="/guides/${escapeHtml(g.slug)}/">${escapeHtml(g.title)}</a></li>`)
     .join("");
@@ -568,20 +600,22 @@ const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash,
 
 await renderGuideSeoPage({
   outSubdir: "guides",
-  pageTitle: "科研 AI 新手指南：外网避坑、GitHub 入门与客户端装机｜科研鼠鼠导航站",
-  pageDesc: "面向本硕博科研人员，详解外网防封与 TUN 代理设置、GitHub 零代码入门，以及 Google Antigravity、Claude Code、Codex 与 Cursor 的装机与 Skills 挂载实战。",
+  pageTitle: "科研 AI 新手排障：外网防封、接码验证与客户端装机｜科研鼠鼠导航站",
+  pageDesc: "面向高校师生，详解外网防封与 TUN 代理设置、GitHub 入门，以及 Google Antigravity、Claude Code、Codex 与 Cursor 的装机与常见报错排查。",
   initialHash: "#section=guides",
-  h1: "科研 AI 新手指南：外网、GitHub 与客户端装机专栏",
+  h1: "科研 AI 新手排障：外网、验证与客户端装机指南",
   bodyText: guideEntries.map((g) => `${g.title}：${g.summary || ""}`).join("\n"),
 });
 for (const g of guideEntries) {
   await renderGuideSeoPage({
     outSubdir: `guides/${g.slug}`,
-    pageTitle: `${g.title}｜科研鼠鼠新手指南`,
+    pageTitle: `${g.title}｜科研鼠鼠新手排障`,
     pageDesc: g.summary || g.title,
     initialHash: `#section=guides&guide=${encodeURIComponent(g.slug)}`,
     h1: g.title,
     bodyText: g.body,
+    updated: g.updated,
+    isArticle: true,
   });
 }
 console.log(`Generated ${guideEntries.length + 1} static SEO Agent guide pages.`);
