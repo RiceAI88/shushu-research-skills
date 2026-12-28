@@ -2581,6 +2581,24 @@ html body .repository-drawer.studio-detail .installation-actions.installation-de
   color: var(--v1-ink, #101010) !important;
 }
 
+/* 同类工具对比按钮：去旧版细灰方框，统一为无框 #F6F6F7 胶囊 */
+html body .repository-drawer.studio-detail .drawer-alt-pk {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-muted, #55575c) !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: background-color 160ms ease, color 160ms ease !important;
+}
+
+html body .repository-drawer.studio-detail .drawer-alt-pk:hover {
+  background: var(--v1-soft-hover, #ececee) !important;
+  color: var(--v1-ink, #101010) !important;
+}
+
 html body .repository-drawer.studio-detail .usage-support-tip {
   margin-top: 12px;
 }

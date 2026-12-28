@@ -487,21 +487,23 @@ export function SkillUsageGuide({
                 </div>
               )}
               {!isReference && (
-                <div className="client-install-strip" data-testid="client-auto-install">
+                <div className="client-install-strip install-command-block" data-testid="client-auto-install">
                   <div className="client-install-copy-meta">
                     <strong>
-                      {zh ? "客户端一句话自动装（推荐新手）" : "One-click AI Client setup"}
-                    </strong>
-                    <span>
                       {zh
-                        ? `粘贴到 ${clientName} 对话框，让 AI 自动拉取配置`
-                        : `Paste into ${clientName} chat for automatic setup`}
+                        ? `粘贴到 ${clientName} 对话框`
+                        : `Paste into ${clientName} chat`}
+                    </strong>
+                    <span className="client-install-prompt-preview" title={clientAutoInstallPrompt}>
+                      {clientAutoInstallPrompt}
                     </span>
                   </div>
-                  <button
-                    type="button"
+                  <Button
+                    size="small"
+                    type="primary"
                     className={`client-install-copy-btn${copiedKey === "client-install" ? " is-copied" : ""}`}
                     data-testid="copy-client-install"
+                    data-install={item?.repo}
                     onClick={() => {
                       trackEvent("copy_client_auto_install", { repo: item?.repo });
                       emitRechargeIntent({
@@ -513,33 +515,35 @@ export function SkillUsageGuide({
                         "client-install",
                         clientAutoInstallPrompt,
                         zh
-                          ? "已复制客户端安装口令，直接粘贴到 AI 客户端对话框发送即可"
+                          ? "已复制安装指令，直接粘贴到 AI 客户端对话框发送即可"
                           : "Client setup prompt copied—paste into your AI client chat",
                       );
                     }}
                   >
                     {copiedKey === "client-install"
                       ? zh
-                        ? "✓ 已复制口令"
+                        ? "✓ 已复制"
                         : "✓ Copied"
                       : zh
-                        ? "复制客户端口令"
+                        ? "复制安装指令"
                         : "Copy client prompt"}
-                  </button>
+                  </Button>
                 </div>
               )}
-              {!installation.command && (
+              {(!studioPreview || isReference) && !installation.command && (
                 <p className="install-doc-concise">
                   {location.hint}
                 </p>
               )}
-              <InstallationActions
-                item={item}
-                lang={lang}
-                t={t}
-                details
-                hideExtras
-              />
+              {(!studioPreview || isReference) && (
+                <InstallationActions
+                  item={item}
+                  lang={lang}
+                  t={t}
+                  details
+                  hideExtras
+                />
+              )}
             </>
           )}
           {manual && <textarea readOnly data-clarity-mask="true" aria-label={zh ? "手动复制" : "Copy manually"}
@@ -703,7 +707,7 @@ export function SkillUsageGuide({
                   example.prompt,
                   editableTokenSet,
                   slotValues,
-                  (tok) => slotInputRefs.current[tok]?.focus(),
+                  studioPreview ? null : (tok) => slotInputRefs.current[tok]?.focus(),
                 )}
               </p>
               {studioPreview ? (
