@@ -91,7 +91,7 @@ test.describe("metadata works without running application JavaScript", () => {
       const title=lang==="zh" ? brand + "｜大学生与研究生科研工具" : brand;
       await expect(page).toHaveTitle(title);
       await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", brand);
-      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',lang==="zh"?/面向本科生与研究生，按专业和科研任务/:/undergraduate and postgraduate students by discipline and research task/);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',lang==="zh"?/按专业与论文环节查找文献检索/:/undergraduate and postgraduate students by discipline and research task/);
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content',title);
       await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content',title);
       const filename="og-cover" + (lang === "en" ? "-en" : "") + ".png";
