@@ -90,11 +90,11 @@
   background: var(--v1-soft-hover, #ececee);
 }
 
-/* 右侧装机排障自助台（信任背书） */
+/* 右侧装机排障自助台（信任背书，无框平面） */
 .shop-workbench-card {
   border-radius: 18px;
-  background: #f7f7f9;
-  box-shadow: inset 0 0 0 1px rgba(16, 16, 18, 0.05);
+  background: var(--v1-soft, #f6f6f7);
+  box-shadow: none;
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -102,7 +102,7 @@
 }
 [data-theme="dark"] .shop-workbench-card {
   background: #17181c;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  box-shadow: none;
 }
 .shop-wb-head {
   display: flex;
@@ -127,26 +127,26 @@
   border: 0;
   border-radius: 12px;
   background: var(--v1-bg, #ffffff);
-  box-shadow: 0 1px 2px rgba(16, 16, 18, 0.025), inset 0 0 0 1px rgba(16, 16, 18, 0.05);
+  box-shadow: none;
   padding: 12px 14px;
   text-align: left;
   display: flex;
   flex-direction: column;
   gap: 3px;
   cursor: pointer;
-  transition: background-color 180ms ease, box-shadow 180ms ease;
+  transition: background-color 180ms ease;
 }
 .shop-wb-item:hover {
-  background: #ffffff;
-  box-shadow: 0 6px 16px -8px rgba(16, 16, 18, 0.08), inset 0 0 0 1px rgba(16, 16, 18, 0.11);
+  background: var(--v1-soft-hover, #ececee);
+  box-shadow: none;
 }
 [data-theme="dark"] .shop-wb-item {
   background: #1e1f25;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  box-shadow: none;
 }
 [data-theme="dark"] .shop-wb-item:hover {
   background: #25262e;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 .shop-wb-item strong {
   font-size: 13px;
@@ -225,7 +225,7 @@
   color: var(--v1-muted, #66686c);
 }
 
-/* 商品选品网格：主推旗舰卡（纯白高对比 + 信号橙顶边）与常规卡（浅灰光学细边）分层陈列 */
+/* 商品选品网格：全零描边无框平面，第 1 位爆款用柔和暖底 + 信号橙主按钮区分主次 */
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -234,56 +234,41 @@
 .shop-card {
   position: relative;
   border-radius: 16px;
-  background: #f8f8fa;
-  box-shadow: inset 0 0 0 1px rgba(16, 16, 18, 0.05);
+  background: var(--v1-soft, #f6f6f7);
+  box-shadow: none;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: background-color 180ms ease, box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 180ms ease;
 }
 .shop-card:hover {
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(16, 16, 18, 0.11), 0 12px 28px -12px rgba(16, 16, 18, 0.08);
-}
-.shop-card.is-featured {
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(16, 16, 18, 0.08), 0 8px 24px -12px rgba(16, 16, 18, 0.06);
-}
-.shop-card.is-featured:hover {
-  box-shadow: inset 0 0 0 1px rgba(16, 16, 18, 0.15), 0 14px 32px -12px rgba(16, 16, 18, 0.1);
+  background: var(--v1-soft-hover, #ececee);
+  box-shadow: none;
 }
 .shop-card.is-flagship {
-  background: linear-gradient(180deg, #fffaf6 0%, #ffffff 42%);
-  box-shadow:
-    inset 0 2px 0 var(--v1-orange, #ff571a),
-    inset 0 0 0 1px rgba(255, 87, 26, 0.24),
-    0 12px 30px -12px rgba(255, 87, 26, 0.12);
+  background: #fff6f1;
+  box-shadow: none;
 }
 .shop-card.is-flagship:hover {
-  box-shadow:
-    inset 0 2px 0 var(--v1-orange, #ff571a),
-    inset 0 0 0 1px rgba(255, 87, 26, 0.36),
-    0 16px 36px -12px rgba(255, 87, 26, 0.16);
+  background: #ffefe7;
+  box-shadow: none;
 }
 [data-theme="dark"] .shop-card {
-  background: #16171b;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.065);
+  background: #17181c;
+  box-shadow: none;
 }
 [data-theme="dark"] .shop-card:hover {
-  background: #1b1c22;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 14px 32px -12px rgba(0, 0, 0, 0.55);
-}
-[data-theme="dark"] .shop-card.is-featured {
-  background: #1b1c22;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  background: #1f2026;
+  box-shadow: none;
 }
 [data-theme="dark"] .shop-card.is-flagship {
-  background: linear-gradient(180deg, #231b18 0%, #1b1c22 46%);
-  box-shadow:
-    inset 0 2px 0 #ff6b35,
-    inset 0 0 0 1px rgba(255, 107, 53, 0.28),
-    0 16px 34px -12px rgba(0, 0, 0, 0.65);
+  background: #231b18;
+  box-shadow: none;
+}
+[data-theme="dark"] .shop-card.is-flagship:hover {
+  background: #2a201c;
+  box-shadow: none;
 }
 .shop-card-top {
   display: flex;
@@ -346,15 +331,10 @@
   padding: 3px 9px;
   border-radius: 999px;
   background: var(--v1-bg, #ffffff);
-  box-shadow: inset 0 0 0 1px rgba(16, 16, 18, 0.045);
+  box-shadow: none;
   color: var(--v1-body, #242424);
 }
-.shop-card.is-featured .shop-card-specs span {
-  background: #f5f5f7;
-  box-shadow: none;
-}
-[data-theme="dark"] .shop-card-specs span,
-[data-theme="dark"] .shop-card.is-featured .shop-card-specs span {
+[data-theme="dark"] .shop-card-specs span {
   background: rgba(255, 255, 255, 0.07);
   box-shadow: none;
   color: #e4e4e7;
