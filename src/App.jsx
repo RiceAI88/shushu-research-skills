@@ -20,6 +20,7 @@ import React, {
   lazy,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -533,6 +534,39 @@ function Dashboard({ state, update, switchLang }) {
   const [botInitialQuery, setBotInitialQuery] = useState("");
   const [communityRequested, setCommunityRequested] = useState(false);
   const [sideGiftDismissed, setSideGiftDismissed] = useState(false);
+  // 顶栏 5 大主导航「水银滑珠」弹性滑动测量（零额外依赖，严守首屏 JS 体积预算）
+  const navTabsRef = useRef(null);
+  const [navDot, setNavDot] = useState({ x: 0, ready: false, moving: false });
+  const activeNavKey = studioPreview && state.section === "ranking" ? "discover" : state.section;
+
+  useLayoutEffect(() => {
+    if (!studioPreview) return undefined;
+    const box = navTabsRef.current;
+    if (!box) return undefined;
+    const measure = (animateStretch = false) => {
+      const activeBtn = box.querySelector('[aria-selected="true"]');
+      if (!activeBtn) {
+        setNavDot((prev) => (prev.ready ? { ...prev, ready: false } : prev));
+        return;
+      }
+      const nextX = activeBtn.offsetLeft + activeBtn.offsetWidth / 2;
+      setNavDot((prev) => ({
+        x: nextX,
+        ready: true,
+        moving: animateStretch && prev.ready && Math.abs(prev.x - nextX) > 4,
+      }));
+    };
+    measure(true);
+    const stretchTimer = window.setTimeout(() => {
+      setNavDot((prev) => (prev.moving ? { ...prev, moving: false } : prev));
+    }, 220);
+    const onResize = () => measure(false);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.clearTimeout(stretchTimer);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [activeNavKey, state.lang]);
   // 统一打开科研交流群二维码弹窗（顶部公告条与超宽屏侧栏共用）
   const openCommunity = (slot = "top_notice") => {
     preloadCommunityQr();
@@ -954,11 +988,19 @@ function Dashboard({ state, update, switchLang }) {
           <div id="site-nav-menu" className="nav-actions">
             <div className="nav-primary-group">
               <div
-                className={`page-tabs nav-page-tabs${studioPreview ? " is-four-tabs" : ""}`}
+                ref={navTabsRef}
+                className={`page-tabs nav-page-tabs${studioPreview ? " is-four-tabs has-mercury-dot" : ""}`}
                 data-section={state.section}
                 role="tablist"
                 aria-label={t("pageViews")}
               >
+                {studioPreview && navDot.ready && (
+                  <span
+                    className={`nav-mercury-dot${navDot.moving ? " is-stretching" : ""}`}
+                    style={{ transform: `translate3d(${navDot.x}px, 0, 0)` }}
+                    aria-hidden="true"
+                  />
+                )}
                 {(studioPreview
                   ? ["discover", "showcase", "workflow", "leaderboard", "guides"]
                   : ["ranking", "insights", "guides"]

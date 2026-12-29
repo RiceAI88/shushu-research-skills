@@ -50,6 +50,58 @@ const WORKFLOW_CHAINS = {
   "bio-med": "pubmed → scanpy → prism-stats → meta",
 };
 
+// 首页 12 张精选成果卡悬停浮现的真实 Prompt 预览（轻量内联，不增加首屏体积）
+const FEATURED_PROMPTS = {
+  "imbad0202/academic-research-skills": [
+    "读取这批 PDF 论文，按研究方法、数据集、指标与裁剪协议生成文献对照表",
+    "Compare these PDFs by method, dataset, metric, and crop protocol into a matrix",
+  ],
+  "chenliu-1996/figures4papers": [
+    "读取实验 CSV，按 Nature 单栏规范绘制双子图并导出矢量 PDF",
+    "Plot a Nature-ready dual-panel vector PDF from the experiment CSV",
+  ],
+  "ningzimu/codex-ppt-skill": [
+    "将核心实验图表与结论组装成带演讲备注的组会答辩 PPT",
+    "Turn key figures and findings into a lab-meeting PPTX with speaker notes",
+  ],
+  "aiscientists-dev/academic-humanizer": [
+    "逐句清理这段英文草稿里的 AI 套话，保留全部实证数值与引用编号",
+    "Strip LLM clichés from this draft while keeping every number and citation intact",
+  ],
+  "brycewang-stanford/Auto-Empirical-Research-Skills": [
+    "用 Stata 跑基准回归与双向固定效应，导出标准三线表",
+    "Run baseline OLS and TWFE regressions in Stata and export a 3-line table",
+  ],
+  "edwardxlai/easyread": [
+    "对这篇英文 PDF 做逐段双语精读，高亮创新点与公式推导",
+    "Generate a bilingual side-by-side reading guide with formula annotations",
+  ],
+  "dwzhu-pku/PaperBanana": [
+    "根据论文方法章节草稿，生成可编辑矢量 SVG 模型架构图",
+    "Generate an editable SVG architecture diagram from the Methods section",
+  ],
+  "wanshuiyin/Auto-claude-code-research-in-sleep": [
+    "审计实验代码依赖，固定随机种子跑通基准与消融实验并汇总表格",
+    "Audit dependencies, run seeded baseline & ablation sweeps, and summarize metrics",
+  ],
+  "mlnlp-world/paper-rebuttal-tips": [
+    "按审稿人意见逐条起草 Rebuttal 回复，并标出正文修改位置",
+    "Draft point-by-point rebuttal responses with exact manuscript revision pointers",
+  ],
+  "cookjohn/cnki-skills": [
+    "检索知网近 5 年核心期刊文献，按主题筛选并导出综述题录表",
+    "Search recent core CNKI papers and export a themed bibliography table",
+  ],
+  "gostyan/docx-skill-4-cn-paper": [
+    "按高校学位论文规范自动排版标题层级、图表编号与参考文献 Word",
+    "Format thesis headings, figure captions, and references into a compliant DOCX",
+  ],
+  "k-dense-ai/scientific-agent-skills": [
+    "执行单细胞 RNA-seq 聚类与差异表达分析，并输出顶刊级统计箱线图",
+    "Run scRNA-seq clustering and differential expression with publication-grade plots",
+  ],
+};
+
 const STARTER_GUIDES_HOOK = [
   {
     slug: "network-and-account-safety",
@@ -401,61 +453,78 @@ export default function DiscoverHome({
                     const isLiveTable = sample.displayMode === "table" && sample.table;
                     const isLiveDiff = sample.displayMode === "diff" && sample.diff;
                     const isLiveBi = sample.displayMode === "bilingual" && sample.bilingual;
+                    const isSlides = sample.displayMode === "slides" && sample.pages.length >= 3;
+                    const formatLabel = sample.label?.[zh ? 0 : 1] || "";
+                    const promptHint = FEATURED_PROMPTS[card.repo.toLowerCase()]?.[zh ? 0 : 1] || "";
                     return (
-                      <div className={`case-thumb${isLiveTable || isLiveDiff || isLiveBi ? " is-live-table" : ""}`}>
+                      <div className={`case-thumb is-specimen-tray${isLiveTable || isLiveDiff || isLiveBi ? " is-live-table" : ""}`}>
+                        {formatLabel && (
+                          <span className="case-format-pill" aria-hidden="true">
+                            {formatLabel}
+                          </span>
+                        )}
                         {isLiveTable ? (
-                          <table className="case-thumb-table" aria-label={sample.title[zh ? 0 : 1]}>
-                            <thead>
-                              <tr>
-                                {sample.table.headers[zh ? 0 : 1].map((col) => (
-                                  <th key={col}>{col}</th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {sample.table.rows[zh ? 0 : 1].slice(0, 3).map((row, rIdx) => (
-                                <tr key={rIdx}>
-                                  {row.map((cell, cIdx) => (
-                                    <td key={cIdx} className={cIdx === 0 ? "is-src" : undefined}>
-                                      {cell}
-                                    </td>
+                          <div className="case-paper-sheet">
+                            <table className="case-thumb-table" aria-label={sample.title[zh ? 0 : 1]}>
+                              <thead>
+                                <tr>
+                                  {sample.table.headers[zh ? 0 : 1].map((col) => (
+                                    <th key={col}>{col}</th>
                                   ))}
                                 </tr>
-                              ))}
-                            </tbody>
-                          </table>
+                              </thead>
+                              <tbody>
+                                {sample.table.rows[zh ? 0 : 1].slice(0, 3).map((row, rIdx) => (
+                                  <tr key={rIdx}>
+                                    {row.map((cell, cIdx) => (
+                                      <td key={cIdx} className={cIdx === 0 ? "is-src" : undefined}>
+                                        {cell}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
                         ) : isLiveDiff ? (
-                          <div className="case-thumb-diff">
-                            <div className="case-thumb-del">− {sample.diff.before[zh ? 0 : 1]}</div>
-                            <div className="case-thumb-add">+ {sample.diff.after[zh ? 0 : 1]}</div>
+                          <div className="case-paper-sheet">
+                            <div className="case-thumb-diff">
+                              <div className="case-thumb-del">− {sample.diff.before[zh ? 0 : 1]}</div>
+                              <div className="case-thumb-add">+ {sample.diff.after[zh ? 0 : 1]}</div>
+                            </div>
                           </div>
                         ) : isLiveBi ? (
-                          <div className="case-thumb-bi">
-                            <div className="case-thumb-bi-en">{sample.bilingual.en}</div>
-                            <div className="case-thumb-bi-zh">{sample.bilingual.zh}</div>
+                          <div className="case-paper-sheet">
+                            <div className="case-thumb-bi">
+                              <div className="case-thumb-bi-en">{sample.bilingual.en}</div>
+                              <div className="case-thumb-bi-zh">{sample.bilingual.zh}</div>
+                            </div>
                           </div>
-                        ) : sample.displayMode === "slides" && sample.pages.length >= 3 ? (
-                          <div className="case-thumb-media is-wide-figure">
-                            <img
-                              loading="eager"
-                              decoding="async"
-                              src={caseFile(sample, sample.pages[0])}
-                              alt={sample.title[zh ? 0 : 1]}
-                              onError={(e) => {
-                                const list = previewFallbackUrls(caseFile(sample, sample.pages[0]));
-                                const nextIdx = Number(e.currentTarget.dataset.fbIdx || "0") + 1;
-                                if (nextIdx < list.length) {
-                                  e.currentTarget.dataset.fbIdx = String(nextIdx);
-                                  e.currentTarget.src = list[nextIdx];
-                                }
-                              }}
-                            />
-                            <span className="case-thumb-count" aria-hidden="true">
-                              {sample.pages.length} {zh ? "页" : "slides"}
-                            </span>
+                        ) : isSlides ? (
+                          <div className="case-slides-stack">
+                            <span className="case-slides-back" aria-hidden="true" />
+                            <div className="case-thumb-media is-wide-figure case-paper-sheet is-img">
+                              <img
+                                loading="eager"
+                                decoding="async"
+                                src={caseFile(sample, sample.pages[0])}
+                                alt={sample.title[zh ? 0 : 1]}
+                                onError={(e) => {
+                                  const list = previewFallbackUrls(caseFile(sample, sample.pages[0]));
+                                  const nextIdx = Number(e.currentTarget.dataset.fbIdx || "0") + 1;
+                                  if (nextIdx < list.length) {
+                                    e.currentTarget.dataset.fbIdx = String(nextIdx);
+                                    e.currentTarget.src = list[nextIdx];
+                                  }
+                                }}
+                              />
+                              <span className="case-thumb-count" aria-hidden="true">
+                                {sample.pages.length} {zh ? "页" : "slides"}
+                              </span>
+                            </div>
                           </div>
                         ) : (
-                          <div className="case-thumb-media is-wide-figure">
+                          <div className="case-thumb-media is-wide-figure case-paper-sheet is-img">
                             <img
                               loading="eager"
                               decoding="async"
@@ -475,6 +544,17 @@ export default function DiscoverHome({
                                 01 / 0{sample.pages.length}
                               </span>
                             )}
+                          </div>
+                        )}
+                        {promptHint && (
+                          <div className="discover-prompt-peek" aria-hidden="true">
+                            <span className="discover-prompt-peek-text">
+                              <b>PROMPT</b>
+                              {promptHint}
+                            </span>
+                            <span className="discover-prompt-peek-cta">
+                              {zh ? "复现 →" : "Try →"}
+                            </span>
                           </div>
                         )}
                       </div>

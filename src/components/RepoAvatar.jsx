@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { LOCAL_AVATARS } from "../localAvatars";
+import { studioPreview } from "../palette";
 
 // GitHub 作者头像：热门 66 位作者优先走同域本地轻图（零 GitHub 跨域阻塞），其余回退远程头像与首字母方块
 export function RepoAvatar({ owner = "", size = 40, className = "" }) {
@@ -69,6 +70,10 @@ const marks = {
 };
 
 export function ProjectIcon({ repo }) {
+  // Studio 模式下统一展示真实作者圆形头像（热门 66 位已本地化）
+  if (studioPreview) {
+    return <RepoAvatar owner={repo.split("/")[0]} size={40} />;
+  }
   const mark = marks[repo];
   if (!mark) return <RepoAvatar owner={repo.split("/")[0]} size={40} />;
   return (
