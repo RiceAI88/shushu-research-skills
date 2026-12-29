@@ -532,6 +532,7 @@ function Dashboard({ state, update, switchLang }) {
   const [botRequested, setBotRequested] = useState(false);
   const [botInitialQuery, setBotInitialQuery] = useState("");
   const [communityRequested, setCommunityRequested] = useState(false);
+  const [sideGiftDismissed, setSideGiftDismissed] = useState(false);
   // 统一打开科研交流群二维码弹窗（顶部公告条与超宽屏侧栏共用）
   const openCommunity = (slot = "top_notice") => {
     preloadCommunityQr();
@@ -1058,7 +1059,14 @@ function Dashboard({ state, update, switchLang }) {
                   openCommunity("nav");
                 }}
               >
-                {state.lang === "zh" ? "交流群" : "Community"}
+                {state.lang === "zh" ? (
+                  <>
+                    <span>交流群</span>
+                    {studioPreview && <span className="nav-gift-tag">领手册</span>}
+                  </>
+                ) : (
+                  "Community"
+                )}
               </Button>
               {studioPreview ? (
                 <>
@@ -2329,6 +2337,31 @@ function Dashboard({ state, update, switchLang }) {
                 : "Roam"}
           </button>
         </div>
+      )}
+      {studioPreview && !state.repo && !sideGiftDismissed && (
+        <aside className="side-gift-dock" aria-label={state.lang === "zh" ? "进群领取科研 Prompt 手册" : "Get 50 Research Prompts PDF"}>
+          <button
+            type="button"
+            className="side-gift-tab"
+            data-testid="side-gift-tab"
+            onPointerEnter={preloadCommunityQr}
+            onFocus={preloadCommunityQr}
+            onClick={() => openCommunity("side_gift_tab")}
+          >
+            <span className="side-gift-badge">PDF</span>
+            <span className="side-gift-label">
+              {state.lang === "zh" ? "进群领手册" : "Free PDF"}
+            </span>
+          </button>
+          <button
+            type="button"
+            className="side-gift-close"
+            aria-label={state.lang === "zh" ? "收起侧边入口" : "Hide"}
+            onClick={() => setSideGiftDismissed(true)}
+          >
+            ×
+          </button>
+        </aside>
       )}
       {roamLoaded && !state.repo && (
         <React.Suspense fallback={null}>
