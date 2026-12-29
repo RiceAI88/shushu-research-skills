@@ -38,6 +38,7 @@ test("dialog close icon stays centered with a quiet hover style", async ({ page 
   const close = page.getByRole("button", { name: "关闭二维码" });
   const icon = close.locator("svg");
   await expect(icon).toBeVisible();
+  await page.locator(".community-dialog").evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   const buttonBox = await close.boundingBox();
   const iconBox = await icon.boundingBox();
   expect(Math.abs(buttonBox.x + buttonBox.width / 2 - iconBox.x - iconBox.width / 2)).toBeLessThan(1);
