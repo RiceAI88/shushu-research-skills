@@ -1062,7 +1062,7 @@ function Dashboard({ state, update, switchLang }) {
                 {state.lang === "zh" ? (
                   <>
                     <span>交流群</span>
-                    {studioPreview && <span className="nav-gift-tag">领手册</span>}
+                    {studioPreview && <span className="nav-gift-tag">领Prompt</span>}
                   </>
                 ) : (
                   "Community"
@@ -2339,7 +2339,7 @@ function Dashboard({ state, update, switchLang }) {
         </div>
       )}
       {studioPreview && !state.repo && !sideGiftDismissed && (
-        <aside className="side-gift-dock" aria-label={state.lang === "zh" ? "进群领取科研 Prompt 手册" : "Get 50 Research Prompts PDF"}>
+        <aside className="side-gift-dock" aria-label={state.lang === "zh" ? "进群领取顶刊绘图 Prompt 手册" : "Get 50 Research Prompts PDF"}>
           <button
             type="button"
             className="side-gift-tab"
@@ -2350,7 +2350,7 @@ function Dashboard({ state, update, switchLang }) {
           >
             <span className="side-gift-badge">PDF</span>
             <span className="side-gift-label">
-              {state.lang === "zh" ? "进群领手册" : "Free PDF"}
+              {state.lang === "zh" ? "领顶刊绘图Prompt" : "50 Prompts"}
             </span>
           </button>
           <button

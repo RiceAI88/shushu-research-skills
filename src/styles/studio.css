@@ -2665,11 +2665,47 @@ html body .repository-drawer.studio-detail .post-copy-coach-btn.is-primary:hover
   background: #e04810;
 }
 
-/* 微信群弹窗：PDF 资料封面临摹卡 + 裁剪白边紧凑二维码 + 微信号兜底 */
+/* 微信群弹窗：PDF 资料封面临摹卡 + 裁剪白边紧凑二维码 + 平滑开合 Transition 动画 */
 .community-dialog {
   width: min(410px, calc(100vw - 32px)) !important;
   padding: 18px 20px 20px !important;
   border-radius: 18px !important;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+.community-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@starting-style {
+  .community-dialog[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+.community-dialog::backdrop {
+  background: rgba(16, 16, 18, 0);
+  backdrop-filter: blur(0px);
+  transition:
+    background-color 220ms ease,
+    backdrop-filter 220ms ease,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+.community-dialog[open]::backdrop {
+  background: rgba(16, 16, 18, 0.48);
+  backdrop-filter: blur(6px);
+}
+@starting-style {
+  .community-dialog[open]::backdrop {
+    background: rgba(16, 16, 18, 0);
+    backdrop-filter: blur(0px);
+  }
 }
 .community-gift-card {
   margin: 4px 0 12px;
@@ -2817,13 +2853,13 @@ html body .studio .site-nav .nav-gift-tag {
 
 .side-gift-dock {
   position: fixed;
-  right: 0;
+  left: 0;
   top: 52%;
   transform: translateY(-50%);
   z-index: 880;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 4px;
 }
 .side-gift-tab {
@@ -2833,12 +2869,12 @@ html body .studio .site-nav .nav-gift-tag {
   gap: 7px;
   padding: 11px 9px 12px;
   border: 1px solid rgba(16, 16, 18, 0.08);
-  border-right: 0;
-  border-radius: 13px 0 0 13px;
+  border-left: 0;
+  border-radius: 0 13px 13px 0;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
   color: var(--v1-ink, #101010);
-  box-shadow: -4px 8px 24px rgba(16, 16, 18, 0.08);
+  box-shadow: 4px 8px 24px rgba(16, 16, 18, 0.08);
   cursor: pointer;
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 180ms ease,
@@ -2846,10 +2882,10 @@ html body .studio .site-nav .nav-gift-tag {
     color 180ms ease;
 }
 .side-gift-tab:hover {
-  transform: translateX(-3px);
+  transform: translateX(3px);
   background: #ffffff;
   color: #d94100;
-  box-shadow: -6px 10px 28px rgba(255, 87, 26, 0.14);
+  box-shadow: 6px 10px 28px rgba(255, 87, 26, 0.14);
 }
 .side-gift-badge {
   display: inline-flex;
@@ -2866,16 +2902,16 @@ html body .studio .site-nav .nav-gift-tag {
 }
 .side-gift-label {
   writing-mode: vertical-rl;
-  text-orientation: upright;
-  font-size: 12.5px;
+  text-orientation: mixed;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   line-height: 1.2;
 }
 .side-gift-close {
   width: 22px;
   height: 22px;
-  margin-right: 6px;
+  margin-left: 6px;
   border: 0;
   border-radius: 999px;
   background: rgba(16, 16, 18, 0.06);
