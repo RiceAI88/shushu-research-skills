@@ -307,6 +307,11 @@
       "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
+    "alanyu04/figureatlas": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
+      "first_seen_is_baseline": false
+    },
     "alberttan404/ai-phd.skill": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -947,6 +952,11 @@
     "cluebenchmark/cluedatasetsearch": {
       "first_seen_date": "2026-10-29",
       "first_seen_at": "2026-10-29T08:49:02Z",
+      "first_seen_is_baseline": false
+    },
+    "cnfjlhj/ai-collab-playbook": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
       "first_seen_is_baseline": false
     },
     "coder-world04/ml-ai-research-papers---solved": {
@@ -2217,6 +2227,11 @@
       "first_seen_at": "2026-12-25T09:33:03Z",
       "first_seen_is_baseline": false
     },
+    "hollylewis977-ui/research-workspace": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
+      "first_seen_is_baseline": false
+    },
     "honeymeta/ai-check-skills": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -2310,6 +2325,11 @@
     "hungryangel/claude-paper-setup": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "husthuke/awesome-knowledge-graph": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
       "first_seen_is_baseline": false
     },
     "hwang847/codex-paper-reader": {
@@ -2709,6 +2729,11 @@
       "first_seen_at": "2026-12-21T09:24:55Z",
       "first_seen_is_baseline": false
     },
+    "junyaohu/academic-project-page-template-vue": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
+      "first_seen_is_baseline": false
+    },
     "justlovemaki/cloudflare-ai-insight-daily": {
       "first_seen_date": "2026-10-27",
       "first_seen_at": "2026-10-27T16:05:57Z",
@@ -2870,6 +2895,11 @@
     "kujenga/zotero-mcp": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "kw66/phd_simulator": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
       "first_seen_is_baseline": false
     },
     "kyegomez/awesome-multi-agent-papers": {
@@ -3086,6 +3116,11 @@
     "literaf/dsh-ai4scholar": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "littlelelephant/literature-review-agent": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
       "first_seen_is_baseline": false
     },
     "liubenyuan/nudtpaper": {
@@ -4706,9 +4741,19 @@
       "first_seen_at": "2026-10-28T05:55:35Z",
       "first_seen_is_baseline": false
     },
+    "ssadedin/bpipe": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
+      "first_seen_is_baseline": false
+    },
     "ssinder/bioinformatics-agent-skills": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
+      "first_seen_is_baseline": false
+    },
+    "starl3xx/ethical-genealogy-agent-kit": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
       "first_seen_is_baseline": false
     },
     "stars-oc/thesis-creator": {
@@ -4847,6 +4892,11 @@
     "tenureai/phd-zero": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "the-metascience-observatory/fetchpdf": {
+      "first_seen_date": "2026-12-29",
+      "first_seen_at": "2026-12-29T10:06:15Z",
       "first_seen_is_baseline": false
     },
     "the-omics-os/lobster": {

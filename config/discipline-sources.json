@@ -6577,5 +6577,59 @@
     "source_sha": "1bda6c5be9af628e6f6ebfdcc2f9b4a343549bb7",
     "reviewed_at": "2026-12-28",
     "review_kind": "documentation_only"
+  },
+  "cnfjlhj/ai-collab-playbook": {
+    "use_zh": "学术论文精读、翻译与笔记结构化",
+    "use_en": "Paper reading, translation and structured notes",
+    "source_quote": "读主文章 · Skills 目录 · Prompts · English",
+    "source_url": "https://github.com/cnfjlhj/ai-collab-playbook/blob/main/README.md",
+    "source_sha": "5ce868cf08b2e8284b7d2e298b313cf6abed3df0",
+    "reviewed_at": "2026-12-29",
+    "review_kind": "documentation_only"
+  },
+  "junyaohu/academic-project-page-template-vue": {
+    "use_zh": "人工智能与深度学习：科研配图与数据可视化技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "Garments2Look ↗** · CVPR 2026 · Outfit-level virtual try-on",
+    "source_url": "https://github.com/JunyaoHu/academic-project-page-template-vue/blob/v2/README.md",
+    "source_sha": "0cba510b8c5ab5b0abd4c536a1890db991f89b46",
+    "reviewed_at": "2026-12-29",
+    "review_kind": "documentation_only"
+  },
+  "ssadedin/bpipe": {
+    "use_zh": "面向生物信息与组学的科研辅助技能",
+    "use_en": "Bioinformatics and omics analysis",
+    "source_quote": "Bpipe provides a platform for running data analytic workflows that consist of a series of processing stages - known as 'pipelines'. Bpipe has special features to help with specific challenges in Bioinformatics…",
+    "source_url": "https://github.com/ssadedin/bpipe/blob/master/README.md",
+    "source_sha": "ec2a72755c832518137e82b05b4beac489304e81",
+    "reviewed_at": "2026-12-29",
+    "review_kind": "documentation_only"
+  },
+  "hollylewis977-ui/research-workspace": {
+    "use_zh": "支持学术论文起草与写作的科研技能",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "Research Workspace is a framework for autonomous experimentation with Codex. Researchers define the question, evaluation criteria, and execution limits. Codex then uses the evidence from each round to select…",
+    "source_url": "https://github.com/hollylewis977-ui/Research-Workspace/blob/main/README.md",
+    "source_sha": "0e89c30d9955ddc1b7ae40761d8f1e29efd77a5d",
+    "reviewed_at": "2026-12-29",
+    "review_kind": "documentation_only"
+  },
+  "starl3xx/ethical-genealogy-agent-kit": {
+    "use_zh": "历史文献与档案：科研配图与数据可视化技能",
+    "use_en": "Historical archives and textual study",
+    "source_quote": "Built from real-world multi-agent genealogical research and standing on the shoulders of the open-source AI genealogy community (see `CITATIONS.md`). Overview page under Lab at starl3xx.fun/genealogy.",
+    "source_url": "https://github.com/starl3xx/ethical-genealogy-agent-kit/blob/main/README.md",
+    "source_sha": "2e6489526bf372b19c6dda8e6a4818951f40b5f0",
+    "reviewed_at": "2026-12-29",
+    "review_kind": "documentation_only"
+  },
+  "alanyu04/figureatlas": {
+    "use_zh": "支持学术汇报 PPT 制作、科研配图与数据可视化的科研技能",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "用文字跟 AI 形容“要什么画风”往往说不清楚，直接生图出来的又是没法改字换线的位图。FigureAtlas 把这件事拆成两步：先在本地浏览器里只看纯图左右划选，让助手对照你留下和跳过的图弄明白你要什么；再用具名图层画出结构化矢量图，一次导出 **SVG、2× PNG、原生 PPTX 和 Figma 图层**。",
+    "source_url": "https://github.com/AlanYu04/FigureAtlas/blob/main/README.md",
+    "source_sha": "585bdecccc72651298ec677f7a51b7986cd0d9ac",
+    "reviewed_at": "2026-12-29",
+    "review_kind": "documentation_only"
   }
 }

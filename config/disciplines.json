@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-28",
+  "reviewed_at": "2026-12-29",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6617,6 +6617,60 @@
       ],
       "common": false,
       "reviewed_at": "2026-12-28",
+      "evidence": true
+    },
+    "cnfjlhj/ai-collab-playbook": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-29",
+      "evidence": true
+    },
+    "junyaohu/academic-project-page-template-vue": {
+      "disciplines": [
+        "engineering"
+      ],
+      "majors": [
+        "ai"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-29",
+      "evidence": true
+    },
+    "ssadedin/bpipe": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-29",
+      "evidence": true
+    },
+    "hollylewis977-ui/research-workspace": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-29",
+      "evidence": true
+    },
+    "starl3xx/ethical-genealogy-agent-kit": {
+      "disciplines": [
+        "history"
+      ],
+      "majors": [
+        "history"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-29",
+      "evidence": true
+    },
+    "alanyu04/figureatlas": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-29",
       "evidence": true
     }
   }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "repos": {
     "k-dense-ai/scientific-agent-skills": [
       325150,
@@ -69,9 +69,17 @@
       40354,
       "skills_cli"
     ],
+    "ssadedin/bpipe": [
+      36944,
+      "github_releases"
+    ],
     "scrapecreators/social-media-research-skills": [
       30187,
       "skills_cli"
+    ],
+    "dralkh/seerai": [
+      24117,
+      "github_releases"
     ],
     "jamditis/claude-skills-journalism": [
       23515,
@@ -321,6 +329,10 @@
       1378,
       "github_releases"
     ],
+    "azhi-ss/academic-figure-skills": [
+      1304,
+      "skills_cli"
+    ],
     "ar9av/paperorchestra": [
       1291,
       "skills_cli"
@@ -517,6 +529,10 @@
       379,
       "skills_cli"
     ],
+    "dt-wanf/sci-skills": [
+      372,
+      "skills_cli"
+    ],
     "aiming-lab/autoresearchclaw": [
       370,
       "skills_cli"
@@ -613,6 +629,10 @@
       210,
       "skills_cli"
     ],
+    "amet13/overfull": [
+      197,
+      "github_releases"
+    ],
     "zxyasfas/paper_format_agent": [
       195,
       "pypi_30d"
@@ -687,6 +707,14 @@
     ],
     "chtc66/academic-skills": [
       148,
+      "skills_cli"
+    ],
+    "heshamfs/materials-simulation-skills": [
+      145,
+      "pypi_30d"
+    ],
+    "yezery/aigc-down-skill": [
+      136,
       "skills_cli"
     ],
     "will-hxw/drawio-diagram-builder": [
@@ -769,6 +797,10 @@
       87,
       "github_releases"
     ],
+    "cnfjlhj/ai-collab-playbook": [
+      83,
+      "skills_cli"
+    ],
     "snowmanzhuang/yixueaiganhuo-ppt": [
       80,
       "github_releases"
@@ -781,11 +813,19 @@
       76,
       "skills_cli"
     ],
+    "haojae/scipilot-writing-skill": [
+      73,
+      "skills_cli"
+    ],
     "tizzy916/humanities-writing-companion": [
       72,
       "github_releases"
     ],
     "gostyan/docx-skill-4-cn-paper": [
+      70,
+      "skills_cli"
+    ],
+    "franklee16/academic-research-skills": [
       70,
       "skills_cli"
     ],
@@ -838,6 +878,10 @@
       "github_releases"
     ],
     "dsadd4/agentfiguregallery": [
+      52,
+      "skills_cli"
+    ],
+    "andrehuang/academic-writing-agents": [
       52,
       "skills_cli"
     ],
@@ -997,6 +1041,10 @@
       17,
       "skills_cli"
     ],
+    "0antique/auto-visio-helper": [
+      17,
+      "skills_cli"
+    ],
     "chanw-research/claude-code-paper-writing": [
       16,
       "skills_cli"
@@ -1032,6 +1080,14 @@
     "skjack/kelip-paper-reading": [
       13,
       "skills_cli"
+    ],
+    "qd-academia/postex": [
+      13,
+      "github_releases"
+    ],
+    "quzhiii/thesis-skills": [
+      13,
+      "github_releases"
     ],
     "crui5in/paper-ppt-agent": [
       12,
@@ -1182,6 +1238,10 @@
       "skills_cli"
     ],
     "mattprusak/autoresearch-genealogy": [
+      1,
+      "skills_cli"
+    ],
+    "skjack/research-workflow": [
       1,
       "skills_cli"
     ]

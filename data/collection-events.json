@@ -1,71 +1,6 @@
 [
   {
     "at": "2026-10-28T05:46:43Z",
-    "repo": "sysuselab/academic-writing-guide",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "takamatsu-hikaru/ai-research-guide",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "thesis-agent/thesis-agent-demo",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "tmgthb/autonomous-agents",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "toddmaustin/research-prompts",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "tririver/arc",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "tsingyuai/scientify",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "tswoen/paper-agent",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "ustc-ai4science/academic-search",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "ustctug/ustcthesis",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "vanthree31/paperlens",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "visterainer/aidea-zotero",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "vitorfs/parsifal",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
     "repo": "voidful/academic-skills",
     "action": "added"
   },
@@ -5452,6 +5387,81 @@
   {
     "at": "2026-12-28T09:39:26Z",
     "repo": "insogao/a-stock-quark",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "ashuigordon/stata-cli",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "claude code",
+      "research",
+      "science",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "flozxwer/freecite",
+    "action": "pending",
+    "reason": "http_404"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "rowansu/multimodalaihot-hub",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "littlelelephant/literature-review-agent",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "starl3xx/ethical-genealogy-agent-kit",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "cnfjlhj/ai-collab-playbook",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "junyaohu/academic-project-page-template-vue",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "ssadedin/bpipe",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "hollylewis977-ui/research-workspace",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "alanyu04/figureatlas",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "kw66/phd_simulator",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "the-metascience-observatory/fetchpdf",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-29T09:23:17Z",
+    "repo": "husthuke/awesome-knowledge-graph",
     "action": "added"
   }
 ]
