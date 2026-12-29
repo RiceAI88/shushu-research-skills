@@ -1761,7 +1761,7 @@ html body .studio .leaderboard-row {
 html body .studio .leaderboard-row:hover {
   border-color: transparent !important;
   border-bottom-color: var(--v1-line, #e9eaec) !important;
-  border-radius: 10px !important;
+  border-radius: 0 !important;
   background: var(--v1-soft, #f6f6f7) !important;
   box-shadow: none !important;
   transform: none !important;
