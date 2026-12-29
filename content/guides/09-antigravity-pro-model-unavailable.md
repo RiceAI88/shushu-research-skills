@@ -24,12 +24,12 @@ updated: 2026-12-29
 
 有时候你用的是刚兑的卡密、或者别人拉的家庭组共享，网页端缓存可能已经亮了标志，但账号底层的账单和订阅状态其实还没真正生效（或者家庭组没有勾选共享给成员）。
 
-1. 用电脑浏览器打开 Google 账号管理页：[myaccount.google.com/payments-and-subscriptions](https://myaccount.google.com/payments-and-subscriptions)
-2. 点击左侧菜单里的 **「付款和订阅（Payments & subscriptions）」**，再点进右侧的 **「订阅 → 管理订阅」**，核对下面两件事：
-   - 列表里确实能看到 **Google One / Google AI Pro** 处于 **「有效（Active）」** 状态，且有明确的下次续订/到期日期；
+1. 用电脑浏览器打开 Google 账号管理页：[myaccount.google.com](https://myaccount.google.com/)
+2. 点击左侧菜单里的 **「钱包和订阅（Payments & subscriptions）」**，看右侧 **「订阅」** 卡片里的状态，核对下面两件事：
+   - 列表里确实能看到 **Google One（Google AI Pro）** 已经生效，且显示了明确的到期/续订日期；
    - 确保右上角头像对应的这个 Gmail 邮箱，和你登录 Antigravity 客户端用的是**同一个账号**（很多人浏览器同时登了 3 个谷歌号，充到了 A 号，客户端登的却是 B 号）。
 
-![账号管理实录：在「付款和订阅 → 管理订阅」中核对 Google One / Google AI Pro 是否处于「有效」状态](guides/google-payments-subscriptions-check.jpg)
+![账号管理实录：在「钱包和订阅 → 订阅」中核对 Google One / Google AI Pro 是否真实到账](guides/google-wallet-subscriptions-real.jpg)
 
 如果这里压根没看到有效订阅，说明充值未完成或充错号了；如果这里清清楚楚显示有效，继续看第 2 步。
 
@@ -66,15 +66,25 @@ updated: 2026-12-29
 ### 怎么自查并完成年龄认证？
 
 1. 用登录该会员账号的浏览器，直接打开 Google 年龄验证入口：[myaccount.google.com/age-verification](https://myaccount.google.com/age-verification)
-2. 如果页面提示 **「验证您的年龄（Verify your age）」**，按页面给出的选项选一种完成即可，**强烈优先选第一种**：
-   - **自拍验证（最快、通过率最高）**：直接选 **「拍摄自拍照片 / 露脸视频验证」**，按屏幕提示正对光线拍一下即可。全程自动化估算，基本几分钟内就能秒过，不需要折腾外币卡，也是目前实测通过率最高的方案；
-   - **信用卡或证件验证（备选）**：如果当前账号页面没有出现自拍选项，再考虑使用支持外币的信用卡做预授权（不会真扣费）或上传证件照进行审核。
+2. 如果页面弹出 **「Choose how to verify your age（选择验证年龄的方式）」**，按页面给出的选项选一种完成即可，**强烈优先选 `Take a selfie`（自拍验证）**：
+   - **自拍验证（最快、通过率最高）**：直接点红框里的 **`Take a selfie`**，不需要外币卡，也不会留存照片，实测 1–2 分钟就能秒过；
+   - **信用卡 / 证件 / 邮箱验证（备选）**：如果页面没给自拍选项，再考虑 `Use your credit card`（信用卡预授权不会真扣费）或上传证件。
 
-![年龄验证实录：进入 myaccount.google.com/age-verification 后，优先选择「拍摄自拍照片」最快且通过率最高](guides/google-age-verification-selfie.jpg)
+![年龄验证实录：进入 myaccount.google.com/age-verification 后，优先点选 Take a selfie（自拍最快且通过率最高）](guides/google-age-choose-selfie-real.jpg)
 
-![Google 官方露脸自拍验证说明实录：点按「验证 → 自拍 → 继续」，按屏幕指引完成即可](guides/google-age-verify-selfie-help.png)
+3. 点进去会跳转到 Google 合作的 **PrivateID** 验证页（页面注明 `No images will leave your device`，照片不会上传留存），直接点 **`Agree and Continue`** 进入下一步：
 
-3. 验证通过并收到 Google 确认提示后，**再重复一遍第 2 步（彻底退出 Antigravity 并重新授权登录）**，模型列表里的付费模型和完整额度就会同步解锁。
+![PrivateID 隐私确认实录：点击 Agree and Continue 继续自拍年龄估算](guides/google-age-privateid-agree-real.jpg)
+
+4. 接下来进入拍照准备页 **`Get ready to take a selfie`**，注意 3 点提示：**摘掉眼镜（Take off glasses）、背景别太杂乱、正面光线充足不逆光**，点击 **`Start`** 按屏幕提示正脸拍一下：
+
+![拍照准备实录：摘掉眼镜、保持光线充足且背景干净，点击 Start 开始自拍](guides/google-age-privateid-ready-real.jpg)
+
+5. 识别通过后，页面立刻显示 **`已验证您的年龄`**，这就说明 18+ 年龄门槛已经彻底解开了：
+
+![验证成功实录：页面提示「已验证您的年龄」即表示年龄认证通过](guides/google-age-verified-done-real.jpg)
+
+6. 验证通过后，**再重复一遍第 2 步（彻底退出 Antigravity 并重新授权登录）**，模型列表里的付费模型和完整额度就会同步解锁。
 
 ---
 

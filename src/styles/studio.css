@@ -2797,6 +2797,17 @@ html body .studio .discover-skill-card:hover .case-thumb-media img {
   transform: scale(1.035);
 }
 
+/* 指南文章竖图尺寸优化：电脑端限制最大高度并居中，避免手机长截图拉得过大 */
+html body .studio .agent-guides-article figure img {
+  display: block;
+  width: auto !important;
+  max-width: 100%;
+  max-height: 540px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
 html body .repository-drawer.studio-detail .usage-support-tip {
   margin-top: 12px;
 }
