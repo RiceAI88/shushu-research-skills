@@ -183,9 +183,9 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
             </>
           )
         ) : zh ? (
-          "微信扫码进群，群公告直接领飞书文档；手机端可长按保存图片。"
+          "微信扫码进群，手机端可长按保存图片。"
         ) : (
-          "Scan with WeChat to open the doc from group notice, or save the image on your phone."
+          "Scan with WeChat, or save the image on your phone."
         )}
       </p>
       <button
