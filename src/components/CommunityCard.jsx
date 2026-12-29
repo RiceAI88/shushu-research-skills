@@ -106,8 +106,8 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
           <div className="community-gift-meta">
             <strong>
               {zh
-                ? "《2026 顶刊绘图 & 论文去 AI 味 50 条实测 Prompt》"
-                : "2026 Top-Journal Figures & Academic Polish (50 Prompts)"}
+                ? "《顶刊绘图 & 论文去 AI 味 50 条 Prompt》"
+                : "Top-Journal Figures & Polish (50 Prompts)"}
             </strong>
             <span>{zh ? "PDF 电子版 · 进群看公告直接保存" : "Free PDF · Pinned in group notice"}</span>
           </div>
