@@ -102,14 +102,14 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
       </div>
       <div className="community-gift-card">
         <div className="community-gift-head">
-          <span className="community-gift-badge">PDF</span>
+          <span className="community-gift-badge">{zh ? "飞书" : "DOC"}</span>
           <div className="community-gift-meta">
             <strong>
               {zh
                 ? "《顶刊绘图 & 论文去 AI 味 50 条 Prompt》"
                 : "Top-Journal Figures & Polish (50 Prompts)"}
             </strong>
-            <span>{zh ? "PDF 电子版 · 进群看公告直接保存" : "Free PDF · Pinned in group notice"}</span>
+            <span>{zh ? "飞书文档 · 进群看公告一键复制" : "Feishu Doc · Pinned in group notice"}</span>
           </div>
         </div>
         <ul className="community-gift-toc">
@@ -183,9 +183,9 @@ export default function CommunityDialog({ lang, openOnMount = false }) {
             </>
           )
         ) : zh ? (
-          "微信扫码进群，群公告直接领 PDF；手机端可长按保存图片。"
+          "微信扫码进群，群公告直接领飞书文档；手机端可长按保存图片。"
         ) : (
-          "Scan with WeChat to grab the PDF from group notice, or save the image on your phone."
+          "Scan with WeChat to open the doc from group notice, or save the image on your phone."
         )}
       </p>
       <button

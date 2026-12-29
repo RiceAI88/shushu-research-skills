@@ -2348,7 +2348,7 @@ function Dashboard({ state, update, switchLang }) {
             onFocus={preloadCommunityQr}
             onClick={() => openCommunity("side_gift_tab")}
           >
-            <span className="side-gift-badge">PDF</span>
+            <span className="side-gift-badge">{state.lang === "zh" ? "免费" : "DOC"}</span>
             <span className="side-gift-label">
               {state.lang === "zh" ? "领顶刊绘图Prompt" : "50 Prompts"}
             </span>
