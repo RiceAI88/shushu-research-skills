@@ -435,13 +435,19 @@ export default function ShopPage({
 
       {/* 现货商品选品网格：点击单品直达对应三方付款页 */}
       <div className="shop-grid" data-testid="shop-product-grid">
-        {visibleItems.map((item) => {
+        {visibleItems.map((item, idx) => {
           const isOut = item.inStock === false;
+          const isFeatured = !isOut && Boolean(item.featured);
+          const isFlagship = !isOut && idx === 0 && activeCat === "all";
           const deliveryText = zh
             ? item.deliveryLabel_zh || "24h 自动发货"
             : item.deliveryLabel_en || "Instant";
           return (
-          <article key={item.id} className={`shop-card${isOut ? " is-out-of-stock" : ""}`} data-testid="shop-product-card">
+          <article
+            key={item.id}
+            className={`shop-card${isOut ? " is-out-of-stock" : ""}${isFeatured ? " is-featured" : ""}${isFlagship ? " is-flagship" : ""}`}
+            data-testid="shop-product-card"
+          >
             <div className="shop-card-top">
               <span className="shop-card-cat">{zh ? item.tag_zh : item.tag_en}</span>
               <span className={`shop-card-badge${isOut ? " is-out" : item.featured ? " is-hot" : ""}`}>

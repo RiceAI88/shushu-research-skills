@@ -548,6 +548,8 @@ function Dashboard({ state, update, switchLang }) {
       if (window.__ARS_FORCE_ROAM) return true;
       if (storage?.getItem("ars-pet-roam") === "1") return true;
       if (storage?.getItem("ars-pet-roam") === "0") return false;
+      // Studio 视觉模式下默认安静停靠右下角，避免漫游遮挡文章封面与商品卡片（用户点「放风」可随时开启）
+      if (studioPreview) return false;
       return (
         !navigator.webdriver &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches &&

@@ -598,7 +598,7 @@ export default function DiscoverHome({
             className="discover-view-all"
             onClick={() => onOpenGuide("")}
           >
-            <span>{zh ? "全部 10 篇教程" : "All 10 guides"}</span>
+            <span>{zh ? "全部 11 篇教程" : "All 11 guides"}</span>
             <span className="discover-arrow" aria-hidden="true">→</span>
           </button>
         </div>
