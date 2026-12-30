@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-29",
+  "reviewed_at": "2026-12-30",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6671,6 +6671,83 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-29",
+      "evidence": true
+    },
+    "hkuds/ai-researcher": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-30",
+      "evidence": true
+    },
+    "datawhalechina/every-embodied": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-30",
+      "evidence": true
+    },
+    "stlin256/paper-broadside": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-30",
+      "evidence": true
+    },
+    "sahenjp/mekiki": {
+      "disciplines": [
+        "management"
+      ],
+      "majors": [
+        "business"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-30",
+      "evidence": true
+    },
+    "anihakutin/genealogy-research-skill": {
+      "disciplines": [
+        "history"
+      ],
+      "majors": [
+        "history"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-30",
+      "evidence": true
+    },
+    "mengyangnb/research-figure-studio": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-30",
+      "evidence": true
+    },
+    "leiverkus/research-superpowers": {
+      "disciplines": [
+        "literature",
+        "history"
+      ],
+      "majors": [
+        "literature",
+        "archaeology"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-30",
+      "evidence": true
+    },
+    "pyzw618/uestc-create": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-30",
+      "evidence": true
+    },
+    "bestagentkits/agency-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-30",
       "evidence": true
     }
   }

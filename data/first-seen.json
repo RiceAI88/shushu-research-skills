@@ -91,6 +91,11 @@
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
     },
+    "8ksec/awesome-mobile-security": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
+      "first_seen_is_baseline": false
+    },
     "917dhj/deeppapernote": {
       "first_seen_date": "2026-10-28",
       "first_seen_at": "2026-10-28T08:55:06Z",
@@ -445,6 +450,11 @@
       "first_seen_at": "2026-12-21T09:24:55Z",
       "first_seen_is_baseline": false
     },
+    "anihakutin/genealogy-research-skill": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
+      "first_seen_is_baseline": false
+    },
     "anon-research-tools/academic-literature-route": {
       "first_seen_date": "2026-10-20",
       "first_seen_is_baseline": false
@@ -595,6 +605,11 @@
     "benbrastmckie/nvim": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "bestagentkits/agency-skills": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
       "first_seen_is_baseline": false
     },
     "bethww/lit-review": {
@@ -1168,6 +1183,11 @@
     "datawhalechina/dive-into-embodied-ai": {
       "first_seen_date": "2026-10-30",
       "first_seen_at": "2026-10-30T08:55:18Z",
+      "first_seen_is_baseline": false
+    },
+    "datawhalechina/every-embodied": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
       "first_seen_is_baseline": false
     },
     "datawhalechina/happy-figure": {
@@ -2540,6 +2560,11 @@
       "first_seen_at": "2026-10-27T16:17:18Z",
       "first_seen_is_baseline": false
     },
+    "jarvisustc/awesome-multimodal-rag": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
+      "first_seen_is_baseline": false
+    },
     "jason-mar1/awesome-academic-research-skills": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
@@ -2996,6 +3021,11 @@
       "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
+    "leiverkus/research-superpowers": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
+      "first_seen_is_baseline": false
+    },
     "lensback940701/evidence-bound-press-conference-revision-skill": {
       "first_seen_date": "2026-11-14",
       "first_seen_at": "2026-11-14T06:02:17Z",
@@ -3391,6 +3421,11 @@
     "memtensor/memmy-agent": {
       "first_seen_date": "2026-12-26",
       "first_seen_at": "2026-12-26T09:10:35Z",
+      "first_seen_is_baseline": false
+    },
+    "mengyangnb/research-figure-studio": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
       "first_seen_is_baseline": false
     },
     "mental2008/awesome-papers": {
@@ -3991,6 +4026,11 @@
       "first_seen_at": "2026-12-04T03:35:34Z",
       "first_seen_is_baseline": false
     },
+    "phynite-lab/phynite-lab": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
+      "first_seen_is_baseline": false
+    },
     "piaoyangguohai1/cli-anything-zotero": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
@@ -4084,6 +4124,11 @@
     "pytorchconnectomics/pytorch_connectomics": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T16:14:32Z",
+      "first_seen_is_baseline": false
+    },
+    "pyzw618/uestc-create": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
       "first_seen_is_baseline": false
     },
     "qd-academia/postex": {
@@ -4383,6 +4428,11 @@
     "sagirimo/biodsh": {
       "first_seen_date": "2026-11-19",
       "first_seen_at": "2026-11-19T14:34:30Z",
+      "first_seen_is_baseline": false
+    },
+    "sahenjp/mekiki": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
       "first_seen_is_baseline": false
     },
     "saideao/paper-review-dashboard": {
@@ -4783,6 +4833,11 @@
     "stevetangent/goose-bio-skills": {
       "first_seen_date": "2026-11-22",
       "first_seen_at": "2026-11-22T07:41:21Z",
+      "first_seen_is_baseline": false
+    },
+    "stlin256/paper-broadside": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
       "first_seen_is_baseline": false
     },
     "stryxtn/awesome-ai-research-writing": {
@@ -5753,6 +5808,11 @@
     "yzlin286-wq/deepscient": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "yzr278892/arxiv-daily-researcher": {
+      "first_seen_date": "2026-12-30",
+      "first_seen_at": "2026-12-30T10:02:44Z",
       "first_seen_is_baseline": false
     },
     "yzy1996/english-writing": {

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "repos": {
     "k-dense-ai/scientific-agent-skills": [
       325150,
@@ -157,6 +157,10 @@
       8664,
       "pypi_30d"
     ],
+    "sepinetam/cnki-mcp": [
+      8119,
+      "pypi_30d"
+    ],
     "pensivefei/deep-read-summarize": [
       7734,
       "npm_30d"
@@ -184,6 +188,10 @@
     "ningzimu/codex-ppt-skill": [
       5475,
       "skills_cli"
+    ],
+    "sahenjp/mekiki": [
+      5172,
+      "github_releases"
     ],
     "huangwb8/chineseresearchlatex": [
       4710,
@@ -309,6 +317,10 @@
       1559,
       "github_releases"
     ],
+    "drpedapati/sciclaw": [
+      1493,
+      "github_releases"
+    ],
     "yb2460/harness-anything": [
       1473,
       "skills_cli"
@@ -364,6 +376,10 @@
     "neuroaihub/awesome_cognitive_and_neuroscience_skills": [
       1078,
       "skills_cli"
+    ],
+    "flooflogic/mardo": [
+      1059,
+      "github_releases"
     ],
     "aiscientists-dev/academic-humanizer": [
       1039,
@@ -597,6 +613,10 @@
       260,
       "skills_cli"
     ],
+    "datawhalechina/every-embodied": [
+      256,
+      "github_releases"
+    ],
     "calix-l/awesome-latex-skills": [
       253,
       "github_releases"
@@ -741,6 +761,10 @@
       121,
       "github_releases"
     ],
+    "snl-ucsb/paper-writing-skill": [
+      119,
+      "skills_cli"
+    ],
     "yila-ai/awesome-research-skills": [
       114,
       "github_releases"
@@ -786,6 +810,10 @@
       "skills_cli"
     ],
     "gaoyuan-0423/biomedical-paper-reader": [
+      91,
+      "github_releases"
+    ],
+    "zhou2030109-glitch/remit": [
       91,
       "github_releases"
     ],
@@ -877,6 +905,10 @@
       55,
       "github_releases"
     ],
+    "frypan05/philosopher-okf": [
+      55,
+      "skills_cli"
+    ],
     "dsadd4/agentfiguregallery": [
       52,
       "skills_cli"
@@ -908,6 +940,14 @@
     "spectrai-initiative/innoscale": [
       42,
       "skills_cli"
+    ],
+    "stars-oc/thesis-creator": [
+      42,
+      "skills_cli"
+    ],
+    "whitemo0623/methoddraw": [
+      39,
+      "github_releases"
     ],
     "rimagination/good-story": [
       38,
@@ -977,6 +1017,10 @@
       26,
       "skills_cli"
     ],
+    "stephenlzc/ai-powered-literature-review-skills": [
+      26,
+      "skills_cli"
+    ],
     "icip-cas/pptagent": [
       25,
       "skills_cli"
@@ -1013,6 +1057,10 @@
       21,
       "github_releases"
     ],
+    "deathcats4/scientific-manuscript-editor": [
+      21,
+      "skills_cli"
+    ],
     "ethanweber/posterskill": [
       20,
       "skills_cli"
@@ -1042,6 +1090,10 @@
       "skills_cli"
     ],
     "0antique/auto-visio-helper": [
+      17,
+      "skills_cli"
+    ],
+    "biotender-max/awesome-bio-agent-skills": [
       17,
       "skills_cli"
     ],

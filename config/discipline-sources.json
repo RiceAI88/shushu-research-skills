@@ -6631,5 +6631,86 @@
     "source_sha": "585bdecccc72651298ec677f7a51b7986cd0d9ac",
     "reviewed_at": "2026-12-29",
     "review_kind": "documentation_only"
+  },
+  "hkuds/ai-researcher": {
+    "use_zh": "支持全流程自动化科研探索与实验的科研技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "\"AI-Researcher: Autonomous Scientific Innovation\"",
+    "source_url": "https://github.com/HKUDS/AI-Researcher/blob/main/README.md",
+    "source_sha": "474aa1cc0faea6881adf1f46166a8e0ac39bf100",
+    "reviewed_at": "2026-12-30",
+    "review_kind": "documentation_only"
+  },
+  "datawhalechina/every-embodied": {
+    "use_zh": "跨学科通用科研辅助工作流",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "███████╗███╗ ███╗██████╗ ██████╗ ██████╗ ██╗███████╗██████╗ ██╔════╝████╗ ████║██╔══██╗██╔═══██╗██╔══██╗██║██╔════╝██╔══██╗ █████╗ ██╔████╔██║██████╔╝██║ ██║██║ ██║██║█████╗ ██║ ██║ ██╔══╝ ██║╚██╔╝██║██╔══██╗█…",
+    "source_url": "https://github.com/datawhalechina/every-embodied/blob/main/README.md",
+    "source_sha": "869e63a49ba410e08be324c5e4e1bb8356fc8afc",
+    "reviewed_at": "2026-12-30",
+    "review_kind": "documentation_only"
+  },
+  "stlin256/paper-broadside": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "1. **确认是哪个人。** 输入姓名，对照机构、主页和代表作，避免同名误收。 2. **自动汇总书目。** 网页按确认的身份并行查询可关联的 ORCID、Crossref、Semantic Scholar、OpenAlex 和 Europe PMC，合并重复记录并显示来源缺口。 3. **交给 AI 逐篇核查。** 想从姓名直接开始，复制下方指令即可。AI 会尝试补查 Google Scholar、arXiv、D…",
+    "source_url": "https://github.com/stlin256/paper-broadside/blob/main/README.md",
+    "source_sha": "9c23f1bbf29da5dd70a5a41e49716789783bd369",
+    "reviewed_at": "2026-12-30",
+    "review_kind": "documentation_only"
+  },
+  "sahenjp/mekiki": {
+    "use_zh": "支持前沿论文合集与研读清单的科研技能",
+    "use_en": "Business and management research",
+    "source_quote": "| 領域 | 対象 | 主な検査 (すべて読取専用・実行なし) | |---|---|---| | **OSS サプライチェーン** | 15 エコシステム / 25 形式のロックファイル | インストール前フック (`hook`)、タイポ・コンボ・ホモグリフ検知、依存一括監査 (`audit`)、実データ比較 (`compare`)、非クローン調査 (`inspect`)、OSV 脆弱性照合 (`advisory…",
+    "source_url": "https://github.com/sahenjp/mekiki/blob/main/README.md",
+    "source_sha": "9337f9261cd2d475c8396cc50ae2385a449d0b8a",
+    "reviewed_at": "2026-12-30",
+    "review_kind": "documentation_only"
+  },
+  "anihakutin/genealogy-research-skill": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Historical archives and textual study",
+    "source_quote": "Paste this link into your favorite AI chat to start exploring your family history.** Start with a single memory. Your AI will ask one question at a time and show you a private family website that grows with ea…",
+    "source_url": "https://github.com/anihakutin/genealogy-research-skill/blob/main/README.md",
+    "source_sha": "e5d5481833d8985e959f067dd1aa3fd65b3329d0",
+    "reviewed_at": "2026-12-30",
+    "review_kind": "documentation_only"
+  },
+  "mengyangnb/research-figure-studio": {
+    "use_zh": "科研配图、流程图与汇报文稿制作",
+    "use_en": "Publication figures, diagrams and presentation slides",
+    "source_quote": "▶ 播放宣传片「One Small Change」 &nbsp;·&nbsp; 00:29",
+    "source_url": "https://github.com/mengyangnb/Research-Figure-Studio/blob/main/README.md",
+    "source_sha": "158fdc08fec12847343348b4a8d3487897ee7295",
+    "reviewed_at": "2026-12-30",
+    "review_kind": "documentation_only"
+  },
+  "leiverkus/research-superpowers": {
+    "use_zh": "支持系统性文献综述、模拟审稿与返修回复、学术论文起草与写作的科研技能",
+    "use_en": "Literary studies and digital humanities; Archaeology and cultural heritage",
+    "source_quote": "Built for theology, biblical archaeology, ancient history, and digital humanities — methodology-aware (hermeneutic / quantitative / mixed) so it doesn't force quantitative pre-registration onto hermeneutic wor…",
+    "source_url": "https://github.com/leiverkus/research-superpowers/blob/main/README.md",
+    "source_sha": "b8fe635db779400c94138ede20fd42fffd2a1870",
+    "reviewed_at": "2026-12-30",
+    "review_kind": "documentation_only"
+  },
+  "pyzw618/uestc-create": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "它的定位是\"最后一公里\"：实验操作、数据分析与代码实现不在其职责范围内；当研究成果已经完成，由本技能包负责将既有成果转化为符合院校规范的交付物。课程交付物制作的典型困难在于——官方模板的母版占位符结构缺乏公开文档、实验报告的节骨架因课程与教师而异、LaTeX 模板编译链配置繁琐、模型直出的文本带有明显的机器痕迹。本技能包将上述规范固化为可由 agent 执行的文档、脚本与评测，其内容来自 52 份真实学生交付物的精…",
+    "source_url": "https://github.com/pyzw618/uestc-create/blob/main/README.md",
+    "source_sha": "de09c43458194b5207ee2485a14fffaa2855c214",
+    "reviewed_at": "2026-12-30",
+    "review_kind": "documentation_only"
+  },
+  "bestagentkits/agency-skills": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "This repository packages specialist agent, marketing, product, scientific, and engineering workflows as Codex-compatible skills. Skills live under `skills/ / /`. Each skill folder has: `SKILL.md` containing Co…",
+    "source_url": "https://github.com/bestagentkits/agency-skills/blob/main/README.md",
+    "source_sha": "00000d9599a8ce0fd3989be5dbc7aedafd1071da",
+    "reviewed_at": "2026-12-30",
+    "review_kind": "documentation_only"
   }
 }

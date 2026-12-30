@@ -1,81 +1,6 @@
 [
   {
     "at": "2026-10-28T05:46:43Z",
-    "repo": "voidful/academic-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "wantongc/journal-adapt-writing-skill",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "wdcpclover/ai4paper",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "wenyuchiou/academic-writing-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "weslynn/alphatree-graphic-deep-neural-network",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "wxyhgk/retain-pdf",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "xianshang33/llm-paper-daily",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "xiejhhhhhh/draftpaper_loop",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "xunbu/docutranslate",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "yeti-791/awesome-offensive-ai-agentic-landscape",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "yila-ai/awesome-research-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "ymx10086/researchclaw",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "yunshenwuchuxun/latex-paper-skills",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "yushui2022/mathmodel-skill",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "yzy1996/english-writing",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
     "repo": "zhaoyang97/paper-notes",
     "action": "added"
   },
@@ -5462,6 +5387,91 @@
   {
     "at": "2026-12-29T09:23:17Z",
     "repo": "husthuke/awesome-knowledge-graph",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "francis1998/scholar-rag-agent",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "xxiaer/source-first",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "codex",
+      "academic",
+      "research",
+      "literature",
+      "review",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "yanzhanlin/literature-review-skill",
+    "action": "restored"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "anihakutin/genealogy-research-skill",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "bestagentkits/agency-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "sahenjp/mekiki",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "mengyangnb/research-figure-studio",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "leiverkus/research-superpowers",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "pyzw618/uestc-create",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "stlin256/paper-broadside",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "yzr278892/arxiv-daily-researcher",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "jarvisustc/awesome-multimodal-rag",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "phynite-lab/phynite-lab",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "8ksec/awesome-mobile-security",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-30T09:18:54Z",
+    "repo": "datawhalechina/every-embodied",
     "action": "added"
   }
 ]
