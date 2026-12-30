@@ -1473,7 +1473,7 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
 - **发现 Skills & 精选科研案例预览**：首页直接按 8 大科研任务（文献检索、论文精读、学术写作、科研绘图、数据分析、实验复现、投稿审稿、学术汇报）切入，并内置 12 款精选科研 Skills 的真实效果预览与**科研案例**画廊，点开前就能先看产出长什么样。
 - **科研工作流 & 排行榜**：顶栏一键切换**科研工作流**（按论文写作/实验复现/投稿审稿等完整阶段串联 Skills）与**排行榜**（本周飙升榜、总星标榜、最新收录榜），实时追踪社区增速最快的新项目。
 - **2 步极简上手详情抽屉**：点击任意项目打开悬浮详情抽屉，按「STEP 01 安装到你的 AI Agent（客户端自动装 / 终端命令 / 国内镜像）→ STEP 02 复制定制科研提示词直接用」两步落地，同时展示子技能检索与复现/官方案例。
-- **12 篇图文教程攻略**：顶栏**教程攻略**专栏涵盖外网代理与防封号、GitHub 零基础上手、Antigravity / Claude Code / OpenAI Codex / Cursor 客户端安装、四款软件选型对比、Google / Antigravity / Codex 账号验证排障，以及 Gemini Pro / Ultra 权益全拆解。
+- **13 篇图文教程攻略**：顶栏**教程攻略**专栏涵盖外网代理与防封号、GitHub 零基础上手、Antigravity / Claude Code / OpenAI Codex / Cursor 客户端安装、四款软件选型对比、Google 账号改区/扫码验证、Antigravity / Codex 排障，以及 Gemini Pro / Ultra 权益全拆解。
 - **按专业、平台与收录范围精准筛选**：支持 12 个学科门类、具体专业、适用 AI Agent（Claude Code、Codex、Antigravity、Cursor、OpenClaw、MCP）与中文意图词搜索，并可切换是否包含科研相关工具与学习资料。
 - **收藏、横向对比与开源数据订阅**：支持收藏夹、最多 3 个项目横向对比、生成课题组分享清单（`#pack=...`），以及 [RSS](feed.xml)、[月报](reports/)、[JSON](data/rankings.json) 和 [CSV](data/rankings.csv) 开放数据订阅。
 
