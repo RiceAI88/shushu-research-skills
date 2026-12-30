@@ -34,24 +34,7 @@ function renderPromptWithPlaceholders(text, editableSet, slotValues = {}, onFocu
     }
     if (editableSet?.has(part) && onFocusToken) {
       const filled = String(slotValues[part] ?? "").trim();
-      const installTabsRef = useRef(null);
-  const [installThumb, setInstallThumb] = useState({ x: 0, w: 0, ready: false });
-
-  useLayoutEffect(() => {
-    const box = installTabsRef.current;
-    if (!box) return undefined;
-    const measure = () => {
-      const active = box.querySelector('[aria-selected="true"]');
-      if (!active) return;
-      setInstallThumb({ x: active.offsetLeft, w: active.offsetWidth, ready: true });
-    };
-    measure();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    ro?.observe(box);
-    return () => ro?.disconnect();
-  }, [installTab, mirrorCmd, zh, item?.repo]);
-
-  return (
+      return (
         <button
           key={index}
           type="button"
@@ -63,24 +46,7 @@ function renderPromptWithPlaceholders(text, editableSet, slotValues = {}, onFocu
         </button>
       );
     }
-    const installTabsRef = useRef(null);
-  const [installThumb, setInstallThumb] = useState({ x: 0, w: 0, ready: false });
-
-  useLayoutEffect(() => {
-    const box = installTabsRef.current;
-    if (!box) return undefined;
-    const measure = () => {
-      const active = box.querySelector('[aria-selected="true"]');
-      if (!active) return;
-      setInstallThumb({ x: active.offsetLeft, w: active.offsetWidth, ready: true });
-    };
-    measure();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    ro?.observe(box);
-    return () => ro?.disconnect();
-  }, [installTab, mirrorCmd, zh, item?.repo]);
-
-  return (
+    return (
       <mark key={index} className="prompt-placeholder">
         {part}
       </mark>
@@ -212,6 +178,7 @@ export function SkillUsageGuide({
   const [installThumb, setInstallThumb] = useState({ x: 0, w: 0, ready: false });
 
   useLayoutEffect(() => {
+    if (!studioPreview) return undefined;
     const box = installTabsRef.current;
     if (!box) return undefined;
     const measure = () => {
@@ -399,7 +366,7 @@ export function SkillUsageGuide({
                   role="tablist"
                   aria-label={zh ? "安装方式选择" : "Installation methods"}
                 >
-                  {installThumb.ready && (
+                  {studioPreview && installThumb.ready && (
                     <span
                       className="install-tab-thumb"
                       style={{

@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { studioPreview } from "../palette";
 import {
   ASSET_REPO,
   ASSET_RELEASE_TAG,
@@ -120,6 +121,7 @@ export default function OutputCase({ sample, repo, zh }) {
   const [sourceThumb, setSourceThumb] = useState({ x: 0, w: 0, ready: false });
 
   useLayoutEffect(() => {
+    if (!studioPreview) return undefined;
     const box = sourceSwitchRef.current;
     if (!box) return undefined;
     const measure = () => {
@@ -235,7 +237,7 @@ export default function OutputCase({ sample, repo, zh }) {
           aria-label={zh ? "切换实测案例与官方案例" : "Switch between verified and official cases"}
           data-testid="case-source-switch"
         >
-          {sourceThumb.ready && (
+          {studioPreview && sourceThumb.ready && (
             <span
               className="case-source-thumb"
               style={{

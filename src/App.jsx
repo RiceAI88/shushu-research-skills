@@ -115,6 +115,7 @@ function Segmented({ "aria-label": ariaLabel, value, options, onChange }) {
   const [thumb, setThumb] = useState({ x: 0, w: 0, ready: false });
 
   useLayoutEffect(() => {
+    if (!studioPreview) return undefined;
     const box = groupRef.current;
     if (!box) return undefined;
     const measure = () => {
@@ -135,7 +136,7 @@ function Segmented({ "aria-label": ariaLabel, value, options, onChange }) {
       aria-label={ariaLabel}
     >
       <div ref={groupRef} className="ant-segmented-group">
-        {thumb.ready && (
+        {studioPreview && thumb.ready && (
           <span
             className="lite-segmented-thumb"
             style={{
