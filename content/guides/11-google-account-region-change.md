@@ -20,13 +20,19 @@ updated: 2026-12-31
 
 ## 一、先确认账号是不是真的被「送中」了
 
-直接用浏览器打开谷歌官方的「国家/地区关联修改申请表」：
+打开 Google 服务条款页 [policies.google.com/terms](https://policies.google.com/terms)，看页面中间 **`Country version:`** 后面显示的地区：
 
-- 官方表单入口：[Google 国家/地区关联表单（policies.google.com/country-association-form）](https://policies.google.com/country-association-form)
+![打开 Google 服务条款页（policies.google.com/terms），查看 Country version 显示的当前关联地区](guides/google-terms-country-china.jpg)
 
-登录你的谷歌账号后，看页面上显示的「当前版本（Current version）」：
-- 如果写着 **中国（China）** 或 **香港（Hong Kong）**，就说明确实被送中/判到非支持区了，必须走下面的改区流程；
+如果这里显示 **China（中国）** 或 **Hong Kong（香港）**，或者你直接打开谷歌官方的「国家/地区关联修改申请表」：
+
+- 官方改区表单入口：[Google 国家/地区关联表单（policies.google.com/country-association-form）](https://policies.google.com/country-association-form)
+
+登录你的谷歌账号后，看页面上 **`your account is associated with:`** 下方显示的当前关联地区：
+- 如果写着 **China（中国）** 或 **Hong Kong（香港）**，就说明确实被送中/判到非支持区了，按下面步骤改区即可；
 - 如果本来就是美国、日本、新加坡等支持地区，但 Antigravity 里高级模型依然用不了，那不是地区问题，多半是没过 18+ 年龄认证，直接看这篇排查：[《开了会员但 Antigravity 模型用不了？3 步排查》](#guide/antigravity-pro-model-unavailable)。
+
+![Google 官方国家/地区关联修改页面（Request to change associated region），上方显示当前地区，下方下拉框选择目标地区](guides/google-region-change-form-real.jpg)
 
 ---
 
@@ -40,7 +46,7 @@ updated: 2026-12-31
 ### 第 1 步：提交改区表单，理由写「一直旅游」
 
 1. 挂好你要切换的**目标地区 IP**（例如美国节点），打开 [Google 国家/地区关联表单](https://policies.google.com/country-association-form)；
-2. 目标国家/地区选你想换的地区（如 **美国 / United States**）；
+2. 在页面下方的 **`Select a region`** 下拉框里，选你想换的目标国家/地区（如 **United States / 美国**）；
 3. 下方的申请理由，直接选择或填写**「我一直在当地旅游」**（如果是英文界面，选/填常驻或长期旅行，比如 `I have been traveling in the United States` 即可）；
 4. 检查无误后点击提交。
 
@@ -49,6 +55,8 @@ updated: 2026-12-31
 表单提交完**不要顺手把代理关掉，也不要切回国内直连或别的国家节点**。确认你当前电脑的网络满足两点：
 - 节点是**干净的目标地区 IP**（比如换美区就用美国住宅/干净商宽节点，尽量别用万人骑的免费公益节点）；
 - 代理软件开了 **TUN 虚拟网卡模式** 或全局模式，避免浏览器后台请求偷偷走了直连暴露真实位置（还没配好 TUN 的同学可对照这篇设置：[《外网怎么用不封号？以 Clash Verge 为例讲透 TUN 与防封设置》](#guide/network-and-account-safety)）。
+
+![代理软件开启虚拟网卡（TUN）或全局模式，确保全程走目标地区干净 IP](guides/clash-verge-settings-tun.png)
 
 ### 第 3 步：打开 YouTube，确保界面全是英文（或目标地区语言）
 
@@ -59,11 +67,15 @@ updated: 2026-12-31
 2. 顺手点右上角头像 → **位置（Location）** → 改成 **United States**（或你要换的目标国家）；
 3. 刷新页面，确认左侧导航、推荐标题栏全部变成纯英文界面。
 
+![YouTube 右上角菜单确认 Display language 为 English、Location 为目标国家（如 United States）](guides/google-region-yt-english-menu.jpg)
+
 ### 第 4 步：搜 `ChatGPT` 视频，放后台静音播半小时
 
 1. 在全英文的 YouTube 搜索框里输入 **`ChatGPT`**；
 2. 随便点开一条英文长视频（最好 30 分钟以上，或者开自动连播）；
 3. 把标签页静音放到后台，**老老实实让它持续播放至少 30 分钟**，期间别切节点、别退登录。
+
+![在全英文 YouTube 中搜索 ChatGPT，挑一条半小时以上的英文长视频静音挂机播放](guides/google-region-yt-search-chatgpt.jpg)
 
 这一步的原理很简单：谷歌审核改区申请时，会自动核验你账号最近一段时间的真实归属地活跃轨迹。刚交完申请就用干净目标地区 IP + 全英文环境稳稳挂半小时 YouTube，系统风控很容易就判通过。
 
