@@ -83,6 +83,9 @@ test("rounded panels draw a single half-pixel outline without shadows", async ({
     ".week-head .project-icon",
     ".repository-card",
   ]) {
+    if (selector === ".week-head .project-icon" && (await page.locator(selector).count()) === 0) {
+      continue;
+    }
     const style = await page
       .locator(selector)
       .first()

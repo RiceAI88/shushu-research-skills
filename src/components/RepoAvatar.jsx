@@ -67,6 +67,10 @@ const marks = {
     <path d="M9 3h6M10 3v6L3 19q-1 2 1 2h16q2 0 1-2L14 9V3m-8 12h12" />,
   ],
   "Imbad0202/academic-research-skills-codex": ["terminal", <path d="M3 6l6 6-6 6m9-1h9" />],
+  "Companion-Inc/feynman": [
+    "atom",
+    <path d="M4 5l4.5 7L4 19M20 5l-4.5 7 4.5 7M8.5 12c1.2-2 2.3 2 3.5 0s2.3 2 3.5 0" />,
+  ],
 };
 
 export function ProjectIcon({ repo }) {
