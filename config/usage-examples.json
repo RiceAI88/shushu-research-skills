@@ -1,4 +1,12 @@
 {
+  "HKUDS/AI-Researcher": {
+    "scenario_zh": "自动化科研文献调研、算法实现与论文起草",
+    "scenario_en": "Autonomous scientific discovery & paper drafting",
+    "prompt_zh": "请调用 AI-Researcher 技能，围绕课题【长上下文大模型的稀疏注意力加速方法】梳理 5 篇代表性基准文献，提出 2 个可验证的算法改进思路，并规划基线对比与消融实验代码框架。",
+    "prompt_en": "Use AI-Researcher to review 5 benchmark papers on [sparse attention acceleration for long-context LLMs], propose 2 testable algorithmic improvements, and outline the baseline and ablation experiment code.",
+    "output_zh": "输出结构化文献脉络、可检验研究假设、实验实现步骤与论文初稿提纲。",
+    "output_en": "Produces a structured literature synthesis, testable hypotheses, experiment implementation steps, and a paper outline."
+  },
   "EvoScientist/EvoScientist": {
     "scenario_zh": "多智能体自演进科研探索",
     "scenario_en": "Self-evolving multi-agent research",
