@@ -46,12 +46,11 @@ By default, the directory lists repositories with verified `SKILL.md` evidence. 
 
 ## How to Use
 
-- **Weekly Highlights & Interactive 3D Growth Atlas**: Open **"Highlights"** on the hero bar to browse this week's top-rising research Skills, or toggle **"Growth atlas"** to explore an animated 3D terrain / orbit visualization of recent community momentum.
-- **Starter Guide & Zero-CLI Fallback**: Follow built-in **Starter Guide** walkthroughs covering GitHub basics plus Claude Code, Codex, Cursor, and Antigravity — or copy zero-CLI `SKILL.md` prompts directly into web chat apps (ChatGPT, Claude.ai, DeepSeek, Kimi).
-- **3-Step Quick-Start Detail Drawer**: Click any card to inspect compatible agents and prerequisites, copy one-click AI client / CLI / mirror install commands, search bundled sub-skills, and grab ready-to-paste bilingual research prompts.
-- **Side-by-Side Comparison & Shareable Lab Packs**: Bookmark favorites, compare up to 3 repositories side by side, or generate a shareable `#pack=...` URL for your research group.
-- **Data Insights & Porcelain / Obsidian Themes**: Switch to **Data Insights** for 7-day top growers, discipline coverage heatmaps, and gap analysis; toggle Light / Dark themes and ZH / EN in the floating navigation bar.
-- **Open Data & Feeds**: Subscribe via [RSS](feed.xml), [Monthly Reports](reports/), [JSON](data/rankings.json), and [CSV](data/rankings.csv).
+- **Discover Skills & Real Output Gallery**: Jump straight into 8 core research tasks from the home page, or browse **Research Cases** with real reproduced output previews before installing.
+- **Research Workflows & Leaderboards**: Switch to **Workflows** for end-to-end academic pipelines and **Rankings** (7-day rising, all-time stars, newest arrivals) to track fast-growing community Skills.
+- **2-Step Quick-Start Detail Drawer**: Click any Skill to open the floating detail drawer — **STEP 01** install into your AI Agent (auto-install / CLI / China mirror) → **STEP 02** copy a tailored research prompt and start immediately.
+- **12 Illustrated Troubleshooting & Setup Guides**: Built-in **Beginner Guides** cover proxy & anti-ban setup, GitHub basics, Antigravity / Claude Code / Codex / Cursor installation, login verification fixes, and Gemini Pro / Ultra perk breakdowns.
+- **Favorites, Comparison & Open Data Feeds**: Bookmark favorites, compare up to 3 repositories side by side, share lab packs (`#pack=...`), or subscribe via [RSS](feed.xml), [Monthly Reports](reports/), [JSON](data/rankings.json), and [CSV](data/rankings.csv).
 
 ## New Skills Today
 
