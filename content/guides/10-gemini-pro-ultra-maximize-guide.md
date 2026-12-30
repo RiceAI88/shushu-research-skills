@@ -18,6 +18,8 @@ updated: 2026-12-30
 
 如果你平时还要写论文、跑代码、清数据、存实验原始文件，只要把这几个池子挨个用起来，第一个月就能把月费赚回来。
 
+![一张 Google AI 月费拆解：7 个互相独立的资源池全景图](guides/gemini-7-resource-pools.jpg)
+
 ---
 
 ## 一、先看家底再决定怎么买：Pro、Ultra 5x、Ultra 20x 差在哪？
@@ -44,9 +46,15 @@ updated: 2026-12-30
 - **重度写代码 / 做内容 / 课题组或家庭合租，冲 Ultra 5x（$99.99/月）**：冲着独占的 Gemini Carbon、1 万视频积分、$40 云抵扣和 6 人 YouTube 家庭版去的；如果拉满家庭组 5 个人平摊，人均不到 $20，每人只花一个 Pro 的钱。
 - **只有把 AI 当全职生产线的硬核开发者或实验室重度项目，才上 Ultra 20x（$199.99/月）**：每月直接返 $100 Cloud 抵扣金 + 2,000 Colab 算力 + 2.5 万视频积分，把抵扣金用掉后实际净成本不到一半。
 
+![Google AI Pro / Ultra 5x / Ultra 20x 真实回本账单与净成本对比](guides/gemini-tier-roi-breakdown.jpg)
+
 ---
 
 ## 二、科研人最值钱的 4 个核心资源池（直接抄作业）
+
+先把 3 套最高频的跨池组合打法放在前面，后面再逐个拆解每个池子的细节入口：
+
+![科研人把 Gemini 会员彻底榨干的 3 套黄金工作流组合拳](guides/gemini-research-workflows.jpg)
 
 ### 1. 主对话别只拿来闲聊：Deep Research + 100 万上下文 + Gems
 
@@ -127,6 +135,8 @@ updated: 2026-12-30
 ---
 
 ## 四、最容易白花钱的 5 个大坑（踩中两条就亏一半）
+
+![开通 Gemini 会员后必做 4 件事与最容易亏钱的 5 个大坑清单](guides/gemini-monthly-checklist-pitfalls.jpg)
 
 1. **把 7 个独立额度池当 1 个烧**：只在 Gemini App 聊天框里猛刷，一撞 5 小时滑动窗口就干等，旁边 AI Studio、Antigravity、Jules 全空着不用。
 2. **从来不领每月的 Google Cloud 抵扣金**：Pro 的 $10、Ultra 的 $40/$100 需要手动去 Developer Program 激活绑定结算账号，不领就白白浪费。
