@@ -450,17 +450,17 @@ export default function AgentGuides({
           <div className="guides-blog-header-top">
             <div>
               <span className="guides-blog-kicker">
-                {zh ? "使用教程 · 持续更新" : "TUTORIALS · UPDATED REGULARLY"}
+                {zh ? "装机排障 · 选型回本 · 持续更新" : "GUIDES & PLAYBOOKS · UPDATED REGULARLY"}
               </span>
               <h2 id="agent-guides-heading">
                 {zh
-                  ? "新手排障"
-                  : "Setup & Fixes"}
+                  ? "教程攻略"
+                  : "Guides & Playbooks"}
               </h2>
               <p>
                 {zh
-                  ? "客户端安装、网络连接、手机号与扫码验证等常见问题的图文教程。"
-                  : "Fix network bans, OTP verification, GitHub timeouts, and set up AI research clients smoothly."}
+                  ? "涵盖客户端装机、外网与验证排障、工具选型对比与会员回本实操攻略。"
+                  : "Setup walkthroughs, verification fixes, tool comparisons, and research AI playbooks."}
               </p>
             </div>
             <button
@@ -524,7 +524,7 @@ export default function AgentGuides({
                 value={guideQuery}
                 onChange={(e) => setGuideQuery(e.target.value)}
                 placeholder={zh ? "搜关键词：Verify / OTP / TUN / 400..." : "Search guides: Verify, OTP, TUN..."}
-                aria-label={zh ? "搜索新手指南文章" : "Search starter guides"}
+                aria-label={zh ? "搜索教程攻略文章" : "Search guides and playbooks"}
                 data-testid="guides-search-input"
               />
               {hasQuery && (

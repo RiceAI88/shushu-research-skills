@@ -33,20 +33,34 @@ export function SubskillsExplorer({
   useEffect(() => {
     let alive = true;
     if ((item?.skills_count || 0) < 2) return undefined;
-    loadSubskillsCatalog().then((data) => {
-      if (!alive) return;
-      setCatalog(data);
-      const extQuery = String(initialFilter || "").trim();
-      if (extQuery) {
-        const list = data?.repos?.[String(item?.repo || "").toLowerCase()]?.items || [];
-        const hits = matchSubskillsForItem({ subskills_list: list }, extQuery);
-        if (hits.length > 0 && hits.length < list.length) {
-          setQuery(extQuery);
+    const run = () => {
+      loadSubskillsCatalog().then((data) => {
+        if (!alive) return;
+        setCatalog(data);
+        const extQuery = String(initialFilter || "").trim();
+        if (extQuery) {
+          const list = data?.repos?.[String(item?.repo || "").toLowerCase()]?.items || [];
+          const hits = matchSubskillsForItem({ subskills_list: list }, extQuery);
+          if (hits.length > 0 && hits.length < list.length) {
+            setQuery(extQuery);
+          }
         }
-      }
-    });
+      });
+    };
+    // 推迟子技能大包加载，避免阻塞详情抽屉首帧滑出与 STEP 01/02 渲染
+    let idleId = null;
+    let timerId = null;
+    if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(run, { timeout: 220 });
+    } else {
+      timerId = window.setTimeout(run, 120);
+    }
     return () => {
       alive = false;
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) window.clearTimeout(timerId);
     };
   }, [item?.repo, item?.skills_count, initialFilter]);
 

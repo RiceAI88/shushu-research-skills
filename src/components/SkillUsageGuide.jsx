@@ -587,8 +587,8 @@ export function SkillUsageGuide({
                 <span className="post-copy-coach-text">
                   <strong>{zh ? "✓ 指令已复制！" : "✓ Copied!"}</strong>{" "}
                   {zh
-                    ? "粘贴到客户端即可安装。如缺稳定账号或卡在验证："
-                    : "Paste into your AI client. Need a stable account or setup fix?"}
+                    ? "粘贴到客户端即可自动安装。如果还没装客户端或安装报错："
+                    : "Paste into your AI client to install. Need setup or troubleshooting help?"}
                 </span>
                 <button
                   type="button"
@@ -599,43 +599,28 @@ export function SkillUsageGuide({
                   ×
                 </button>
               </div>
-              <div className="post-copy-coach-actions">
-                {onOpenGuide && (
+              {onOpenGuide && (
+                <div className="post-copy-coach-actions">
                   <button
                     type="button"
-                    className="post-copy-coach-btn"
+                    className="post-copy-coach-btn is-primary"
                     onClick={() => {
                       const targetSlug =
                         rechargePitch.platform === "claude-code"
                           ? "claude-code-setup"
                           : rechargePitch.platform === "codex"
-                            ? "codex-phone-verification-and-otp"
+                            ? "codex-cli-setup"
                             : rechargePitch.platform === "gemini"
-                              ? "google-login-qr-verification"
+                              ? "antigravity-setup"
                               : "network-and-account-safety";
                       trackEvent("click_post_copy_guide", { repo: item?.repo, targetSlug });
                       onOpenGuide(targetSlug);
                     }}
                   >
-                    {zh ? "3 分钟排障指南" : "Setup guide"}
+                    {zh ? "查看图文装机与排障教程 →" : "Read Setup & Fix Guide →"}
                   </button>
-                )}
-                {onOpenShop && (
-                  <button
-                    type="button"
-                    className="post-copy-coach-btn is-primary"
-                    onClick={() => {
-                      trackEvent("click_post_copy_shop", {
-                        repo: item?.repo,
-                        platform: rechargePitch.platform,
-                      });
-                      onOpenShop(rechargePitch.platform);
-                    }}
-                  >
-                    {zh ? "正规个人号直充 / 成品号 →" : "Verified AI Plans →"}
-                  </button>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           )}
           {!isReference && (
@@ -934,11 +919,24 @@ export function SkillUsageGuide({
         <p className="drawer-guide-footnote">
           <span>
             {zh
-              ? "还没安装 Antigravity / Claude Code / Codex？"
+              ? "还没装好 Antigravity / Claude Code / Codex？"
               : "Haven't set up a local AI Agent yet? "}
           </span>
-          <button type="button" onClick={() => onOpenGuide()}>
-            {zh ? "查看新手指南与装机图文教程 ›" : "Read Starter Guide & Setup Tutorials ›"}
+          <button
+            type="button"
+            onClick={() => {
+              const targetSlug =
+                rechargePitch.platform === "claude-code"
+                  ? "claude-code-setup"
+                  : rechargePitch.platform === "codex"
+                    ? "codex-cli-setup"
+                    : rechargePitch.platform === "gemini"
+                      ? "antigravity-setup"
+                      : "";
+              onOpenGuide(targetSlug);
+            }}
+          >
+            {zh ? "查看教程攻略与装机图文教程 ›" : "Read Setup Guides & Playbooks ›"}
           </button>
         </p>
       )}

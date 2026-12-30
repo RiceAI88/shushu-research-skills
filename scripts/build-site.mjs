@@ -370,6 +370,8 @@ for (const page of landingPages) {
     })
     .join("");
 
+  const preRenderHtml = `<main class="ssr-shell" style="max-width:780px;margin:48px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#101010;line-height:1.7"><p style="font-size:12px;color:#d63f00;font-weight:600;margin:0 0 8px">科研鼠鼠 · Skills 导航站</p><h1 style="font-size:26px;line-height:1.3;margin:0 0 12px">${escapeHtml(page.h1)}</h1><p style="font-size:15px;color:#555;margin:0 0 20px">${escapeHtml(page.description)}</p><ol style="padding-left:20px;margin:0 0 24px">${listHtml}</ol><nav aria-label="全站科研专题导航" style="font-size:13px;color:#666"><p><a href="/">返回科研鼠鼠 · Skills 导航站总榜</a> · ${crossNavLinks}</p></nav></main>`;
+  html = html.replace(/<div id="root"><\/div>/, () => `<div id="root">${preRenderHtml}</div>`);
   html = html.replace(
     /<noscript\s*>[\s\S]*?<\/noscript\s*>/,
     () =>
@@ -489,6 +491,8 @@ for (let idx = 0; idx < seoSkillItems.length; idx++) {
     return `<a href="/skills/${escapeHtml(peer.repo)}/">${escapeHtml(peer.repo)}</a>`;
   }).join(" · ");
 
+  const skillSsrHtml = `<main class="ssr-shell" style="max-width:760px;margin:48px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#101010;line-height:1.7"><p style="font-size:12px;color:#d63f00;font-weight:600;margin:0 0 8px">科研鼠鼠 · 开源科研 Skill 详情</p><h1 style="font-size:26px;line-height:1.3;margin:0 0 10px">${escapeHtml(item.repo)} — ${escapeHtml(zhUse)}</h1><p style="font-size:13.5px;color:#666;margin:0 0 16px">GitHub Stars：${escapeHtml(starsText)} · 适用平台：${escapeHtml(agentsText)}</p><p style="font-size:15px;color:#333;margin:0 0 18px">${escapeHtml(item.description || zhUse)}</p><p style="font-size:14px;margin:0 0 20px"><a href="${escapeHtml(safeExternalUrl(item.url) || "#")}">访问 GitHub 原仓库</a> · <a href="/">返回科研鼠鼠总榜</a> · <a href="/guides/">查看教程攻略</a></p><p style="font-size:13px;color:#666">更多已验证科研 Skills：${peerLinks}</p></main>`;
+  html = html.replace(/<div id="root"><\/div>/, () => `<div id="root">${skillSsrHtml}</div>`);
   html = html.replace(
     /<noscript\s*>[\s\S]*?<\/noscript\s*>/,
     () =>
@@ -587,6 +591,8 @@ const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash,
   const guideNav = guideEntries
     .map((g) => `<li><a href="/guides/${escapeHtml(g.slug)}/">${escapeHtml(g.title)}</a></li>`)
     .join("");
+  const guideSsrHtml = `<main class="ssr-shell" style="max-width:760px;margin:48px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#101010;line-height:1.75"><p style="font-size:12px;color:#d63f00;font-weight:600;margin:0 0 8px">科研鼠鼠 · 教程攻略</p><h1 style="font-size:26px;line-height:1.35;margin:0 0 12px">${escapeHtml(h1)}</h1><p style="font-size:15px;color:#555;margin:0 0 20px">${escapeHtml(pageDesc)}</p><div style="white-space:pre-wrap;font-size:14.5px;color:#222;margin:0 0 24px">${escapeHtml(bodyText.slice(0, 2200))}</div><nav aria-label="全部教程攻略" style="font-size:13.5px;color:#555"><ul style="padding-left:18px">${guideNav}</ul><p><a href="/">返回科研鼠鼠 · Skills 导航站总榜</a></p></nav></main>`;
+  html = html.replace(/<div id="root"><\/div>/, () => `<div id="root">${guideSsrHtml}</div>`);
   html = html.replace(
     /<noscript\s*>[\s\S]*?<\/noscript\s*>/,
     () =>
@@ -600,16 +606,16 @@ const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash,
 
 await renderGuideSeoPage({
   outSubdir: "guides",
-  pageTitle: "科研 AI 新手排障：外网防封、接码验证与客户端装机｜科研鼠鼠导航站",
-  pageDesc: "面向高校师生，详解外网防封与 TUN 代理设置、GitHub 入门，以及 Google Antigravity、Claude Code、Codex 与 Cursor 的装机与常见报错排查。",
+  pageTitle: "科研 AI 教程攻略：客户端装机、验证排障与工具选型｜科研鼠鼠导航站",
+  pageDesc: "面向高校师生，详解外网防封与 TUN 代理设置、GitHub 入门、Google Antigravity / Claude Code / Codex / Cursor 装机排障与 Gemini 会员权益拆解。",
   initialHash: "#section=guides",
-  h1: "科研 AI 新手排障：外网、验证与客户端装机指南",
+  h1: "科研 AI 教程攻略：装机、排障与选型回本指南",
   bodyText: guideEntries.map((g) => `${g.title}：${g.summary || ""}`).join("\n"),
 });
 for (const g of guideEntries) {
   await renderGuideSeoPage({
     outSubdir: `guides/${g.slug}`,
-    pageTitle: `${g.title}｜科研鼠鼠新手排障`,
+    pageTitle: `${g.title}｜科研鼠鼠教程攻略`,
     pageDesc: g.summary || g.title,
     initialHash: `#section=guides&guide=${encodeURIComponent(g.slug)}`,
     h1: g.title,

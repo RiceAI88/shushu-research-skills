@@ -1113,7 +1113,7 @@ function Dashboard({ state, update, switchLang }) {
                                 : section === "insights"
                                   ? t("insightsTitle")
                                   : state.lang === "zh"
-                                    ? studioPreview ? "新手排障" : "新手指南"
+                                    ? studioPreview ? "教程攻略" : "新手指南"
                                     : studioPreview ? "Setup & Fixes" : "Starter Guide"}
                     </Button>
                   );

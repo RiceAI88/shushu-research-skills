@@ -397,6 +397,66 @@ export default function ShopPage({
         </aside>
       </div>
 
+      {/* 3 秒按科研场景选号导购条：帮助新手快速区分成品号与直充 */}
+      <div className="shop-quick-pick" aria-label={zh ? "按科研场景快速选号" : "Quick plan selector"}>
+        <div className="shop-quick-pick-head">
+          <strong>{zh ? "3 秒选号：按你的科研场景直接挑" : "3-Second Picker: Match Your Research Workflow"}</strong>
+          <span>{zh ? "成品号自带现成海外账号 · 个人号直充充到自己账号" : "Accounts come ready-to-use · Top-ups apply to your own account"}</span>
+        </div>
+        <div className="shop-quick-pick-grid">
+          {[
+            {
+              id: "gpt-plus-account",
+              scene_zh: "日常改论文 / 跑 Codex · 性价比首选",
+              scene_en: "Daily Writing & Codex · Best Value",
+              pick_zh: "GPT Plus 稳定成品号",
+              pick_en: "GPT Plus Verified Account",
+              reason_zh: "真实账单非试用号，到手换绑自己邮箱即可用",
+              reason_en: "Real billing (not trial), changeable email",
+            },
+            {
+              id: "claude-pro-auto",
+              scene_zh: "写实验代码 / 怕封号 · 稳健主力",
+              scene_en: "Heavy Coding & Anti-Ban · Most Stable",
+              pick_zh: "Claude Pro 免上号直充",
+              pick_en: "Claude Pro iOS Top-up",
+              reason_zh: "正规 iOS 渠道无需给密码，适配 Claude Code 全套技能",
+              reason_en: "Zero password required, ideal for Claude Code",
+            },
+            {
+              id: "gemini-pro-account",
+              scene_zh: "读百篇英文 PDF / NotebookLM",
+              scene_en: "100+ PDFs & NotebookLM",
+              pick_zh: "Gemini Pro 美区成品号",
+              pick_en: "Gemini Pro US Account",
+              reason_zh: "现货秒发含 2FA 与登录教程，大窗口读文献很省心",
+              reason_en: "Instant delivery with 2FA & setup walkthrough",
+            },
+          ].map((rec) => {
+            const target = (shopData.items || []).find((it) => it.id === rec.id);
+            if (!target) return null;
+            return (
+              <button
+                key={rec.id}
+                type="button"
+                className="shop-quick-pick-card"
+                onClick={() => {
+                  trackEvent("click_shop_quick_pick", { item: target.id, price: target.price });
+                  setCheckoutItem(target);
+                }}
+              >
+                <span className="shop-quick-pick-scene">{zh ? rec.scene_zh : rec.scene_en}</span>
+                <div className="shop-quick-pick-row">
+                  <strong>{zh ? rec.pick_zh : rec.pick_en}</strong>
+                  <em>¥{target.price}</em>
+                </div>
+                <p>{zh ? rec.reason_zh : rec.reason_en}</p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* 分类物理滑块筛选 */}
       <div className="shop-filter-bar">
         <div

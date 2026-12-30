@@ -146,7 +146,7 @@ export default function WorkflowPage({
           <strong>{zh ? "还没装好本地 AI 客户端？" : "Haven't installed a local AI client yet?"}</strong>
           <p>
             {zh
-              ? "先看新手指南，5 分钟用鼠标装好 Antigravity / Claude Code / Codex，无需敲命令。"
+              ? "先看教程攻略，5 分钟用鼠标装好 Antigravity / Claude Code / Codex，无需敲命令。"
               : "Follow our visual setup guides to install Antigravity, Claude Code, or Codex in 5 minutes."}
           </p>
         </div>
@@ -155,7 +155,7 @@ export default function WorkflowPage({
           className="agent-finish-btn"
           onClick={() => onOpenGuide("")}
         >
-          {zh ? "查看新手装机指南 →" : "Open Starter Guides →"}
+          {zh ? "查看教程攻略 →" : "Open Guides & Playbooks →"}
         </button>
       </div>
     </section>

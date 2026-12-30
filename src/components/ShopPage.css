@@ -428,6 +428,86 @@
   color: var(--v1-muted, #66686c);
 }
 
+/* 3 秒按科研场景选号导购条（零描边浅雾平面，贴合全站黑白橙风格） */
+.shop-quick-pick {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--v1-surface, #f6f6f7);
+}
+.shop-quick-pick-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.shop-quick-pick-head strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v1-ink, #101010);
+}
+.shop-quick-pick-head span {
+  font-size: 12.5px;
+  color: var(--v1-muted, #66686c);
+}
+.shop-quick-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.shop-quick-pick-card {
+  border: 0;
+  border-radius: 12px;
+  background: var(--v1-bg, #ffffff);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.shop-quick-pick-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(16, 16, 16, 0.06);
+}
+.shop-quick-pick-scene {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #d63f00;
+}
+.shop-quick-pick-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shop-quick-pick-row strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--v1-ink, #101010);
+}
+.shop-quick-pick-row em {
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+  color: #d63f00;
+  font-variant-numeric: tabular-nums;
+}
+.shop-quick-pick-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--v1-muted, #66686c);
+}
+@media (max-width: 820px) {
+  .shop-quick-pick-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================================
    《新手排障》文章内嵌现货商品货架
    ========================================================================== */
