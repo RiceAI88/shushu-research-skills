@@ -532,9 +532,128 @@ for (const gf of guideFiles) {
 }
 guideEntries.sort((a, b) => a.order - b.order);
 
-const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash, h1, bodyText, updated, isArticle = false }) => {
+// 构建 dist/assets/ 原始文件名到带哈希生产路径的映射，供文章封面 og:image 与正文 <img> 预渲染使用
+const guideAssetMap = new Map();
+for (const fname of await readdir("dist/assets")) {
+  // Vite 哈希格式：<basename>-<8+ char hash>.<ext>
+  const m = fname.match(/^(.+)-[A-Za-z0-9_-]{8,}(\.[a-z0-9]+)$/i);
+  if (m) {
+    guideAssetMap.set(`${m[1]}${m[2]}`, `/assets/${fname}`);
+  }
+  guideAssetMap.set(fname, `/assets/${fname}`);
+}
+const resolveGuideAssetUrl = (rawRef = "") => {
+  const baseName = String(rawRef).split("/").pop();
+  if (!baseName) return "";
+  const rel = guideAssetMap.get(baseName);
+  return rel ? `${SITE_ORIGIN}${rel}` : "";
+};
+
+const renderInlineSeoHtml = (text = "") => {
+  let out = escapeHtml(text);
+  // 站内指南链接 [label](#guide/slug) -> 真实独立 SEO URL /guides/slug/
+  out = out.replace(/\[([^\]]+)\]\(#guide\/([A-Za-z0-9_-]+)\)/g, (_, label, slug) => `<a href="/guides/${slug}/">${label}</a>`);
+  // 外部与站内常规链接
+  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, label, url) => `<a href="${url}" rel="noopener noreferrer">${label}</a>`);
+  // 加粗与行内代码
+  out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  return out;
+};
+
+// 将整篇 Markdown 完整编译为语义化 HTML（含真实 <h2>/<h3>/<img>/<blockquote>/<table>），不截断全文
+const renderGuideMarkdownHtml = (md = "") => {
+  const lines = String(md).replace(/\r\n/g, "\n").split("\n");
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (!line || line === "---") {
+      i += 1;
+      continue;
+    }
+    if (line.startsWith("```")) {
+      const codeLines = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      i += 1;
+      out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+      continue;
+    }
+    const hMatch = line.match(/^(#{2,3})\s+(.+)$/);
+    if (hMatch) {
+      const tag = hMatch[1].length === 2 ? "h2" : "h3";
+      out.push(`<${tag}>${renderInlineSeoHtml(hMatch[2])}</${tag}>`);
+      i += 1;
+      continue;
+    }
+    const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      const alt = imgMatch[1].trim();
+      const srcUrl = resolveGuideAssetUrl(imgMatch[2].trim());
+      if (srcUrl) {
+        out.push(
+          `<figure style="margin:20px 0"><img src="${escapeHtml(srcUrl)}" alt="${escapeHtml(alt)}" loading="lazy" style="max-width:100%;height:auto;border-radius:10px" />${alt ? `<figcaption style="font-size:12.5px;color:#666;margin-top:6px">${escapeHtml(alt)}</figcaption>` : ""}</figure>`,
+        );
+      }
+      i += 1;
+      continue;
+    }
+    if (line.startsWith(">")) {
+      const qLines = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        qLines.push(lines[i].trim().replace(/^>\s?/, ""));
+        i += 1;
+      }
+      out.push(`<blockquote style="margin:16px 0;padding:12px 16px;border-left:3px solid #e85518;background:#fff6f0;border-radius:8px">${qLines.map((q) => renderInlineSeoHtml(q)).join("<br/>")}</blockquote>`);
+      continue;
+    }
+    if (line.startsWith("|") && i + 1 < lines.length && /^\|[\s:-]+\|/.test(lines[i + 1].trim())) {
+      const parseCells = (row) => row.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+      const headers = parseCells(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(parseCells(lines[i].trim()));
+        i += 1;
+      }
+      const thead = `<thead><tr>${headers.map((h) => `<th>${renderInlineSeoHtml(h)}</th>`).join("")}</tr></thead>`;
+      const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${renderInlineSeoHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+      out.push(`<table>${thead}${tbody}</table>`);
+      continue;
+    }
+    if (/^[-*]\s+/.test(line)) {
+      const itemsHtml = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        itemsHtml.push(`<li>${renderInlineSeoHtml(lines[i].trim().replace(/^[-*]\s+/, ""))}</li>`);
+        i += 1;
+      }
+      out.push(`<ul>${itemsHtml.join("")}</ul>`);
+      continue;
+    }
+    if (/^\d+\.\s+/.test(line)) {
+      const itemsHtml = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        itemsHtml.push(`<li>${renderInlineSeoHtml(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
+        i += 1;
+      }
+      out.push(`<ol>${itemsHtml.join("")}</ol>`);
+      continue;
+    }
+    out.push(`<p>${renderInlineSeoHtml(line)}</p>`);
+    i += 1;
+  }
+  return out.join("\n");
+};
+
+const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash, h1, bodyText, updated, cover = "", isArticle = false }) => {
   let html = await readFile("dist/index.html", "utf8");
   const canonicalUrl = `${SITE_ORIGIN}/${outSubdir ? `${outSubdir}/` : ""}`;
+  const coverUrl = isArticle && cover ? resolveGuideAssetUrl(cover) : "";
+  const coverIsJpg = /\.jpe?g$/i.test(coverUrl);
   // 清除继承自首页的根路径 hreflang，防止教程页把中文权重指回首页
   html = html.replace(/\s*<link\b[^>]*\bhreflang="[^"]+"[^>]*>/g, "");
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(pageTitle)}</title>`);
@@ -544,12 +663,18 @@ const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash,
   );
   html = html.replace(
     /<meta\b[^>]*\bname="keywords"[^>]*>/,
-    `<meta name="keywords" content="${escapeHtml(`${h1}, Claude Code, Codex, Antigravity, 科研 AI 排障, 科研鼠鼠`)}" />`,
+    `<meta name="keywords" content="${escapeHtml(`${h1}, Claude Code, Codex, Antigravity, Gemini, 科研 AI 排障, 科研鼠鼠`)}" />`,
   );
   html = html.replace(
     /<link\b[^>]*\brel="canonical"[^>]*>/,
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
   );
+  if (isArticle) {
+    html = html.replace(
+      /<meta\b[^>]*\bproperty="og:type"[^>]*>/,
+      `<meta property="og:type" content="article" />`,
+    );
+  }
   html = html.replace(
     /<meta\b[^>]*\bproperty="og:url"[^>]*>/,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
@@ -570,15 +695,45 @@ const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash,
     /<meta\b[^>]*\bname="twitter:description"[^>]*>/,
     `<meta name="twitter:description" content="${escapeHtml(pageDesc)}" />`,
   );
+  if (coverUrl) {
+    html = html.replace(
+      /<meta\b[^>]*\bproperty="og:image"(?=\s)[^>]*>/,
+      `<meta property="og:image" content="${escapeHtml(coverUrl)}" />`,
+    );
+    html = html.replace(
+      /<meta\b[^>]*\bproperty="og:image:type"[^>]*>/,
+      `<meta property="og:image:type" content="${coverIsJpg ? "image/jpeg" : "image/png"}" />`,
+    );
+    html = html.replace(
+      /<meta\b[^>]*\bproperty="og:image:height"[^>]*>/,
+      `<meta property="og:image:height" content="675" />`,
+    );
+    html = html.replace(
+      /<meta\b[^>]*\bproperty="og:image:alt"[^>]*>/,
+      `<meta property="og:image:alt" content="${escapeHtml(h1)}" />`,
+    );
+    html = html.replace(
+      /<meta\b[^>]*\bname="twitter:image"(?=\s)[^>]*>/,
+      `<meta name="twitter:image" content="${escapeHtml(coverUrl)}" />`,
+    );
+    html = html.replace(
+      /<meta\b[^>]*\bname="twitter:image:alt"[^>]*>/,
+      `<meta name="twitter:image:alt" content="${escapeHtml(h1)}" />`,
+    );
+  }
   if (isArticle) {
+    const pubDate = updated || String(ranking.metadata?.generated_at || "").slice(0, 10) || "2026-12-28";
     const articleSchema = {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       headline: h1,
       description: pageDesc,
       url: canonicalUrl,
+      mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+      ...(coverUrl ? { image: [coverUrl] } : {}),
       inLanguage: "zh-CN",
-      dateModified: updated || String(ranking.metadata?.generated_at || "").slice(0, 10) || "2026-12-28",
+      datePublished: pubDate,
+      dateModified: pubDate,
       author: { "@type": "Organization", name: "科研鼠鼠" },
       publisher: { "@type": "Organization", name: "科研鼠鼠 · Skills 导航站", url: SITE_ORIGIN },
     };
@@ -591,12 +746,18 @@ const renderGuideSeoPage = async ({ outSubdir, pageTitle, pageDesc, initialHash,
   const guideNav = guideEntries
     .map((g) => `<li><a href="/guides/${escapeHtml(g.slug)}/">${escapeHtml(g.title)}</a></li>`)
     .join("");
-  const guideSsrHtml = `<main class="ssr-shell" style="max-width:760px;margin:48px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#101010;line-height:1.75"><p style="font-size:12px;color:#d63f00;font-weight:600;margin:0 0 8px">科研鼠鼠 · 教程攻略</p><h1 style="font-size:26px;line-height:1.35;margin:0 0 12px">${escapeHtml(h1)}</h1><p style="font-size:15px;color:#555;margin:0 0 20px">${escapeHtml(pageDesc)}</p><div style="white-space:pre-wrap;font-size:14.5px;color:#222;margin:0 0 24px">${escapeHtml(bodyText.slice(0, 2200))}</div><nav aria-label="全部教程攻略" style="font-size:13.5px;color:#555"><ul style="padding-left:18px">${guideNav}</ul><p><a href="/">返回科研鼠鼠 · Skills 导航站总榜</a></p></nav></main>`;
+  const renderedBodyHtml = isArticle
+    ? renderGuideMarkdownHtml(bodyText)
+    : `<p>${escapeHtml(bodyText)}</p>`;
+  const coverHeroHtml = coverUrl
+    ? `<figure style="margin:0 0 24px"><img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(h1)}" style="width:100%;height:auto;border-radius:14px" /></figure>`
+    : "";
+  const guideSsrHtml = `<main class="ssr-shell" style="max-width:760px;margin:48px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#101010;line-height:1.75"><article><p style="font-size:12px;color:#d63f00;font-weight:600;margin:0 0 8px">科研鼠鼠 · 教程攻略</p><h1 style="font-size:26px;line-height:1.35;margin:0 0 12px">${escapeHtml(h1)}</h1><p style="font-size:15px;color:#555;margin:0 0 20px">${escapeHtml(pageDesc)}</p>${coverHeroHtml}<div style="font-size:15px;color:#222;margin:0 0 28px">${renderedBodyHtml}</div></article><nav aria-label="全部教程攻略" style="font-size:13.5px;color:#555"><ul style="padding-left:18px">${guideNav}</ul><p><a href="/">返回科研鼠鼠 · Skills 导航站总榜</a></p></nav></main>`;
   html = html.replace(/<div id="root"><\/div>/, () => `<div id="root">${guideSsrHtml}</div>`);
   html = html.replace(
     /<noscript\s*>[\s\S]*?<\/noscript\s*>/,
     () =>
-      `<noscript><article><h1>${escapeHtml(h1)}</h1><p>${escapeHtml(pageDesc)}</p><pre>${escapeHtml(bodyText.slice(0, 1800))}</pre><ul>${guideNav}</ul><p><a href="/">返回科研鼠鼠 · Skills 导航站总榜</a></p></article></noscript>`,
+      `<noscript><article><h1>${escapeHtml(h1)}</h1><p>${escapeHtml(pageDesc)}</p>${renderedBodyHtml}<ul>${guideNav}</ul><p><a href="/">返回科研鼠鼠 · Skills 导航站总榜</a></p></article></noscript>`,
   );
   const bootScript = `<script>window.__ARS_INITIAL_HASH=${JSON.stringify(initialHash)};window.__ARS_CUSTOM_TITLE=${JSON.stringify(pageTitle)};</script>`;
   html = html.replace(/(<script\b[^>]*\bsrc="\/data\/rankings\.js)/, `${bootScript}\n    $1`);
@@ -621,6 +782,7 @@ for (const g of guideEntries) {
     h1: g.title,
     bodyText: g.body,
     updated: g.updated,
+    cover: g.cover || "",
     isArticle: true,
   });
 }

@@ -277,24 +277,33 @@ export default function App() {
         : state.lang === "zh"
           ? "科研鼠鼠 · Skills 导航站｜大学生与研究生科研工具"
           : "Research Hamster · Skills Directory";
+    // 中文教程攻略文章页保持干净的独立 SEO URL（/guides/<slug>/），便于用户复制分享与积累外链权重
+    const cleanGuideSlug =
+      state.lang === "zh" && state.section === "guides" && state.guide
+        ? String(state.guide).trim()
+        : "";
     let nextPathname = location.pathname;
-    if (landingSeed && !matchesLanding) {
+    if (cleanGuideSlug) {
+      nextPathname = `${base}guides/${encodeURIComponent(cleanGuideSlug)}/`;
+    } else if (landingSeed && !matchesLanding) {
       nextPathname =
         state.lang === "en" && langSwitchedRef.current ? enEntryPath : base;
     } else if (langSwitchedRef.current) {
       nextPathname = state.lang === "en" ? enEntryPath : base;
     } else if (location.pathname === enEntryPath && state.lang === "zh") {
       nextPathname = base;
+    } else if (location.pathname.startsWith(`${base}guides/`)) {
+      nextPathname = base;
     }
     if (nextPathname === base && window.ARS_DEFAULT_LANG === "en" && state.lang === "zh") {
       delete window.ARS_DEFAULT_LANG;
     }
-    if (
-      nextPathname !== location.pathname &&
-      (nextPathname === base || nextPathname === enEntryPath)
-    ) {
-      const targetCanonical =
-        CANONICAL_ROOT + (nextPathname === enEntryPath ? "en/" : "");
+    if (nextPathname !== location.pathname) {
+      const targetCanonical = cleanGuideSlug
+        ? `${CANONICAL_ROOT}guides/${encodeURIComponent(cleanGuideSlug)}/`
+        : nextPathname === enEntryPath
+          ? `${CANONICAL_ROOT}en/`
+          : CANONICAL_ROOT;
       document
         .querySelector('link[rel="canonical"]')
         ?.setAttribute("href", targetCanonical);
@@ -307,10 +316,15 @@ export default function App() {
     const seedSerialized = matchesLanding
       ? serializeState(restoreState(storage, landingHash, defaults, items), defaultSec)
       : "";
-    const nextHash =
-      matchesLanding && !location.hash && hash === seedSerialized ? "" : hash;
-    // 一级页面可后退；输入、筛选及抽屉操作只更新当前历史记录。
-    const changedSection = previousSection.current !== state.section;
+    const nextHash = cleanGuideSlug
+      ? ""
+      : matchesLanding && !location.hash && hash === seedSerialized
+        ? ""
+        : hash;
+    // 一级页面及文章切换可后退；输入、筛选及抽屉操作只更新当前历史记录。
+    const changedSection =
+      previousSection.current !== state.section ||
+      (cleanGuideSlug && location.pathname !== nextPathname);
     previousSection.current = state.section;
     if (location.pathname !== nextPathname || location.hash !== nextHash)
       window.history[changedSection ? "pushState" : "replaceState"](
@@ -332,7 +346,11 @@ export default function App() {
   }, [state.repo]);
   useEffect(() => {
     const change = () => {
-      const fallbackHash = landingActiveRef.current ? landingHash : "";
+      const guideMatch = location.pathname.match(/\/guides\/([A-Za-z0-9_-]+)\/?$/);
+      const pathHash = guideMatch
+        ? `#section=guides&guide=${encodeURIComponent(guideMatch[1])}`
+        : "";
+      const fallbackHash = pathHash || (landingActiveRef.current ? landingHash : "");
       const restored = restoreState(storage, location.hash || fallbackHash, defaults, items);
       previousSection.current = restored.section;
       update((previous) => ({
