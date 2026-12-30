@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { CheckOutlined, CloseOutlined, CopyOutlined, SearchOutlined } from "@ant-design/icons";
 import { copyText } from "../clipboard";
@@ -1138,29 +1139,31 @@ export default function AgentGuides({
         </aside>
       </div>
 
-      {lightboxImg && (
-        <div
-          className="guides-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxImg.alt || (zh ? "放大查看图片" : "Image preview")}
-          data-testid="guide-lightbox"
-          onClick={() => setLightboxImg(null)}
-        >
-          <button
-            type="button"
-            className="guides-lightbox-close"
+      {lightboxImg &&
+        createPortal(
+          <div
+            className="guides-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxImg.alt || (zh ? "放大查看图片" : "Image preview")}
+            data-testid="guide-lightbox"
             onClick={() => setLightboxImg(null)}
-            aria-label={zh ? "关闭大图预览" : "Close image preview"}
           >
-            <CloseOutlined aria-hidden="true" />
-          </button>
-          <div className="guides-lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <img src={lightboxImg.src} alt={lightboxImg.alt || ""} />
-            {lightboxImg.alt && <p className="guides-lightbox-caption">{lightboxImg.alt}</p>}
-          </div>
-        </div>
-      )}
+            <button
+              type="button"
+              className="guides-lightbox-close"
+              onClick={() => setLightboxImg(null)}
+              aria-label={zh ? "关闭大图预览" : "Close image preview"}
+            >
+              <CloseOutlined aria-hidden="true" />
+            </button>
+            <div className="guides-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+              <img src={lightboxImg.src} alt={lightboxImg.alt || ""} />
+              {lightboxImg.alt && <p className="guides-lightbox-caption">{lightboxImg.alt}</p>}
+            </div>
+          </div>,
+          document.body,
+        )}
     </section>
   );
 }

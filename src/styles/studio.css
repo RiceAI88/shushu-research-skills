@@ -3873,3 +3873,50 @@ html[data-theme="dark"] body .studio-detail .usage-zhi1ke-tip a {
 html[data-theme="dark"] body .studio-detail .usage-zhi1ke-tip a:hover {
   color: #ff8a54 !important;
 }
+
+/* 10.10 教程攻略正文视觉层次：外链/站内链接暖橙高亮 + 提醒引用块暖琥珀底色与左橙竖条 */
+html body .studio .agent-guides-article a,
+html body .studio .agent-guides-article a.guide-inline-action {
+  color: #d63f00 !important;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(214, 63, 0, 0.34);
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+html body .studio .agent-guides-article a:hover,
+html body .studio .agent-guides-article a.guide-inline-action:hover {
+  color: #b33200 !important;
+  text-decoration-color: #b33200;
+}
+html[data-theme="dark"] body .studio .agent-guides-article a,
+html[data-theme="dark"] body .studio .agent-guides-article a.guide-inline-action {
+  color: #ff8a54 !important;
+  text-decoration-color: rgba(255, 138, 84, 0.38);
+}
+html[data-theme="dark"] body .studio .agent-guides-article a:hover,
+html[data-theme="dark"] body .studio .agent-guides-article a.guide-inline-action:hover {
+  color: #ffa77d !important;
+  text-decoration-color: #ffa77d;
+}
+html body .studio .agent-guides-article .agent-callout {
+  margin: 18px 0;
+  padding: 14px 18px !important;
+  border: 0 !important;
+  border-left: 3px solid #e85518 !important;
+  border-radius: 10px !important;
+  background: #fff6f0 !important;
+  color: #3a261c !important;
+  box-shadow: none !important;
+}
+html body .studio .agent-guides-article .agent-callout strong {
+  color: #b83600 !important;
+}
+html[data-theme="dark"] body .studio .agent-guides-article .agent-callout {
+  border-left-color: #ff7840 !important;
+  background: rgba(232, 85, 24, 0.12) !important;
+  color: #f3e4dc !important;
+}
+html[data-theme="dark"] body .studio .agent-guides-article .agent-callout strong {
+  color: #ffa275 !important;
+}
