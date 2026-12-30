@@ -1,7 +1,7 @@
 import OutputCase from "./OutputCase";
 import { outputCase } from "../outputCases";
 import { studioPreview } from "../palette";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button, Select } from "antd";
 import { CheckOutlined, CopyOutlined, LaptopOutlined } from "@ant-design/icons";
 import { installationFor, clientInstallPrompt } from "../practical";
@@ -34,7 +34,24 @@ function renderPromptWithPlaceholders(text, editableSet, slotValues = {}, onFocu
     }
     if (editableSet?.has(part) && onFocusToken) {
       const filled = String(slotValues[part] ?? "").trim();
-      return (
+      const installTabsRef = useRef(null);
+  const [installThumb, setInstallThumb] = useState({ x: 0, w: 0, ready: false });
+
+  useLayoutEffect(() => {
+    const box = installTabsRef.current;
+    if (!box) return undefined;
+    const measure = () => {
+      const active = box.querySelector('[aria-selected="true"]');
+      if (!active) return;
+      setInstallThumb({ x: active.offsetLeft, w: active.offsetWidth, ready: true });
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(box);
+    return () => ro?.disconnect();
+  }, [installTab, mirrorCmd, zh, item?.repo]);
+
+  return (
         <button
           key={index}
           type="button"
@@ -46,7 +63,24 @@ function renderPromptWithPlaceholders(text, editableSet, slotValues = {}, onFocu
         </button>
       );
     }
-    return (
+    const installTabsRef = useRef(null);
+  const [installThumb, setInstallThumb] = useState({ x: 0, w: 0, ready: false });
+
+  useLayoutEffect(() => {
+    const box = installTabsRef.current;
+    if (!box) return undefined;
+    const measure = () => {
+      const active = box.querySelector('[aria-selected="true"]');
+      if (!active) return;
+      setInstallThumb({ x: active.offsetLeft, w: active.offsetWidth, ready: true });
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(box);
+    return () => ro?.disconnect();
+  }, [installTab, mirrorCmd, zh, item?.repo]);
+
+  return (
       <mark key={index} className="prompt-placeholder">
         {part}
       </mark>
@@ -173,6 +207,23 @@ export function SkillUsageGuide({
   const featuredVisual = FEATURED_DISCOVER_SKILLS.find(
     (f) => f.repo.toLowerCase() === String(item?.repo || "").toLowerCase(),
   );
+
+  const installTabsRef = useRef(null);
+  const [installThumb, setInstallThumb] = useState({ x: 0, w: 0, ready: false });
+
+  useLayoutEffect(() => {
+    const box = installTabsRef.current;
+    if (!box) return undefined;
+    const measure = () => {
+      const active = box.querySelector('[aria-selected="true"]');
+      if (!active) return;
+      setInstallThumb({ x: active.offsetLeft, w: active.offsetWidth, ready: true });
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(box);
+    return () => ro?.disconnect();
+  }, [installTab, mirrorCmd, zh, item?.repo]);
 
   return (
     <section
@@ -343,10 +394,21 @@ export function SkillUsageGuide({
             <div className="install-method-switcher">
               <div className="install-method-toolbar">
                 <div
-                  className="install-method-tabs"
+                  ref={installTabsRef}
+                  className="install-method-tabs has-sliding-pill"
                   role="tablist"
                   aria-label={zh ? "安装方式选择" : "Installation methods"}
                 >
+                  {installThumb.ready && (
+                    <span
+                      className="install-tab-thumb"
+                      style={{
+                        width: `${installThumb.w}px`,
+                        transform: `translate3d(${installThumb.x}px, 0, 0)`,
+                      }}
+                      aria-hidden="true"
+                    />
+                  )}
                   <button
                     type="button"
                     role="tab"

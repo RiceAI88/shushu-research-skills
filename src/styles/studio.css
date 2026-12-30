@@ -3681,3 +3681,195 @@ html body .studio .site-nav .nav-mercury-dot.is-stretching {
     box-shadow: -28px 0 72px rgba(0, 0, 0, 0.65) !important;
   }
 }
+
+/* ==========================================================================
+ * 12. 全站剩余 5 处细节收口：
+ *     ① STEP 01 安装方式切换条 & 复现/官方双 Tab 补齐物理滑动滑块 + 统一全圆角胶囊轨道
+ *     ② 全量目录「列表 / 卡片」视图切换器补齐白色物理滑块
+ *     ③ 抽屉内文字预览卡（OutputPreviewCard）去硬边框、改纯净浅底平面
+ *     ④ 抽屉内眉标、圆点与「智一刻 AI」外链清退残留蓝/绿/紫杂色
+ * ========================================================================== */
+
+/* ① 抽屉 STEP 01 安装方式切换条（客户端自动装 / 终端命令 / 国内镜像）物理滑块 */
+html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+}
+html body .repository-drawer.studio-detail .install-tab-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--v1-ink, #101010);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill .install-method-tab {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border-radius: 999px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 11px !important;
+  color: var(--v1-muted, #66686c) !important;
+  transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill .install-method-tab:hover:not(.is-active) {
+  color: var(--v1-ink, #101010) !important;
+}
+html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill .install-method-tab.is-active {
+  background: transparent !important;
+  color: var(--v1-bg, #ffffff) !important;
+}
+html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill:not(:has(.install-tab-thumb)) .install-method-tab.is-active {
+  background: var(--v1-ink, #101010) !important;
+}
+
+/* ① 抽屉「复现示例与下载 / 官方案例原图」双 Tab 物理滑块 + 清退蓝点杂色 */
+html body .repository-drawer.studio-detail .case-source-switch.has-sliding-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+}
+html body .repository-drawer.studio-detail .case-source-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--v1-bg, #ffffff);
+  box-shadow: 0 1px 4px rgba(16, 17, 20, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html[data-theme="dark"] body .repository-drawer.studio-detail .case-source-thumb {
+  background: #2b2c33;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+html body .repository-drawer.studio-detail .case-source-switch.has-sliding-pill .case-source-tab {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  padding: 0 11px;
+  color: var(--v1-muted, #66686c);
+  transition: color 200ms ease !important;
+}
+html body .repository-drawer.studio-detail .case-source-switch.has-sliding-pill .case-source-tab.is-active {
+  background: transparent !important;
+  color: var(--v1-ink, #101010);
+}
+html body .repository-drawer.studio-detail .case-source-tab .case-trust-dot.is-blue,
+html body .repository-drawer.studio-detail .case-source-tab .case-trust-dot.is-green {
+  background: currentColor !important;
+  color: var(--v1-orange, #ff571a) !important;
+  opacity: 0.72;
+}
+html body .repository-drawer.studio-detail .case-source-tab:not(.is-active) .case-trust-dot {
+  color: #9ca0aa !important;
+}
+
+/* ② 全量目录「列表 / 卡片」视图切换器（LiteSegmented）白色物理滑块 */
+html body .studio .lite-segmented .ant-segmented-group {
+  position: relative;
+}
+html body .studio .lite-segmented .lite-segmented-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--v1-bg, #ffffff);
+  box-shadow: 0 1px 4px rgba(16, 17, 20, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html[data-theme="dark"] body .studio .lite-segmented .lite-segmented-thumb {
+  background: #2b2c33;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+html body .studio .lite-segmented .ant-segmented-item {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body .studio .lite-segmented .ant-segmented-item-selected {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ③ 抽屉无实测图文字预览卡（OutputPreviewCard）彻底去硬边框，改纯净浅底平面 */
+html body .repository-drawer.studio-detail .output-preview-card :is(
+  .preview-pane,
+  .preview-pane-before,
+  .preview-pane-after,
+  .output-preview-pipeline,
+  .preview-artifact-chip,
+  .output-preview-badge
+) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body .repository-drawer.studio-detail .output-preview-card .preview-pane {
+  border-radius: 10px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+}
+html body .repository-drawer.studio-detail .output-preview-card .preview-pane-after {
+  background: rgba(255, 87, 26, 0.055) !important;
+}
+html[data-theme="dark"] body .repository-drawer.studio-detail .output-preview-card .preview-pane-after {
+  background: rgba(255, 87, 26, 0.12) !important;
+}
+html body .repository-drawer.studio-detail .output-preview-card .preview-artifact-chip {
+  background: var(--v1-bg, #ffffff) !important;
+  border-radius: 6px !important;
+}
+
+/* ④ 抽屉内眉标与「智一刻 AI」外链清退残留蓝/绿/紫杂色，统一黑白灰 + 唯一信号橙 */
+html body .studio-detail .drawer-step-kicker.is-verified {
+  color: #d63f00 !important;
+}
+html[data-theme="dark"] body .studio-detail .drawer-step-kicker.is-verified {
+  color: #ff8a54 !important;
+}
+html body .studio-detail .drawer-step-kicker:is(.is-official, .is-community) {
+  color: var(--v1-muted, #66686c) !important;
+}
+html[data-theme="dark"] body .studio-detail .drawer-step-kicker:is(.is-official, .is-community) {
+  color: #a1a1aa !important;
+}
+html body .studio-detail .usage-zhi1ke-tip a {
+  color: var(--v1-ink, #101010) !important;
+  font-weight: 500 !important;
+}
+html body .studio-detail .usage-zhi1ke-tip a:hover {
+  color: #d63f00 !important;
+}
+html[data-theme="dark"] body .studio-detail .usage-zhi1ke-tip a {
+  color: #e4e4e7 !important;
+}
+html[data-theme="dark"] body .studio-detail .usage-zhi1ke-tip a:hover {
+  color: #ff8a54 !important;
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ASSET_REPO,
   ASSET_RELEASE_TAG,
@@ -116,6 +116,22 @@ export default function OutputCase({ sample, repo, zh }) {
   const [index, setIndex] = useState(0);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const dialog = useRef(null);
+  const sourceSwitchRef = useRef(null);
+  const [sourceThumb, setSourceThumb] = useState({ x: 0, w: 0, ready: false });
+
+  useLayoutEffect(() => {
+    const box = sourceSwitchRef.current;
+    if (!box) return undefined;
+    const measure = () => {
+      const active = box.querySelector('[aria-selected="true"]');
+      if (!active) return;
+      setSourceThumb({ x: active.offsetLeft, w: active.offsetWidth, ready: true });
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(box);
+    return () => ro?.disconnect();
+  }, [sourceTab, zh, repo]);
 
   const t = (pair) => (Array.isArray(pair) ? pair[zh ? 0 : 1] : pair);
   const preview = (name) => casePreviewUrl(merged, name);
@@ -213,11 +229,22 @@ export default function OutputCase({ sample, repo, zh }) {
 
       {hasOfficial && !isOfficialOnly && (
         <div
-          className="case-source-switch"
+          ref={sourceSwitchRef}
+          className="case-source-switch has-sliding-pill"
           role="tablist"
           aria-label={zh ? "切换实测案例与官方案例" : "Switch between verified and official cases"}
           data-testid="case-source-switch"
         >
+          {sourceThumb.ready && (
+            <span
+              className="case-source-thumb"
+              style={{
+                width: `${sourceThumb.w}px`,
+                transform: `translate3d(${sourceThumb.x}px, 0, 0)`,
+              }}
+              aria-hidden="true"
+            />
+          )}
           <button
             type="button"
             role="tab"

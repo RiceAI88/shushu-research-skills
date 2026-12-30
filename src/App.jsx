@@ -109,15 +109,42 @@ const triggerCommunityDialog = () => {
   window.dispatchEvent(new CustomEvent("ars-open-community"));
 };
 
-// 轻量分段单选器：保留与 Ant Design Segmented 一致的 ARIA / 类名契约，省去首屏重型依赖
+// 轻量分段单选器：保留与 Ant Design Segmented 一致的 ARIA / 类名契约，附带丝滑物理滑块
 function Segmented({ "aria-label": ariaLabel, value, options, onChange }) {
+  const groupRef = useRef(null);
+  const [thumb, setThumb] = useState({ x: 0, w: 0, ready: false });
+
+  useLayoutEffect(() => {
+    const box = groupRef.current;
+    if (!box) return undefined;
+    const measure = () => {
+      const active = box.querySelector(".ant-segmented-item-selected");
+      if (!active) return;
+      setThumb({ x: active.offsetLeft, w: active.offsetWidth, ready: true });
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(box);
+    return () => ro?.disconnect();
+  }, [value, options.length]);
+
   return (
     <div
       className="ant-segmented lite-segmented"
       role="radiogroup"
       aria-label={ariaLabel}
     >
-      <div className="ant-segmented-group">
+      <div ref={groupRef} className="ant-segmented-group">
+        {thumb.ready && (
+          <span
+            className="lite-segmented-thumb"
+            style={{
+              width: `${thumb.w}px`,
+              transform: `translate3d(${thumb.x}px, 0, 0)`,
+            }}
+            aria-hidden="true"
+          />
+        )}
         {options.map((opt) => {
           const checked = value === opt.value;
           return (
