@@ -24,15 +24,8 @@ updated: 2026-12-31
 
 ![打开 Google 服务条款页（policies.google.com/terms），查看 Country version 显示的当前关联地区](guides/google-terms-country-china.jpg)
 
-如果这里显示 **China（中国）** 或 **Hong Kong（香港）**，或者你直接打开谷歌官方的「国家/地区关联修改申请表」：
-
-- 官方改区表单入口：[Google 国家/地区关联表单（policies.google.com/country-association-form）](https://policies.google.com/country-association-form)
-
-登录你的谷歌账号后，看页面上 **`your account is associated with:`** 下方显示的当前关联地区：
-- 如果写着 **China（中国）** 或 **Hong Kong（香港）**，就说明确实被送中/判到非支持区了，按下面步骤改区即可；
-- 如果本来就是美国、日本、新加坡等支持地区，但 Antigravity 里高级模型依然用不了，那不是地区问题，多半是没过 18+ 年龄认证，直接看这篇排查：[《开了会员但 Antigravity 模型用不了？3 步排查》](#guide/antigravity-pro-model-unavailable)。
-
-![Google 官方国家/地区关联修改页面（Request to change associated region），上方显示当前地区，下方下拉框选择目标地区](guides/google-region-change-form-real.jpg)
+- 如果这里显示 **China（中国）** 或 **Hong Kong（香港）**，就说明确实被送中/判到了非支持区，直接按下面 4 步改区；
+- 如果本来就是美国、日本、新加坡等支持地区，但 Antigravity 高级模型依然用不了，那不是地区问题，多半是没过 18+ 年龄认证，直接看这篇排查：[《开了会员但 Antigravity 模型用不了？3 步排查》](#guide/antigravity-pro-model-unavailable)。
 
 ---
 
@@ -45,10 +38,12 @@ updated: 2026-12-31
 
 ### 第 1 步：提交改区表单，理由写「一直旅游」
 
-1. 挂好你要切换的**目标地区 IP**（例如美国节点），打开 [Google 国家/地区关联表单](https://policies.google.com/country-association-form)；
-2. 在页面下方的 **`Select a region`** 下拉框里，选你想换的目标国家/地区（如 **United States / 美国**）；
+1. 挂好你要切换的**目标地区 IP**（例如美国节点），打开 [Google 国家/地区关联表单（policies.google.com/country-association-form）](https://policies.google.com/country-association-form)；
+2. 确认页面上方显示的当前关联地区，然后在下方 **`Select a region`** 下拉框里，选你想换的目标国家/地区（如 **United States / 美国**）；
 3. 下方的申请理由，直接选择或填写**「我一直在当地旅游」**（如果是英文界面，选/填常驻或长期旅行，比如 `I have been traveling in the United States` 即可）；
 4. 检查无误后点击提交。
+
+![Google 官方国家/地区关联修改表单（Request to change associated region），在 Select a region 中选择目标地区并提交](guides/google-region-change-form-real.jpg)
 
 ### 第 2 步：切回干净的目标地区 IP（建议开 TUN 模式）
 
