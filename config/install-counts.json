@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "repos": {
     "k-dense-ai/scientific-agent-skills": [
       325150,
@@ -397,6 +397,10 @@
       995,
       "skills_cli"
     ],
+    "ozrwayne/rw-research-skill": [
+      951,
+      "skills_cli"
+    ],
     "patsnap/skills": [
       942,
       "skills_cli"
@@ -581,6 +585,10 @@
       342,
       "skills_cli"
     ],
+    "d11hub/autoleaf": [
+      337,
+      "github_releases"
+    ],
     "dvdsosa/scientific-writing-skills": [
       322,
       "skills_cli"
@@ -685,6 +693,10 @@
       185,
       "github_releases"
     ],
+    "jakiewbe/origin-sci-pipeline-skills": [
+      182,
+      "github_releases"
+    ],
     "afishinlake/wordformat": [
       180,
       "pypi_30d"
@@ -743,6 +755,10 @@
     ],
     "lmdhq-0420/researchpilot-skills": [
       132,
+      "skills_cli"
+    ],
+    "jiankang1991/nsfc-benzi-audit": [
+      130,
       "skills_cli"
     ],
     "jordan-gibbs/hyperresearch": [
@@ -909,6 +925,10 @@
       55,
       "skills_cli"
     ],
+    "heise3/academic-deai": [
+      54,
+      "github_releases"
+    ],
     "dsadd4/agentfiguregallery": [
       52,
       "skills_cli"
@@ -933,6 +953,10 @@
       46,
       "npm_30d"
     ],
+    "letitbk/claude-academic-setup": [
+      44,
+      "skills_cli"
+    ],
     "lamm-mit/scienceclaw": [
       42,
       "github_releases"
@@ -954,6 +978,10 @@
       "skills_cli"
     ],
     "leey21/arxiv-translator": [
+      36,
+      "skills_cli"
+    ],
+    "xuec699-sudo/math-modeling-skills": [
       36,
       "skills_cli"
     ],
@@ -992,6 +1020,10 @@
     "spectrum527/academic-automation-skill": [
       29,
       "github_releases"
+    ],
+    "yanlin-cheng/skill-thesis-writer": [
+      29,
+      "skills_cli"
     ],
     "wenyuchiou/academic-writing-skills": [
       28,
@@ -1296,6 +1328,10 @@
     "skjack/research-workflow": [
       1,
       "skills_cli"
+    ],
+    "lisresearchgroup/math-rsi": [
+      1,
+      "github_releases"
     ]
   }
 }

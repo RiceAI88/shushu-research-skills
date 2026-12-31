@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-30",
+  "reviewed_at": "2026-12-31",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6748,6 +6748,31 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-30",
+      "evidence": true
+    },
+    "cnfjlhj/autoresearch-for-humans": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-31",
+      "evidence": true
+    },
+    "idogoldd/ourfamily.md": {
+      "disciplines": [
+        "history"
+      ],
+      "majors": [
+        "history"
+      ],
+      "common": false,
+      "reviewed_at": "2026-12-31",
+      "evidence": true
+    },
+    "honeymeta/geng-skills": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2026-12-31",
       "evidence": true
     }
   }

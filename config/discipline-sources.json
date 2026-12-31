@@ -6712,5 +6712,32 @@
     "source_sha": "00000d9599a8ce0fd3989be5dbc7aedafd1071da",
     "reviewed_at": "2026-12-30",
     "review_kind": "documentation_only"
+  },
+  "cnfjlhj/autoresearch-for-humans": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "受 OpenAI 《在超级智能时代保有人类的理解能力》 一文启发，我最近正在探索这样一个问题——",
+    "source_url": "https://github.com/cnfjlhj/autoresearch-for-humans/blob/main/README.md",
+    "source_sha": "0e0908d9c8e9f1bb0e67c06fa0c193e5102427bd",
+    "reviewed_at": "2026-12-31",
+    "review_kind": "documentation_only"
+  },
+  "idogoldd/ourfamily.md": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Historical archives and textual study",
+    "source_quote": "Turn your genealogy research into a family website you own.**",
+    "source_url": "https://github.com/idogoldd/ourfamily.md/blob/main/README.md",
+    "source_sha": "a77fa24da5623c0848a1d71d50ecafe6fb494ed1",
+    "reviewed_at": "2026-12-31",
+    "review_kind": "documentation_only"
+  },
+  "honeymeta/geng-skills": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "投稿前科研诚信自检 Skill：读 LaTeX / Word / PDF 论文，做数据取证、p 值重算、参考文献与对比方法核查、图像近重复检测， 脚本只筛信号，AI 模型负责判读 ，最后导出一份 PDF 报告。",
+    "source_url": "https://github.com/HoneyMeta/geng-skills/blob/main/README.md",
+    "source_sha": "c7cf9cf9ba3c28e91af185532e0d0d547c8d200f",
+    "reviewed_at": "2026-12-31",
+    "review_kind": "documentation_only"
   }
 }

@@ -1,50 +1,5 @@
 [
   {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "zhaoyang97/paper-notes",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "zhoucz97/mylearning",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "zjunlp/sciatlas",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "zouzhekang/yjypaper",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "zwang4/awesome-machine-learning-in-compilers",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T05:46:43Z",
-    "repo": "52cv/cvpr-2021-papers",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "oleafly/oleafly",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "917dhj/deeppapernote",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "accumulatemore/cv",
-    "action": "added"
-  },
-  {
     "at": "2026-10-28T08:44:51Z",
     "repo": "achuan-2/slidesci",
     "action": "added"
@@ -5472,6 +5427,61 @@
   {
     "at": "2026-12-30T09:18:54Z",
     "repo": "datawhalechina/every-embodied",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-31T09:13:29Z",
+    "repo": "rowansu/multimodalaihot-hub",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "mcp",
+      "research",
+      "paper",
+      "papers",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2026-12-31T09:13:29Z",
+    "repo": "honeymeta/geng-skills",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-31T09:13:29Z",
+    "repo": "ggboya/dsh-paper-reader",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-31T09:13:29Z",
+    "repo": "intelligentservicelab/paperreader",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-31T09:13:29Z",
+    "repo": "cnfjlhj/autoresearch-for-humans",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-31T09:13:29Z",
+    "repo": "the-omega-institute/trureturing",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-31T09:13:29Z",
+    "repo": "zhanren382/some-materials-about-post-graduation",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-31T09:13:29Z",
+    "repo": "idogoldd/ourfamily.md",
+    "action": "added"
+  },
+  {
+    "at": "2026-12-31T09:13:29Z",
+    "repo": "tencentcloudadp/youtu-agent",
     "action": "added"
   }
 ]
