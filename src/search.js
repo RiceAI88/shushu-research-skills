@@ -512,6 +512,16 @@ function isSafeCompoundSplit(left, right) {
  * 2. 含空白符时按空白切分为多词组合（如“stata 回归”“python 配图”）；
  * 3. 短无空格中英/中文复合词（如“英文润色”“sci润色”“python画图”）切分为修饰词 + 意图词。
  */
+// Used only when literal results are empty. Preserve identifiers and exact matches.
+export function taskPhrase(raw) {
+  const q = raw.trim();
+  if (!/[一-龥]/.test(q) || q.includes("/")) return "";
+  const short = q.replace(/^(?:请问|请|能不能|帮我|我想要?|如何|怎么|给我|做|画|制作|生成|一[个张份]|一下)+/, "").replace(/[。？?！!]+$/, "");
+  if (/文献|论文/.test(q) && /对[比照]表|对[比照]矩阵/.test(q)) return "文献综述矩阵";
+  if (/word/i.test(q) && /格式|排版/.test(q)) return "Word 排版";
+  return short !== q ? short : "";
+}
+
 export function splitSearchTokens(rawQuery) {
   const q = normalize(rawQuery);
   if (!q) return [];

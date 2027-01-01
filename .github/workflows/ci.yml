@@ -78,7 +78,7 @@ jobs:
         run: |
           npm run build
           npm test
-          npx playwright test studio-discovery.spec.js
+          npx playwright test studio-discovery.spec.js skill-journey.spec.js
       - uses: actions/upload-artifact@v4
         with:
           name: checked-studio

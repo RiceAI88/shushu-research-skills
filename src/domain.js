@@ -3,7 +3,7 @@ import installCounts from "../config/install-counts.json" with { type: "json" };
 import { DISCIPLINES, matchesDiscipline, disciplineFit } from "./disciplines.js";
 import { hasVerifiedCase } from "./outputCases.js";
 import { FEATURED_DISCOVER_SKILLS } from "./discoverData.js";
-import { createSearch, suggestSpelling } from "./search.js";
+import { createSearch, suggestSpelling, taskPhrase } from "./search.js";
 
 // 获取仓库经过公开核验的真实安装/下载量（无真实记录时返回 0，绝不用 Forks 充数）
 function repoInstallCount(item) {
@@ -698,7 +698,7 @@ export function filterItems(items, state) {
   let result = q ? eligible.filter(matches) : eligible;
   let matchedQuery;
   if (q && !state.literal && !result.length && eligible.length) {
-    matchedQuery = suggestSpelling(q, eligible);
+    matchedQuery = taskPhrase(q) || suggestSpelling(q, eligible);
     if (matchedQuery && matchedQuery !== q) {
       search = createSearch(matchedQuery);
       result = eligible.filter(matches);

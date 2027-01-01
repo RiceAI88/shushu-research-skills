@@ -371,11 +371,11 @@ export default function ShopPage({
           </div>
         </div>
 
-        <aside className="shop-workbench-card" aria-label={zh ? "排障与售后自助台" : "Setup & Support Tools"}>
-          <div className="shop-wb-head">
+        <details className="shop-workbench-card" open={!window.matchMedia("(max-width:760px)").matches} aria-label={zh ? "排障与售后自助台" : "Setup & Support Tools"}>
+          <summary className="shop-wb-head" style={{cursor:"pointer"}}>
             <strong>{zh ? "装机排障与售后直达" : "Setup & Troubleshooting"}</strong>
             <span>{zh ? "先查再买 · 避坑防封" : "Guides & Support"}</span>
-          </div>
+          </summary>
           <div className="shop-wb-grid">
             {[
               { slug: "network-and-account-safety", title: zh ? "外网防封设置" : "Network Safety", sub: zh ? "Clash TUN 防跳节点" : "Prevent account bans" },
@@ -394,7 +394,7 @@ export default function ShopPage({
               </button>
             ))}
           </div>
-        </aside>
+        </details>
       </div>
 
       {/* 3 秒按科研场景选号导购条：帮助新手快速区分成品号与直充 */}

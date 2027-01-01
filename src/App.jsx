@@ -1,3 +1,4 @@
+import { useToolbox } from "./useToolbox";
 import { OverlaySkeleton } from "./components/OverlaySkeleton";
 import { growthState } from "./projectFacts";
 import { ScopeControl } from "./components/ScopeControl";
@@ -518,6 +519,10 @@ function Dashboard({ state, update, switchLang }) {
     update((s) => ({ ...s, repo: null, section: "shop" }));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
+  const toolbox = useToolbox(items, state.favorites, state.repo);
+  useEffect(() => {
+    if (state.repo) trackEvent("skill_detail_open", {repo: state.repo, source: state.section});
+  }, [state.repo, state.section]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const discoveryDraft = useRef("");
@@ -1935,6 +1940,7 @@ function Dashboard({ state, update, switchLang }) {
           <div data-clarity-mask="true" id="panel-discover" className="section-stage-enter" data-testid="panel-discover">
             <DeferredFeature t={t} loadingFallback={discoverFallback}>
               <DiscoverHome
+                toolbox={toolbox}
                 setup={growth.setup}
                 t={t}
                 inputRef={discoverSearch}
@@ -1982,6 +1988,7 @@ function Dashboard({ state, update, switchLang }) {
               loadingFallback={<OverlaySkeleton lang={state.lang} />}
             >
               <WorkflowPage
+                toolbox={toolbox}
                 items={items}
                 lang={state.lang}
                 activeId={state.track} setActiveId={track => update(s => ({...s, track}))}
@@ -2054,6 +2061,7 @@ function Dashboard({ state, update, switchLang }) {
           aria-labelledby="tab-ranking"
           hidden={state.section !== "ranking"}
         >
+          {state.section === "ranking" && <>
           <Panel
             id="rankings"
             tabIndex={-1}
@@ -2181,6 +2189,7 @@ function Dashboard({ state, update, switchLang }) {
               />
             )}
           </div>
+          </>}
         </div>
         <div
           id="panel-insights"
@@ -2365,7 +2374,6 @@ function Dashboard({ state, update, switchLang }) {
       )}
       <DeferredRechargeNotice
         lang={state.lang}
-        repo={state.repo}
         busy={Boolean(state.repo || compareOpen || botOpen)}
       />
       {!state.repo && (
@@ -2428,7 +2436,7 @@ function Dashboard({ state, update, switchLang }) {
           </button>
         </div>
       )}
-      {studioPreview && !state.repo && !sideGiftDismissed && (
+      {studioPreview && state.section !== "discover" && !state.repo && !sideGiftDismissed && (
         <aside className="side-gift-dock" aria-label={state.lang === "zh" ? "进群领取顶刊绘图 Prompt 手册" : "Get 50 Research Prompts PDF"}>
           <button
             type="button"
@@ -2549,9 +2557,9 @@ function Dashboard({ state, update, switchLang }) {
   );
 }
 
-// 高意图触发代充弹窗：放弃进站 12 秒盲弹，改为「复制安装口令后 / 浏览第 2 个 Skill 后 / 阅读装机排错教程过半」时温和触达
+// 高意图触发代充弹窗：放弃进站 12 秒盲弹，改为「阅读装机排错教程过半」时温和触达
 // 同时保留 window.__ARS_NOTICE_DELAY_MS 显式定时注入以兼容自动化测试
-function DeferredRechargeNotice({ lang, busy, repo }) {
+function DeferredRechargeNotice({ lang, busy }) {
   const explicitDelay =
     typeof window !== "undefined" && Number.isFinite(window.__ARS_NOTICE_DELAY_MS)
       ? window.__ARS_NOTICE_DELAY_MS
@@ -2559,9 +2567,6 @@ function DeferredRechargeNotice({ lang, busy, repo }) {
   const [trigger, setTrigger] = useState(() =>
     explicitDelay === 0 ? { reason: "entry_notice", platform: "general" } : null,
   );
-  const viewedReposRef = useRef(new Set());
-  const pendingSecondSkillRef = useRef(false);
-  const copyTimerRef = useRef(null);
 
   const isWithinCooldown = () => {
     try {
@@ -2588,7 +2593,7 @@ function DeferredRechargeNotice({ lang, busy, repo }) {
     return () => clearTimeout(timer);
   }, [trigger, explicitDelay]);
 
-  // 监听高意图事件（复制安装口令 / 阅读教程过半）
+  // 监听高意图事件（阅读教程过半）
   useEffect(() => {
     if (explicitDelay !== null || trigger) return undefined;
     const onIntent = (e) => {
@@ -2596,38 +2601,14 @@ function DeferredRechargeNotice({ lang, busy, repo }) {
       const detail = e?.detail || {};
       const reason = detail.reason || "intent";
       const platform = detail.platform || "general";
-      if (reason === "copy_install") {
-        // 复制成功后等 1.6 秒，让用户先看到“已复制”提示，再温和弹出
-        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-        copyTimerRef.current = setTimeout(() => {
-          setTrigger((prev) => prev || { reason, platform });
-        }, 1600);
-        return;
-      }
+      if (reason === "copy_install") return;
       setTrigger((prev) => prev || { reason, platform });
     };
     window.addEventListener("ars-recharge-intent", onIntent);
     return () => {
       window.removeEventListener("ars-recharge-intent", onIntent);
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     };
   }, [explicitDelay, trigger]);
-
-  // 统计本次会话查看的不同 Skill 数量：打开第 4 个不同 Skill 并在关闭抽屉回到列表时温和触达，避免用户连续看实测案例时被打断
-  useEffect(() => {
-    if (explicitDelay !== null || trigger) return;
-    if (repo) {
-      viewedReposRef.current.add(repo);
-      if (viewedReposRef.current.size >= 4) {
-        pendingSecondSkillRef.current = true;
-      }
-    } else if (pendingSecondSkillRef.current && !busy) {
-      pendingSecondSkillRef.current = false;
-      if (!isWithinCooldown()) {
-        setTrigger({ reason: "second_skill", platform: "general" });
-      }
-    }
-  }, [repo, busy, explicitDelay, trigger]);
 
   if (!trigger) return null;
   return (

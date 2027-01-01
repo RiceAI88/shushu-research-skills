@@ -30,14 +30,6 @@ function noticeCopyFor(platform, reason, zh) {
     general: zh ? "GPT / Claude / Gemini 代充" : "GPT / Claude / Gemini Top-up",
   };
   const title = titles[platform] || titles.general;
-  if (reason === "copy_install") {
-    return {
-      title,
-      desc: zh
-        ? "安装口令已复制好！若还没配好稳定订阅或担心封号，鼠鼠推荐正规代充：稳定安全、拒绝黑充，质保 30 天订阅。"
-        : "Install command copied! Need a stable subscription? Recommended safe top-up with 30-day warranty & invoices.",
-    };
-  }
   if (reason === "guide_read") {
     return {
       title,
@@ -66,13 +58,12 @@ export function RechargeNotice({
   const busyRef = useRef(busy);
   busyRef.current = busy;
   const zh = lang === "zh";
-  const allowOverDrawer = reason === "copy_install";
   const canShowNow = () => {
-    if (busyRef.current && !allowOverDrawer) return false;
+    if (busyRef.current) return false;
     const active = document.activeElement;
     if (active && active.closest?.('input,textarea,select,[contenteditable="true"]'))
       return false;
-    if (!allowOverDrawer && document.querySelector("dialog[open]")) return false;
+    if (document.querySelector("dialog[open]")) return false;
     return true;
   };
   const tryOpen = () => {

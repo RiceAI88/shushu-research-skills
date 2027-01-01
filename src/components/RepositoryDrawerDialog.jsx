@@ -212,6 +212,9 @@ export function RepositoryDrawerDialog({
                 labels
                 context="detail"
               />
+              <Button className="continue-desktop" onClick={() => copy(new URL("/#repo=" + encodeURIComponent(activeItem.repo), location.origin).href)}>
+                {state.lang === "zh" ? "复制链接到电脑" : "Copy link"}
+              </Button>
               <Button data-testid="share-peer-btn" onClick={sharePeerCard}>
                 {state.lang === "zh" ? "分享给同门" : "Share pick"}
               </Button>
@@ -226,6 +229,9 @@ export function RepositoryDrawerDialog({
               <details className="drawer-more-actions">
                 <summary aria-label={t("moreActions")}>···</summary>
                 <div className="drawer-action-menu">
+                  <button type="button" className="continue-desktop" onClick={sharePeerCard}>
+                    {state.lang === "zh" ? "分享给同门" : "Share pick"}
+                  </button>
                   {safeExternalUrl(activeItem.homepage) && (
                     <a
                       href={safeExternalUrl(activeItem.homepage)}

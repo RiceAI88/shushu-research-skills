@@ -98,7 +98,7 @@ export default function SearchSuggestions({
           .map((repo) => (allItems || items).find((it) => it.repo === repo))
           .filter(Boolean)
       : [];
-  const showEmptyGuide = !discovery && focused && expanded && !q;
+  const showEmptyGuide = focused && expanded && !q && (!discovery || recentViewedItems.length > 0);
   const noResults = discovery && expanded && q && !options.length;
   const quickQueries = QUICK_PAIN_QUERIES[zh ? "zh" : "en"];
   const activeOption = open && options[active];
@@ -299,7 +299,7 @@ export default function SearchSuggestions({
           data-testid="search-recent-repos"
           onPointerDown={(event) => event.preventDefault()}
         >
-          <div className="search-quick-row">
+          {!discovery && <div className="search-quick-row">
             <span className="search-recent-label">
               {zh ? "高频科研需求" : "Popular tasks"}
             </span>
@@ -323,7 +323,7 @@ export default function SearchSuggestions({
                 </button>
               ))}
             </div>
-          </div>
+          </div>}
           {recentViewedItems.length > 0 && (
             <div className="search-quick-row is-recent">
               <span className="search-recent-label">
@@ -337,12 +337,17 @@ export default function SearchSuggestions({
                     className="search-recent-item"
                     onClick={() => {
                       dismiss();
-                      update((prev) => ({ ...prev, repo: it.repo }));
+                      trackEvent("recent_reopen", {source: discovery ? "home" : "catalog"});
+                      if (discovery) openInContext(it.repo, recentViewedItems);
+                      else update((prev) => ({ ...prev, repo: it.repo }));
                     }}
                   >
                     {it.repo.split("/").pop()}
                   </button>
                 ))}
+                <button type="button" className="search-recent-item" onClick={() => update(prev => ({...prev, recent: []}))}>
+                  {zh ? "清空记录" : "Clear history"}
+                </button>
               </div>
             </div>
           )}

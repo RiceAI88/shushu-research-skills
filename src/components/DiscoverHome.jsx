@@ -1,4 +1,4 @@
-import { outputCase, caseFile, caseTrustInfo, previewFallbackUrls } from "../outputCases";
+import { outputCase, caseFile, caseTrustInfo, thumbnailUrls } from "../outputCases";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { StarFilled, StarOutlined } from "@ant-design/icons";
 import {
@@ -48,58 +48,6 @@ const WORKFLOW_CHAINS = {
   "sci-paper": "pdf-read → nature-fig → tex → rebuttal",
   "econ-empirical": "lit → stata-did → 3line-table → write",
   "bio-med": "pubmed → scanpy → prism-stats → meta",
-};
-
-// 首页 12 张精选成果卡悬停浮现的真实 Prompt 预览（轻量内联，不增加首屏体积）
-const FEATURED_PROMPTS = {
-  "imbad0202/academic-research-skills": [
-    "读取这批 PDF 论文，按研究方法、数据集、指标与裁剪协议生成文献对照表",
-    "Compare these PDFs by method, dataset, metric, and crop protocol into a matrix",
-  ],
-  "chenliu-1996/figures4papers": [
-    "读取实验 CSV，按 Nature 单栏规范绘制双子图并导出矢量 PDF",
-    "Plot a Nature-ready dual-panel vector PDF from the experiment CSV",
-  ],
-  "ningzimu/codex-ppt-skill": [
-    "将核心实验图表与结论组装成带演讲备注的组会答辩 PPT",
-    "Turn key figures and findings into a lab-meeting PPTX with speaker notes",
-  ],
-  "aiscientists-dev/academic-humanizer": [
-    "逐句清理这段英文草稿里的 AI 套话，保留全部实证数值与引用编号",
-    "Strip LLM clichés from this draft while keeping every number and citation intact",
-  ],
-  "brycewang-stanford/Auto-Empirical-Research-Skills": [
-    "用 Stata 跑基准回归与双向固定效应，导出标准三线表",
-    "Run baseline OLS and TWFE regressions in Stata and export a 3-line table",
-  ],
-  "edwardxlai/easyread": [
-    "对这篇英文 PDF 做逐段双语精读，高亮创新点与公式推导",
-    "Generate a bilingual side-by-side reading guide with formula annotations",
-  ],
-  "dwzhu-pku/PaperBanana": [
-    "根据论文方法章节草稿，生成可编辑矢量 SVG 模型架构图",
-    "Generate an editable SVG architecture diagram from the Methods section",
-  ],
-  "wanshuiyin/Auto-claude-code-research-in-sleep": [
-    "审计实验代码依赖，固定随机种子跑通基准与消融实验并汇总表格",
-    "Audit dependencies, run seeded baseline & ablation sweeps, and summarize metrics",
-  ],
-  "mlnlp-world/paper-rebuttal-tips": [
-    "按审稿人意见逐条起草 Rebuttal 回复，并标出正文修改位置",
-    "Draft point-by-point rebuttal responses with exact manuscript revision pointers",
-  ],
-  "cookjohn/cnki-skills": [
-    "检索知网近 5 年核心期刊文献，按主题筛选并导出综述题录表",
-    "Search recent core CNKI papers and export a themed bibliography table",
-  ],
-  "gostyan/docx-skill-4-cn-paper": [
-    "按高校学位论文规范自动排版标题层级、图表编号与参考文献 Word",
-    "Format thesis headings, figure captions, and references into a compliant DOCX",
-  ],
-  "k-dense-ai/scientific-agent-skills": [
-    "执行单细胞 RNA-seq 聚类与差异表达分析，并输出顶刊级统计箱线图",
-    "Run scRNA-seq clustering and differential expression with publication-grade plots",
-  ],
 };
 
 const STARTER_GUIDES_HOOK = [
@@ -154,6 +102,7 @@ export default function DiscoverHome({
   t,
   items,
   totalSkillsCount,
+  toolbox,
   recentCount = 0,
   newWeekCount = 0,
   taskCounts = {},
@@ -186,6 +135,10 @@ export default function DiscoverHome({
     [items],
   );
 
+  const tracks = RESEARCH_WORKFLOWS.map(track => ({
+    ...track,
+    count: track.steps.filter(step => toolbox.done.includes(track.id + ":" + step.repo)).length,
+  })).filter(track => track.count);
   const slidesCount = useMemo(() =>
     filterItems(items, catalogState(state, {stage: "slides"})).length, [items, state]);
   const [preferClient, setPreferClient] = useState(false);
@@ -385,7 +338,7 @@ export default function DiscoverHome({
             >
               <div className="discover-task-top">
                 <span className="discover-task-icon" aria-hidden="true">
-                  <img src={iconSrc} alt="" loading="eager" decoding="async" />
+                  <img src={iconSrc} alt="" loading="lazy" decoding="async" />
                 </span>
                 {count > 0 && <span className="discover-task-count">{count}</span>}
               </div>
@@ -402,7 +355,7 @@ export default function DiscoverHome({
             <h2 id="discover-featured-heading">{zh ? "精选科研 Skills" : "Featured Research Skills"}</h2>
             <span>
               {zh
-                ? `${featuredCards.length} 款精选科研 Skills · 附效果预览`
+                ? `${featuredCards.length} 款 · 查看产出`
                 : `${featuredCards.length} curated picks with sample outputs`}
             </span>
           </div>
@@ -432,6 +385,29 @@ export default function DiscoverHome({
           </div>
         </div>
 
+        {(tracks.length > 0 || state.favorites.length > 0 || state.recent.length > 0) && (
+          <details className="personal-tools" onToggle={e => {
+            if (e.currentTarget.open) trackEvent("toolbox_open");
+          }}>
+            <summary>{zh ? "我的科研工具箱" : "My toolbox"}
+              {toolbox.updated.length > 0 && <strong> · {toolbox.updated.length} {zh ? "个收藏有更新" : "updated"}</strong>}
+              {tracks.some(t => t.count < t.steps.length) && (zh ? " · 继续工作流" : " · Resume workflow")}
+            </summary>
+            {tracks.map(track => <button type="button" key={track.id} onClick={() => onOpenWorkflow(track.id)}>
+              {zh ? track.name_zh : track.name_en} · {track.count}/{track.steps.length} →
+            </button>)}
+            {[...new Set([...toolbox.updated.map(x => x.repo), ...state.recent.slice(0,3), ...state.favorites.slice(0,3)])]
+              .map(repo => repoMap.get(repo.toLowerCase())).filter(Boolean).map(item =>
+                <button type="button" key={item.repo} onClick={() => {
+                  trackEvent("toolbox_reopen", {updated: toolbox.updated.includes(item)});
+                  openInContext(item.repo, [item]);
+                }}>
+                  {state.favorites.includes(item.repo) ? "★ " : ""}{item.repo.split("/").pop()}
+                  {toolbox.updated.includes(item) && <strong> · {item.last_push_date}</strong>}
+                </button>)}
+            <small>{zh ? "仅保存在本浏览器 · 更新以仓库最近推送日期为准" : "This browser only · Updates by last push date"}</small>
+          </details>
+        )}
         <div className="discover-skills-grid">
           {featuredCards.map((card, idx) => {
             const saved = state.favorites.includes(card.repo);
@@ -455,7 +431,7 @@ export default function DiscoverHome({
                     const isLiveBi = sample.displayMode === "bilingual" && sample.bilingual;
                     const isSlides = sample.displayMode === "slides" && sample.pages.length >= 3;
                     const formatLabel = sample.label?.[zh ? 0 : 1] || "";
-                    const promptHint = FEATURED_PROMPTS[card.repo.toLowerCase()]?.[zh ? 0 : 1] || "";
+                    const promptHint = sample.title?.[zh ? 0 : 1] || "";
                     return (
                       <div className={`case-thumb is-specimen-tray${isLiveTable || isLiveDiff || isLiveBi ? " is-live-table" : ""}`}>
                         {formatLabel && (
@@ -505,12 +481,12 @@ export default function DiscoverHome({
                             <span className="case-slides-back" aria-hidden="true" />
                             <div className="case-thumb-media is-wide-figure case-paper-sheet is-img">
                               <img
-                                loading="eager"
+                                loading="lazy"
                                 decoding="async"
-                                src={caseFile(sample, sample.pages[0])}
+                                src={thumbnailUrls(caseFile(sample, sample.pages[0]))[0]}
                                 alt={sample.title[zh ? 0 : 1]}
                                 onError={(e) => {
-                                  const list = previewFallbackUrls(caseFile(sample, sample.pages[0]));
+                                  const list = thumbnailUrls(caseFile(sample, sample.pages[0]));
                                   const nextIdx = Number(e.currentTarget.dataset.fbIdx || "0") + 1;
                                   if (nextIdx < list.length) {
                                     e.currentTarget.dataset.fbIdx = String(nextIdx);
@@ -526,12 +502,12 @@ export default function DiscoverHome({
                         ) : (
                           <div className="case-thumb-media is-wide-figure case-paper-sheet is-img">
                             <img
-                              loading="eager"
+                              loading="lazy"
                               decoding="async"
-                              src={caseFile(sample, sample.pages[0])}
+                              src={thumbnailUrls(caseFile(sample, sample.pages[0]))[0]}
                               alt={sample.title[zh ? 0 : 1]}
                               onError={(e) => {
-                                const list = previewFallbackUrls(caseFile(sample, sample.pages[0]));
+                                const list = thumbnailUrls(caseFile(sample, sample.pages[0]));
                                 const nextIdx = Number(e.currentTarget.dataset.fbIdx || "0") + 1;
                                 if (nextIdx < list.length) {
                                   e.currentTarget.dataset.fbIdx = String(nextIdx);
@@ -549,7 +525,7 @@ export default function DiscoverHome({
                         {promptHint && (
                           <div className="discover-prompt-peek" aria-hidden="true">
                             <span className="discover-prompt-peek-text">
-                              <b>PROMPT</b>
+                              <b>{zh ? "案例" : "CASE"}</b>
                               {promptHint}
                             </span>
                             <span className="discover-prompt-peek-cta">

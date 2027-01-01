@@ -110,6 +110,9 @@
   justify-content: space-between;
   font-size: 13px;
 }
+.shop-wb-head::after { content: "＋"; }
+.shop-workbench-card[open] .shop-wb-head::after { content: "−"; }
+.shop-workbench-card[open] .shop-wb-head { margin-bottom:12px; }
 .shop-wb-head strong {
   color: var(--v1-ink, #101010);
   font-weight: 600;

@@ -8,7 +8,7 @@ import { outputCase, caseTrustInfo } from "../outputCases";
 export default function WorkflowPage({
   items,
   lang = "zh",
-  activeId, setActiveId,
+  toolbox, activeId, setActiveId,
   onOpenRepo,
   onOpenCatalog,
   onOpenGuide,
@@ -89,6 +89,7 @@ export default function WorkflowPage({
       <div className="guides-blog-fade" key={current.id}>
         <p className="workflow-tagline">{zh ? current.tagline_zh : current.tagline_en}</p>
 
+        <p className="workflow-progress">{zh ? "已完成" : "Completed"} {current.steps.filter(s => toolbox.done.includes(current.id + ":" + s.repo)).length} / {current.steps.length}</p>
         <div className="workflow-steps-grid">
           {current.steps.map((st, idx) => {
             const live = repoMap.get(st.repo.toLowerCase());
@@ -121,6 +122,11 @@ export default function WorkflowPage({
                 </div>
                 <h3>{zh ? st.title_zh : st.title_en}</h3>
                 <p>{zh ? st.action_zh : st.action_en}</p>
+                <label className="workflow-check" onClick={e => e.stopPropagation()}>
+                  <input type="checkbox" checked={toolbox.done.includes(current.id + ":" + st.repo)}
+                    onChange={() => toolbox.toggle(current.id, st.repo)} />
+                  {zh ? "已完成此步骤" : "Step complete"}
+                </label>
                 <div className="workflow-step-repo">
                   <code>{st.repo}</code>
                   {stars && <span>{stars}</span>}
@@ -130,6 +136,7 @@ export default function WorkflowPage({
                   className="workflow-step-cta" disabled={!live}
                   onClick={(e) => {
                     e.stopPropagation();
+                    trackEvent("open_workflow_skill", {track:current.id, repo:st.repo});
                     if (live) onOpenRepo(st.repo, steps);
                   }}
                 >

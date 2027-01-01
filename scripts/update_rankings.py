@@ -2337,7 +2337,7 @@ def render_month_report(
 <body>
 <div class="report-shell">
 <main>
-<p><a href="../">← 返回排行榜</a></p>
+<p><a href="../#section=leaderboard">← 返回排行榜</a></p>
 <h1>{month} 月度报告</h1>
 <p class="muted">收录 {len(rows)} 个仓库 · 合计 {total_stars:,}★ · 报告期 {dates[0]} → {dates[-1]}</p>
 <nav>{nav}</nav>
@@ -2351,7 +2351,7 @@ def render_month_report(
 <h2 id="sec-dropped">🚪 本月跌出（{len(dropped)}）</h2>
 {dropped_html}
 
-<footer style="margin-top:32px"><a href="../feed.xml">RSS 订阅</a> · <a href="../index.html">可视化榜单</a> · 数据基于每日快照自动生成</footer>
+<footer style="margin-top:32px"><a href="../feed.xml">RSS 订阅</a> · <a href="../#section=leaderboard">可视化榜单</a> · 数据基于每日快照自动生成</footer>
 </main>
 {sidebar}
 </div>
@@ -2429,7 +2429,7 @@ def build_monthly_reports(history: dict[str, dict[str, dict[str, Any]]]) -> None
 <body>
 <div class="report-shell">
 <main>
-<p><a href="../">← 返回排行榜</a></p>
+<p><a href="../#section=leaderboard">← 返回排行榜</a></p>
 <h1>月度报告</h1>
 <p class="muted">每月自动总结：新收录、上升、停滞与跌出的仓库。</p>
 <ul>
@@ -2589,8 +2589,8 @@ def render_feed(data: dict[str, Any], window_snapshot: dict[str, Any] | None = N
     entries = []
     for it in featured:
         title = f"{it['repo']} ({it['stars']:,}★, +{it.get('star_delta_7d') or 0}/7d)"
-        link = it.get("url") or ""
-        desc = truncate(it.get("description") or "", 200)
+        link = f"{SITE_URL}/#repo={it['repo'].replace('/', '%2F')}"
+        desc = truncate(it.get("description") or "", 200) + " · GitHub: " + (it.get("url") or "")
         cat = it.get("category", {}).get("en", "")
         guid = f"{SITE_URL}/#{it['repo']}"
         entries.append(

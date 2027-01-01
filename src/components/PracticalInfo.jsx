@@ -12,7 +12,7 @@ import {
 import { EDITORIAL_CONTENT, installationFor } from "../practical";
 import { useFeedback } from "./FeedbackProvider";
 import { copyText } from "../clipboard";
-import { detectPrimaryRechargePlatform, emitRechargeIntent } from "../usageGuide";
+import { trackEvent } from "../analytics";
 const HAS_CHINESE_RE = /[\u4e00-\u9fff]/;
 
 // 在无搜索词高亮时为中英文粘连文本补充标准半角间距（如 "符合nature论文" -> "符合 nature 论文"）
@@ -249,15 +249,14 @@ export function CopyInstallButton({
         data-install={item.repo}
         onClick={async (event) => {
           event.stopPropagation();
+          const payload = {repo:item.repo, method:"cli"};
+          trackEvent("install_copy_attempt", payload);
           try {
             await copyText(installation.command);
             message.success(t("toastCopiedInstall"));
-            emitRechargeIntent({
-              reason: "copy_install",
-              platform: detectPrimaryRechargePlatform(item),
-              repo: item.repo,
-            });
+            trackEvent("copy_install", payload);
           } catch {
+            trackEvent("install_copy_failed", payload);
             message.error(t("copyFailed"));
           }
         }}

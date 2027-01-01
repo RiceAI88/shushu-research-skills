@@ -1,3 +1,4 @@
+import { outputCaseDetail } from "../outputCaseDetails";
 import OutputCase from "./OutputCase";
 import { outputCase } from "../outputCases";
 import { studioPreview } from "../palette";
@@ -11,7 +12,6 @@ import {
   deriveSetupThresholds,
   drawerRechargePitchFor,
   drawerSupportHintsFor,
-  emitRechargeIntent,
   extractEditablePlaceholders,
   usagePromptFor,
 } from "../usageGuide";
@@ -91,7 +91,17 @@ export function SkillUsageGuide({
   const thresholds = deriveSetupThresholds(item, installation, detailsInfo, lang);
   const supportHints = drawerSupportHintsFor(item, installation, thresholds);
   const rechargePitch = drawerRechargePitchFor(item, preferredAgent, lang);
-  const baseExample = usagePromptFor(item, lang);
+  const [general, setGeneral] = useState(false);
+  useEffect(() => setGeneral(false), [item.repo]);
+  const detail = outputCaseDetail(item.repo);
+  const casePrompt = detail?.prompt?.[zh ? 0 : 1];
+  const sameCase = Boolean(casePrompt && !general && !activeSubskill);
+  const baseExample = sameCase ? {
+    scenario: outputCase(item.repo)?.label?.[zh ? 0 : 1],
+    prompt: casePrompt,
+    output: detail.output,
+    isCurated: true,
+  } : usagePromptFor(item, lang);
   const example = activeSubskill
     ? {
         scenario: activeSubskill.n,
@@ -152,8 +162,13 @@ export function SkillUsageGuide({
         : "";
 
   const handleCopy = async (key, text, successMsg) => {
+    const install = key === "client-install" || key === "mirror-cmd";
+    const payload = { repo: item.repo, method: key };
+    if (install) trackEvent("install_copy_attempt", payload);
     try {
       await copyText(text);
+      if (install) trackEvent(key === "client-install" ? "copy_client_auto_install" : "copy_install", payload);
+      if (key === "usage-prompt") trackEvent("usage_prompt_copied", { ...payload, sameCase });
       setManual("");
       setCopiedKey(key);
       if (studioPreview && (key === "client-install" || key === "mirror-cmd")) {
@@ -164,6 +179,11 @@ export function SkillUsageGuide({
         setCopiedKey((current) => (current === key ? "" : current));
       }, 2000);
     } catch {
+      if (install) {
+        setPostCopyTip(false);
+        trackEvent("install_copy_failed", payload);
+      }
+      setCopiedKey("");
       setManual(text);
       message.error(t("copyFailed"));
     }
@@ -431,12 +451,6 @@ export function SkillUsageGuide({
                     data-testid="copy-client-install"
                     data-install={item?.repo}
                     onClick={() => {
-                      trackEvent("copy_client_auto_install", { repo: item?.repo });
-                      emitRechargeIntent({
-                        reason: "copy_install",
-                        platform: rechargePitch.platform,
-                        repo: item?.repo,
-                      });
                       handleCopy(
                         "client-install",
                         clientAutoInstallPrompt,
@@ -485,11 +499,6 @@ export function SkillUsageGuide({
                         )
                       }
                       onClick={() => {
-                        emitRechargeIntent({
-                          reason: "copy_install",
-                          platform: rechargePitch.platform,
-                          repo: item?.repo,
-                        });
                         handleCopy(
                           "mirror-cmd",
                           mirrorCmd,
@@ -538,12 +547,6 @@ export function SkillUsageGuide({
                     className={`client-install-copy-btn${copiedKey === "client-install" ? " is-copied" : ""}`}
                     data-testid="copy-client-install"
                     onClick={() => {
-                      trackEvent("copy_client_auto_install", { repo: item?.repo });
-                      emitRechargeIntent({
-                        reason: "copy_install",
-                        platform: rechargePitch.platform,
-                        repo: item?.repo,
-                      });
                       handleCopy(
                         "client-install",
                         clientAutoInstallPrompt,
@@ -711,6 +714,13 @@ export function SkillUsageGuide({
                 ? "打开你的 AI Agent 并进入论文或实验数据目录，直接发送下面这段话（把高亮【】替换成你的文件名或课题）："
                 : "Open your AI Agent in your paper or data folder and send the prompt below (replace highlighted [brackets] with your own files or topic):"}
             </p>
+            )}
+            {casePrompt && !activeSubskill && (
+              <div className="case-choice">
+                <button type="button" aria-pressed={sameCase} onClick={() => setGeneral(false)}>{zh ? "复现本案例" : "Reproduce case"}</button>
+                <button type="button" aria-pressed={general} onClick={() => setGeneral(true)}>{zh ? "通用用法" : "General usage"}</button>
+                {sameCase && <small>{detail.input} → {detail.output}</small>}
+              </div>
             )}
             <div
               className="usage-prompt-card"

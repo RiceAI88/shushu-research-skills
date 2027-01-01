@@ -7,9 +7,10 @@ import {
   outputCase,
   casePreviewUrl,
   caseTrustInfo,
-  previewFallbackUrls,
+  thumbnailUrls,
 } from "../outputCases";
 import { outputCaseDetail } from "../outputCaseDetails";
+import { useFeedback } from "./FeedbackProvider";
 import { copyText } from "../clipboard";
 
 function buildClientInstallPrompt(item, zh) {
@@ -142,7 +143,7 @@ function cleanDisplayTitle(rawTitle, item, zh) {
 
 function ShowcaseThumb({ src, alt, zh }) {
   const imgRef = useRef(null);
-  const candidates = previewFallbackUrls(src);
+  const candidates = thumbnailUrls(src);
   const [mirrorIdx, setMirrorIdx] = useState(0);
   const [status, setStatus] = useState("loading");
 
@@ -284,6 +285,8 @@ function DomeGallery({
     });
   }, [entries]);
 
+  const [ready, setReady] = useState(new Set());
+  const requested = useRef(new Set());
   const tilesRef = useRef(tiles);
   tilesRef.current = tiles;
 
@@ -349,6 +352,7 @@ function DomeGallery({
       const sinRx = Math.sin(rx);
       let bestIdx = 0;
       let bestDot = -2;
+      let added = false;
 
       for (let i = 0; i < list.length; i++) {
         const t = list[i];
@@ -363,6 +367,11 @@ function DomeGallery({
         const yAfterY = -sinLat;
         const zView = zAfterY * cosRx - yAfterY * sinRx;
 
+        // Start loading just before a tile rotates into view.
+        if (zView > -0.16 && !requested.current.has(t.entry.imageUrl)) {
+          requested.current.add(t.entry.imageUrl);
+          added = true;
+        }
         if (zView > bestDot) {
           bestDot = zView;
           bestIdx = i;
@@ -378,6 +387,7 @@ function DomeGallery({
         el.style.pointerEvents = zView > 0.22 ? "auto" : "none";
       }
 
+      if (added) setReady(new Set(requested.current));
       if (bestIdx !== lastCenterIdxRef.current) {
         lastCenterIdxRef.current = bestIdx;
         setCenterIdx(bestIdx);
@@ -495,7 +505,7 @@ function DomeGallery({
                   }}
                 >
                   <div className="dome-tile-media">
-                    <ShowcaseThumb src={entry.imageUrl} alt={entry.title} zh={zh} />
+                    {ready.has(entry.imageUrl) && <ShowcaseThumb src={entry.imageUrl} alt={entry.title} zh={zh} />}
                   </div>
                   <div className="dome-tile-float-cap">
                     <span className="dome-tile-name">{repoName}</span>
@@ -728,7 +738,7 @@ function CinemaLightbox({
                 onClick={() => onChangeIndex(idx)}
                 title={itemEntry.displayTitle}
               >
-                <img src={itemEntry.imageUrl} alt="" loading="lazy" />
+                <img src={thumbnailUrls(itemEntry.imageUrl)[0]} alt="" loading="lazy" />
               </button>
             ))}
           </div>
@@ -817,9 +827,10 @@ export default function ShowcasePage({
   onOpenCatalog,
 }) {
   const zh = lang === "zh";
+  const message = useFeedback();
   const [activeCat, setActiveCat] = useState("all");
   const [trustFilter, setTrustFilter] = useState("all");
-  const [viewMode, setViewMode] = useState("dome"); // dome | grid
+  const [viewMode, setViewMode] = useState(() => window.matchMedia("(max-width: 760px)").matches ? "grid" : "dome");
   const [autoRotate, setAutoRotate] = useState(true);
   const [domePage, setDomePage] = useState(0);
   const [keyword, setKeyword] = useState("");
@@ -900,16 +911,22 @@ export default function ShowcasePage({
   const handleCopyInstall = useCallback(
     async (item) => {
       const prompt = buildClientInstallPrompt(item, zh);
-      const ok = await copyText(prompt);
-      if (ok) {
+      const payload = {repo:item.repo, method:"showcase"};
+      trackEvent("install_copy_attempt", payload);
+      try {
+        await copyText(prompt);
         setCopiedRepo(item.repo);
         trackEvent("copy_showcase_install", { repo: item.repo });
         setTimeout(() => {
           setCopiedRepo((prev) => (prev === item.repo ? "" : prev));
         }, 2200);
+      } catch {
+        setCopiedRepo("");
+        trackEvent("install_copy_failed", payload);
+        message.error(zh ? "复制失败，请检查剪贴板权限" : "Could not copy. Check clipboard permissions.");
       }
     },
-    [zh],
+    [zh, message],
   );
 
   const openLightboxFor = useCallback(
@@ -923,6 +940,7 @@ export default function ShowcasePage({
 
   const handleSelectCat = (id) => {
     setActiveCat(id);
+    if (id !== "all") setViewMode("grid");
     setDomePage(0);
     setVisibleCount(PAGE_SIZE);
     trackEvent("filter_showcase_category", { category: id });
@@ -986,6 +1004,7 @@ export default function ShowcasePage({
               value={keyword}
               onChange={(e) => {
                 setKeyword(e.target.value);
+                if (e.target.value.trim()) setViewMode("grid");
                 setDomePage(0);
                 setVisibleCount(PAGE_SIZE);
               }}
