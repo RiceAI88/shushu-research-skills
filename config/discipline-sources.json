@@ -6739,5 +6739,41 @@
     "source_sha": "c7cf9cf9ba3c28e91af185532e0d0d547c8d200f",
     "reviewed_at": "2026-12-31",
     "review_kind": "documentation_only"
+  },
+  "xmutfyh/dsh-plugin-writing-guard": {
+    "use_zh": "人工智能与深度学习：论文排版与格式处理、学术论文起草与写作技能",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "For substantial manuscript, introduction, literature-review, contribution, Results-interpretation, and Discussion tasks, the LLM can use a task-adaptive Research Value Map. It is not forced onto routine senten…",
+    "source_url": "https://github.com/xmutfyh/dsh-plugin-writing-guard/blob/master/README.md",
+    "source_sha": "cbaa676083213fc4a44b8914ef3445e166c56b23",
+    "reviewed_at": "2027-01-01",
+    "review_kind": "documentation_only"
+  },
+  "helplessness/benchthread": {
+    "use_zh": "生物信息与组学：系统性文献综述技能",
+    "use_en": "Bioinformatics and omics analysis",
+    "source_quote": "BenchThread 是一个开源、可自托管的 AI 研究工作台。你和 Agent 可以围绕同一个课题查原文、跑计算、核对结论。几周后再打开，或者把研究交给同事，仍能看见当时的依据、走过的分支和待验证的问题。",
+    "source_url": "https://github.com/helplessness/benchthread/blob/main/README.md",
+    "source_sha": "11300f4279369cb42b9c4a000dde52371ee2f332",
+    "reviewed_at": "2027-01-01",
+    "review_kind": "documentation_only"
+  },
+  "etshaw-zh/zotracer": {
+    "use_zh": "文献检索、引文核验与综述整理",
+    "use_en": "Literature search, citation verification and synthesis",
+    "source_quote": "Track your research in Zotero, understand your evolving interests, discover relevant literature, and collaborate with AI assistants.",
+    "source_url": "https://github.com/etShaw-zh/zotracer/blob/main/README.md",
+    "source_sha": "b6d1252759faf12b47a452d3b58aa6d5a3a41732",
+    "reviewed_at": "2027-01-01",
+    "review_kind": "documentation_only"
+  },
+  "alessandrocaforio/academic-writing": {
+    "use_zh": "计量经济与因果推断：文献精准问答与原文溯源、论文排版与格式处理技能",
+    "use_en": "Economics and econometric analysis",
+    "source_quote": "| Layer | What it does | How it works | |-------|-------------|--------------| | **CLAUDE.md** | Persistent project memory | Always loaded into context. Contains data sources, measure pipeline, code decisions…",
+    "source_url": "https://github.com/AlessandroCaforio/Academic-Writing/blob/main/README.md",
+    "source_sha": "af5e4bbcae17786ec32ae51c8840e7b056ee659e",
+    "reviewed_at": "2027-01-01",
+    "review_kind": "documentation_only"
   }
 }

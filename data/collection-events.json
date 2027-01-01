@@ -1,55 +1,5 @@
 [
   {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "achuan-2/slidesci",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "afrozsaqlain/papr",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "agentichealthai/awesome-ai-agents-for-healthcare",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "ai45lab/awesome-trustworthy-embodied-ai",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "ai4scientist/awesome-autoresearch",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "ai4scientist/nano-scientist",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "alchaincyf/darwin-skill",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "algorineko/agenticarxiv-rl",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T08:44:51Z",
-    "repo": "amberljc/llmsys-paperlist",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T16:51:17Z",
-    "repo": "huangkiki/dailypaper-skills",
-    "action": "restored"
-  },
-  {
     "at": "2026-10-28T16:51:17Z",
     "repo": "summarizepaper/summarizepaper",
     "action": "added"
@@ -5482,6 +5432,56 @@
   {
     "at": "2026-12-31T09:13:29Z",
     "repo": "tencentcloudadp/youtu-agent",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "rowansu/multimodalaihot-hub",
+    "action": "restored"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "wapsyed/aesthetic-science",
+    "action": "restored"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "shuxiachai/academic-commercialization-agent",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "bydeng01/student-gpt-tools",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "xmutfyh/dsh-plugin-writing-guard",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "helplessness/benchthread",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "alessandrocaforio/academic-writing",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "etshaw-zh/zotracer",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "bevalz/awesome-prompt-in-cli",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-01T09:37:51Z",
+    "repo": "hariprashad-ravikumar/open-overleaf",
     "action": "added"
   }
 ]

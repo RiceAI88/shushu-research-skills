@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "repos": {
     "k-dense-ai/scientific-agent-skills": [
       325150,
@@ -517,6 +517,10 @@
       476,
       "skills_cli"
     ],
+    "joshzyj/open-scholar-skill": [
+      467,
+      "skills_cli"
+    ],
     "wilbert-md-phd/medical-illustration": [
       438,
       "github_releases"
@@ -670,6 +674,10 @@
       "skills_cli"
     ],
     "pengjunchi0/codex-visio-paper-figure-skill": [
+      191,
+      "skills_cli"
+    ],
+    "baikemark/happy-figure-skill": [
       191,
       "skills_cli"
     ],
@@ -1157,6 +1165,10 @@
       15,
       "skills_cli"
     ],
+    "anon-research-tools/academic-literature-route": [
+      15,
+      "skills_cli"
+    ],
     "chenruishuo/posterly": [
       14,
       "skills_cli"
@@ -1180,6 +1192,10 @@
     "daydayup-xq/cns-skills": [
       12,
       "github_releases"
+    ],
+    "drchronx/ai-agent-research-starter-kit": [
+      11,
+      "skills_cli"
     ],
     "maxwell2732/claudecode-research-harness-workflow": [
       10,
@@ -1268,6 +1284,10 @@
     "fanglei-liu/paper-preflight": [
       5,
       "skills_cli"
+    ],
+    "alanyu04/figureatlas": [
+      5,
+      "github_releases"
     ],
     "mylc2010/sci-translation-skill": [
       4,

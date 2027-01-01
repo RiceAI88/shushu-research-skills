@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-31",
+  "reviewed_at": "2027-01-01",
   "count_unit": "unique_repositories",
   "disciplines": [
     {
@@ -6773,6 +6773,42 @@
       "majors": [],
       "common": true,
       "reviewed_at": "2026-12-31",
+      "evidence": true
+    },
+    "xmutfyh/dsh-plugin-writing-guard": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2027-01-01",
+      "evidence": true
+    },
+    "helplessness/benchthread": {
+      "disciplines": [
+        "medicine"
+      ],
+      "majors": [
+        "bioinformatics"
+      ],
+      "common": false,
+      "reviewed_at": "2027-01-01",
+      "evidence": true
+    },
+    "etshaw-zh/zotracer": {
+      "disciplines": [],
+      "majors": [],
+      "common": true,
+      "reviewed_at": "2027-01-01",
+      "evidence": true
+    },
+    "alessandrocaforio/academic-writing": {
+      "disciplines": [
+        "economics"
+      ],
+      "majors": [
+        "economics"
+      ],
+      "common": false,
+      "reviewed_at": "2027-01-01",
       "evidence": true
     }
   }

@@ -346,6 +346,11 @@
       "first_seen_date": "2026-09-27",
       "first_seen_is_baseline": false
     },
+    "alessandrocaforio/academic-writing": {
+      "first_seen_date": "2027-01-01",
+      "first_seen_at": "2027-01-01T10:18:41Z",
+      "first_seen_is_baseline": false
+    },
     "alfonso0512/research-writing-skill": {
       "first_seen_date": "2026-08-27",
       "first_seen_is_baseline": true
@@ -617,6 +622,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "bevalz/awesome-prompt-in-cli": {
+      "first_seen_date": "2027-01-01",
+      "first_seen_at": "2027-01-01T10:18:41Z",
+      "first_seen_is_baseline": false
+    },
     "bigdan947/aigcdrop-rewrite": {
       "first_seen_date": "2026-12-17",
       "first_seen_at": "2026-12-17T08:52:23Z",
@@ -749,6 +759,11 @@
     "bubble-ooo/zotero-research-assistant-skill": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "bydeng01/student-gpt-tools": {
+      "first_seen_date": "2027-01-01",
+      "first_seen_at": "2027-01-01T10:18:41Z",
       "first_seen_is_baseline": false
     },
     "bytedance/pasa": {
@@ -1578,6 +1593,11 @@
       "first_seen_at": "2026-12-20T15:28:45Z",
       "first_seen_is_baseline": false
     },
+    "etshaw-zh/zotracer": {
+      "first_seen_date": "2027-01-01",
+      "first_seen_at": "2027-01-01T10:18:41Z",
+      "first_seen_is_baseline": false
+    },
     "euniai/awesome-code-agents": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
@@ -2174,6 +2194,11 @@
       "first_seen_at": "2026-10-27T16:05:57Z",
       "first_seen_is_baseline": false
     },
+    "hariprashad-ravikumar/open-overleaf": {
+      "first_seen_date": "2027-01-01",
+      "first_seen_at": "2027-01-01T10:18:41Z",
+      "first_seen_is_baseline": false
+    },
     "heartwise-ai/ai-writing-skills": {
       "first_seen_date": "2026-12-14",
       "first_seen_at": "2026-12-14T17:48:17Z",
@@ -2192,6 +2217,11 @@
     "helloo1568/slidemuse": {
       "first_seen_date": "2026-11-01",
       "first_seen_at": "2026-11-01T09:32:53Z",
+      "first_seen_is_baseline": false
+    },
+    "helplessness/benchthread": {
+      "first_seen_date": "2027-01-01",
+      "first_seen_at": "2027-01-01T10:18:41Z",
       "first_seen_is_baseline": false
     },
     "hertiedatascience/syllabusandlectures": {
@@ -4635,6 +4665,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "shuxiachai/academic-commercialization-agent": {
+      "first_seen_date": "2027-01-01",
+      "first_seen_at": "2027-01-01T10:18:41Z",
+      "first_seen_is_baseline": false
+    },
     "shzhao27208/aut_sci_ppt": {
       "first_seen_date": "2026-12-12",
       "first_seen_at": "2026-12-12T17:18:53Z",
@@ -5512,6 +5547,11 @@
     "xmudeeplit/awesome-self-evolving-agents": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "xmutfyh/dsh-plugin-writing-guard": {
+      "first_seen_date": "2027-01-01",
+      "first_seen_at": "2027-01-01T10:18:41Z",
       "first_seen_is_baseline": false
     },
     "xuec699-sudo/math-modeling-skills": {

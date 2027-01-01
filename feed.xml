@@ -5,47 +5,39 @@
     <link>https://riceai985.cc/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:52:08 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 10:18:41 +0000</lastBuildDate>
     <atom:link href="https://riceai985.cc/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>garrytan/gbrain (35,058★, +38/7d)</title>
-      <link>https://riceai985.cc/#repo=garrytan%2Fgbrain</link>
-      <guid isPermaLink="false">https://riceai985.cc/#garrytan/gbrain</guid>
-      <description>Garry&apos;s Opinionated OpenClaw/Hermes Agent Brain · GitHub: https://github.com/garrytan/gbrain</description>
-      <category>Discipline Specific</category>
-      <pubDate>Thu, 31 Dec 2026 09:52:08 +0000</pubDate>
-    </item>
-    <item>
-      <title>datawhalechina/agent-learning-hub (10,476★, +10/7d)</title>
+      <title>datawhalechina/agent-learning-hub (10,493★, +17/7d)</title>
       <link>https://riceai985.cc/#repo=datawhalechina%2Fagent-learning-hub</link>
       <guid isPermaLink="false">https://riceai985.cc/#datawhalechina/agent-learning-hub</guid>
       <description>AI Agent 学习路线与资料库收集 · GitHub: https://github.com/datawhalechina/agent-learning-hub</description>
       <category>Deep Research</category>
-      <pubDate>Thu, 31 Dec 2026 09:52:08 +0000</pubDate>
+      <pubDate>Fri, 01 Jan 2027 10:18:41 +0000</pubDate>
     </item>
     <item>
-      <title>firecrawl/firecrawl-mcp-server (8,182★, +9/7d)</title>
+      <title>firecrawl/firecrawl-mcp-server (8,189★, +7/7d)</title>
       <link>https://riceai985.cc/#repo=firecrawl%2Ffirecrawl-mcp-server</link>
       <guid isPermaLink="false">https://riceai985.cc/#firecrawl/firecrawl-mcp-server</guid>
       <description>Official Firecrawl MCP server, the context API for AI agents: search, scrape, and interact with the web, plus parse, crawl, map, Agent and Monitor, from any MCP client. · GitHub: https://github.com/firecrawl/firecrawl-mcp-server</description>
       <category>Deep Research</category>
-      <pubDate>Thu, 31 Dec 2026 09:52:08 +0000</pubDate>
+      <pubDate>Fri, 01 Jan 2027 10:18:41 +0000</pubDate>
     </item>
     <item>
-      <title>husthuke/awesome-knowledge-graph (5,190★, +0/7d)</title>
+      <title>husthuke/awesome-knowledge-graph (5,189★, +0/7d)</title>
       <link>https://riceai985.cc/#repo=husthuke%2Fawesome-knowledge-graph</link>
       <guid isPermaLink="false">https://riceai985.cc/#husthuke/awesome-knowledge-graph</guid>
       <description>整理知识图谱相关学习资料 · GitHub: https://github.com/husthuke/awesome-knowledge-graph</description>
       <category>Deep Research</category>
-      <pubDate>Thu, 31 Dec 2026 09:52:08 +0000</pubDate>
+      <pubDate>Fri, 01 Jan 2027 10:18:41 +0000</pubDate>
     </item>
     <item>
-      <title>datawhalechina/every-embodied (4,881★, +12/7d)</title>
+      <title>datawhalechina/every-embodied (4,883★, +2/7d)</title>
       <link>https://riceai985.cc/#repo=datawhalechina%2Fevery-embodied</link>
       <guid isPermaLink="false">https://riceai985.cc/#datawhalechina/every-embodied</guid>
       <description>仅需Python基础，从0构建自己的具身智能机器人；从0逐步构建VLA/OpenVLA/SmolVLA/Pi0， 深入理解具身智能 · GitHub: https://github.com/datawhalechina/every-embodied</description>
       <category>Deep Research</category>
-      <pubDate>Thu, 31 Dec 2026 09:52:08 +0000</pubDate>
+      <pubDate>Fri, 01 Jan 2027 10:18:41 +0000</pubDate>
     </item>
     <item>
       <title>TencentCloudADP/youtu-agent (4,643★, +0/7d)</title>
@@ -53,23 +45,31 @@
       <guid isPermaLink="false">https://riceai985.cc/#TencentCloudADP/youtu-agent</guid>
       <description>A simple yet powerful agent framework that delivers with open-source models · GitHub: https://github.com/TencentCloudADP/youtu-agent</description>
       <category>Deep Research</category>
-      <pubDate>Thu, 31 Dec 2026 09:52:08 +0000</pubDate>
+      <pubDate>Fri, 01 Jan 2027 10:18:41 +0000</pubDate>
     </item>
     <item>
-      <title>MemTensor/memmy-agent (2,431★, +4/7d)</title>
+      <title>MemTensor/memmy-agent (2,434★, +3/7d)</title>
       <link>https://riceai985.cc/#repo=MemTensor%2Fmemmy-agent</link>
       <guid isPermaLink="false">https://riceai985.cc/#MemTensor/memmy-agent</guid>
       <description>🍙 A personal AI agent &amp; local memory hub for all AI agents, gives every AI one shared, fully controlled memory and persistent context — all AI remember the same you. Now supports Claude Code, Codex,… · GitHub: https://github.com/MemTensor/memmy-agent</description>
       <category>Experiments</category>
-      <pubDate>Thu, 31 Dec 2026 09:52:08 +0000</pubDate>
+      <pubDate>Fri, 01 Jan 2027 10:18:41 +0000</pubDate>
     </item>
     <item>
-      <title>stlin256/paper-broadside (867★, +437/7d)</title>
+      <title>stlin256/paper-broadside (1,015★, +148/7d)</title>
       <link>https://riceai985.cc/#repo=stlin256%2Fpaper-broadside</link>
       <guid isPermaLink="false">https://riceai985.cc/#stlin256/paper-broadside</guid>
       <description>岸舰导弹-向海军论文开炮！ | Paper Broadside · Open research evidence registry · GitHub: https://github.com/stlin256/paper-broadside</description>
       <category>General Research</category>
-      <pubDate>Thu, 31 Dec 2026 09:52:08 +0000</pubDate>
+      <pubDate>Fri, 01 Jan 2027 10:18:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>Dsadd4/AgentFigureGallery (884★, +22/7d)</title>
+      <link>https://riceai985.cc/#repo=Dsadd4%2FAgentFigureGallery</link>
+      <guid isPermaLink="false">https://riceai985.cc/#Dsadd4/AgentFigureGallery</guid>
+      <description>Self-evolving visual taste memory and scientific plotting reference gallery (16k+ Nature-style figures) for Claude Code, Codex, Cursor, Antigravity, and other coding agents. · GitHub: https://github.com/Dsadd4/AgentFigureGallery</description>
+      <category>General Research</category>
+      <pubDate>Fri, 01 Jan 2027 10:18:41 +0000</pubDate>
     </item>
   </channel>
 </rss>
