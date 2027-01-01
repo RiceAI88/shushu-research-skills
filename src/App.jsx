@@ -2061,7 +2061,7 @@ function Dashboard({ state, update, switchLang }) {
           aria-labelledby="tab-ranking"
           hidden={state.section !== "ranking"}
         >
-          {state.section === "ranking" && <>
+          {(!studioPreview || state.section === "ranking") && <>
           <Panel
             id="rankings"
             tabIndex={-1}
