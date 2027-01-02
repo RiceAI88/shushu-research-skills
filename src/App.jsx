@@ -7,6 +7,7 @@ import { ScopeSwitch } from "./components/ScopeSwitch";
 import { SortDropdown } from "./components/SortDropdown";
 import { AgentDropdown } from "./components/AgentDropdown";
 import { SlidingTaskList } from "./components/SlidingTaskList";
+import { SlidingPillTrack } from "./components/SlidingPillTrack";
 import { Reveal, useSectionMotion, useSiteReducedMotion } from "./components/SiteMotion";
 import { DiscoveryHero } from "./components/FeaturedSpotlight";
 import { SponsorSection } from "./components/SponsorCard";
@@ -1903,33 +1904,40 @@ function Dashboard({ state, update, switchLang }) {
                   aria-label={state.lang === "zh" ? "细分科研场景" : "Refined sub-scenarios"}
                 >
                   <span className="task-subfilters-label">
-                    {state.lang === "zh" ? "细分场景：" : "Focus:"}
+                    {state.lang === "zh" ? "细分场景" : "Focus"}
                   </span>
-                  <button
-                    type="button"
-                    className={`task-subfilter-pill${!state.query?.trim() ? " is-active" : ""}`}
-                    onClick={() => update((s) => ({ ...s, query: "" }))}
+                  <SlidingPillTrack
+                    activeKey={`${state.task}:${state.query?.trim().toLowerCase() || "__all__"}:${state.lang}`}
+                    className="task-subfilters-track"
                   >
-                    {state.lang === "zh" ? "全部" : "All"}
-                  </button>
-                  {TASK_SUBFILTERS[state.task].map((sub) => {
-                    const active = state.query?.trim().toLowerCase() === sub.query.toLowerCase();
-                    return (
-                      <button
-                        key={sub.query}
-                        type="button"
-                        className={`task-subfilter-pill${active ? " is-active" : ""}`}
-                        onClick={() =>
-                          update((s) => ({
-                            ...s,
-                            query: active ? "" : sub.query,
-                          }))
-                        }
-                      >
-                        {state.lang === "zh" ? sub.label_zh : sub.label_en}
-                      </button>
-                    );
-                  })}
+                    <button
+                      type="button"
+                      aria-pressed={!state.query?.trim()}
+                      className={`task-subfilter-pill${!state.query?.trim() ? " is-active" : ""}`}
+                      onClick={() => update((s) => ({ ...s, query: "" }))}
+                    >
+                      <span>{state.lang === "zh" ? "全部" : "All"}</span>
+                    </button>
+                    {TASK_SUBFILTERS[state.task].map((sub) => {
+                      const active = state.query?.trim().toLowerCase() === sub.query.toLowerCase();
+                      return (
+                        <button
+                          key={sub.query}
+                          type="button"
+                          aria-pressed={active}
+                          className={`task-subfilter-pill${active ? " is-active" : ""}`}
+                          onClick={() =>
+                            update((s) => ({
+                              ...s,
+                              query: active ? "" : sub.query,
+                            }))
+                          }
+                        >
+                          <span>{state.lang === "zh" ? sub.label_zh : sub.label_en}</span>
+                        </button>
+                      );
+                    })}
+                  </SlidingPillTrack>
                 </div>
               )}
 

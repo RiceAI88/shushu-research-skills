@@ -52,29 +52,46 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
   }
   & .leaderboard-task-chip {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     height: 28px;
     padding: 0 11px;
     border: 0;
     border-radius: 999px;
-    background: var(--v1-soft, #f6f6f7);
-    color: var(--prs-muted);
+    background: transparent;
+    color: var(--v1-muted, #66686c);
     font: inherit;
-    font-size: 12.5px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 450;
     white-space: nowrap;
     cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
   }
-  & .leaderboard-task-chip:hover {
-    color: var(--prs-text);
-    background: var(--v1-soft-hover, #ececee);
+  & .leaderboard-task-chip:hover:not(.is-active) {
+    color: var(--v1-ink, #101010);
+    background: var(--v1-soft, #f6f6f7);
   }
   & .leaderboard-task-chip.is-active {
-    background: var(--prs-text, #101010);
-    color: var(--prs-bg, #ffffff);
+    background: transparent;
+    color: var(--v1-bg, #ffffff);
+    font-weight: 500;
+  }
+  & .leaderboard-task-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--v1-ink, #101010);
+    z-index: -1;
+  }
+  & .leaderboard-task-label {
+    position: relative;
+    z-index: 1;
   }
 
   /* 表头与行共享完全一致的网格列宽，确保所有数字垂直右对齐 */

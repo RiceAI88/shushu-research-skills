@@ -3747,6 +3747,250 @@ html[data-theme="dark"] body .studio .agent-guides-article .agent-callout strong
   .studio .discover-home .discover-section-title > span { display:none; }
   .studio .discover-home .discover-featured-section { margin-top:32px; }
 }
+
+/* ==========================================================================
+ * 13. 全站筛选 Tab、二级细分筛选与已选条件统一规范（MD 32px / SM 28px + 物理滑块）
+ * ========================================================================== */
+
+/* 13.1 通用轻量物理滑块（供搜索页细分场景等零 framer-motion 区域使用） */
+html body .studio .has-sliding-pill {
+  position: relative;
+}
+html body .studio .has-sliding-pill > .sliding-pill-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease !important;
+  will-change: transform, width;
+}
+html body .studio .has-sliding-pill > .sliding-pill-thumb.is-ink-thumb {
+  background: var(--v1-ink, #101010);
+}
+
+/* 13.2 一级主筛选 Tab 全站统一（MD：32px / 13px / 透明底悬停浅灰 / 黑胶囊物理滑块） */
+html body .studio .workflow-tab-strip,
+html body .studio .guides-blog-filters {
+  gap: 4px !important;
+}
+html body .studio :is(.workflow-pill, .guides-filter-pill),
+html body .studio .workflow-pill:not(.is-active),
+html body .studio .guides-filter-pill:not(.is-active) {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 13px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  background: transparent !important;
+  color: var(--v1-muted, #66686c) !important;
+  box-shadow: none !important;
+}
+html body .studio .workflow-pill:not(.is-active):hover,
+html body .studio .guides-filter-pill:not(.is-active):hover {
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-ink, #101010) !important;
+}
+html body .studio :is(.workflow-pill.is-active, .guides-filter-pill.is-active) {
+  background: transparent !important;
+  color: var(--v1-bg, #ffffff) !important;
+  font-weight: 500 !important;
+}
+html body .studio :is(.workflow-pill-bg, .guides-filter-pill-bg) {
+  inset: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-ink, #101010) !important;
+}
+html body .studio .guides-filter-pill em {
+  font-size: 11px !important;
+  opacity: 0.6;
+  color: inherit !important;
+}
+html body .studio .guides-filter-pill.is-active em {
+  opacity: 0.72;
+  color: var(--v1-bg, #ffffff) !important;
+}
+
+/* 搜索页主任务栏同步 MD 32px + 透明未选中底色 + 物理滑块 */
+html body .studio .filters.single-filter-bar .task-list {
+  gap: 2px !important;
+  align-items: center;
+}
+html body .studio .filters.single-filter-bar .task-selection-indicator {
+  height: 32px !important;
+  top: 50% !important;
+  transform: translate3d(var(--task-line-x, 0px), -50%, 0) !important;
+  border-radius: 999px !important;
+  background: var(--v1-ink, #101010) !important;
+}
+html body .studio .filters.single-filter-bar .task-list .ant-btn,
+html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed="false"] {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 11px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--v1-muted, #66686c) !important;
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  box-shadow: none !important;
+}
+html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed="false"]:not(:disabled):hover {
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-ink, #101010) !important;
+}
+html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed="true"],
+html body .studio .filters.single-filter-bar .task-list .ant-btn[aria-pressed="true"]:hover {
+  background: transparent !important;
+  color: var(--v1-bg, #ffffff) !important;
+  font-weight: 500 !important;
+}
+@media (min-width: 1120px) {
+  html body .studio[data-active-section="ranking"]:not(.sticky-search-active) main.container > .filters.single-filter-bar .task-list .ant-btn {
+    padding: 0 9px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+/* 13.3 搜索页二级「细分场景」：去通栏硬框与橙框，统一 SM 28px 物理滑块 */
+html body .studio .task-subfilters-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: -6px 0 12px !important;
+  padding: 4px 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body .studio .task-subfilters-label {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--v1-muted, #66686c) !important;
+  margin-right: 0 !important;
+  white-space: nowrap;
+}
+html body .studio .task-subfilters-track {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+html body .studio .task-subfilter-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px !important;
+  padding: 0 11px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--v1-muted, #66686c) !important;
+  font: inherit;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease !important;
+}
+html body .studio .task-subfilter-pill:hover:not(.is-active) {
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-ink, #101010) !important;
+}
+html body .studio .task-subfilter-pill.is-active {
+  background: transparent !important;
+  color: var(--v1-bg, #ffffff) !important;
+  font-weight: 500 !important;
+}
+html body .studio .task-subfilter-pill:focus-visible {
+  outline: 2px solid var(--ss-accent-text, #c93d00);
+  outline-offset: 2px;
+}
+
+/* 13.4 搜索页「当前筛选」已选条件：去分割线与 Antd 方角硬框，统一 SM 28px 零边框浅灰可移除胶囊 */
+html body .studio .active-filters {
+  border-top: 0 !important;
+  padding: 2px 2px 14px !important;
+  margin-top: -2px;
+}
+html body .studio .active-filter-list {
+  gap: 6px !important;
+}
+html body .studio .active-filter-list > .muted {
+  font-size: 12px !important;
+  font-weight: 500;
+  color: var(--v1-muted, #66686c) !important;
+  margin-right: 4px;
+}
+html body .studio .active-filter-chip.ant-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 9px 0 11px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+  color: var(--v1-ink, #101010) !important;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  transition: background-color 160ms ease, color 160ms ease !important;
+}
+html body .studio .active-filter-chip.ant-btn:hover {
+  background: var(--v1-soft-hover, #ececee) !important;
+  color: var(--v1-ink, #101010) !important;
+}
+html body .studio .active-filter-chip.ant-btn .anticon-close {
+  font-size: 10px !important;
+  color: var(--v1-muted, #66686c) !important;
+  transition: color 160ms ease !important;
+}
+html body .studio .active-filter-chip.ant-btn:hover .anticon-close {
+  color: var(--ss-accent-text, #c93d00) !important;
+}
+html body .studio .active-filter-list .ant-btn-link {
+  height: 28px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--v1-muted, #66686c) !important;
+}
+html body .studio .active-filter-list .ant-btn-link:hover {
+  color: var(--ss-accent-text, #c93d00) !important;
+  background: var(--v1-soft, #f6f6f7) !important;
+}
+html body .studio .active-filter-list [data-testid="active-share-favorites"].ant-btn {
+  height: 28px !important;
+  padding: 0 11px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v1-ink, #101010) !important;
+  color: var(--v1-bg, #ffffff) !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .studio .has-sliding-pill > .sliding-pill-thumb {
+    transition: none !important;
+  }
+}
 .personal-tools { margin:0 0 18px; font-size:14px; }
 .personal-tools summary { cursor:pointer; }
 .personal-tools button { border:0; border-radius:12px; background:var(--prs-tag-bg); color:inherit; margin:8px 8px 4px 0; padding:7px 11px; cursor:pointer; }

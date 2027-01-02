@@ -200,7 +200,18 @@ export default function LeaderboardPage({
                   });
                 }}
               >
-                {zh ? tf.zh : tf.en}
+                {selected && (
+                  <motion.span
+                    layoutId="leaderboard-task-bg"
+                    className="leaderboard-task-bg"
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+                    }
+                  />
+                )}
+                <span className="leaderboard-task-label">{zh ? tf.zh : tf.en}</span>
               </button>
             );
           })}

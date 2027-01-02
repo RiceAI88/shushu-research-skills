@@ -99,3 +99,4 @@
 - **动画与无障碍**：全站分段滑块、阅读进度条、抽屉与灯箱全面响应 `prefers-reduced-motion: reduce`；抽屉、大图与列表支持键盘导航及 `Esc` 焦点返回。
 - **性能实测（1440px）**：首页 DCL `101ms` / FCP `292ms`，预渲染长文章页 DCL `50ms` / FCP `56ms`，AI 商城 DCL `29ms` / FCP `116ms`。
 - **全套 Studio 回归**：`studio-detail`、`studio-featured`、`studio-showcase`、`studio-workflow`、`studio-leaderboard`、`studio-guides`（16 / 16）与 `studio-discovery`（25 / 25）全绿通过。
+- **全站筛选 Tab 统一规范**：一级主筛选 Tab（搜索页主任务、科研案例、科研工作流、排行榜维度、教程攻略、AI 商城）统一为 `MD · 32px / 13px / 透明底悬停浅灰 / 黑胶囊物理滑块`；二级子筛选条（搜索页细分场景、排行榜科研任务）统一为 `SM · 28px / 12px / 透明底悬停浅灰 / 黑胶囊物理滑块`；已选条件（当前筛选）统一为 `SM · 28px / 12px` 零边框浅灰可移除胶囊。
