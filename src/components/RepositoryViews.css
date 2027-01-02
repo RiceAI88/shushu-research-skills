@@ -6,7 +6,7 @@
 
   /* 1. 卡片视图：纯净浅灰平面 + 中性微浮标签 + 高对比操作胶囊 */
   & .repository-grid {
-    gap: var(--ss-space-16);
+    gap: var(--ss-spacing-16, 16px);
     padding: 0;
   }
   & .repository-card {
@@ -16,7 +16,11 @@
     box-shadow: none !important;
     transition: background-color var(--ss-hover) var(--ss-ease) !important;
   }
-  & .repository-card:hover {
+  & .repository-card:hover,
+  & .repository-card:focus-within {
+    border: 0 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
     background: color-mix(in srgb, var(--ss-ink) 5.5%, var(--ss-bg)) !important;
   }
   & .repository-card:focus-visible {
@@ -201,12 +205,12 @@
 
   /* 3. 加载更多按钮与同门分享工具包横幅 */
   & .ranking-load-more {
-    margin-top: var(--ss-space-20);
-    gap: var(--ss-space-12);
+    margin-top: var(--ss-spacing-20, 20px);
+    gap: var(--ss-spacing-12, 12px);
   }
   & .ranking-load-more .ant-btn {
     height: var(--ss-md-height);
-    padding: 0 var(--ss-space-16);
+    padding: 0 var(--ss-spacing-16, 16px);
     border: 0;
     border-radius: var(--ss-radius-999);
     background: var(--ss-soft);
