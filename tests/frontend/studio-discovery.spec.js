@@ -22,6 +22,30 @@ test("mobile discovery keeps search clear, uses two task rows and defers guide c
   await expect(page.locator(".discover-guide-thumb img").first()).toBeVisible();
 });
 
+for (const lang of ["zh", "en"]) {
+  test(`task labels and suggestions fit narrow screens: ${lang}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: lang === "zh" ? "light" : "dark", reducedMotion: "reduce" });
+    await page.goto(`./#lang=${lang}`);
+    const tiles = page.locator(".discover-task-tile");
+    await expect(tiles).toHaveCount(8);
+    const input = page.getByTestId("discover-search-input");
+    await input.fill("paper");
+    await expect(page.getByRole("option").first().locator(".suggest-source")).toBeVisible();
+    for (const width of [320, 390, 768, 1025, 1440]) {
+      await page.setViewportSize({ width, height: 860 });
+      const clipped = await tiles.evaluateAll(nodes => nodes.filter(tile => {
+        const label = tile.querySelector(".discover-task-label");
+        const rect = label.getBoundingClientRect();
+        const box = tile.getBoundingClientRect();
+        return rect.left < box.left || rect.right > box.right || label.scrollWidth > label.clientWidth + 1;
+      }).map(tile => tile.innerText));
+      expect(clipped, String(width)).toEqual([]);
+      await expect(page.locator(".discover-search-box")).toHaveCSS("height", "48px");
+      expect(await page.getByRole("listbox").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+  });
+}
+
 test("search, return to discovery and compare setup requirements", async ({ page }) => {
   await page.goto("./");
   const input = page.getByTestId("discover-search-input");
@@ -291,7 +315,6 @@ test("failed subskill chunk leaves the catalog usable and offers recovery",async
 
 for (const [repo, file, label] of [
   ["academic-research-skills", "matrix.md", "文献对照表"],
-  ["figures4papers", "figure.pdf", "矢量图"],
   ["codex-ppt-skill", "report.pptx", "组会 PPT"],
 ]) {
   test(`real output and inputs: ${repo}`, async ({ page }) => {
@@ -301,6 +324,8 @@ for (const [repo, file, label] of [
     const card = page.getByTestId("discover-skill-card").filter({hasText: repo}).first();
     await card.locator(".discover-title-action").click();
     const preview = page.getByTestId("drawer-visual-preview");
+    await expect(preview.getByTestId("case-source-switch")).toHaveCount(0);
+    await expect(preview.getByTestId("case-trust-badge")).toContainText("鼠鼠实测");
     await expect(preview.locator(".usage-scenario-tag")).toHaveText(label);
     await preview.getByRole("button", {name: "放大预览"}).click();
     const dialog = preview.locator("dialog");
@@ -326,15 +351,31 @@ for (const [repo, file, label] of [
   });
 }
 
-test("PaperBanana renders its verified editable SVG architecture case", async ({ page }) => {
-  await page.goto("./#section=ranking&view=card&repo=dwzhu-pku%2FPaperBanana");
-  const drawer = page.getByRole("dialog");
-  await expect(drawer.getByTestId("card-cn-summary").first()).toHaveText("根据论文内容自动生成科研配图");
-  const preview = drawer.getByTestId("drawer-visual-preview");
-  await expect(preview.getByTestId("case-trust-badge")).toContainText("官方案例");
-  await expect(preview.locator(".usage-scenario-tag")).toHaveText("矢量架构图");
-  await expect(preview.locator('a[download="architecture.svg"]')).toBeVisible();
-});
+for (const [repo, id] of [
+  ["figures4papers", "figure"],
+  ["easyread", "easyread"],
+  ["PaperBanana", "paperbanana"],
+  ["docx-skill-4-cn-paper", "docx"],
+]) {
+  test(`official case takes precedence on card and in drawer: ${repo}`, async ({page}) => {
+    await page.goto("./");
+    const card = page.getByTestId("discover-skill-card").filter({hasText: repo}).first();
+    await expect(card.locator(".case-trust-inline")).toContainText("官方案例");
+    await expect(card.locator(".case-thumb img")).toHaveAttribute("src", new RegExp(`/${id}/official\\.webp`));
+    await card.locator(".discover-title-action").click();
+    const drawer = page.locator(".studio-detail");
+    if (repo === "PaperBanana")
+      await expect(drawer.getByTestId("card-cn-summary").first()).toHaveText("根据论文内容自动生成科研配图");
+    const preview = drawer.getByTestId("drawer-visual-preview");
+    const badge = preview.getByTestId("case-trust-badge");
+    await expect(badge).toContainText("官方案例");
+    await expect(badge).toHaveCSS("color", "rgb(37, 99, 235)");
+    await expect(drawer).not.toContainText("鼠鼠实测");
+    await expect(preview.getByTestId("case-source-switch")).toHaveCount(0);
+    await expect(preview.locator("a[download]")).toHaveCount(0);
+    await expect(preview.locator("dialog img")).toHaveAttribute("src", new RegExp(`/${id}/official\\.webp`));
+  });
+}
 
 test("Showcase gallery displays 100+ real outputs on 3D dome, filters by output type and opens optical lightbox", async ({ page }) => {
   await page.goto("./");

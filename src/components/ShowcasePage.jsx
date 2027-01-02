@@ -240,8 +240,6 @@ function DomeGallery({
   pageIndex,
   pageCount,
   onNextBatch,
-  trustFilter,
-  onChangeTrust,
 }) {
   const sceneRef = useRef(null);
   const sphereRef = useRef(null);
@@ -249,7 +247,6 @@ function DomeGallery({
   const lastCenterIdxRef = useRef(0);
   const [hoveredEntry, setHoveredEntry] = useState(null);
   const [centerIdx, setCenterIdx] = useState(0);
-  const trustSlider = useSlidingPill(trustFilter, zh ? "zh" : "en");
 
   const phys = useRef({
     rotX: -2,
@@ -293,6 +290,7 @@ function DomeGallery({
   useEffect(() => {
     lastCenterIdxRef.current = 0;
     setCenterIdx(0);
+    setHoveredEntry(null);
   }, [entries]);
 
   useEffect(() => {
@@ -306,9 +304,6 @@ function DomeGallery({
   }, []);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     let rafId = 0;
     const DEG = Math.PI / 180;
 
@@ -317,8 +312,6 @@ function DomeGallery({
       const now = performance.now();
       const canSpin =
         autoRotate &&
-        !pausedByModal &&
-        !prefersReduced &&
         !p.dragging &&
         !p.hovered &&
         now >= p.resumeAt;
@@ -396,7 +389,7 @@ function DomeGallery({
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    if (!pausedByModal) rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
   }, [autoRotate, pausedByModal]);
 
@@ -543,29 +536,6 @@ function DomeGallery({
           </div>
 
           <div className="dome-hud-right">
-            <div
-              ref={trustSlider.containerRef}
-              className="dome-hud-source has-sliding-pill"
-              role="group"
-              aria-label={zh ? "案例来源" : "Source"}
-            >
-              <span className="sliding-pill-thumb is-white-thumb" style={trustSlider.thumbStyle} aria-hidden="true" />
-              {[
-                { id: "all", zh: "全部", en: "All" },
-                { id: "official", zh: "官方", en: "Official" },
-                { id: "verified", zh: "实测", en: "Verified" },
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  ref={trustSlider.register(opt.id)}
-                  type="button"
-                  className={`dome-hud-seg${trustFilter === opt.id ? " is-active" : ""}`}
-                  onClick={() => onChangeTrust(opt.id)}
-                >
-                  {zh ? opt.zh : opt.en}
-                </button>
-              ))}
-            </div>
             {pageCount > 1 && (
               <button
                 type="button"
@@ -605,6 +575,13 @@ function CinemaLightbox({
   const [phase, setPhase] = useState("entering"); // entering | open | closing
   const closeTimerRef = useRef(null);
   const railRef = useRef(null);
+  const dialogRef = useRef(null);
+  const viewportRef = useRef(null);
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
   const zoomSlider = useSlidingPill(String(zoomScale), `${activeIndex}`);
   const entry = entries[activeIndex];
 
@@ -618,6 +595,7 @@ function CinemaLightbox({
 
   const requestClose = useCallback(() => {
     if (phase === "closing") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return onClose();
     setPhase("closing");
     closeTimerRef.current = setTimeout(() => {
       onClose();
@@ -626,25 +604,30 @@ function CinemaLightbox({
 
   useEffect(() => {
     setZoomScale(1);
+    dialogRef.current.querySelector(".gm-info-col").scrollTop = 0;
   }, [activeIndex]);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "Escape") requestClose();
-      else if (e.key === "ArrowRight") onChangeIndex((activeIndex + 1) % entries.length);
+      if (e.key === "ArrowRight") onChangeIndex((activeIndex + 1) % entries.length);
       else if (e.key === "ArrowLeft") onChangeIndex((activeIndex - 1 + entries.length) % entries.length);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex, entries.length, onChangeIndex, requestClose]);
+  }, [activeIndex, entries.length, onChangeIndex]);
 
   useEffect(() => {
     const el = railRef.current?.children?.[activeIndex];
-    el?.scrollIntoView?.({ behavior: "smooth", inline: "center", block: "nearest" });
+    el?.scrollIntoView?.({ behavior: "instant", inline: "center", block: "nearest" });
   }, [activeIndex]);
 
+  useLayoutEffect(() => {
+    const view = viewportRef.current;
+    view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+    view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;
+  }, [zoomScale]);
+
   if (!entry) return null;
-  const repoShort = entry.item.repo.split("/")[1] || entry.item.repo;
   const isCopied = copiedRepo === entry.item.repo;
   const sourceUrl =
     entry.detail?.official?.sourceUrl || entry.item.url || `https://github.com/${entry.item.repo}`;
@@ -654,7 +637,10 @@ function CinemaLightbox({
     entry.title;
 
   const modalNode = (
-    <div
+    <dialog
+      ref={dialogRef}
+      data-ss={darkroom ? "dark" : "light"}
+      onCancel={(event) => { event.preventDefault(); requestClose(); }}
       className={`cinema-lightbox-backdrop is-${phase}`}
       data-testid="cinema-lightbox"
       role="dialog"
@@ -671,7 +657,7 @@ function CinemaLightbox({
         {/* 左侧 70%：极净超大高清展台 */}
         <div className="gm-stage-col">
           <div className="gm-topbar">
-            <span className="gm-counter">
+            <span className="gm-counter" aria-live="polite">
               {String(activeIndex + 1).padStart(2, "0")} / {String(entries.length).padStart(2, "0")}
             </span>
             <div className="gm-tools">
@@ -683,6 +669,7 @@ function CinemaLightbox({
                     ref={zoomSlider.register(String(s))}
                     type="button"
                     className={`gm-tool-btn${zoomScale === s ? " is-active" : ""}`}
+                    aria-pressed={zoomScale === s}
                     onClick={() => setZoomScale(s)}
                   >
                     {Math.round(s * 100)}%
@@ -692,6 +679,7 @@ function CinemaLightbox({
               <button
                 type="button"
                 className="gm-tool-btn"
+                aria-pressed={darkroom}
                 onClick={() => setDarkroom((v) => !v)}
               >
                 {darkroom ? (zh ? "纯白底" : "Light") : (zh ? "暗房模式" : "Darkroom")}
@@ -706,17 +694,25 @@ function CinemaLightbox({
               aria-label={zh ? "上一张" : "Previous"}
               onClick={() => onChangeIndex((activeIndex - 1 + entries.length) % entries.length)}
             >
-              ‹
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M10 3 5 8l5 5" />
+              </svg>
             </button>
             <div
+              ref={viewportRef}
               className={`gm-img-wrap${zoomScale > 1 ? " is-zoomed" : ""}`}
-              onClick={() => setZoomScale((s) => (s === 1 ? 1.65 : 1))}
+              onClick={() => setZoomScale((s) => (s === 1 ? 1.5 : 1))}
             >
               <img
                 src={entry.imageUrl}
                 alt={entry.title}
                 decoding="async"
-                style={{ transform: `scale(${zoomScale})` }}
+                key={entry.imageUrl}
+                onError={e => {
+                  const thumb = thumbnailUrls(entry.imageUrl)[0];
+                  if (e.currentTarget.getAttribute("src") !== thumb) e.currentTarget.src = thumb;
+                }}
+                style={{ width: `${zoomScale * 100}%`, height: `${zoomScale * 100}%` }}
               />
             </div>
             <button
@@ -725,17 +721,22 @@ function CinemaLightbox({
               aria-label={zh ? "下一张" : "Next"}
               onClick={() => onChangeIndex((activeIndex + 1) % entries.length)}
             >
-              ›
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6 3l5 5-5 5" />
+              </svg>
             </button>
           </div>
 
           <div className="gm-filmstrip" ref={railRef} aria-label={zh ? "同系列成果切换" : "Output filmstrip"}>
-            {entries.slice(0, 36).map((itemEntry, idx) => (
+            {entries.map((itemEntry, idx) => (
               <button
                 key={itemEntry.item.repo}
                 type="button"
                 className={`gm-film-item${idx === activeIndex ? " is-active" : ""}`}
                 onClick={() => onChangeIndex(idx)}
+                aria-current={idx === activeIndex ? "true" : undefined}
+                tabIndex={idx === activeIndex ? 0 : -1}
+                aria-label={itemEntry.displayTitle}
                 title={itemEntry.displayTitle}
               >
                 <img src={thumbnailUrls(itemEntry.imageUrl)[0]} alt="" loading="lazy" />
@@ -788,12 +789,8 @@ function CinemaLightbox({
               onClick={() => onCopyInstall(entry.item)}
             >
               {isCopied
-                ? zh ? "已复制安装命令 ✓" : "Install prompt copied ✓"
-                : zh
-                  ? repoShort.length <= 18
-                    ? `复制 ${repoShort} 安装命令`
-                    : "复制安装命令"
-                  : "Copy install prompt"}
+                ? (zh ? "已复制 ✓" : "Copied ✓")
+                : (zh ? "复制安装指令" : "Copy install prompt")}
             </button>
             <button
               type="button"
@@ -804,15 +801,17 @@ function CinemaLightbox({
                 onOpenDrawer(entry.item.repo);
               }}
             >
-              {zh ? "打开完整安装与提示词指南 ↗" : "Open full guide & prompts ↗"}
+              {zh ? "查看使用指南 ↗" : "Open guide ↗"}
             </button>
             <a className="gm-source-link" href={sourceUrl} target="_blank" rel="noreferrer">
-              {zh ? "查看 GitHub 官方原图出处 ↗" : "View original source on GitHub ↗"}
+              {entry.isOfficial && entry.detail?.official?.sourceUrl
+                ? (zh ? "查看官方原图出处 ↗" : "View image source ↗")
+                : (zh ? "查看项目仓库 ↗" : "View repository ↗")}
             </a>
           </div>
         </aside>
       </div>
-    </div>
+    </dialog>
   );
 
   return typeof document !== "undefined" ? createPortal(modalNode, document.body) : modalNode;
@@ -831,13 +830,14 @@ export default function ShowcasePage({
   const [activeCat, setActiveCat] = useState("all");
   const [trustFilter, setTrustFilter] = useState("all");
   const [viewMode, setViewMode] = useState(() => window.matchMedia("(max-width: 760px)").matches ? "grid" : "dome");
-  const [autoRotate, setAutoRotate] = useState(true);
+  const [autoRotate, setAutoRotate] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [domePage, setDomePage] = useState(0);
   const [keyword, setKeyword] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIdx, setLightboxIdx] = useState(-1);
   const [copiedRepo, setCopiedRepo] = useState("");
-  const catSlider = useSlidingPill(activeCat, `${zh ? "zh" : "en"}-${items.length}`);
+  const catSlider = useSlidingPill(activeCat, `${lang}-${items.length}-${trustFilter}-${keyword}`);
+  const trustSlider = useSlidingPill(trustFilter, zh ? "zh" : "en");
   const modeSlider = useSlidingPill(viewMode, zh ? "zh" : "en");
 
   const allEntries = useMemo(() => {
@@ -855,12 +855,13 @@ export default function ShowcasePage({
           : detail.official?.image || "";
       if (!imageUrl) continue;
 
-      const labelPair = detail.label || sample.label || ["官方案例", "Official Case"];
+      const catId = classifyShowcase(item, sample, detail);
+      const category = SHOWCASE_CATEGORIES.find(cat => cat.id === catId);
+      const labelPair = isOfficial && category ? [category.zh, category.en] : detail.label || sample.label;
       const titlePair = isOfficial && detail.official?.title
         ? detail.official.title
         : sample.title || [item.curated_use_zh || item.repo, item.description || item.repo];
 
-      const catId = classifyShowcase(item, sample, detail);
       const rawTitle = titlePair[zh ? 0 : 1];
       list.push({
         item,
@@ -873,30 +874,28 @@ export default function ShowcasePage({
         title: rawTitle,
         displayTitle: cleanDisplayTitle(rawTitle, item, zh),
         catId,
-        searchBlob: `${item.repo} ${item.curated_use_zh || ""} ${item.description || ""} ${titlePair[0]} ${titlePair[1]} ${labelPair[0]}`.toLowerCase(),
+        searchBlob: `${item.repo} ${item.curated_use_zh || ""} ${item.description || ""} ${titlePair[0]} ${titlePair[1]} ${labelPair.join(" ")}`.toLowerCase(),
       });
     }
     return list.sort((a, b) => visualCuratedScore(b) - visualCuratedScore(a));
   }, [items, zh]);
 
-  const categoryCounts = useMemo(() => {
-    const counts = { all: allEntries.length };
-    for (const e of allEntries) {
-      counts[e.catId] = (counts[e.catId] || 0) + 1;
-    }
-    return counts;
-  }, [allEntries]);
-
-  const filtered = useMemo(() => {
+  const matching = useMemo(() => {
     const q = keyword.trim().toLowerCase();
-    return allEntries.filter((e) => {
-      if (activeCat !== "all" && e.catId !== activeCat) return false;
-      if (trustFilter === "official" && !e.isOfficial) return false;
-      if (trustFilter === "verified" && e.isOfficial) return false;
-      if (q && !e.searchBlob.includes(q)) return false;
-      return true;
-    });
-  }, [allEntries, activeCat, trustFilter, keyword]);
+    return allEntries.filter(entry =>
+      (trustFilter === "all" || entry.trust.id === trustFilter) &&
+      (!q || entry.searchBlob.includes(q))
+    );
+  }, [allEntries, trustFilter, keyword]);
+
+  const categoryCounts = useMemo(() => {
+    const counts = { all: matching.length };
+    for (const entry of matching) counts[entry.catId] = (counts[entry.catId] || 0) + 1;
+    return counts;
+  }, [matching]);
+
+  const filtered = useMemo(() => activeCat === "all" ? matching :
+    matching.filter(entry => entry.catId === activeCat), [matching, activeCat]);
 
   const domePageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safeDomePage = domePage % domePageCount;
@@ -948,6 +947,7 @@ export default function ShowcasePage({
 
   return (
     <section
+      lang={lang}
       className="showcase-page showcase-dome-page"
       data-testid="showcase-page"
       aria-label={zh ? "科研成果墙" : "Research Showcase"}
@@ -957,9 +957,37 @@ export default function ShowcasePage({
         <h1 className="dome-page-title">{zh ? "科研案例" : "Research Cases"}</h1>
         <p className="dome-page-sub">
           {zh
-            ? `展示 ${allEntries.length} 款科研 Skills 生成的图表、论文排版与 PPT 实例`
-            : `${allEntries.length} verified real outputs from research Skills — inspect figures, tables & slides before installing`}
+            ? `共 ${allEntries.length} 项 · 论文配图、数据分析与学术汇报`
+            : `${allEntries.length} outputs · Figures, analyses and slides`}
         </p>
+        <div
+          ref={trustSlider.containerRef}
+          className="dome-hud-source has-sliding-pill"
+          role="group"
+          aria-label={zh ? "案例来源" : "Source"}
+        >
+          <span className="sliding-pill-thumb is-white-thumb" style={trustSlider.thumbStyle} aria-hidden="true" />
+          {[
+            { id: "all", zh: "全部来源", en: "All sources" },
+            { id: "official", zh: "官方", en: "Official" },
+            { id: "verified", zh: "实测", en: "Verified" },
+          ].map((opt) => (
+            <button
+              key={opt.id}
+              ref={trustSlider.register(opt.id)}
+              type="button"
+              className={`dome-hud-seg${trustFilter === opt.id ? " is-active" : ""}`}
+              aria-pressed={trustFilter === opt.id}
+              onClick={() => {
+                setTrustFilter(opt.id);
+                setDomePage(0);
+                setVisibleCount(PAGE_SIZE);
+              }}
+            >
+              {zh ? opt.zh : opt.en}
+            </button>
+          ))}
+        </div>
       </header>
 
       {/* 极净单行悬浮控制栏：全部采用丝滑物理滑块切换 */}
@@ -1043,6 +1071,7 @@ export default function ShowcasePage({
           >
             <span className="sliding-pill-thumb is-white-thumb" style={modeSlider.thumbStyle} aria-hidden="true" />
             <button
+              aria-pressed={viewMode === "dome"}
               ref={modeSlider.register("dome")}
               type="button"
               className={`dome-switch-btn${viewMode === "dome" ? " is-active" : ""}`}
@@ -1051,6 +1080,7 @@ export default function ShowcasePage({
               {zh ? "球面" : "Dome"}
             </button>
             <button
+              aria-pressed={viewMode === "grid"}
               ref={modeSlider.register("grid")}
               type="button"
               className={`dome-switch-btn${viewMode === "grid" ? " is-active" : ""}`}
@@ -1089,12 +1119,6 @@ export default function ShowcasePage({
           pageIndex={safeDomePage}
           pageCount={domePageCount}
           onNextBatch={() => setDomePage((p) => (p + 1) % domePageCount)}
-          trustFilter={trustFilter}
-          onChangeTrust={(next) => {
-            setTrustFilter(next);
-            setDomePage(0);
-            setVisibleCount(PAGE_SIZE);
-          }}
         />
       ) : (
         <>
@@ -1115,7 +1139,7 @@ export default function ShowcasePage({
                   </button>
                   <div className="showcase-card-body">
                     <div className="showcase-v1-title-row">
-                      <h3 className="showcase-card-title" onClick={() => openLightboxFor(entry)}>
+                      <h3 className="showcase-card-title" title={entry.displayTitle} onClick={() => openLightboxFor(entry)}>
                         {entry.displayTitle}
                       </h3>
                       <span className={`case-trust-inline is-${entry.trust.id}`}>
@@ -1124,7 +1148,7 @@ export default function ShowcasePage({
                       </span>
                     </div>
                     <div className="showcase-card-meta">
-                      <span className="showcase-repo-tag">
+                      <span className="showcase-repo-tag" title={entry.item.repo}>
                         <strong>{repoName}</strong>
                         <em>{ownerName}</em>
                         <span className="showcase-stars">☆ {fmtStars(entry.item.stars)}</span>
@@ -1160,7 +1184,7 @@ export default function ShowcasePage({
         </>
       )}
 
-      {lightboxIdx >= 0 && (
+      {filtered[lightboxIdx] && (
         <CinemaLightbox
           entries={filtered}
           activeIndex={lightboxIdx}

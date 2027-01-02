@@ -1,0 +1,386 @@
+/* P3.7 科研排行榜独立作用域样式：精密账本列对齐 + 两区筛选工具栏 + 直角通栏悬停 */
+.leaderboard-page {
+  --lb-accent: var(--ss-accent-text, #c93d00);
+  --lb-cols: 50px minmax(0, 1fr) 92px 104px 92px;
+  padding-top: 28px;
+
+  & .leaderboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin-bottom: 18px;
+  }
+  & .leaderboard-header > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    min-width: 0;
+  }
+  & .leaderboard-header h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  & .leaderboard-header p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--prs-muted);
+  }
+  & .agent-guides-back-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* 筛选工具栏：维度分段 + 科研任务过滤 */
+  & .leaderboard-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  & .workflow-tab-strip {
+    margin-bottom: 0;
+  }
+  & .workflow-pill {
+    height: 32px;
+    transition: color 180ms ease;
+  }
+  & .leaderboard-task-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  & .leaderboard-task-chip {
+    height: 28px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--v1-soft, #f6f6f7);
+    color: var(--prs-muted);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease;
+  }
+  & .leaderboard-task-chip:hover {
+    color: var(--prs-text);
+    background: var(--v1-soft-hover, #ececee);
+  }
+  & .leaderboard-task-chip.is-active {
+    background: var(--prs-text, #101010);
+    color: var(--prs-bg, #ffffff);
+  }
+
+  /* 表头与行共享完全一致的网格列宽，确保所有数字垂直右对齐 */
+  & .leaderboard-head-row,
+  & .leaderboard-row {
+    display: grid;
+    grid-template-columns: var(--lb-cols);
+    align-items: center;
+    gap: 14px;
+    padding-inline: 14px;
+  }
+  & .leaderboard-head-row {
+    padding-top: 8px;
+    padding-bottom: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--prs-muted);
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid var(--v1-line, #e9eaec);
+  }
+  & .lb-col-rank {
+    text-align: center;
+  }
+  & .lb-col-stars,
+  & .lb-col-secondary,
+  & .lb-col-actions {
+    text-align: right;
+  }
+
+  & .leaderboard-list {
+    border-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  & .leaderboard-row {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    border: 0;
+    border-bottom: 1px solid var(--v1-line, #e9eaec);
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 160ms ease;
+  }
+  & .leaderboard-row:hover {
+    border-radius: 0;
+    background: var(--v1-soft, #f6f6f7);
+  }
+  & .leaderboard-row:focus-visible,
+  & button:focus-visible {
+    outline: 2px solid var(--lb-accent);
+    outline-offset: -2px;
+  }
+
+  & .leaderboard-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--prs-muted);
+  }
+  & .leaderboard-rank.is-top {
+    width: 30px;
+    height: 24px;
+    margin: 0 auto;
+    border-radius: 6px;
+    background: rgba(255, 87, 26, 0.1);
+    color: var(--lb-accent);
+    font-weight: 600;
+  }
+
+  & .leaderboard-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  & .leaderboard-title-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    min-width: 0;
+  }
+  & .leaderboard-title-line strong {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--prs-text);
+    line-height: 1.35;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  & .leaderboard-owner {
+    font-size: 12px;
+    color: var(--prs-muted);
+    white-space: nowrap;
+  }
+  & .case-trust-badge {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  & .leaderboard-main p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--prs-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 精密数字列：等宽右对齐 */
+  & .leaderboard-stars,
+  & .leaderboard-secondary {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  & .leaderboard-stars {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--prs-text);
+  }
+  & .leaderboard-secondary {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--prs-muted);
+  }
+  & .leaderboard-secondary.is-gain {
+    color: var(--lb-accent);
+    font-weight: 600;
+  }
+
+  & .leaderboard-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  & .leaderboard-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--prs-muted);
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease;
+  }
+  & .leaderboard-save:hover,
+  & .leaderboard-save[aria-pressed="true"] {
+    color: var(--lb-accent);
+  }
+  & .leaderboard-cta {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--prs-muted);
+    white-space: nowrap;
+    transition: color 160ms ease;
+  }
+  & .leaderboard-row:hover .leaderboard-cta {
+    color: var(--lb-accent);
+  }
+
+  & .leaderboard-empty {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--prs-muted);
+    font-size: 13.5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  & .leaderboard-empty p {
+    margin: 0;
+  }
+  & .leaderboard-foot {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+html[data-theme="dark"] .leaderboard-page {
+  --lb-accent: var(--ss-accent-text, #ff8a54);
+  & .leaderboard-task-chip {
+    background: #1a1b20;
+    color: #a1a1aa;
+  }
+  & .leaderboard-task-chip:hover {
+    background: #24262d;
+    color: #f5f5f7;
+  }
+  & .leaderboard-task-chip.is-active {
+    background: #f5f5f7;
+    color: #101010;
+  }
+  & .leaderboard-head-row,
+  & .leaderboard-row {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  & .leaderboard-row:hover {
+    background: #17181c;
+  }
+  & .leaderboard-rank.is-top {
+    background: rgba(255, 87, 26, 0.18);
+  }
+}
+
+@media (max-width: 820px) {
+  .leaderboard-page {
+    --lb-cols: 36px minmax(0, 1fr) 76px 80px 32px;
+    & .leaderboard-head-row,
+    & .leaderboard-row {
+      gap: 10px;
+      padding-inline: 10px;
+    }
+    & .leaderboard-cta {
+      display: none;
+    }
+    & .lb-col-actions {
+      visibility: hidden;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .leaderboard-page {
+    padding-top: 16px;
+    & .leaderboard-header {
+      margin-bottom: 14px;
+    }
+    & .leaderboard-header h2 {
+      font-size: 18px;
+    }
+    & .leaderboard-header p {
+      display: none;
+    }
+    & .leaderboard-head-row {
+      display: none;
+    }
+    & .leaderboard-task-strip {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    & .leaderboard-task-strip::-webkit-scrollbar {
+      display: none;
+    }
+    & .leaderboard-row {
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      grid-template-areas:
+        "rank main actions"
+        "rank metrics metrics";
+      row-gap: 6px;
+      column-gap: 10px;
+      padding: 12px 6px;
+    }
+    & .leaderboard-rank {
+      grid-area: rank;
+      align-self: start;
+      margin-top: 2px;
+    }
+    & .leaderboard-main {
+      grid-area: main;
+    }
+    & .leaderboard-row-actions {
+      grid-area: actions;
+      align-self: start;
+    }
+    & .leaderboard-stars {
+      grid-area: metrics;
+      justify-self: start;
+      text-align: left;
+      font-size: 12px;
+      color: var(--prs-muted);
+    }
+    & .leaderboard-stars::before {
+      content: "★ ";
+    }
+    & .leaderboard-secondary {
+      grid-area: metrics;
+      justify-self: end;
+      font-size: 12px;
+    }
+    & .leaderboard-owner {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaderboard-page :is(.leaderboard-row, .leaderboard-task-chip, .leaderboard-save, .leaderboard-cta, .workflow-pill) {
+    transition: none;
+  }
+}

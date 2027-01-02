@@ -1,0 +1,8 @@
+[data-ss] {
+  --ss-selected: 0 1px 3px rgb(0 0 0 / 9%);
+  --ss-outline: inset 0 0 0 0.5px var(--ss-edge);
+  --ss-pop: 0 6px 28px rgb(0 0 0 / 10%);
+  --ss-float: 0 12px 48px rgb(0 0 0 / 14%);
+  --ss-field-focus: 0 0 0 2px color-mix(in srgb, var(--ss-brand) 10%, transparent);
+  --ss-focus: 0 0 0 3px var(--ss-halo);
+}

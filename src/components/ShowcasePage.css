@@ -6,10 +6,15 @@
   padding: 28px 0 40px;
 }
 
+/* 给右侧悬浮入口留出安全距离。 */
+@media (min-width: 1025px) and (max-width: 1320px) {
+  .showcase-dome-page .showcase-v1-grid { padding-inline: 20px; }
+}
+
 /* 0) 极简一行展厅导语（瑞士编辑部风格，与顶部导航留足呼吸感） */
 .dome-page-intro {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px 14px;
   padding: 0 0 14px;
@@ -119,18 +124,20 @@
   align-items: center;
   gap: 6px;
   height: 32px;
-  width: 170px;
+  width: 184px;
   padding: 0 12px;
   border-radius: 999px;
   background: var(--v1-soft, #f6f6f7);
   color: var(--v1-muted, #66686c);
-  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+  transition: box-shadow 200ms ease, background-color 200ms ease;
 }
 .dome-mini-search:focus-within {
-  width: 220px;
-  background: var(--v1-soft-hover, #ececee);
+  background: var(--v1-bg, #fff);
+  box-shadow: 0 0 6px 1px rgb(255 99 33 / 22%);
 }
+.dome-mini-search:hover:not(:focus-within) { box-shadow: 0 0 6px 1px rgb(255 99 33 / 14%); }
 .dome-mini-search input {
+  min-width: 0;
   width: 100%;
   border: 0;
   outline: none;
@@ -412,6 +419,7 @@
   flex-shrink: 0;
 }
 .dome-hud-source {
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -489,7 +497,7 @@
   column-gap: 24px;
   row-gap: 36px;
 }
-.showcase-v1-card { display: flex; flex-direction: column; }
+.showcase-v1-card { min-width: 0; display: flex; flex-direction: column; }
 .showcase-bento-media-btn {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -500,7 +508,21 @@
   overflow: hidden;
   cursor: pointer;
 }
-.showcase-v1-card:hover .showcase-thumb-img { transform: scale(1.024); }
+.showcase-bento-media-btn .showcase-thumb-stage { background: white; border-radius: 7px; }
+.showcase-bento-media-btn .showcase-thumb-img { object-fit: contain; }
+.showcase-bento-media-btn:hover { background: var(--v1-soft-hover); }
+.showcase-v1-title-row .case-trust-inline, .showcase-stars, .showcase-mini-copy {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.showcase-repo-tag :is(strong, em) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.showcase-repo-tag em { flex-shrink: 2; }
+.showcase-v1-card .showcase-mini-copy { min-height: 28px; }
+.showcase-v1-card .showcase-card-title { min-width: 0; }
+@media (max-width: 480px) {
+  .showcase-repo-tag em { display: none; }
+  .showcase-v1-card .showcase-card-title { font-size: 15px; }
+}
 .showcase-card-body { padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .showcase-v1-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .showcase-card-title {
@@ -555,7 +577,16 @@
 /* ==========================================================================
    5) 全新纯白无界画廊灯箱（Apple Gallery 级清透纯白 + 进出场弹簧过渡动画）
    ========================================================================== */
+body:has(.cinema-lightbox-backdrop[open]) { overflow: hidden; }
+.cinema-lightbox-backdrop::backdrop { background: transparent; }
 .cinema-lightbox-backdrop {
+  border: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
   position: fixed;
   inset: 0;
   z-index: 2200;
@@ -583,6 +614,7 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-rows: minmax(0, 1fr);
   background: #ffffff;
   color: #101010;
   box-shadow: 0 32px 96px rgba(16, 16, 16, 0.16), 0 2px 8px rgba(16, 16, 16, 0.04);
@@ -672,26 +704,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 60px 20px;
+  padding: 16px 60px;
   overflow: hidden;
 }
 .gm-img-wrap {
-  max-width: 100%;
-  max-height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
   cursor: zoom-in;
 }
 .gm-img-wrap.is-zoomed { cursor: zoom-out; }
-.gm-img-wrap img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 16px 48px rgba(16, 16, 16, 0.08);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
+.gm-img-wrap img { display: block; max-width: none; max-height: none; object-fit: contain; }
 .gm-nav-arrow {
   position: absolute;
   top: 50%;
@@ -702,7 +726,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
   color: #101010;
-  font-size: 20px;
+  padding: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -755,7 +779,7 @@
 .gm-film-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -902,11 +926,26 @@
 @media (max-width: 1024px) {
   .showcase-v1-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-modal-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     height: min(92vh, 840px);
   }
-  .gm-info-col { max-height: 44vh; }
+  .gm-info-col { max-height: 42dvh; padding: 14px 18px; min-width: 0; }
+  .gm-info-head { margin-bottom: 6px; }
+  .gm-title { font-size: 17px; margin-bottom: 6px; overflow-wrap: anywhere; }
+  .gm-info-main { min-width: 0; }
+  .gm-desc { font-size: 13px; margin-bottom: 12px; }
+  .gm-meta-card { padding: 2px 12px; }
+  .gm-meta-row { padding-block: 6px; }
+  .gm-actions { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .gm-actions button { height: 36px; font-size: 12px; padding-inline: 6px; }
+  .gm-source-link { grid-column: 1 / -1; }
+  .gm-canvas { padding: 0 40px; }
+  .gm-nav-arrow { width: 30px; height: 30px; }
+  .gm-nav-arrow.is-prev { left: 5px; }
+  .gm-nav-arrow.is-next { right: 5px; }
+  .gm-filmstrip { height: 58px; padding: 8px 12px; }
+  .gm-film-item { width: 56px; height: 38px; }
 }
 @media (max-width: 680px) {
   .showcase-dome-page { padding-top: 16px; }
@@ -933,7 +972,32 @@
     white-space: nowrap;
   }
   .dome-hud-title em { display: none; }
-  .dome-hud-source { display: none; }
+  .dome-page-sub { display: none; }
+  .dome-bar-right { width: 100%; }
+  .dome-mini-search { flex: 1; min-width: 0; }
+  .dome-mini-search input { font-size: 16px; }
+  .dome-mini-search input::placeholder { font-size: 12px; }
+  .dome-icon-pill span { display: none; }
+  .dome-hud-seg { padding-inline: 7px; }
+  .dome-page-title { font-size: 18px; }
+  .showcase-dome-page[lang="en"] .dome-hud-source { margin-inline-start: 0; }
+  .showcase-dome-page[lang="en"] .dome-page-intro { justify-content: space-between; }
   .showcase-v1-grid { grid-template-columns: 1fr; }
-  .dome-mini-search { width: 100%; }
+
+}
+
+.gm-counter, .gm-tool-btn { white-space: nowrap; }
+.gallery-modal-shell .gm-info-head .is-official { color: var(--ss-official); }
+.gallery-modal-shell .gm-info-head .is-verified { color: var(--ss-verified); }
+.is-darkroom :is(.gm-counter, .gm-meta-row span, .gm-source-link) { color: #b4b4bd; }
+@media (max-width: 680px) {
+  .cinema-lightbox-backdrop { padding: 8px; }
+  .gallery-modal-shell { width: 100%; height: 96dvh; border-radius: 16px; }
+  .gm-topbar { padding: 0 10px; height: 46px; }
+  .gm-tool-btn { padding: 0 7px; font-size: 11px; }
+  .gm-tools { gap: 4px; }
+  .gm-counter { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-dome-page *, .cinema-lightbox-backdrop, .cinema-lightbox-backdrop * { transition-duration: 0s !important; }
 }

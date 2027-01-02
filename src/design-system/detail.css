@@ -1,0 +1,195 @@
+/* Studio 详情专用。旧页面及 Select 的全局浮层不继承此处样式。 */
+html body .repository-drawer.studio-detail {
+  --prs-text: var(--ss-ink);
+  --prs-body: var(--ss-body);
+  --prs-muted: var(--ss-muted);
+  --prs-panel: var(--ss-panel);
+  --prs-tag-bg: var(--ss-soft);
+  --prs-brand: var(--ss-brand);
+  --studio-flat-bg: var(--ss-soft);
+  --v1-surface: var(--ss-soft);
+  --v1-text-3: var(--ss-muted);
+  --v1-text: var(--ss-ink);
+  --v1-soft: var(--ss-soft);
+  --v1-ink: var(--ss-ink);
+  --v1-orange: var(--ss-brand);
+  font-family: var(--ss-sans);
+
+  & .drawer-repo-name {
+    font: var(--ss-detail) !important;
+    color: var(--ss-ink) !important;
+  }
+  & .studio-step-heading .studio-step-title {
+    font: var(--ss-module) !important;
+    color: var(--ss-ink) !important;
+  }
+  & .studio-step-heading .studio-step-pill {
+    flex-shrink: 0;
+    padding: 2px 6px;
+    border-radius: var(--ss-radius-6);
+    font: var(--ss-step) !important;
+    color: var(--ss-link);
+    background: var(--ss-tint);
+    box-shadow: inset 0 0 0 0.5px var(--ss-accent-edge);
+  }
+  & :is(.usage-prompt-text, .client-install-prompt-preview, .output-case td) {
+    font: var(--ss-desc) !important;
+    color: var(--ss-body) !important;
+  }
+  & .prompt-slot-input {
+    height: var(--ss-sm-height);
+    font: var(--ss-desc);
+    background: var(--ss-panel);
+    border: var(--ss-rule);
+    transition:
+      border-color var(--ss-input),
+      box-shadow var(--ss-input);
+    &:hover {
+      border-color: var(--ss-field-hover);
+    }
+    &:focus {
+      border-color: var(--ss-field-active);
+      box-shadow: var(--ss-field-focus);
+    }
+  }
+  & .case-zoom.is-live-table {
+    padding-bottom: var(--ss-spacing-32) !important;
+  }
+  & .case-live-table :is(th, td) {
+    padding-inline: var(--ss-spacing-4);
+  }
+  & .output-case table {
+    font-variant-numeric: tabular-nums;
+  }
+  & .output-case th {
+    font: var(--ss-caption);
+    color: var(--ss-muted);
+  }
+  & .install-method-toolbar {
+    min-height: var(--ss-sm-height);
+  }
+  & .install-method-tabs {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 1 auto;
+    width: fit-content;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    gap: 0;
+    min-height: var(--ss-sm-height);
+    padding: 0;
+    border-radius: var(--ss-radius-999);
+    background: var(--ss-track) !important;
+    & > button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: none;
+      min-height: var(--ss-sm-height);
+      padding: 0 var(--ss-segment-pad);
+      font: 500 var(--ss-sm-font) / var(--ss-segment-line) var(--ss-sans) !important;
+      border-radius: inherit;
+      background: transparent;
+      box-shadow: none;
+      color: var(--ss-muted);
+      cursor: pointer;
+      transition: color var(--ss-button);
+      &:is(:hover, .is-active, [aria-pressed="true"]) {
+        color: var(--ss-ink) !important;
+      }
+    }
+    & > i {
+      position: absolute;
+      inset: 2px auto 2px 2px;
+      border-radius: inherit;
+      background: var(--ss-thumb);
+      box-shadow: var(--ss-selected);
+      pointer-events: none;
+      transition:
+        transform var(--ss-slide) var(--ss-ease),
+        width var(--ss-slide) var(--ss-ease);
+    }
+  }
+  & .install-client-choice.ant-select {
+    flex: none;
+    width: var(--ss-client-width);
+    height: var(--ss-sm-height);
+    padding: 0 var(--ss-sm-pad);
+    font: 500 var(--ss-sm-font) / 1.2 var(--ss-sans);
+    border-radius: var(--ss-radius-999);
+    border: var(--ss-rule);
+    box-shadow: none;
+    transition:
+      border-color var(--ss-input),
+      box-shadow var(--ss-input);
+    &:hover {
+      border-color: var(--ss-field-hover);
+    }
+    &:is(.ant-select-focused, .ant-select-open) {
+      border-color: var(--ss-field-active);
+      box-shadow: var(--ss-field-focus);
+    }
+    & .anticon {
+      font-size: var(--ss-sm-icon);
+    }
+    & .ant-select-content {
+      font-weight: 500 !important;
+    }
+    & .ant-select-prefix {
+      margin-inline-end: 4px;
+    }
+  }
+  &
+    .usage-step
+    :is(
+      .client-install-copy-btn,
+      .install-command-block .ant-btn-primary,
+      .usage-copy-prompt-btn
+    ) {
+    height: var(--ss-sm-height) !important;
+    min-height: var(--ss-sm-height) !important;
+    padding: 0 var(--ss-sm-pad) !important;
+    font: 500 var(--ss-sm-font) / 1.2 var(--ss-sans) !important;
+    border: 0 !important;
+    border-radius: var(--ss-radius-999) !important;
+    box-shadow: none !important;
+    transition: background-color var(--ss-button);
+    & span {
+      font-weight: inherit !important;
+    }
+  }
+  &
+    .usage-step
+    :is(.client-install-copy-btn, .install-command-block .ant-btn-primary) {
+    gap: 6px;
+    & .anticon {
+      font-size: var(--ss-sm-icon);
+    }
+    background: var(--ss-action) !important;
+    color: var(--ss-on-action) !important;
+    &:hover {
+      background: var(--ss-action-hover) !important;
+    }
+  }
+  & .drawer-primary-actions .ant-btn {
+    font: var(--ss-label) !important;
+    height: var(--ss-md-height);
+  }
+}
+
+/* Select 菜单挂在 body，单独限定到 Studio 客户端菜单。 */
+.install-client-menu.studio-client-menu.ant-select-dropdown {
+  --ant-select-option-active-bg: color-mix(
+    in srgb,
+    var(--prs-text) 4%,
+    var(--prs-panel)
+  );
+  --ant-select-option-selected-bg: color-mix(
+    in srgb,
+    var(--prs-text) 8%,
+    var(--prs-panel)
+  );
+}

@@ -1,12 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { CheckOutlined, CloseOutlined, CopyOutlined, SearchOutlined } from "@ant-design/icons";
+import { tabKeys } from "./tabKeys";
 import { copyText } from "../clipboard";
 import { useFeedback } from "./FeedbackProvider";
 import { trackEvent } from "../analytics";
 import { emitRechargeIntent } from "../usageGuide";
 import { ShopInlineShelf } from "./ShopPage";
+import "./AgentGuides.css";
 
 // 自动扫描 content/guides/*.md：后续新增或修改教程仅需往该目录放入 Markdown 文件即可自动上线
 const rawGuideModules = import.meta.glob("../../content/guides/*.md", {
@@ -290,6 +292,7 @@ export default function AgentGuides({
   onOpenShop,
 }) {
   const zh = lang === "zh";
+  const reducedMotion = useReducedMotion();
   const message = useFeedback();
   const [copiedIdx, setCopiedIdx] = useState(null);
   const [activeGroup, setActiveGroup] = useState("all");
@@ -297,10 +300,21 @@ export default function AgentGuides({
   const [lightboxImg, setLightboxImg] = useState(null);
   const [isFiltering, setIsFiltering] = useState(false);
   const [isArticleLoading, setIsArticleLoading] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
+  const [activeTocId, setActiveTocId] = useState("");
   const filterTimerRef = useRef(null);
   const articleTimerRef = useRef(null);
   const mobileTocRef = useRef(null);
+  const lightboxTriggerRef = useRef(null);
   const prevSlugRef = useRef(activeSlug);
+
+  const closeLightbox = () => {
+    setLightboxImg(null);
+    const trigger = lightboxTriggerRef.current;
+    if (trigger && typeof trigger.focus === "function") {
+      window.requestAnimationFrame(() => trigger.focus());
+    }
+  };
 
   const prefersReducedMotion = () =>
     typeof window !== "undefined" &&
@@ -415,7 +429,7 @@ export default function AgentGuides({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setLightboxImg(null);
+      if (e.key === "Escape") closeLightbox();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -423,6 +437,35 @@ export default function AgentGuides({
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [lightboxImg]);
+
+  // 实时跟踪阅读进度条与右侧 TOC 当前活跃章节
+  useEffect(() => {
+    if (!current || isArticleLoading) {
+      setReadProgress(0);
+      setActiveTocId("");
+      return undefined;
+    }
+    const tocIds = (current.toc || []).map((t) => t.id);
+    if (tocIds.length > 0) setActiveTocId(tocIds[0]);
+    const syncReadingState = () => {
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      setReadProgress(pct);
+      if (tocIds.length === 0) return;
+      let currentId = tocIds[0];
+      for (const id of tocIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 130) {
+          currentId = id;
+        }
+      }
+      setActiveTocId(currentId);
+    };
+    syncReadingState();
+    window.addEventListener("scroll", syncReadingState, { passive: true });
+    return () => window.removeEventListener("scroll", syncReadingState);
+  }, [current, isArticleLoading]);
 
   const handleCopyCode = async (idx, code) => {
     try {
@@ -450,9 +493,6 @@ export default function AgentGuides({
         <header className="guides-blog-header">
           <div className="guides-blog-header-top">
             <div>
-              <span className="guides-blog-kicker">
-                {zh ? "装机排障 · 选型回本 · 持续更新" : "GUIDES & PLAYBOOKS · UPDATED REGULARLY"}
-              </span>
               <h2 id="agent-guides-heading">
                 {zh
                   ? "教程攻略"
@@ -470,7 +510,7 @@ export default function AgentGuides({
               data-testid="guides-back-to-ranking"
               onClick={onBackToRanking}
             >
-              {zh ? "← 返回 Skills 榜单" : "← Back to Skills"}
+              {zh ? "← 返回榜单" : "← Back to Skills"}
             </button>
           </div>
 
@@ -478,12 +518,14 @@ export default function AgentGuides({
             <div
               className="guides-blog-filters"
               role="tablist"
+              onKeyDown={tabKeys}
               aria-label={zh ? "文章分类筛选" : "Filter articles by topic"}
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeGroup === "all"}
+                tabIndex={activeGroup === "all" ? 0 : -1}
                 className={`guides-filter-pill${activeGroup === "all" ? " is-active" : ""}`}
                 onClick={() => handleSelectGroup("all")}
               >
@@ -491,7 +533,7 @@ export default function AgentGuides({
                   <motion.span
                     layoutId="guides-filter-pill-bg"
                     className="guides-filter-pill-bg"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    transition={reducedMotion ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   />
                 )}
                 <span className="guides-filter-pill-label">{zh ? "全部文章" : "All posts"}</span>
@@ -503,6 +545,7 @@ export default function AgentGuides({
                   type="button"
                   role="tab"
                   aria-selected={activeGroup === grp}
+                  tabIndex={activeGroup === grp ? 0 : -1}
                   className={`guides-filter-pill${activeGroup === grp ? " is-active" : ""}`}
                   onClick={() => handleSelectGroup(grp)}
                 >
@@ -510,7 +553,7 @@ export default function AgentGuides({
                     <motion.span
                       layoutId="guides-filter-pill-bg"
                       className="guides-filter-pill-bg"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      transition={reducedMotion ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     />
                   )}
                   <span className="guides-filter-pill-label">{grp}</span>
@@ -775,6 +818,10 @@ export default function AgentGuides({
       data-testid="agent-guides-module"
       aria-labelledby="agent-article-title"
     >
+      <div className="guides-read-progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${readProgress / 100})` }} />
+      </div>
+
       <nav className="guides-article-breadcrumb" aria-label={zh ? "文章路径导航" : "Breadcrumb"}>
         <button
           type="button"
@@ -782,7 +829,7 @@ export default function AgentGuides({
           data-testid="guides-back-to-index"
           onClick={() => onSelectSlug("")}
         >
-          {zh ? "← 全部指南文章" : "← All articles"}
+          {zh ? "← 全部教程攻略" : "← All guides"}
         </button>
         <span className="guides-crumb-sep" aria-hidden="true">/</span>
         {current.group && (
@@ -951,7 +998,10 @@ export default function AgentGuides({
                     <button
                       type="button"
                       className="agent-figure-zoom-btn"
-                      onClick={() => setLightboxImg({ src: b.src, alt: b.alt })}
+                      onClick={(e) => {
+                        lightboxTriggerRef.current = e.currentTarget;
+                        setLightboxImg({ src: b.src, alt: b.alt });
+                      }}
                       aria-label={zh ? `放大查看图片：${b.alt || "实录截图"}` : `Zoom image: ${b.alt || "screenshot"}`}
                       title={zh ? "点击放大查看原图" : "Click to zoom"}
                     >
@@ -1029,26 +1079,36 @@ export default function AgentGuides({
           {(prevGuide || nextGuide) && (
             <nav className="guides-prev-next" aria-label={zh ? "继续阅读" : "Continue reading"}>
               {prevGuide ? (
-                <button
-                  type="button"
+                <a
+                  href={`/guides/${prevGuide.slug}/`}
                   className="guides-pn-card"
-                  onClick={() => onSelectSlug(prevGuide.slug)}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      onSelectSlug(prevGuide.slug);
+                    }
+                  }}
                 >
                   <span>{zh ? "← 上一篇" : "← Previous"}</span>
                   <strong>{prevGuide.title}</strong>
-                </button>
+                </a>
               ) : (
                 <div />
               )}
               {nextGuide ? (
-                <button
-                  type="button"
+                <a
+                  href={`/guides/${nextGuide.slug}/`}
                   className="guides-pn-card is-next"
-                  onClick={() => onSelectSlug(nextGuide.slug)}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      onSelectSlug(nextGuide.slug);
+                    }
+                  }}
                 >
                   <span>{zh ? "下一篇 →" : "Next →"}</span>
                   <strong>{nextGuide.title}</strong>
-                </button>
+                </a>
               ) : (
                 <div />
               )}
@@ -1065,7 +1125,7 @@ export default function AgentGuides({
               className="agent-finish-btn"
               onClick={onBackToRanking}
             >
-              浏览 600+ 科研 Skills →
+              浏览 700+ 科研 Skills →
             </button>
           </div>
         </article>
@@ -1074,13 +1134,23 @@ export default function AgentGuides({
         <aside className="agent-guides-toc" aria-label={zh ? "本篇目录与协助" : "On this page"}>
           {current.toc.length > 0 && (
             <div className="agent-side-box">
-              <div className="agent-guides-group-title">本篇目录</div>
+              <div className="agent-guides-group-title">{zh ? "本篇目录" : "On this page"}</div>
               <nav className="agent-toc-links">
                 {current.toc.map((tItem) => (
-                  <a key={tItem.id} href={`#${tItem.id}`} onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById(tItem.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }}>
+                  <a
+                    key={tItem.id}
+                    href={`#${tItem.id}`}
+                    className={activeTocId === tItem.id ? "is-active" : undefined}
+                    aria-current={activeTocId === tItem.id ? "location" : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActiveTocId(tItem.id);
+                      document.getElementById(tItem.id)?.scrollIntoView({
+                        behavior: reducedMotion ? "auto" : "smooth",
+                        block: "start",
+                      });
+                    }}
+                  >
                     {tItem.text}
                   </a>
                 ))}
@@ -1147,12 +1217,12 @@ export default function AgentGuides({
             aria-modal="true"
             aria-label={lightboxImg.alt || (zh ? "放大查看图片" : "Image preview")}
             data-testid="guide-lightbox"
-            onClick={() => setLightboxImg(null)}
+            onClick={closeLightbox}
           >
             <button
               type="button"
               className="guides-lightbox-close"
-              onClick={() => setLightboxImg(null)}
+              onClick={closeLightbox}
               aria-label={zh ? "关闭大图预览" : "Close image preview"}
             >
               <CloseOutlined aria-hidden="true" />

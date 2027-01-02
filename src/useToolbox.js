@@ -5,9 +5,9 @@ const key = "ars-toolbox-v1";
 function read() {
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (Array.isArray(saved?.done) && saved.seen && typeof saved.seen === "object") return saved;
+    if (saved?.seen && typeof saved.seen === "object") return {seen: saved.seen};
   } catch { /* Private browsing may disable storage. */ }
-  return {done: [], seen: {}};
+  return {seen: {}};
 }
 
 export function useToolbox(items, favorites, repo) {
@@ -31,11 +31,5 @@ export function useToolbox(items, favorites, repo) {
     try { localStorage.setItem(key, JSON.stringify(data)); } catch { /* Session only. */ }
   }, [data]);
   const updated = items.filter(item => data.seen[item.repo] && item.last_push_date > data.seen[item.repo]);
-  function toggle(track, id) {
-    const step = track + ":" + id;
-    trackEvent("workflow_progress", {track, completed: !data.done.includes(step)});
-    setData(prev => ({...prev, done: prev.done.includes(step)
-      ? prev.done.filter(s => s !== step) : [...prev.done, step]}));
-  }
-  return {done: data.done, updated, toggle};
+  return {updated};
 }

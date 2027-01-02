@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { outputCase } from "../../src/outputCases.js";
 import { outputCaseDetail } from "../../src/outputCaseDetails.js";
 import { FEATURED_DISCOVER_SKILLS } from "../../src/discoverData.js";
 
@@ -43,11 +44,15 @@ test("all featured cards copy their own source prompt", async ({page}) => {
   await page.goto("./");
   for (const {repo} of FEATURED_DISCOVER_SKILLS) {
     await page.getByTestId("discover-skill-card").filter({hasText:repo}).locator("h3").click();
-    const prompt = outputCaseDetail(repo).prompt[0];
+    const source = outputCaseDetail(repo).prompt[0];
+    const prompt = await page.locator(".usage-prompt-text").textContent();
+    expect(prompt.trim()).not.toBe("");
+    if (outputCase(repo).hasOfficial) expect(prompt).not.toBe(source);
+    else expect(prompt).toBe(source);
     await page.locator("[data-copy-prompt]").first().click();
     await expect.poll(() => page.evaluate(() => window.copied)).toBe(prompt);
-    await page.getByText("通用用法",{exact:true}).click();
-    await expect(page.locator(".usage-prompt-text")).not.toHaveText(prompt);
+    await expect(page.locator(".usage-prompt-text")).toHaveText(prompt);
+    await expect(page.locator(".case-choice")).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();
     await expect(page.locator(".recharge-modal")).toHaveCount(0);
@@ -84,21 +89,21 @@ test("mobile and tablet navigation fits and all links stay reachable",async({pag
   }
 });
 
-test("recent, favorites, update notices and track progress persist",async({page})=>{
+test("recent, workflow favorites and update notices persist",async({page})=>{
   await page.goto("./");
   await page.locator(".discover-save-btn").first().click();
   await page.locator(".discover-title-action").first().click();
   await expect(page.getByTestId("copy-client-install")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByTestId("tab-workflow").click();
-  await page.locator(".workflow-check input").first().check();
+  await page.locator(".workflow-save").first().click();
   await page.evaluate(()=>{
     const box=JSON.parse(localStorage.getItem("ars-toolbox-v1"));
     box.seen[Object.keys(box.seen)[0]]="2001-01-01";
     localStorage.setItem("ars-toolbox-v1",JSON.stringify(box));
   });
   await page.reload();
-  await expect(page.locator(".workflow-check input").first()).toBeChecked();
+  await expect(page.locator(".workflow-save").first()).toHaveAttribute("aria-pressed","true");
   await page.goto("./");
   await expect(page.locator(".personal-tools")).toContainText("收藏有更新");
   await page.getByTestId("discover-search-input").click();

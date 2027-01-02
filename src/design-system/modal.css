@@ -1,0 +1,29 @@
+/* 延迟退出顶层，让原生 close() 和 Esc 都能完成淡出。 */
+:is([data-ss] .modal, .studio-detail .output-case dialog),
+:is([data-ss] .modal, .studio-detail .output-case dialog)::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--ss-modal) ease,
+    transform var(--ss-modal) var(--ss-ease),
+    display var(--ss-modal) allow-discrete,
+    overlay var(--ss-modal) allow-discrete;
+}
+:is([data-ss] .modal, .studio-detail .output-case dialog) {
+  transform: translateY(8px);
+}
+:is([data-ss] .modal, .studio-detail .output-case dialog)[open],
+:is([data-ss] .modal, .studio-detail .output-case dialog)[open]::backdrop {
+  opacity: 1;
+}
+:is([data-ss] .modal, .studio-detail .output-case dialog)[open] {
+  transform: none;
+}
+@starting-style {
+  :is([data-ss] .modal, .studio-detail .output-case dialog)[open],
+  :is([data-ss] .modal, .studio-detail .output-case dialog)[open]::backdrop {
+    opacity: 0;
+  }
+  :is([data-ss] .modal, .studio-detail .output-case dialog)[open] {
+    transform: translateY(8px);
+  }
+}

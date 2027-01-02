@@ -519,6 +519,14 @@ function Dashboard({ state, update, switchLang }) {
     update((s) => ({ ...s, repo: null, section: "shop" }));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
+  function toggleFavorite(repo) {
+    update(s => ({
+      ...s,
+      favorites: s.favorites.includes(repo)
+        ? s.favorites.filter(r => r !== repo)
+        : [...s.favorites, repo],
+    }));
+  }
   const toolbox = useToolbox(items, state.favorites, state.repo);
   useEffect(() => {
     if (state.repo) trackEvent("skill_detail_open", {repo: state.repo, source: state.section});
@@ -1941,6 +1949,7 @@ function Dashboard({ state, update, switchLang }) {
             <DeferredFeature t={t} loadingFallback={discoverFallback}>
               <DiscoverHome
                 toolbox={toolbox}
+                onToggleFavorite={toggleFavorite}
                 setup={growth.setup}
                 t={t}
                 inputRef={discoverSearch}
@@ -1988,7 +1997,8 @@ function Dashboard({ state, update, switchLang }) {
               loadingFallback={<OverlaySkeleton lang={state.lang} />}
             >
               <WorkflowPage
-                toolbox={toolbox}
+                favorites={state.favorites}
+                onToggleFavorite={toggleFavorite}
                 items={items}
                 lang={state.lang}
                 activeId={state.track} setActiveId={track => update(s => ({...s, track}))}
@@ -2008,6 +2018,8 @@ function Dashboard({ state, update, switchLang }) {
               loadingFallback={<OverlaySkeleton lang={state.lang} />}
             >
               <LeaderboardPage
+                favorites={state.favorites}
+                onToggleFavorite={toggleFavorite}
                 items={items}
                 lang={state.lang}
                 board={state.board || "rising"} setBoard={board => update(s => ({...s, board}))}

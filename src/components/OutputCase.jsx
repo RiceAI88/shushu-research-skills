@@ -1,5 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { studioPreview } from "../palette";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ASSET_REPO,
   ASSET_RELEASE_TAG,
@@ -113,35 +112,14 @@ function CaseLazyImage({ src, alt, zh }) {
 export default function OutputCase({ sample, repo, zh }) {
   const detail = outputCaseDetail(repo) || {};
   const merged = { ...sample, ...detail };
-  const [sourceTab, setSourceTab] = useState("verified");
   const [index, setIndex] = useState(0);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const dialog = useRef(null);
-  const sourceSwitchRef = useRef(null);
-  const [sourceThumb, setSourceThumb] = useState({ x: 0, w: 0, ready: false });
-
-  useLayoutEffect(() => {
-    if (!studioPreview) return undefined;
-    const box = sourceSwitchRef.current;
-    if (!box) return undefined;
-    const measure = () => {
-      const active = box.querySelector('[aria-selected="true"]');
-      if (!active) return;
-      setSourceThumb({ x: active.offsetLeft, w: active.offsetWidth, ready: true });
-    };
-    measure();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    ro?.observe(box);
-    return () => ro?.disconnect();
-  }, [sourceTab, zh, repo]);
-
   const t = (pair) => (Array.isArray(pair) ? pair[zh ? 0 : 1] : pair);
   const preview = (name) => casePreviewUrl(merged, name);
   const download = (name) => caseDownloadUrl(merged, name);
-  const isOfficialOnly = merged.trustLevel === "official";
-  const hasOfficial = Boolean(merged.official);
-  const showingOfficial = isOfficialOnly || (hasOfficial && sourceTab === "official");
-  const trust = caseTrustInfo(merged, zh);
+  const trust = caseTrustInfo(sample, zh);
+  const showingOfficial = trust.id === "official";
 
   const {
     pages,
@@ -224,51 +202,10 @@ export default function OutputCase({ sample, repo, zh }) {
                 : trust.short}
           </span>
         </div>
-        {!isOfficialOnly && (
+        {!showingOfficial && (
           <span className="usage-scenario-tag">{t(merged.label)}</span>
         )}
       </div>
-
-      {hasOfficial && !isOfficialOnly && (
-        <div
-          ref={sourceSwitchRef}
-          className="case-source-switch has-sliding-pill"
-          role="tablist"
-          aria-label={zh ? "切换实测案例与官方案例" : "Switch between verified and official cases"}
-          data-testid="case-source-switch"
-        >
-          {studioPreview && sourceThumb.ready && (
-            <span
-              className="case-source-thumb"
-              style={{
-                width: `${sourceThumb.w}px`,
-                transform: `translate3d(${sourceThumb.x}px, 0, 0)`,
-              }}
-              aria-hidden="true"
-            />
-          )}
-          <button
-            type="button"
-            role="tab"
-            aria-selected={!showingOfficial}
-            className={`case-source-tab${!showingOfficial ? " is-active is-official" : ""}`}
-            onClick={() => setSourceTab("verified")}
-          >
-            <i className="case-trust-dot is-blue" aria-hidden="true" />
-            {zh ? "复现示例与下载" : "Repro & downloads"}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={showingOfficial}
-            className={`case-source-tab${showingOfficial ? " is-active is-official" : ""}`}
-            onClick={() => setSourceTab("official")}
-          >
-            <i className="case-trust-dot is-blue" aria-hidden="true" />
-            {zh ? "官方案例原图" : "Official image"}
-          </button>
-        </div>
-      )}
 
       <button
         type="button"
@@ -336,21 +273,7 @@ export default function OutputCase({ sample, repo, zh }) {
 
       {paging}
 
-      {showingOfficial ? (
-        !isOfficialOnly && (
-          <div className="case-slim-foot">
-            <div className="case-links">
-              <button
-                type="button"
-                className="case-switch-back-link"
-                onClick={() => setSourceTab("verified")}
-              >
-                {zh ? "切回实测与下载 →" : "Repro & downloads →"}
-              </button>
-            </div>
-          </div>
-        )
-      ) : (
+      {!showingOfficial && (
         <div className="case-slim-foot">
           <div className="case-slim-bar">
             <div className="case-links">

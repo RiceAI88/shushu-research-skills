@@ -1,0 +1,25 @@
+[data-ss] {
+  --ss-xs-height: 24px;
+  --ss-xs-font: 12px;
+  --ss-xs-icon: 12px;
+  --ss-xs-pad: 8px;
+  --ss-sm-height: 28px;
+  --ss-sm-font: 12px;
+  --ss-sm-icon: 13px;
+  --ss-segment-pad: 14px;
+  --ss-segment-line: 15px;
+  --ss-client-width: 120px;
+  --ss-sm-pad: 10px;
+  --ss-md-height: 32px;
+  --ss-md-font: 13px;
+  --ss-md-icon: 14px;
+  --ss-md-pad: 12px;
+  --ss-lg-height: 40px;
+  --ss-lg-font: 14px;
+  --ss-lg-icon: 16px;
+  --ss-lg-pad: 16px;
+  --ss-xl-height: 48px;
+  --ss-xl-font: 15px;
+  --ss-xl-icon: 18px;
+  --ss-xl-pad: 20px;
+}

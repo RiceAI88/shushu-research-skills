@@ -1,8 +1,9 @@
 import { outputCaseDetail } from "../outputCaseDetails";
+import { SwitchThumb } from "../design-system/Switch";
 import OutputCase from "./OutputCase";
-import { outputCase } from "../outputCases";
+import { caseTrustInfo, outputCase } from "../outputCases";
 import { studioPreview } from "../palette";
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Button, Select } from "antd";
 import { CheckOutlined, CopyOutlined, LaptopOutlined } from "@ant-design/icons";
 import { installationFor, clientInstallPrompt } from "../practical";
@@ -91,13 +92,12 @@ export function SkillUsageGuide({
   const thresholds = deriveSetupThresholds(item, installation, detailsInfo, lang);
   const supportHints = drawerSupportHintsFor(item, installation, thresholds);
   const rechargePitch = drawerRechargePitchFor(item, preferredAgent, lang);
-  const [general, setGeneral] = useState(false);
-  useEffect(() => setGeneral(false), [item.repo]);
-  const detail = outputCaseDetail(item.repo);
+  const sample = outputCase(item.repo);
+  const detail = caseTrustInfo(sample, zh).id === "official" ? null : outputCaseDetail(item.repo);
   const casePrompt = detail?.prompt?.[zh ? 0 : 1];
-  const sameCase = Boolean(casePrompt && !general && !activeSubskill);
+  const sameCase = Boolean(casePrompt && !activeSubskill);
   const baseExample = sameCase ? {
-    scenario: outputCase(item.repo)?.label?.[zh ? 0 : 1],
+    scenario: sample?.label?.[zh ? 0 : 1],
     prompt: casePrompt,
     output: detail.output,
     isCurated: true,
@@ -136,7 +136,7 @@ export function SkillUsageGuide({
   const clientPicker = !isReference && clients.length > 1 && installTab === "client" && (
     <Select
       className="install-client-choice"
-      classNames={{ popup: { root: "install-client-menu" } }}
+      classNames={{ popup: { root: studioPreview ? "install-client-menu studio-client-menu" : "install-client-menu" } }}
       aria-label={clientLabel}
       prefix={<LaptopOutlined aria-hidden="true" />}
       virtual={false}
@@ -189,28 +189,9 @@ export function SkillUsageGuide({
     }
   };
 
-  const sample = outputCase(item.repo);
   const featuredVisual = FEATURED_DISCOVER_SKILLS.find(
     (f) => f.repo.toLowerCase() === String(item?.repo || "").toLowerCase(),
   );
-
-  const installTabsRef = useRef(null);
-  const [installThumb, setInstallThumb] = useState({ x: 0, w: 0, ready: false });
-
-  useLayoutEffect(() => {
-    if (!studioPreview) return undefined;
-    const box = installTabsRef.current;
-    if (!box) return undefined;
-    const measure = () => {
-      const active = box.querySelector('[aria-selected="true"]');
-      if (!active) return;
-      setInstallThumb({ x: active.offsetLeft, w: active.offsetWidth, ready: true });
-    };
-    measure();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    ro?.observe(box);
-    return () => ro?.disconnect();
-  }, [installTab, mirrorCmd, zh, item?.repo]);
 
   return (
     <section
@@ -308,7 +289,7 @@ export function SkillUsageGuide({
         {studioPreview ? (
           <div className="usage-step-header is-studio-step">
             <h3 className="studio-step-heading">
-              <span className="studio-step-pill">STEP 01</span>
+              <span className="studio-step-pill">01</span>
               <span className="studio-step-title">
                 {isReference
                   ? zh
@@ -381,21 +362,11 @@ export function SkillUsageGuide({
             <div className="install-method-switcher">
               <div className="install-method-toolbar">
                 <div
-                  ref={installTabsRef}
                   className="install-method-tabs has-sliding-pill"
                   role="tablist"
                   aria-label={zh ? "安装方式选择" : "Installation methods"}
                 >
-                  {studioPreview && installThumb.ready && (
-                    <span
-                      className="install-tab-thumb"
-                      style={{
-                        width: `${installThumb.w}px`,
-                        transform: `translate3d(${installThumb.x}px, 0, 0)`,
-                      }}
-                      aria-hidden="true"
-                    />
-                  )}
+                  {studioPreview && <SwitchThumb value={["client", "cli", "mirror"].indexOf(installTab)} />}
                   <button
                     type="button"
                     role="tab"
@@ -447,6 +418,7 @@ export function SkillUsageGuide({
                   <Button
                     size="small"
                     type="primary"
+                    icon={studioPreview && copiedKey !== "client-install" ? <CopyOutlined aria-hidden="true" /> : undefined}
                     className={`client-install-copy-btn${copiedKey === "client-install" ? " is-copied" : ""}`}
                     data-testid="copy-client-install"
                     data-install={item?.repo}
@@ -544,6 +516,7 @@ export function SkillUsageGuide({
                   <Button
                     size="small"
                     type="primary"
+                    icon={studioPreview && copiedKey !== "client-install" ? <CopyOutlined aria-hidden="true" /> : undefined}
                     className={`client-install-copy-btn${copiedKey === "client-install" ? " is-copied" : ""}`}
                     data-testid="copy-client-install"
                     onClick={() => {
@@ -680,7 +653,7 @@ export function SkillUsageGuide({
           {studioPreview ? (
             <div className="usage-step-header is-studio-step">
               <h3 className="studio-step-heading">
-                <span className="studio-step-pill">STEP 02</span>
+                <span className="studio-step-pill">02</span>
                 <span className="studio-step-title">
                   {zh
                     ? "装好后，发送这段话开始使用"
@@ -715,13 +688,6 @@ export function SkillUsageGuide({
                 : "Open your AI Agent in your paper or data folder and send the prompt below (replace highlighted [brackets] with your own files or topic):"}
             </p>
             )}
-            {casePrompt && !activeSubskill && (
-              <div className="case-choice">
-                <button type="button" aria-pressed={sameCase} onClick={() => setGeneral(false)}>{zh ? "复现本案例" : "Reproduce case"}</button>
-                <button type="button" aria-pressed={general} onClick={() => setGeneral(true)}>{zh ? "通用用法" : "General usage"}</button>
-                {sameCase && <small>{detail.input} → {detail.output}</small>}
-              </div>
-            )}
             <div
               className="usage-prompt-card"
               data-testid="usage-prompt-example"
@@ -743,6 +709,8 @@ export function SkillUsageGuide({
                         </button>
                       )}
                     </>
+                  ) : sameCase ? (
+                    <>{detail.input} → {detail.output}</>
                   ) : example.isCurated ? (
                     zh
                       ? "提示词示例"
@@ -773,8 +741,8 @@ export function SkillUsageGuide({
                           ? "已复制替换后的专属提示词"
                           : "Customized prompt copied"
                         : zh
-                          ? "已复制提示词案例"
-                          : "Prompt example copied",
+                          ? "已复制提示词"
+                          : "Prompt copied",
                     )
                   }
                 >

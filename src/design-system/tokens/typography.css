@@ -1,0 +1,17 @@
+[data-ss] {
+  --ss-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --ss-mono: ui-monospace, Menlo, Consolas, monospace;
+  --ss-display: 600 56px/1.12 var(--ss-sans);
+  --ss-h1: 600 28px/36px var(--ss-sans);
+  --ss-h2: 600 24px/32px var(--ss-sans);
+  --ss-detail: 600 20px/28px var(--ss-sans);
+  --ss-card: 600 18px/26px var(--ss-sans);
+  --ss-step: 600 11px/16px var(--ss-sans);
+  --ss-module: 600 16px/24px var(--ss-sans);
+  --ss-text: 400 14px/22px var(--ss-sans);
+  --ss-desc: 400 13px/20px var(--ss-sans);
+  --ss-label: 500 13px/20px var(--ss-sans);
+  --ss-caption: 400 12px/18px var(--ss-sans);
+}

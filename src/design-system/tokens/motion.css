@@ -1,0 +1,21 @@
+[data-ss] {
+  --ss-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ss-hover: 160ms;
+  --ss-button: 180ms;
+  --ss-input: 200ms;
+  --ss-slide: 240ms;
+  --ss-modal: 220ms;
+  --ss-page: 280ms;
+  --ss-drawer: 320ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ss] {
+    --ss-hover: 0s;
+    --ss-button: 0s;
+    --ss-input: 0s;
+    --ss-slide: 0s;
+    --ss-modal: 0s;
+    --ss-page: 0s;
+    --ss-drawer: 0s;
+  }
+}

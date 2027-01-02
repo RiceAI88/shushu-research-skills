@@ -1,3 +1,4 @@
+@import "../design-system/tokens/colors.css";
 /* Porcelain white, charcoal ink, tactile Agnos buttons and single-focus signal orange. */
 .studio {
   --paper-shadow: 0 1px 2px rgba(23, 23, 23, 0.018), 0 8px 24px -10px rgba(23, 23, 23, 0.055);
@@ -461,21 +462,7 @@ html body .studio-detail :is(.client-install-strip, .usage-prompt-card, .drawer-
   box-shadow: none;
   border-radius: 10px;
 }
-html body .studio-detail .usage-prompt-kind {color: var(--prs-muted)}
-
-/* 全抽屉唯一实心橙主按钮（仅第 02 步安装动作） */
-html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn, .install-command-block .ant-btn-primary) {
-  background: #E85518; color: #fff; border: none; border-radius: 8px;
-  font-weight: 550; min-height: 34px; padding-inline: 14px;
-  box-shadow: 0 0 0 1px #c44410, inset 0 1.2px 1px rgba(255, 255, 255, 0.18), 0 2px 5px rgba(232, 85, 24, 0.24);
-  transition: background 180ms ease, transform 160ms var(--studio-ease);
-}
-html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn, .install-command-block .ant-btn-primary):hover {
-  background: #D14810; color: #fff;
-}
-html body .repository-drawer.studio-detail .usage-step :is(.client-install-copy-btn, .install-command-block .ant-btn-primary):active {
-  transform: scale(0.98);
-}
+html body .studio-detail .usage-prompt-kind {color: var(--prs-muted); overflow-wrap: anywhere}
 
 /* 第 03 步「复制这段话」降为深炭黑实体按钮，形成清晰主次 */
 html body .repository-drawer.studio-detail .usage-step .usage-copy-prompt-btn {
@@ -1064,18 +1051,6 @@ html body .studio-detail .drawer-step-kicker {
 html[data-theme="dark"] body .studio-detail .drawer-step-kicker {
   color: #fb923c;
 }
-html body .studio-detail .drawer-step-kicker.is-verified {
-  color: #15803d;
-}
-html[data-theme="dark"] body .studio-detail .drawer-step-kicker.is-verified {
-  color: #4ade80;
-}
-html body .studio-detail .drawer-step-kicker.is-official {
-  color: #1d4ed8;
-}
-html body .studio-detail .drawer-step-kicker.is-community {
-  color: #6d28d9;
-}
 html body .studio-detail .drawer-visual-head {
   align-items: flex-end;
   margin-bottom: 9px;
@@ -1126,11 +1101,6 @@ html body .studio-detail .case-prompt-box {
   padding: 9px 11px;
   margin: 8px 0 10px;
 }
-html body .studio-detail .install-method-tabs {
-  border: 0 !important;
-  background: var(--studio-flat-bg) !important;
-  padding: 2.5px;
-}
 html body .studio-detail :is(
   .case-prompt-copy,
   .case-pages button,
@@ -1165,7 +1135,7 @@ html body .studio-detail :is(
 }
 html body .studio-detail :is(
   p,
-  span,
+  span:where(:not(.studio-step-title, .studio-step-pill)),
   a,
   button,
   summary,
@@ -1224,25 +1194,6 @@ html body .studio-detail .install-method-toolbar {
   gap: 8px;
   align-items: center;
 }
-html body .studio-detail .install-method-tabs {
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 2px !important;
-  border-radius: 7px !important;
-}
-html body .studio-detail .install-method-tab {
-  height: 24px !important;
-  min-height: 24px !important;
-  padding: 0 9px !important;
-  border-radius: 5.5px !important;
-  font-size: 12px !important;
-  line-height: 24px !important;
-  box-shadow: none !important;
-}
-html body .studio-detail .install-method-tab.is-active {
-  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.06) !important;
-}
-
 /* 2. 右上「自动匹配 ∨」客户端选择器：同步压至 28px 高、0.5px 发丝边 */
 html body .studio-detail .install-client-select,
 html body .studio-detail .client-auto-select {
@@ -1268,20 +1219,10 @@ html body .studio-detail :is(.install-client-select, .client-auto-select) .antic
   font-size: 11.5px !important;
 }
 
-/* 3. 中右「复制客户端口令」主按钮：压至 30px 高、12px 常规字、无阴影 */
+/* 安装指令容器；按钮样式见 design-system/detail.css。 */
 html body .studio-detail .client-install-strip {
   padding: 10px 12px !important;
 }
-html body .studio-detail .client-install-copy-btn {
-  height: 30px !important;
-  min-height: 30px !important;
-  padding: 0 11px !important;
-  border-radius: 7px !important;
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  box-shadow: none !important;
-}
-
 /* 4. 右下「复制提示词」：去纯黑大胶囊，与上方「复制同款指令」100% 统一为 26px 白底 0.5px 细边 */
 html body .studio-detail .usage-prompt-card {
   padding: 10px 12px !important;
@@ -1497,55 +1438,6 @@ html[data-theme="dark"] body .studio-detail .usage-zhi1ke-tip a {
 }
 html[data-theme="dark"] body .studio-detail .usage-zhi1ke-tip a:hover {
   color: #6ee7b7 !important;
-}
-
-/* ⑥ 详情抽屉「🟢 鼠鼠实测 / 🔵 官方案例」轻巧双 Tab 切换器 */
-html body .studio-detail .case-source-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  margin-bottom: 9px;
-  border-radius: 7px;
-  background: var(--studio-flat-bg);
-}
-html body .studio-detail .case-source-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px;
-  padding: 0 9px;
-  border: 0;
-  border-radius: 5.5px;
-  background: transparent;
-  color: var(--prs-muted);
-  font-size: 11.5px;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-html body .studio-detail .case-source-tab.is-active {
-  background: var(--prs-panel);
-  color: var(--prs-text);
-  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.06);
-}
-html body .studio-detail .case-source-tab .case-trust-dot.is-green {
-  color: #16a34a;
-}
-html body .studio-detail .case-source-tab .case-trust-dot.is-blue {
-  color: #2563eb;
-}
-html body .studio-detail .case-switch-back-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--prs-muted);
-  font-size: 12.5px;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-html body .studio-detail .case-switch-back-link:hover {
-  color: var(--prs-text);
 }
 
 /* 发现页的装饰轨道仅包围标题区，不盖住检索和任务入口。 */
@@ -1825,7 +1717,6 @@ html body .repository-drawer.studio-detail :is(
   .usage-scenario-tag,
   .case-view-tabs button,
   .install-client-select .ant-select-selector,
-  .install-method-tabs button,
   .install-method-toolbar .ant-btn
 ) {
   border: 0 !important;
@@ -1836,16 +1727,12 @@ html body .repository-drawer.studio-detail :is(
   .drawer-nav-pager,
   .usage-scenario-tag,
   .case-view-tabs button:not(.is-active),
-  .install-client-select .ant-select-selector,
-  .install-method-tabs button:not(.is-active)
+  .install-client-select .ant-select-selector
 ) {
   background: var(--v1-soft, #f6f6f7) !important;
   border-radius: 999px !important;
 }
-html body .repository-drawer.studio-detail :is(
-  .case-view-tabs button.is-active,
-  .install-method-tabs button.is-active
-) {
+html body .repository-drawer.studio-detail .case-view-tabs button.is-active {
   background: var(--v1-ink, #101010) !important;
   color: var(--v1-bg, #ffffff) !important;
   border-radius: 999px !important;
@@ -2018,7 +1905,6 @@ html body .repository-drawer.studio-detail :is(
   .ant-drawer-footer .ant-btn,
   .drawer-nav-pager button,
   .case-view-tabs button,
-  .install-method-tabs button,
   .install-client-select .ant-select-selector,
   .client-install-copy-btn,
   .usage-copy-prompt-btn,
@@ -2478,29 +2364,6 @@ html body .repository-drawer.studio-detail .studio-step-heading {
   padding: 0;
 }
 
-html body .repository-drawer.studio-detail .studio-step-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: var(--v1-orange, #ff571a);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1.3;
-  flex-shrink: 0;
-}
-
-html body .repository-drawer.studio-detail .studio-step-title {
-  color: #d94100;
-  font-size: 16.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-}
-
 html body .repository-drawer.studio-detail .output-case .drawer-visual-head {
   align-items: center;
   margin-bottom: 8px;
@@ -2534,16 +2397,6 @@ html body .repository-drawer.studio-detail .install-command-block:not(.client-in
   font-size: 12.5px;
   font-weight: 600;
   color: var(--v1-ink, #101010);
-}
-
-html body .repository-drawer.studio-detail .install-command-block:not(.client-install-strip) .ant-btn-primary {
-  height: 30px !important;
-  min-height: 30px !important;
-  padding: 0 14px !important;
-  border-radius: 999px !important;
-  font-size: 12.5px !important;
-  font-weight: 500 !important;
-  box-shadow: none !important;
 }
 
 html body .repository-drawer.studio-detail .install-command-block:not(.client-install-strip) .install-command {
@@ -3079,14 +2932,49 @@ html body .studio .discover-home .discover-task-icon img {
   filter: contrast(1.08) brightness(1.035);
 }
 html body .studio .discover-home .discover-task-count {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11.5px;
-  color: #787a82;
-  letter-spacing: -0.02em;
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--v1-muted);
+  opacity: 1;
 }
 html body .studio .discover-home .discover-task-label {
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.35;
   font-weight: 520 !important;
   letter-spacing: -0.01em;
+}
+.studio .discover-home .discover-task-tile:focus-visible {
+  outline: 2px solid var(--v1-orange);
+  outline-offset: 2px;
+}
+@media (max-width: 1100px) {
+  .studio .discover-home .discover-tasks-bar[lang="en"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .studio .discover-home .discover-tasks-bar {
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .studio .discover-home .discover-tasks-bar[lang="en"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    & .discover-task-tile {
+      flex-direction: row;
+      gap: 8px;
+      padding: 8px;
+      text-align: left;
+    }
+    & .discover-task-top { width: auto; flex: none; }
+    & .discover-task-label { font-size: 12px; overflow-wrap: anywhere; }
+    @media (max-width: 360px) {
+      & .discover-task-tile { padding: 8px 6px; gap: 5px; }
+      & .discover-task-icon { width: 30px; height: 30px; }
+    }
+  }
 }
 
 /* 10.4 首页 12 张精选成果标本画廊：回归无框浅灰底色平面，严守零位移契约 */
@@ -3166,24 +3054,22 @@ html body .studio :is(.discover-guide-thumb, .guides-blog-card-cover, .guides-fe
 }
 
 /* 10.5 全站色彩收束：清退红绿蓝杂色圆点、翠绿广告标与刺眼亮蓝按钮 */
-html body .studio :is(.case-trust-inline, .case-trust-badge).is-verified {
-  color: #c93d00 !important;
+html body .studio :is(.case-trust-inline, .case-trust-badge).is-verified,
+html body .studio-detail .drawer-step-kicker.is-verified {
+  color: var(--ss-verified) !important;
 }
-html body .studio :is(.case-trust-inline, .case-trust-badge).is-verified .case-trust-dot {
-  background: #ff571a !important;
-  color: #ff571a !important;
+html body .studio :is(.case-trust-inline, .case-trust-badge).is-official,
+html body .studio-detail .drawer-step-kicker.is-official {
+  color: var(--ss-official) !important;
 }
-html body .studio :is(.case-trust-inline, .case-trust-badge):is(.is-official, .is-community) {
+html body .studio :is(.case-trust-inline, .case-trust-badge).is-community {
   color: #5c5f66 !important;
 }
-html body .studio :is(.case-trust-inline, .case-trust-badge):is(.is-official, .is-community) .case-trust-dot {
+html body .studio :is(.case-trust-inline, .case-trust-badge).is-community .case-trust-dot {
   background: #8e929b !important;
   color: #8e929b !important;
 }
-html[data-theme="dark"] body .studio :is(.case-trust-inline, .case-trust-badge).is-verified {
-  color: #ff8a54 !important;
-}
-html[data-theme="dark"] body .studio :is(.case-trust-inline, .case-trust-badge):is(.is-official, .is-community) {
+html[data-theme="dark"] body .studio :is(.case-trust-inline, .case-trust-badge).is-community {
   color: #a1a1aa !important;
 }
 
@@ -3406,12 +3292,45 @@ html body .studio .discover-hero-studio .discover-search-form {
   max-width: 560px !important;
 }
 html body .studio .discover-hero-studio .discover-search-box {
-  height: 54px !important;
-  padding: 0 7px 0 20px !important;
+  height: 48px !important;
+  min-height: 48px;
+  padding: 0 5px 0 18px !important;
 }
 html body .studio .discover-hero-studio .discover-search-submit {
-  width: 40px !important;
-  height: 40px !important;
+  width: 38px !important;
+  height: 38px !important;
+}
+
+/* 搜索建议：宽屏并排展示名称和仓库，窄屏保留完整的名称行。 */
+.studio .discover-search-box {
+  & .search-option-heading > span { flex: 0 1 auto; }
+  & .search-option-heading .suggest-source {
+    flex: 0 2 auto;
+    min-width: 0;
+    border-radius: 0;
+  }
+  & .search-option-heading small:last-child { margin-inline-start: auto; }
+  & .search-option-description { margin-top: 4px; }
+  & .search-popup [role="option"][aria-selected="true"] {
+    background: var(--v1-soft);
+    box-shadow: inset 2px 0 var(--v1-orange);
+  }
+  & .search-match, & .search-suggestion-hint button {
+    color: var(--ss-accent-text);
+    font-weight: 600;
+  }
+  @media (max-width: 560px) {
+    & input { font-size: 16px; }
+    & .search-option-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1px 8px;
+    }
+    & .search-option-heading .suggest-source {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+  }
 }
 
 /* 11.2 方向 3：首页 12 张精选成果卡「无框浅雾托盘 + 悬浮纯白学术印张 + 右上格式微章 + 悬停 Prompt 胶囊」 */
@@ -3573,27 +3492,14 @@ html body .studio .discover-home .discover-prompt-peek-text {
   font-size: 11px;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.92);
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-html body .studio .discover-home .discover-prompt-peek-text b {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 9.5px;
-  font-weight: 700;
-  color: #ff7a45;
-  letter-spacing: 0.04em;
-  margin-right: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 html body .studio .discover-home .discover-prompt-peek-cta {
   flex-shrink: 0;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: var(--v1-orange, #ff571a);
-  color: #ffffff;
-  font-size: 10.5px;
-  font-weight: 600;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -3690,103 +3596,6 @@ html body .studio .site-nav .nav-mercury-dot.is-stretching {
  *     ④ 抽屉内眉标、圆点与「智一刻 AI」外链清退残留蓝/绿/紫杂色
  * ========================================================================== */
 
-/* ① 抽屉 STEP 01 安装方式切换条（客户端自动装 / 终端命令 / 国内镜像）物理滑块 */
-html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: 30px !important;
-  min-height: 30px !important;
-  padding: 3px !important;
-  border-radius: 999px !important;
-  background: var(--v1-soft, #f6f6f7) !important;
-}
-html body .repository-drawer.studio-detail .install-tab-thumb {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 0;
-  border-radius: 999px;
-  background: var(--v1-ink, #101010);
-  pointer-events: none;
-  z-index: 0;
-  transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill .install-method-tab {
-  position: relative;
-  z-index: 1;
-  background: transparent !important;
-  border-radius: 999px !important;
-  height: 24px !important;
-  min-height: 24px !important;
-  padding: 0 11px !important;
-  color: var(--v1-muted, #66686c) !important;
-  transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill .install-method-tab:hover:not(.is-active) {
-  color: var(--v1-ink, #101010) !important;
-}
-html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill .install-method-tab.is-active {
-  background: transparent !important;
-  color: var(--v1-bg, #ffffff) !important;
-}
-html body .repository-drawer.studio-detail .install-method-tabs.has-sliding-pill:not(:has(.install-tab-thumb)) .install-method-tab.is-active {
-  background: var(--v1-ink, #101010) !important;
-}
-
-/* ① 抽屉「复现示例与下载 / 官方案例原图」双 Tab 物理滑块 + 清退蓝点杂色 */
-html body .repository-drawer.studio-detail .case-source-switch.has-sliding-pill {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: 3px !important;
-  border-radius: 999px !important;
-  background: var(--v1-soft, #f6f6f7) !important;
-}
-html body .repository-drawer.studio-detail .case-source-thumb {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 0;
-  border-radius: 999px;
-  background: var(--v1-bg, #ffffff);
-  box-shadow: 0 1px 4px rgba(16, 17, 20, 0.08);
-  pointer-events: none;
-  z-index: 0;
-  transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-html[data-theme="dark"] body .repository-drawer.studio-detail .case-source-thumb {
-  background: #2b2c33;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-}
-html body .repository-drawer.studio-detail .case-source-switch.has-sliding-pill .case-source-tab {
-  position: relative;
-  z-index: 1;
-  background: transparent !important;
-  box-shadow: none !important;
-  border-radius: 999px !important;
-  padding: 0 11px;
-  color: var(--v1-muted, #66686c);
-  transition: color 200ms ease !important;
-}
-html body .repository-drawer.studio-detail .case-source-switch.has-sliding-pill .case-source-tab.is-active {
-  background: transparent !important;
-  color: var(--v1-ink, #101010);
-}
-html body .repository-drawer.studio-detail .case-source-tab .case-trust-dot.is-blue,
-html body .repository-drawer.studio-detail .case-source-tab .case-trust-dot.is-green {
-  background: currentColor !important;
-  color: var(--v1-orange, #ff571a) !important;
-  opacity: 0.72;
-}
-html body .repository-drawer.studio-detail .case-source-tab:not(.is-active) .case-trust-dot {
-  color: #9ca0aa !important;
-}
-
 /* ② 全量目录「列表 / 卡片」视图切换器（LiteSegmented）白色物理滑块 */
 html body .studio .lite-segmented .ant-segmented-group {
   position: relative;
@@ -3848,16 +3657,10 @@ html body .repository-drawer.studio-detail .output-preview-card .preview-artifac
 }
 
 /* ④ 抽屉内眉标与「智一刻 AI」外链清退残留蓝/绿/紫杂色，统一黑白灰 + 唯一信号橙 */
-html body .studio-detail .drawer-step-kicker.is-verified {
-  color: #d63f00 !important;
-}
-html[data-theme="dark"] body .studio-detail .drawer-step-kicker.is-verified {
-  color: #ff8a54 !important;
-}
-html body .studio-detail .drawer-step-kicker:is(.is-official, .is-community) {
+html body .studio-detail .drawer-step-kicker.is-community {
   color: var(--v1-muted, #66686c) !important;
 }
-html[data-theme="dark"] body .studio-detail .drawer-step-kicker:is(.is-official, .is-community) {
+html[data-theme="dark"] body .studio-detail .drawer-step-kicker.is-community {
   color: #a1a1aa !important;
 }
 html body .studio-detail .usage-zhi1ke-tip a {
@@ -3934,10 +3737,6 @@ html[data-theme="dark"] body .studio .agent-guides-article .agent-callout strong
   html body .studio .site-nav .nav-primary-group { flex-direction:column; width:100%; flex-basis:auto; }
   html body .studio .site-nav .nav-page-tabs.is-four-tabs { display:grid; grid-template-columns:repeat(5,1fr); width:100%; min-width:0; }
 }
-.case-choice { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0; }
-.case-choice button { border:0; border-radius:20px; padding:6px 12px; color:inherit; background:var(--prs-tag-bg); cursor:pointer; }
-.case-choice button[aria-pressed=true] { background:var(--prs-text); color:var(--prs-panel); }
-.case-choice small { overflow-wrap:anywhere; }
 
 .studio .discover-home .discover-card-body { order:-1; padding:0 2px 10px; }
 .studio .discover-home .discover-spec-wrap { margin-bottom:0; }
@@ -3949,9 +3748,7 @@ html[data-theme="dark"] body .studio .agent-guides-article .agent-callout strong
   .studio .discover-home .discover-featured-section { margin-top:32px; }
 }
 .personal-tools { margin:0 0 18px; font-size:14px; }
-.personal-tools summary, .workflow-check { cursor:pointer; }
+.personal-tools summary { cursor:pointer; }
 .personal-tools button { border:0; border-radius:12px; background:var(--prs-tag-bg); color:inherit; margin:8px 8px 4px 0; padding:7px 11px; cursor:pointer; }
-.personal-tools strong,.workflow-progress { color:var(--prs-primary); }
+.personal-tools strong { color:var(--prs-primary); }
 .personal-tools small { display:block; margin-top:6px; }
-.workflow-check { display:flex; gap:7px; align-items:center; font-size:13px; margin-bottom:12px; }
-.workflow-check input { accent-color:var(--prs-primary); }

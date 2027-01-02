@@ -1,0 +1,55 @@
+/* 来源色也用于抽屉之外的列表与成果墙。 */
+:root, [data-ss="light"] {
+  --ss-official: #2563eb;
+  --ss-accent-text: #c93d00;
+  --ss-verified: var(--ss-accent-text);
+}
+:root[data-theme="dark"], [data-ss="dark"] {
+  --ss-official: #93baff;
+  --ss-accent-text: #ff8a54;
+  --ss-verified: var(--ss-accent-text);
+}
+
+[data-ss] {
+  color-scheme: light;
+  --ss-bg: #fff;
+  --ss-panel: #fff;
+  --ss-soft: #f6f6f7;
+  --ss-ink: #101010;
+  --ss-body: #242424;
+  --ss-muted: #66686c;
+  --ss-brand: #ff6321;
+  --ss-headline: #f95b18;
+  --ss-action: #ff5c16;
+  --ss-action-hover: #f2500b;
+  --ss-tint: #fff5ef;
+  --ss-accent-edge: #ffe2d2;
+  --ss-track: #f2f2f4;
+  --ss-thumb: #fff;
+  --ss-on-action: #fff;
+  --ss-link: #e94e0c;
+  --ss-line: #eaeaec;
+  --ss-edge: #d7d7db;
+  --ss-halo: rgb(255 99 33 / 16%);
+  --ss-field-hover: color-mix(in srgb, var(--ss-brand) 35%, var(--ss-line));
+  --ss-field-active: color-mix(in srgb, var(--ss-brand) 65%, var(--ss-line));
+  --ss-rule: 0.5px solid var(--ss-line);
+}
+[data-ss="dark"] {
+  color-scheme: dark;
+  --ss-bg: #0e0e10;
+  --ss-panel: #161618;
+  --ss-soft: #232326;
+  --ss-track: #202023;
+  --ss-thumb: #39393e;
+  --ss-tint: #30221c;
+  --ss-accent-edge: #593120;
+  --ss-ink: #f5f5f7;
+  --ss-body: #e2e2e5;
+  --ss-muted: #aaabb0;
+  --ss-brand: #ff783e;
+  --ss-headline: var(--ss-brand);
+  --ss-link: #ff884d;
+  --ss-line: #333337;
+  --ss-edge: #49494d;
+}

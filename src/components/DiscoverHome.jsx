@@ -1,4 +1,4 @@
-import { outputCase, caseFile, caseTrustInfo, thumbnailUrls } from "../outputCases";
+import { CDN_PREVIEW_BASE, outputCase, caseFile, caseTrustInfo, thumbnailUrls } from "../outputCases";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { StarFilled, StarOutlined } from "@ant-design/icons";
 import {
@@ -103,6 +103,7 @@ export default function DiscoverHome({
   items,
   totalSkillsCount,
   toolbox,
+  onToggleFavorite,
   recentCount = 0,
   newWeekCount = 0,
   taskCounts = {},
@@ -135,10 +136,6 @@ export default function DiscoverHome({
     [items],
   );
 
-  const tracks = RESEARCH_WORKFLOWS.map(track => ({
-    ...track,
-    count: track.steps.filter(step => toolbox.done.includes(track.id + ":" + step.repo)).length,
-  })).filter(track => track.count);
   const slidesCount = useMemo(() =>
     filterItems(items, catalogState(state, {stage: "slides"})).length, [items, state]);
   const [preferClient, setPreferClient] = useState(false);
@@ -187,13 +184,7 @@ export default function DiscoverHome({
 
   const handleToggleFavorite = (e, repo) => {
     e.stopPropagation();
-    const exists = state.favorites.includes(repo);
-    update((s) => ({
-      ...s,
-      favorites: exists
-        ? s.favorites.filter((r) => r !== repo)
-        : [...s.favorites, repo],
-    }));
+    onToggleFavorite(repo);
   };
 
   return (
@@ -320,7 +311,7 @@ export default function DiscoverHome({
       </section>
 
       {/* 2. 8 大科研任务极简矩阵（Nano Banana 3 工业质感 3D 图标 + 实时收录数） */}
-      <section className="discover-tasks-bar" aria-label={zh ? "按科研任务查找" : "Browse by research task"}>
+      <section lang={zh ? "zh" : "en"} className="discover-tasks-bar" aria-label={zh ? "按科研任务查找" : "Browse by research task"}>
         {DISCOVER_TASKS.map((task, idx) => {
           const iconSrc = TASK_ICON_IMAGES[task.id] || iconFind;
           const count =
@@ -385,17 +376,13 @@ export default function DiscoverHome({
           </div>
         </div>
 
-        {(tracks.length > 0 || state.favorites.length > 0 || state.recent.length > 0) && (
+        {(state.favorites.length > 0 || state.recent.length > 0) && (
           <details className="personal-tools" onToggle={e => {
             if (e.currentTarget.open) trackEvent("toolbox_open");
           }}>
             <summary>{zh ? "我的科研工具箱" : "My toolbox"}
               {toolbox.updated.length > 0 && <strong> · {toolbox.updated.length} {zh ? "个收藏有更新" : "updated"}</strong>}
-              {tracks.some(t => t.count < t.steps.length) && (zh ? " · 继续工作流" : " · Resume workflow")}
             </summary>
-            {tracks.map(track => <button type="button" key={track.id} onClick={() => onOpenWorkflow(track.id)}>
-              {zh ? track.name_zh : track.name_en} · {track.count}/{track.steps.length} →
-            </button>)}
             {[...new Set([...toolbox.updated.map(x => x.repo), ...state.recent.slice(0,3), ...state.favorites.slice(0,3)])]
               .map(repo => repoMap.get(repo.toLowerCase())).filter(Boolean).map(item =>
                 <button type="button" key={item.repo} onClick={() => {
@@ -426,12 +413,15 @@ export default function DiscoverHome({
               >
                 <div className="discover-spec-wrap">
                   {sample ? (() => {
-                    const isLiveTable = sample.displayMode === "table" && sample.table;
-                    const isLiveDiff = sample.displayMode === "diff" && sample.diff;
-                    const isLiveBi = sample.displayMode === "bilingual" && sample.bilingual;
-                    const isSlides = sample.displayMode === "slides" && sample.pages.length >= 3;
-                    const formatLabel = sample.label?.[zh ? 0 : 1] || "";
-                    const promptHint = sample.title?.[zh ? 0 : 1] || "";
+                    const official = trust.id === "official";
+                    const mode = official ? "image" : sample.displayMode;
+                    const isLiveTable = mode === "table" && sample.table;
+                    const isLiveDiff = mode === "diff" && sample.diff;
+                    const isLiveBi = mode === "bilingual" && sample.bilingual;
+                    const isSlides = mode === "slides" && sample.pages.length >= 3;
+                    const formatLabel = official ? "" : sample.label?.[zh ? 0 : 1] || "";
+                    const imageSrc = official ? `${CDN_PREVIEW_BASE}/${sample.id}/official.webp` : caseFile(sample, sample.pages[0]);
+                    const promptHint = zh ? card.hover_zh : card.hover_en;
                     return (
                       <div className={`case-thumb is-specimen-tray${isLiveTable || isLiveDiff || isLiveBi ? " is-live-table" : ""}`}>
                         {formatLabel && (
@@ -483,10 +473,10 @@ export default function DiscoverHome({
                               <img
                                 loading="lazy"
                                 decoding="async"
-                                src={thumbnailUrls(caseFile(sample, sample.pages[0]))[0]}
-                                alt={sample.title[zh ? 0 : 1]}
+                                src={thumbnailUrls(imageSrc)[0]}
+                                alt={official ? promptHint : sample.title[zh ? 0 : 1]}
                                 onError={(e) => {
-                                  const list = thumbnailUrls(caseFile(sample, sample.pages[0]));
+                                  const list = thumbnailUrls(imageSrc);
                                   const nextIdx = Number(e.currentTarget.dataset.fbIdx || "0") + 1;
                                   if (nextIdx < list.length) {
                                     e.currentTarget.dataset.fbIdx = String(nextIdx);
@@ -504,10 +494,10 @@ export default function DiscoverHome({
                             <img
                               loading="lazy"
                               decoding="async"
-                              src={thumbnailUrls(caseFile(sample, sample.pages[0]))[0]}
-                              alt={sample.title[zh ? 0 : 1]}
+                              src={thumbnailUrls(imageSrc)[0]}
+                              alt={official ? promptHint : sample.title[zh ? 0 : 1]}
                               onError={(e) => {
-                                const list = thumbnailUrls(caseFile(sample, sample.pages[0]));
+                                const list = thumbnailUrls(imageSrc);
                                 const nextIdx = Number(e.currentTarget.dataset.fbIdx || "0") + 1;
                                 if (nextIdx < list.length) {
                                   e.currentTarget.dataset.fbIdx = String(nextIdx);
@@ -515,7 +505,7 @@ export default function DiscoverHome({
                                 }
                               }}
                             />
-                            {sample.pages.length > 1 && (
+                            {!official && sample.pages.length > 1 && (
                               <span className="case-thumb-count" aria-hidden="true">
                                 01 / 0{sample.pages.length}
                               </span>
@@ -525,11 +515,10 @@ export default function DiscoverHome({
                         {promptHint && (
                           <div className="discover-prompt-peek" aria-hidden="true">
                             <span className="discover-prompt-peek-text">
-                              <b>{zh ? "案例" : "CASE"}</b>
                               {promptHint}
                             </span>
                             <span className="discover-prompt-peek-cta">
-                              {zh ? "复现 →" : "Try →"}
+                              {zh ? "查看详情 ↗" : "View details ↗"}
                             </span>
                           </div>
                         )}

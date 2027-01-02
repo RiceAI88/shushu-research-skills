@@ -1,0 +1,107 @@
+/* 仅用于科研工作流；排行榜共用的标签组件保持原样。 */
+.workflow-page {
+  --flow-accent: var(--ss-accent-text, #c93d00);
+  padding-top: 28px;
+
+  & .workflow-page-header,
+  & .workflow-page-header > div,
+  & .workflow-actions,
+  & .workflow-step-stage {
+    display: flex;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  & .workflow-page-header { flex-wrap: nowrap; }
+  & .workflow-page-header > div { flex-wrap: wrap; }
+  & .workflow-page-header h2 { font-size: 20px; line-height: 1.25; margin: 0; }
+  & .workflow-page-header p,
+  & .workflow-tagline { font-size: 13px; line-height: 1.6; margin: 0; }
+  & .agent-guides-back-btn { flex-shrink: 0; white-space: nowrap; }
+  & .workflow-pill { height: 32px; transition: color 180ms ease; }
+  & .workflow-tagline { margin-bottom: 20px; }
+  & .workflow-step-card {
+    min-width: 0;
+    transition: background-color 180ms ease;
+  }
+  @supports (grid-template-rows: subgrid) {
+    & .workflow-step-card {
+      display: grid;
+      grid-row: span 5;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+    }
+  }
+  & .workflow-step-head { align-items: baseline; }
+  & .workflow-step-stage {
+    gap: 7px;
+    color: var(--prs-muted);
+    line-height: 1.5;
+  }
+  & .workflow-step-number {
+    color: var(--flow-accent);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  & .case-trust-badge { flex-shrink: 0; white-space: nowrap; }
+  & .workflow-step-card h3 { line-height: 1.4; overflow-wrap: anywhere; }
+  & .workflow-step-card p { margin-bottom: 6px; }
+  & .workflow-step-repo { margin-top: auto; font-variant-numeric: tabular-nums; }
+  & .workflow-step-repo code { background: none; padding: 0; font: inherit; }
+  & .workflow-actions { justify-content: space-between; gap: 6px; }
+  & .workflow-save {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font-size: 12px;
+    color: var(--prs-muted);
+    cursor: pointer;
+    transition: color 180ms ease;
+    & .anticon { font-size: 14px; }
+    &:hover, &[aria-pressed="true"] { color: var(--flow-accent); }
+  }
+  & .workflow-step-cta {
+    height: 32px;
+    padding: 0 12px;
+    margin: 0;
+    white-space: nowrap;
+    font-size: 12px;
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+  & button:focus-visible { outline: 2px solid var(--flow-accent); outline-offset: 2px; }
+  & .workflow-bottom-banner { margin-top: 24px; padding: 16px 18px; }
+}
+
+@media (min-width: 1025px) and (max-width: 1320px) {
+  .workflow-page .workflow-steps-grid { padding-right: 20px; }
+}
+@media (min-width: 641px) and (max-width: 1120px) {
+  .workflow-page .workflow-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .workflow-page {
+    padding-top: 16px;
+    & .workflow-page-header { margin-bottom: 16px; }
+    & .workflow-page-header h2 { font-size: 18px; }
+    & .workflow-page-header p { display: none; }
+    & .workflow-tab-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 14px;
+    }
+    & .workflow-pill { height: 36px; padding-inline: 5px; }
+    & .workflow-tagline { margin-bottom: 14px; }
+    & .workflow-steps-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    & .workflow-step-card { padding: 16px; gap: 9px; }
+    & .workflow-step-card p { margin-bottom: 2px; }
+    & .workflow-step-cta, & .workflow-save { min-height: 36px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow-page :is(.workflow-save, .workflow-pill, .workflow-step-card, .workflow-step-cta) {
+    transition: none;
+  }
+}

@@ -141,7 +141,17 @@ export default function SearchSuggestions({
       const list = listRef.current;
       if (!list) return;
       const space = (viewport?.height || innerHeight) + (viewport?.offsetTop || 0) - list.getBoundingClientRect().top;
-      list.style.maxHeight = Math.max(72, Math.min(340, space - (flow ? 108 : 68))) + "px";
+      const limit = Math.max(72, Math.min(340, space - (flow ? 108 : 68)));
+      // 尽量在完整选项之后收口，避免底部操作栏盖住下一条标题。
+      const top = list.getBoundingClientRect().top - list.scrollTop;
+      const padding = parseFloat(getComputedStyle(list).paddingBottom);
+      let height = 0;
+      for (const row of list.children) {
+        const bottom = Math.ceil(row.getBoundingClientRect().bottom - top + padding);
+        if (bottom > limit) break;
+        height = bottom;
+      }
+      list.style.maxHeight = (height || limit) + "px";
     };
     fit();
     viewport?.addEventListener("resize", fit);
@@ -150,7 +160,7 @@ export default function SearchSuggestions({
       viewport?.removeEventListener("resize", fit);
       viewport?.removeEventListener("scroll", fit);
     };
-  }, [open, discovery, flow]);
+  }, [open, discovery, flow, options.length, q, zh]);
   const workflowLink = flow && <button type="button" className="discover-quick-chip"
     onPointerDown={e => e.preventDefault()} onClick={() => onOpenWorkflow(flow.id)}>
     {zh ? "工作流 · " + flow.name_zh : "Workflow · " + flow.name_en} →
@@ -240,6 +250,15 @@ export default function SearchSuggestions({
                   <span>
                     <SearchHighlight text={option.label} query={matchedQuery || state.query} />
                   </span>
+                  {discovery && (
+                    <small className="suggest-source" title={option.item.repo}>
+                      <SearchHighlight
+                        text={option.label === option.item.repo.split("/").pop()
+                          ? "@" + option.item.repo.split("/")[0] : option.item.repo}
+                        query={matchedQuery || state.query}
+                      />
+                    </small>
+                  )}
                   <small>
                     {discovery ? "☆ " + option.item.stars.toLocaleString() : t(
                       option.kind === "task"
@@ -248,10 +267,6 @@ export default function SearchSuggestions({
                     )}
                   </small>
                 </div>
-                {discovery && <small className="suggest-source">
-                  {option.label === option.item.repo.split("/").pop()
-                    ? "@" + option.item.repo.split("/")[0] : option.item.repo}
-                </small>}
                 {(zh && option.item?.curated_use_zh
                   ? option.item.curated_use_zh
                   : option.item?.description) && (

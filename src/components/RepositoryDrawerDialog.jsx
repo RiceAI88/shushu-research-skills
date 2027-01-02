@@ -1,5 +1,8 @@
 import { DeferredDrawer as Drawer } from "./DeferredDrawer";
 import { ProjectIcon } from "./RepoAvatar";
+import "../design-system/tokens/index.css";
+import "../design-system/modal.css";
+import "../design-system/detail.css";
 import { studioPreview } from "../palette";
 import React, { lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "antd";
@@ -197,6 +200,7 @@ export function RepositoryDrawerDialog({
       afterOpenChange={(open) => {
         if (!open) setRetained(null);
       }}
+      data-ss={studioPreview ? state.theme : undefined}
       size={640}
       className={studioPreview ? "repository-drawer studio-detail" : "repository-drawer"}
       footer={
