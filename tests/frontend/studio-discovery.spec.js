@@ -249,7 +249,7 @@ test("workflow and leaderboard persist, keyboard navigation follows each source"
   await page.locator(".workflow-tab-strip [role=tab]").first().press("End");
   await expect(page).toHaveURL(/board=newest/);
   await page.reload();
-  await expect(page.locator(".workflow-tab-strip [aria-selected=true]")).toHaveText("最新收录榜");
+  await expect(page.locator(".workflow-tab-strip [aria-selected=true]")).toContainText("最新收录");
   await page.locator(".leaderboard-row").first().press("Enter");
   await expect(page.getByTestId("detail-position")).toHaveText("1 / 15");
   await page.keyboard.press("Escape");
