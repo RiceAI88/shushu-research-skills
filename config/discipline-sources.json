@@ -6775,5 +6775,59 @@
     "source_sha": "af5e4bbcae17786ec32ae51c8840e7b056ee659e",
     "reviewed_at": "2027-01-01",
     "review_kind": "documentation_only"
+  },
+  "researai/deepscientist": {
+    "use_zh": "面向学术研究工作流的 AI Agent 辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "GitHub | 中文文档 | English Docs | Paper | Website",
+    "source_url": "https://github.com/ResearAI/DeepScientist/blob/main/README.md",
+    "source_sha": "dfb90e3a507eeb8abc830f2086408f9ac9350f17",
+    "reviewed_at": "2027-01-02",
+    "review_kind": "documentation_only"
+  },
+  "free-revalution/aigc-detector-pro": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "论文 AIGC 检测 / AI 降率 / 毕业论文编写**",
+    "source_url": "https://github.com/free-revalution/AIGC-Detector-Pro/blob/main/README.md",
+    "source_sha": "a5d949b48ed32ff8becf41b493a272b91e662679",
+    "reviewed_at": "2027-01-02",
+    "review_kind": "documentation_only"
+  },
+  "zixixr/paperconan": {
+    "use_zh": "学术论文写作、润色与格式排版",
+    "use_en": "Academic writing, polishing and manuscript formatting",
+    "source_quote": "`paperconan` scans a paper's supplementary data files with a battery of numeric detectors — columns duplicated across sheets and files, constant offsets between supposedly independent replicates, row-wise scal…",
+    "source_url": "https://github.com/zixixr/paperconan/blob/main/README.md",
+    "source_sha": "8383db9715a4d936eeae3dcab25b6def02243ad4",
+    "reviewed_at": "2027-01-02",
+    "review_kind": "documentation_only"
+  },
+  "tai-jing/topconf-paper-figure": {
+    "use_zh": "人工智能与深度学习：科研配图与数据可视化、论文排版与格式处理技能",
+    "use_en": "AI and machine learning research",
+    "source_quote": "**Zero-AI-Look, Print-Scale-Exact, Pure-Vector Architecture & Pipeline Diagrams for Top ML/CV/NLP Conferences (ICML · NeurIPS · ICLR · CVPR · ACL)**",
+    "source_url": "https://github.com/Tai-Jing/topconf-paper-figure/blob/main/README.md",
+    "source_sha": "51a5e5010c31964420267586372fcd8abc0a0cb2",
+    "reviewed_at": "2027-01-02",
+    "review_kind": "documentation_only"
+  },
+  "zhangqijiang07/cape-canaveral-autoresearch-hub": {
+    "use_zh": "面向人工智能与深度学习的科研辅助技能",
+    "use_en": "Cross-disciplinary academic research workflow",
+    "source_quote": "Cape Canaveral: Do Your Research Projects as a PI",
+    "source_url": "https://github.com/ZhangqiJiang07/Cape-Canaveral-AutoResearch-Hub/blob/main/README.md",
+    "source_sha": "8890b2d0231638924d629cc71e62b51b2d238ef4",
+    "reviewed_at": "2027-01-02",
+    "review_kind": "documentation_only"
+  },
+  "hanhuark/mechanical-engineering-research-skill": {
+    "use_zh": "支持科研配图与数据可视化、系统性文献综述、学术论文起草与写作的科研技能",
+    "use_en": "Physics modeling and computation; Mechanical engineering and robotics simulation",
+    "source_quote": "Six AI agent skills for heat transfer, fluid mechanics, and thermal system design.** Use them to design experiments, review CFD, analyze measurements, prepare figures, and check the evidence behind a paper. Yo…",
+    "source_url": "https://github.com/hanhuark/mechanical-engineering-research-skill/blob/main/README.md",
+    "source_sha": "4f6efff3bdf8a98df3b1dfc2838a49fab658dbfb",
+    "reviewed_at": "2027-01-02",
+    "review_kind": "documentation_only"
   }
 }

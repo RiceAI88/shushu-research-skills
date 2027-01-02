@@ -1245,6 +1245,11 @@
       "first_seen_at": "2026-11-19T14:34:30Z",
       "first_seen_is_baseline": false
     },
+    "dddmuc/dsh-free-search": {
+      "first_seen_date": "2027-01-02",
+      "first_seen_at": "2027-01-02T09:37:35Z",
+      "first_seen_is_baseline": false
+    },
     "ddxyy189/zhengdabei-survey-report-skill": {
       "first_seen_date": "2026-11-23",
       "first_seen_at": "2026-11-23T06:36:57Z",
@@ -1799,6 +1804,11 @@
       "first_seen_at": "2026-10-27T16:17:18Z",
       "first_seen_is_baseline": false
     },
+    "free-revalution/aigc-detector-pro": {
+      "first_seen_date": "2027-01-02",
+      "first_seen_at": "2027-01-02T09:37:35Z",
+      "first_seen_is_baseline": false
+    },
     "freedomintelligence/awesome-llm-patient-simulators": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T16:14:32Z",
@@ -2135,6 +2145,11 @@
     "hang-jin/editaplot": {
       "first_seen_date": "2026-11-06",
       "first_seen_at": "2026-11-06T02:17:21Z",
+      "first_seen_is_baseline": false
+    },
+    "hanhuark/mechanical-engineering-research-skill": {
+      "first_seen_date": "2027-01-02",
+      "first_seen_at": "2027-01-02T09:37:35Z",
       "first_seen_is_baseline": false
     },
     "hanlulong/awesome-ai-for-economists": {
@@ -3998,6 +4013,11 @@
       "first_seen_at": "2026-12-03T00:53:55Z",
       "first_seen_is_baseline": false
     },
+    "patrickwiloak/ai-zero-to-hero": {
+      "first_seen_date": "2027-01-02",
+      "first_seen_at": "2027-01-02T09:37:35Z",
+      "first_seen_is_baseline": false
+    },
     "patsnap/patent-literature-search-mcp": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
@@ -4334,6 +4354,11 @@
     "researai/awesome-ai-scientist": {
       "first_seen_date": "2026-11-24",
       "first_seen_at": "2026-11-24T02:39:08Z",
+      "first_seen_is_baseline": false
+    },
+    "researai/deepscientist": {
+      "first_seen_date": "2027-01-02",
+      "first_seen_at": "2027-01-02T09:37:35Z",
       "first_seen_is_baseline": false
     },
     "researchzy/researchzy-academic-skills": {
@@ -4977,6 +5002,11 @@
     "taewooopark/scholar-megasearch": {
       "first_seen_date": "2026-12-20",
       "first_seen_at": "2026-12-20T15:28:45Z",
+      "first_seen_is_baseline": false
+    },
+    "tai-jing/topconf-paper-figure": {
+      "first_seen_date": "2027-01-02",
+      "first_seen_at": "2027-01-02T09:37:35Z",
       "first_seen_is_baseline": false
     },
     "takamatsu-hikaru/ai-research-guide": {
@@ -5939,6 +5969,11 @@
       "first_seen_at": "2026-11-20T04:33:21Z",
       "first_seen_is_baseline": false
     },
+    "zhangqijiang07/cape-canaveral-autoresearch-hub": {
+      "first_seen_date": "2027-01-02",
+      "first_seen_at": "2027-01-02T09:37:35Z",
+      "first_seen_is_baseline": false
+    },
     "zhangweihui666/silver-tourism-digital-twin": {
       "first_seen_date": "2026-11-25",
       "first_seen_at": "2026-11-25T16:14:32Z",
@@ -6016,6 +6051,11 @@
     "zimoliao/scholaraio": {
       "first_seen_date": "2026-11-20",
       "first_seen_at": "2026-11-20T10:32:13Z",
+      "first_seen_is_baseline": false
+    },
+    "zixixr/paperconan": {
+      "first_seen_date": "2027-01-02",
+      "first_seen_at": "2027-01-02T09:37:35Z",
       "first_seen_is_baseline": false
     },
     "zju-llms/foundations-of-llms": {

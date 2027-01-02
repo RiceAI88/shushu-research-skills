@@ -8,8 +8,8 @@
 
 ### [Open English Research Skills Directory →](https://riceai985.cc/en/)
 
-[![Skills](https://img.shields.io/badge/Skills-729-e85518)](#top-research-skills)
-[![Updated](https://img.shields.io/badge/updated-2027--01--01-64748b)](#collection--methodology)
+[![Skills](https://img.shields.io/badge/Skills-733-e85518)](#top-research-skills)
+[![Updated](https://img.shields.io/badge/updated-2027--01--02-64748b)](#collection--methodology)
 [![CI](https://github.com/RiceAI88/shushu-research-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/RiceAI88/shushu-research-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
 
@@ -27,7 +27,7 @@ Choose your academic division first, then narrow down by major and research task
 
 [Law & social studies](https://riceai985.cc/en/#discipline=law) · [Languages & literature](https://riceai985.cc/en/#discipline=literature) · [History](https://riceai985.cc/en/#discipline=history) · [Philosophy](https://riceai985.cc/en/#discipline=philosophy) · [Education](https://riceai985.cc/en/#discipline=education) · [Arts](https://riceai985.cc/en/#discipline=arts)
 
-Discipline classifications are grounded in official repository documentation (749 reviewed profiles and growing). Cross-discipline general research Skills and broader academic tools can be toggled inline via the scope selector.
+Discipline classifications are grounded in official repository documentation (759 reviewed profiles and growing). Cross-discipline general research Skills and broader academic tools can be toggled inline via the scope selector.
 
 ## Browse by Research Task
 
@@ -54,43 +54,44 @@ By default, the directory lists repositories with verified `SKILL.md` evidence. 
 
 ## New Skills Today
 
-New Skills **4** · Measured by the Beijing calendar day (`UTC+8`) of first inclusion in this directory (not repository creation date).
+New Skills **6** · Measured by the Beijing calendar day (`UTC+8`) of first inclusion in this directory (not repository creation date).
 
-- **[xmutfyh/dsh-plugin-writing-guard](https://github.com/xmutfyh/dsh-plugin-writing-guard)** — Scientific writing & document integrity guard for AI-assisted research — argument economy…
-- **[helplessness/benchthread](https://github.com/helplessness/benchthread)** — Self-hosted AI research workspace for literature review, MCP tools, and resumable remote…
-- **[etShaw-zh/zotracer](https://github.com/etShaw-zh/zotracer)** — Track your research in Zotero, understand your evolving interests, discover relevant lite…
-- **[AlessandroCaforio/Academic-Writing](https://github.com/AlessandroCaforio/Academic-Writing)** — Multi-agent Claude Code workflow for writing an empirical economics Master thesis — 17 ag…
+- **[ResearAI/DeepScientist](https://github.com/ResearAI/DeepScientist)** — Now, Stronger AI Pushes Frontiers, Stronger Our Shared Future.
+- **[free-revalution/AIGC-Detector-Pro](https://github.com/free-revalution/AIGC-Detector-Pro)** — AIGC 检测论文 AI 降率工具 - Claude Code Skill for academic paper AI detection and rewriting
+- **[zixixr/paperconan](https://github.com/zixixr/paperconan)** — 论文柯南 · numeric forensics for paper source-data · signal not verdict
+- **[Tai-Jing/topconf-paper-figure](https://github.com/Tai-Jing/topconf-paper-figure)** — Agent Skill for zero-AI-look, print-scale-exact, pure-vector architecture diagrams (SVG -…
+- **[ZhangqiJiang07/Cape-Canaveral-AutoResearch-Hub](https://github.com/ZhangqiJiang07/Cape-Canaveral-AutoResearch-Hub)** — [One Person Lab] A lightweight research workflow exploring solo-to-multi-agent collaborat…
 
 [View all daily arrivals on the web →](https://riceai985.cc/en/#today=skill) · Up to 5 entries are previewed here; baseline imports are excluded from daily arrivals.
 
 ## Top Research Skills
 
-Verified Skills **729** · Related Academic Projects **437** · Pending Verification **3**
+Verified Skills **733** · Related Academic Projects **438** · Pending Verification **3**
 
-Last updated: **2027-01-01 18:18 UTC+8**. Below are the Top 20 verified Skills ranked by GitHub Stars (tie-broken by trend score and repository name). Star counts and 7-day deltas reflect community attention, not peer-reviewed quality or installation guarantees.
+Last updated: **2027-01-02 17:37 UTC+8**. Below are the Top 20 verified Skills ranked by GitHub Stars (tie-broken by trend score and repository name). Star counts and 7-day deltas reflect community attention, not peer-reviewed quality or installation guarantees.
 
 | # | Repository | Stars | 7d Growth | Supported AI Agents | Author Description |
 |---:|---|---:|---:|---|---|
-| 1 | [asgeirtj/system_prompts_leaks](https://github.com/asgeirtj/system_prompts_leaks) | 75,778 | +514 | Claude Code/Codex/Cursor/Gemini/Antigravity | Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of ev… |
-| 2 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | 62,331 | +649 | Claude Code/Codex/Cursor/Antigravity | Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by… |
-| 3 | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 62,320 | +561 | Claude Code | Academic Research Skills for Claude Code: research → write → review → revise → finalize |
-| 4 | [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills) | 58,819 | +599 | Codex | 符合nature论文学术表达和科研绘图的Skill |
-| 5 | [garrytan/gbrain](https://github.com/garrytan/gbrain) | 35,095 | +443 | Claude Code/Codex/Cursor/MCP | Garry's Opinionated OpenClaw/Hermes Agent Brain |
-| 6 | [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) | 21,601 | +291 | Claude Code/Codex/MCP | ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML res… |
-| 7 | [Imbad0202/academic-research-skills-codex](https://github.com/Imbad0202/academic-research-skills-codex) | 16,304 | +193 | Codex | Codex-native Academic Research Skills suite for human-in-the-loop academic research workf… |
-| 8 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 15,781 | +256 | Claude Code/Cursor/Codex | 将博导十年科研经验炼化为可直接调用的 AI 技能。从 Idea 构思到论文投稿，你的 AI 科研副导师。 |
-| 9 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | 15,569 | +123 | Claude Code/Codex/Gemini | Comprehensive open-source library of AI research and engineering skills for any AI model.… |
-| 10 | [aiming-lab/AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) | 15,152 | +34 | Claude Code/Codex/OpenCode/Gemini | Fully autonomous & self-evolving research from idea to paper. Chat an Idea. Get a Paper. 🦞 |
-| 11 | [ChenLiu-1996/figures4papers](https://github.com/ChenLiu-1996/figures4papers) | 13,537 | +185 | Cursor/Claude Code/Codex | My Python scripts to make high-quality figures for publications in top AI conferences and… |
-| 12 | [Companion-Inc/feynman](https://github.com/Companion-Inc/feynman) | 11,149 | +879 | Codex/OpenCode/MCP | The open source AI research agent. |
-| 13 | [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) | 9,930 | +42 | See repo docs | ~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.c… |
-| 14 | [yzhao062/anomaly-detection-resources](https://github.com/yzhao062/anomaly-detection-resources) | 9,482 | +7 | Claude Code/Codex/MCP | Learn anomaly detection with books, courses, papers, datasets, and software, including wo… |
-| 15 | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | 9,331 | +110 | Claude Code/Codex/Gemini | Skill package for ML/CV/NLP paper writing, curated and adapted from Prof. Peng Sida's ope… |
-| 16 | [isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) | 9,019 | +58 | See repo docs | Unified framework for robot learning with multi-physics/renderer support |
-| 17 | [ningzimu/codex-ppt-skill](https://github.com/ningzimu/codex-ppt-skill) | 8,766 | +84 | Claude Code/Codex | GPT-Image-2 PPT Generator Skill for Creating Image-Based PowerPoint Presentations in Code… |
-| 18 | [Adkid-Zephyr/anti-defensive-writing-Skill](https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill) | 8,671 | +209 | Claude Code/Cursor | 极致轻量｜阻止论文的防御性写作 \| Anti-defensive writing for academic papers — 学术写作原则 Skill + prompt pack… |
-| 19 | [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) | 8,270 | +234 | Claude Code/Codex | Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly… |
-| 20 | [dwzhu-pku/PaperBanana](https://github.com/dwzhu-pku/PaperBanana) | 8,208 | +75 | Gemini | PaperBanana: Automating Academic Illustration For AI Scientists |
+| 1 | [asgeirtj/system_prompts_leaks](https://github.com/asgeirtj/system_prompts_leaks) | 75,830 | +500 | Claude Code/Codex/Cursor/Gemini/Antigravity | Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of ev… |
+| 2 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | 62,404 | +637 | Claude Code/Codex/Cursor/Antigravity | Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by… |
+| 3 | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 62,391 | +541 | Claude Code | Academic Research Skills for Claude Code: research → write → review → revise → finalize |
+| 4 | [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills) | 58,870 | +571 | Codex | 符合nature论文学术表达和科研绘图的Skill |
+| 5 | [garrytan/gbrain](https://github.com/garrytan/gbrain) | 35,230 | +555 | Claude Code/Codex/Cursor/MCP | Garry's Opinionated OpenClaw/Hermes Agent Brain |
+| 6 | [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) | 21,622 | +284 | Claude Code/Codex/MCP | ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML res… |
+| 7 | [Imbad0202/academic-research-skills-codex](https://github.com/Imbad0202/academic-research-skills-codex) | 16,320 | +190 | Codex | Codex-native Academic Research Skills suite for human-in-the-loop academic research workf… |
+| 8 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 15,822 | +277 | Claude Code/Cursor/Codex | 将博导十年科研经验炼化为可直接调用的 AI 技能。从 Idea 构思到论文投稿，你的 AI 科研副导师。 |
+| 9 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | 15,580 | +119 | Claude Code/Codex/Gemini | Comprehensive open-source library of AI research and engineering skills for any AI model.… |
+| 10 | [aiming-lab/AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) | 15,156 | +34 | Claude Code/Codex/OpenCode/Gemini | Fully autonomous & self-evolving research from idea to paper. Chat an Idea. Get a Paper. 🦞 |
+| 11 | [ChenLiu-1996/figures4papers](https://github.com/ChenLiu-1996/figures4papers) | 13,549 | +179 | Cursor/Claude Code/Codex | My Python scripts to make high-quality figures for publications in top AI conferences and… |
+| 12 | [Companion-Inc/feynman](https://github.com/Companion-Inc/feynman) | 11,197 | +881 | Codex/OpenCode/MCP | The open source AI research agent. |
+| 13 | [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) | 9,936 | +43 | See repo docs | ~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.c… |
+| 14 | [yzhao062/anomaly-detection-resources](https://github.com/yzhao062/anomaly-detection-resources) | 9,484 | +9 | Claude Code/Codex/MCP | Learn anomaly detection with books, courses, papers, datasets, and software, including wo… |
+| 15 | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | 9,340 | +108 | Claude Code/Codex/Gemini | Skill package for ML/CV/NLP paper writing, curated and adapted from Prof. Peng Sida's ope… |
+| 16 | [isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) | 9,024 | +60 | See repo docs | Unified framework for robot learning with multi-physics/renderer support |
+| 17 | [ningzimu/codex-ppt-skill](https://github.com/ningzimu/codex-ppt-skill) | 8,772 | +85 | Claude Code/Codex | GPT-Image-2 PPT Generator Skill for Creating Image-Based PowerPoint Presentations in Code… |
+| 18 | [Adkid-Zephyr/anti-defensive-writing-Skill](https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill) | 8,684 | +205 | Claude Code/Cursor | 极致轻量｜阻止论文的防御性写作 \| Anti-defensive writing for academic papers — 学术写作原则 Skill + prompt pack… |
+| 19 | [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) | 8,288 | +224 | Claude Code/Codex | Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly… |
+| 20 | [dwzhu-pku/PaperBanana](https://github.com/dwzhu-pku/PaperBanana) | 8,212 | +62 | Gemini | PaperBanana: Automating Academic Illustration For AI Scientists |
 
 [Browse the full interactive ranking →](https://riceai985.cc/en/) · Descriptions preserve each author's original summary; see [Methodology](docs/methodology.md) for scoring details.
 
@@ -100,16 +101,16 @@ Top 10 standalone academic tools, frameworks, and learning resources (tracked se
 
 | # | Repository | Stars | 7d Growth | Supported AI Agents | Author Description |
 |---:|---|---:|---:|---|---|
-| 1 | [binary-husky/gpt_academic](https://github.com/binary-husky/gpt_academic) | 71,814 | +17 | See repo docs | 为GPT/GLM等LLM大语言模型提供实用化交互接口，特别优化论文阅读/润色/写作体验，模块化设计，支持自定义快捷按钮&函数插件，支持Python和C++等项目剖析&自译解功能，… |
-| 2 | [scutan90/DeepLearning-500-questions](https://github.com/scutan90/DeepLearning-500-questions) | 57,724 | — | See repo docs | 深度学习500问，以问答形式对常用的概率知识、线性代数、机器学习、深度学习、计算机视觉等热点问题进行阐述，以帮助自己及有需要的读者。 全书分为18个章节，50余万字。由于水平有限… |
-| 3 | [PDFMathTranslate/PDFMathTranslate](https://github.com/PDFMathTranslate/PDFMathTranslate) | 39,372 | +138 | MCP | [EMNLP 2025 Demo] PDF scientific paper translation with preserved formats - 基于 AI 完整保留排版的… |
-| 4 | [Leey21/awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing) | 37,044 | +100 | See repo docs | Elevate your AI research writing, no more tedious polishing ✨ |
-| 5 | [mli/paper-reading](https://github.com/mli/paper-reading) | 34,231 | +15 | See repo docs | 深度学习经典、新论文逐段精读 |
-| 6 | [AccumulateMore/CV](https://github.com/AccumulateMore/CV) | 24,483 | +24 | See repo docs | ✅（已完结）超级全面的 深度学习 笔记【土堆 Pytorch】【李沐 动手学深度学习】【吴恩达 深度学习】【大飞 大模型Agent】 |
-| 7 | [amusi/CVPR2026-Papers-with-Code](https://github.com/amusi/CVPR2026-Papers-with-Code) | 22,995 | +4 | See repo docs | CVPR 2026 论文和开源项目合集 |
-| 8 | [immersive-translate/immersive-translate](https://github.com/immersive-translate/immersive-translate) | 20,403 | +238 | See repo docs | 沉浸式双语网页翻译扩展 , 支持输入框翻译， 鼠标悬停翻译， PDF, Epub, 字幕文件, TXT 文件翻译 - Immersive Dual Web Page Transl… |
-| 9 | [kaixindelele/ChatPaper](https://github.com/kaixindelele/ChatPaper) | 20,093 | +13 | See repo docs | Use ChatGPT to summarize the arXiv papers. 全流程加速科研，利用chatgpt进行论文全文总结+专业翻译+润色+审稿+审稿回复 |
-| 10 | [ZJU-LLMs/Foundations-of-LLMs](https://github.com/ZJU-LLMs/Foundations-of-LLMs) | 18,824 | +19 | See repo docs | A book for Learning the Foundations of LLMs |
+| 1 | [binary-husky/gpt_academic](https://github.com/binary-husky/gpt_academic) | 71,816 | +17 | See repo docs | 为GPT/GLM等LLM大语言模型提供实用化交互接口，特别优化论文阅读/润色/写作体验，模块化设计，支持自定义快捷按钮&函数插件，支持Python和C++等项目剖析&自译解功能，… |
+| 2 | [scutan90/DeepLearning-500-questions](https://github.com/scutan90/DeepLearning-500-questions) | 57,723 | — | See repo docs | 深度学习500问，以问答形式对常用的概率知识、线性代数、机器学习、深度学习、计算机视觉等热点问题进行阐述，以帮助自己及有需要的读者。 全书分为18个章节，50余万字。由于水平有限… |
+| 3 | [PDFMathTranslate/PDFMathTranslate](https://github.com/PDFMathTranslate/PDFMathTranslate) | 39,381 | +123 | MCP | [EMNLP 2025 Demo] PDF scientific paper translation with preserved formats - 基于 AI 完整保留排版的… |
+| 4 | [Leey21/awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing) | 37,050 | +98 | See repo docs | Elevate your AI research writing, no more tedious polishing ✨ |
+| 5 | [mli/paper-reading](https://github.com/mli/paper-reading) | 34,232 | +17 | See repo docs | 深度学习经典、新论文逐段精读 |
+| 6 | [AccumulateMore/CV](https://github.com/AccumulateMore/CV) | 24,483 | +22 | See repo docs | ✅（已完结）超级全面的 深度学习 笔记【土堆 Pytorch】【李沐 动手学深度学习】【吴恩达 深度学习】【大飞 大模型Agent】 |
+| 7 | [amusi/CVPR2026-Papers-with-Code](https://github.com/amusi/CVPR2026-Papers-with-Code) | 22,994 | +1 | See repo docs | CVPR 2026 论文和开源项目合集 |
+| 8 | [immersive-translate/immersive-translate](https://github.com/immersive-translate/immersive-translate) | 20,422 | +228 | See repo docs | 沉浸式双语网页翻译扩展 , 支持输入框翻译， 鼠标悬停翻译， PDF, Epub, 字幕文件, TXT 文件翻译 - Immersive Dual Web Page Transl… |
+| 9 | [kaixindelele/ChatPaper](https://github.com/kaixindelele/ChatPaper) | 20,095 | +13 | See repo docs | Use ChatGPT to summarize the arXiv papers. 全流程加速科研，利用chatgpt进行论文全文总结+专业翻译+润色+审稿+审稿回复 |
+| 10 | [ZJU-LLMs/Foundations-of-LLMs](https://github.com/ZJU-LLMs/Foundations-of-LLMs) | 18,826 | +19 | See repo docs | A book for Learning the Foundations of LLMs |
 
 [Browse with related projects enabled →](https://riceai985.cc/en/#related=1)
 

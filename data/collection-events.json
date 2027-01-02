@@ -1,60 +1,5 @@
 [
   {
-    "at": "2026-10-28T16:51:17Z",
-    "repo": "summarizepaper/summarizepaper",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T16:51:17Z",
-    "repo": "5zjk5/prompt-engineering",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-28T16:51:17Z",
-    "repo": "baikemark/happy-figure-skill",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-29T03:11:38Z",
-    "repo": "bishwaghimire/ai-learning-roadmaps",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-29T03:11:38Z",
-    "repo": "blazickjp/arxiv-mcp-server",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-29T03:11:38Z",
-    "repo": "bytedance/pasa",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-29T03:11:38Z",
-    "repo": "c-narcissus/paper-framework-figure-studio-pro",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-29T08:39:14Z",
-    "repo": "allenai/asta-bench",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-29T08:39:14Z",
-    "repo": "chenking2020/findthechatgpter",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-29T08:39:14Z",
-    "repo": "chenryn/aiops-handbook",
-    "action": "added"
-  },
-  {
-    "at": "2026-10-29T08:39:14Z",
-    "repo": "chicagohai/neurico",
-    "action": "added"
-  },
-  {
     "at": "2026-10-29T08:39:14Z",
     "repo": "chicagohai/openaireview",
     "action": "added"
@@ -5482,6 +5427,85 @@
   {
     "at": "2027-01-01T09:37:51Z",
     "repo": "hariprashad-ravikumar/open-overleaf",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "js-lee-ai/awesome-llm-agent-papers",
+    "action": "removed",
+    "reasons": [
+      "paper",
+      "papers",
+      "survey",
+      "missing_skill_signal",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "pyzw618/uestc-create",
+    "action": "removed",
+    "reasons": [
+      "below_min_stars",
+      "论文",
+      "实验",
+      "missing_skill_signal"
+    ]
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "rowansu/multimodalaihot-hub",
+    "action": "removed",
+    "reasons": [
+      "skill",
+      "skills",
+      "mcp",
+      "research",
+      "paper",
+      "papers",
+      "missing_high_confidence_academic_signal",
+      "missing_readme_academic_scope"
+    ]
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "hanhuark/mechanical-engineering-research-skill",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "free-revalution/aigc-detector-pro",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "tai-jing/topconf-paper-figure",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "zhangqijiang07/cape-canaveral-autoresearch-hub",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "zixixr/paperconan",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "patrickwiloak/ai-zero-to-hero",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "researai/deepscientist",
+    "action": "added"
+  },
+  {
+    "at": "2027-01-02T08:58:50Z",
+    "repo": "dddmuc/dsh-free-search",
     "action": "added"
   }
 ]

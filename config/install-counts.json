@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "repos": {
     "k-dense-ai/scientific-agent-skills": [
       325150,
@@ -517,6 +517,10 @@
       476,
       "skills_cli"
     ],
+    "zixixr/paperconan": [
+      476,
+      "pypi_30d"
+    ],
     "joshzyj/open-scholar-skill": [
       467,
       "skills_cli"
@@ -821,6 +825,10 @@
       101,
       "skills_cli"
     ],
+    "researai/deepscientist": [
+      100,
+      "skills_cli"
+    ],
     "boheling/deltasci": [
       96,
       "pypi_30d"
@@ -1121,6 +1129,10 @@
       18,
       "github_releases"
     ],
+    "syntaxsmith/nature-writing-skill": [
+      18,
+      "skills_cli"
+    ],
     "duyunzhoudyz/dyz-med-paper-skills": [
       17,
       "github_releases"
@@ -1229,6 +1241,10 @@
       8,
       "skills_cli"
     ],
+    "wycmochi/cn-academic-spark": [
+      8,
+      "skills_cli"
+    ],
     "yzy1996/english-writing": [
       7,
       "skills_cli"
@@ -1329,6 +1345,10 @@
       2,
       "skills_cli"
     ],
+    "congcongwang0122/zotero-skill": [
+      2,
+      "skills_cli"
+    ],
     "donghuixin/ai-vibe-writing-skills": [
       1,
       "skills_cli"
@@ -1352,6 +1372,10 @@
     "lisresearchgroup/math-rsi": [
       1,
       "github_releases"
+    ],
+    "arcinstitute/sragent": [
+      1,
+      "skills_cli"
     ]
   }
 }
