@@ -1,0 +1,369 @@
+@import "../design-system/tokens/index.css";
+
+/* P3-3 全部 Skills 列表（卡片视图 / 表格视图 / 底部悬浮对比托盘 / 分享工具包横幅） */
+#panel-ranking[data-ss] {
+  font-family: var(--ss-sans);
+
+  /* 1. 卡片视图：纯净浅灰平面 + 中性微浮标签 + 高对比操作胶囊 */
+  & .repository-grid {
+    gap: var(--ss-space-16);
+    padding: 0;
+  }
+  & .repository-card {
+    border: 0 !important;
+    border-radius: var(--ss-radius-16) !important;
+    background: var(--ss-soft) !important;
+    box-shadow: none !important;
+    transition: background-color var(--ss-hover) var(--ss-ease) !important;
+  }
+  & .repository-card:hover {
+    background: color-mix(in srgb, var(--ss-ink) 5.5%, var(--ss-bg)) !important;
+  }
+  & .repository-card:focus-visible {
+    outline: 2px solid var(--ss-accent-text);
+    outline-offset: 2px;
+  }
+  & .repository-card .repo-title {
+    color: var(--ss-ink);
+    font-weight: 560;
+    letter-spacing: -0.015em;
+  }
+  & .repository-card:hover .repo-title {
+    color: var(--ss-accent-text);
+  }
+  & .repository-card .repository-owner,
+  & .repository-card .card-updated-line {
+    color: var(--ss-muted);
+    font-size: 12px;
+  }
+  & .repository-card .practical-description.has-curated-use .curated-use-line {
+    color: var(--ss-body) !important;
+    font-weight: 480 !important;
+  }
+  & .repository-card .practical-description .description-clamp {
+    color: var(--ss-muted);
+  }
+
+  /* 专业与任务微章：统一改用纯白/深灰微浮底，彻底告别暖灰融底与暗色色温打架 */
+  & .repository-card :is(.discipline-card-fit, .card-tasks) {
+    height: 22px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--ss-radius-6);
+    background: var(--ss-panel);
+    color: var(--ss-muted);
+    font-size: 11.5px;
+    font-weight: 450;
+    line-height: 22px;
+  }
+
+  /* 右上角悬浮操作胶囊：明暗双色均保持清晰对比度，选中态用品牌橙点亮 */
+  & .repository-card .card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 4px !important;
+    border-radius: var(--ss-radius-999) !important;
+    background: var(--ss-panel) !important;
+    box-shadow: var(--ss-selected) !important;
+  }
+  & .repository-card .card-actions :is(.ant-btn, .repository-external) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ss-xs-height);
+    height: var(--ss-xs-height);
+    padding: 0;
+    border-radius: var(--ss-radius-999);
+    color: var(--ss-muted);
+    background: transparent;
+    transition: color var(--ss-hover) var(--ss-ease), background-color var(--ss-hover) var(--ss-ease);
+  }
+  & .repository-card .card-actions :is(.ant-btn, .repository-external):hover {
+    color: var(--ss-ink);
+    background: var(--ss-soft);
+  }
+  & .repository-card .card-actions .ant-btn[aria-pressed="true"] {
+    color: var(--ss-accent-text) !important;
+  }
+
+  /* 卡片数字指标统一 tabular-nums */
+  & .repository-card :is(.card-stars-stat, .card-installs-stat, .card-growth) {
+    font-variant-numeric: tabular-nums;
+  }
+  & .repository-card .card-stars-stat strong,
+  & .repository-card .card-installs-stat strong {
+    color: var(--ss-ink);
+    font-weight: 560;
+  }
+  & .repository-card .card-growth:not(.no-growth) strong {
+    color: var(--ss-accent-text);
+  }
+
+  /* 2. 表格视图（RepositoryTable）：对齐排行榜的精密账本排版与 0.5px 发丝线 */
+  & .ranking-table .ant-table-sticky-holder {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: var(--ss-bg) !important;
+  }
+  & .ranking-table .ant-table-thead > tr > th {
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 550 !important;
+    color: var(--ss-muted) !important;
+    border-bottom: 0.5px solid var(--ss-line) !important;
+  }
+  & .ranking-table .ant-table-tbody > tr > td {
+    padding: 13px 12px;
+    border-bottom: 0.5px solid var(--ss-line) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  & .ranking-table .ant-table-tbody > tr:hover > td {
+    background: var(--ss-soft) !important;
+  }
+  & .ranking-table .card-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 24px;
+    border-radius: var(--ss-radius-6);
+    font-family: var(--ss-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ss-muted);
+  }
+  & .ranking-table .card-rank.medal-rank {
+    background: color-mix(in srgb, var(--ss-brand) 12%, transparent) !important;
+    color: var(--ss-accent-text) !important;
+    font-weight: 600 !important;
+  }
+  & .ranking-table .table-repo-btn {
+    color: var(--ss-ink);
+    font-size: 14px;
+    font-weight: 560;
+  }
+  & .ranking-table .table-repo-btn:hover {
+    color: var(--ss-accent-text);
+  }
+  & .ranking-table :is(.table-fit-pill, .table-skill-count) {
+    height: 20px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: var(--ss-radius-6);
+    background: var(--ss-soft);
+    color: var(--ss-muted);
+    font-size: 11px;
+    font-weight: 450;
+    line-height: 20px;
+  }
+  & .ranking-table .table-stars {
+    color: var(--ss-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  & .ranking-table .table-installs strong {
+    color: var(--ss-body);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & .ranking-table .table-growth:not(.no-growth),
+  & .ranking-table .table-growth:not(.no-growth) * {
+    color: var(--ss-accent-text) !important;
+    font-weight: 600;
+  }
+  & .ranking-table .table-growth.no-growth {
+    color: var(--ss-muted);
+  }
+  & .ranking-table .table-row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+  & .ranking-table .table-row-actions :is(.ant-btn, .repository-external) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ss-sm-height);
+    height: var(--ss-sm-height);
+    padding: 0;
+    border-radius: var(--ss-radius-6);
+    color: var(--ss-muted);
+  }
+  & .ranking-table .table-row-actions :is(.ant-btn, .repository-external):hover {
+    color: var(--ss-ink);
+    background: var(--ss-panel);
+  }
+  & .ranking-table .table-row-actions .ant-btn[aria-pressed="true"] {
+    color: var(--ss-accent-text) !important;
+  }
+
+  /* 3. 加载更多按钮与同门分享工具包横幅 */
+  & .ranking-load-more {
+    margin-top: var(--ss-space-20);
+    gap: var(--ss-space-12);
+  }
+  & .ranking-load-more .ant-btn {
+    height: var(--ss-md-height);
+    padding: 0 var(--ss-space-16);
+    border: 0;
+    border-radius: var(--ss-radius-999);
+    background: var(--ss-soft);
+    color: var(--ss-ink);
+    font-size: var(--ss-md-font);
+    font-weight: 500;
+    box-shadow: none;
+  }
+  & .ranking-load-more .ant-btn:hover {
+    background: color-mix(in srgb, var(--ss-ink) 8%, var(--ss-bg));
+    color: var(--ss-ink);
+  }
+  & .shared-pack-banner {
+    border: 0;
+    border-radius: var(--ss-radius-14);
+    background: var(--ss-soft);
+    box-shadow: none;
+  }
+  & .shared-pack-actions .ant-btn {
+    height: var(--ss-sm-height);
+    padding: 0 var(--ss-sm-pad);
+    border: 0;
+    border-radius: var(--ss-radius-999);
+    font-size: var(--ss-sm-font);
+    box-shadow: none;
+  }
+  & .shared-pack-actions .ant-btn-primary {
+    background: var(--ss-action);
+    color: var(--ss-on-action);
+  }
+  & .shared-pack-actions .ant-btn-primary:hover {
+    background: var(--ss-action-hover);
+  }
+  & .shared-pack-actions .ant-btn-default {
+    background: var(--ss-panel);
+    color: var(--ss-ink);
+  }
+}
+
+#panel-ranking[data-ss="dark"],
+html[data-theme="dark"] #panel-ranking[data-ss] {
+  & .repository-card {
+    background: #17181c !important;
+  }
+  & .repository-card:hover {
+    background: #1f2026 !important;
+  }
+  & .repository-card :is(.discipline-card-fit, .card-tasks) {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ss-muted);
+  }
+  & .repository-card .card-actions {
+    background: #23242a !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+  }
+  & .repository-card .card-actions :is(.ant-btn, .repository-external) {
+    color: #c8c8ce;
+  }
+  & .repository-card .card-actions :is(.ant-btn, .repository-external):hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  & .ranking-table .card-rank.medal-rank {
+    background: rgba(255, 120, 62, 0.16);
+  }
+  & .ranking-table .table-row-actions :is(.ant-btn, .repository-external):hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* 4. 底部悬浮对比托盘（.compare-tray）：纯平设计系统胶囊，去掉旧版方角 Tag 与反光描边 */
+.compare-tray[data-ss] {
+  font-family: var(--ss-sans);
+  gap: 10px !important;
+  padding: 8px 10px 8px 16px !important;
+  border: 0.5px solid var(--ss-line) !important;
+  border-radius: var(--ss-radius-999) !important;
+  background: color-mix(in srgb, var(--ss-panel) 94%, transparent) !important;
+  box-shadow: var(--ss-float) !important;
+  color: var(--ss-ink) !important;
+
+  & > strong {
+    font-size: var(--ss-sm-font);
+    font-weight: 600;
+    color: var(--ss-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  & .compare-names {
+    gap: 6px;
+  }
+  & .compare-names .ant-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: var(--ss-sm-height);
+    margin: 0;
+    padding: 0 8px 0 10px;
+    border: 0 !important;
+    border-radius: var(--ss-radius-999) !important;
+    background: var(--ss-soft) !important;
+    color: var(--ss-ink) !important;
+    font-size: var(--ss-sm-font);
+    line-height: 1;
+  }
+  & .compare-names .ant-tag .anticon-close {
+    font-size: 10px;
+    color: var(--ss-muted);
+  }
+  & .compare-names .ant-tag .anticon-close:hover {
+    color: var(--ss-accent-text);
+  }
+  & .compare-open-btn.ant-btn {
+    height: var(--ss-sm-height) !important;
+    padding: 0 13px !important;
+    border: 0 !important;
+    border-radius: var(--ss-radius-999) !important;
+    font-size: var(--ss-sm-font) !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+  }
+  & .compare-open-btn.ant-btn:not(:disabled) {
+    background: var(--ss-action) !important;
+    color: var(--ss-on-action) !important;
+  }
+  & .compare-open-btn.ant-btn:not(:disabled):hover {
+    background: var(--ss-action-hover) !important;
+    color: var(--ss-on-action) !important;
+  }
+  & .compare-open-btn.ant-btn:disabled {
+    background: var(--ss-soft) !important;
+    color: var(--ss-muted) !important;
+    opacity: 0.8;
+  }
+  & .compare-clear-btn.ant-btn {
+    width: var(--ss-sm-height);
+    height: var(--ss-sm-height);
+    padding: 0;
+    border-radius: var(--ss-radius-999);
+    color: var(--ss-muted);
+  }
+  & .compare-clear-btn.ant-btn:hover {
+    color: var(--ss-ink);
+    background: var(--ss-soft);
+  }
+}
+
+.compare-tray[data-ss="dark"],
+html[data-theme="dark"] .compare-tray[data-ss] {
+  background: rgba(22, 22, 24, 0.94) !important;
+  border-color: var(--ss-line) !important;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #panel-ranking[data-ss] *,
+  .compare-tray[data-ss] {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}

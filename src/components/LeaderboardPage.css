@@ -110,7 +110,7 @@
     font-weight: 600;
     color: var(--prs-muted);
     letter-spacing: 0.02em;
-    border-bottom: 1px solid var(--v1-line, #e9eaec);
+    border-bottom: 0.5px solid var(--ss-line, #eaeaec);
   }
   & .lb-col-rank {
     text-align: center;
@@ -131,7 +131,7 @@
     padding-top: 14px;
     padding-bottom: 14px;
     border: 0;
-    border-bottom: 1px solid var(--v1-line, #e9eaec);
+    border-bottom: 0.5px solid var(--ss-line, #eaeaec);
     border-radius: 0;
     background: transparent;
     cursor: pointer;

@@ -1,0 +1,211 @@
+/* P3-8 弹窗、提示（Toast）与空状态统一设计系统样式（全部消费 --ss-* 全局变量） */
+
+/* 1. 全站 Ant Design Modal 容器统一：20px 圆角 + 0.5px 细边 + 柔和毛玻璃暗幕 */
+.ant-modal-root .ant-modal-mask {
+  background: rgba(16, 17, 20, 0.36);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.ant-modal-root :is(.ant-modal-content, .ant-modal-container) {
+  border: 0.5px solid var(--ss-line);
+  border-radius: 20px;
+  background: var(--ss-panel);
+  box-shadow: var(--ss-float);
+}
+.ant-modal-root .ant-modal-header {
+  background: transparent;
+  margin-bottom: 14px;
+}
+.ant-modal-root .ant-modal-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ss-ink);
+  letter-spacing: -0.015em;
+}
+.ant-modal-root .ant-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--ss-muted);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.ant-modal-root .ant-modal-close:hover {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+}
+
+/* 2. PK 工具对比弹窗内部：0.5px 发丝线 + 全无框胶囊按钮与标签 */
+.ant-modal-root .comparison-table th,
+.ant-modal-root .comparison-table td {
+  border-bottom: 0.5px solid var(--ss-line);
+  color: var(--ss-body);
+}
+.ant-modal-root .comparison-table th {
+  color: var(--ss-muted);
+  font-weight: 550;
+}
+.ant-modal-root .comparison-table :is(.ant-tag, .platform-tag, .install-mode-badge) {
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-soft);
+  color: var(--ss-body);
+  font-size: 12px;
+}
+.ant-modal-root .comparison-table :is(button, .ant-btn) {
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+  box-shadow: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.ant-modal-root .comparison-table :is(button, .ant-btn):hover {
+  background: var(--ss-soft-hover);
+  color: var(--ss-ink);
+}
+.ant-modal-root .comparison-table .comparison-copy-client-btn {
+  background: var(--ss-ink);
+  color: var(--ss-panel);
+}
+.ant-modal-root .comparison-table .comparison-copy-client-btn:hover {
+  opacity: 0.88;
+  color: var(--ss-panel);
+}
+.ant-modal-root .comparison-table .comparison-remove-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--ss-muted);
+}
+.ant-modal-root .comparison-table .comparison-remove-btn:hover {
+  color: var(--ss-accent-text);
+}
+
+/* 3. 推荐开源科研 Skill 弹窗：无框浅灰输入与全圆角胶囊操作 */
+.ant-modal-root .recommend-field input,
+.ant-modal-root .recommend-field select {
+  height: 38px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+  box-shadow: none;
+  transition: background-color 160ms ease, box-shadow 200ms ease;
+}
+.ant-modal-root .recommend-field input:hover,
+.ant-modal-root .recommend-field select:hover {
+  background: var(--ss-soft-hover);
+}
+.ant-modal-root .recommend-field input:focus,
+.ant-modal-root .recommend-field select:focus {
+  background: var(--ss-panel);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ss-brand) 60%, transparent);
+}
+.ant-modal-root .recommend-btn-primary {
+  height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-ink);
+  color: var(--ss-panel);
+  font-weight: 550;
+  box-shadow: none;
+}
+.ant-modal-root .recommend-btn-primary:not(:disabled):hover {
+  opacity: 0.88;
+  filter: none;
+}
+.ant-modal-root .recommend-btn-ghost {
+  height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-soft);
+  color: var(--ss-body);
+  font-weight: 500;
+}
+.ant-modal-root .recommend-btn-ghost:hover {
+  background: var(--ss-soft-hover);
+  color: var(--ss-ink);
+}
+
+/* 4. 全局 Toast 轻提示：全圆角悬浮胶囊 + 0.5px 细边 */
+.ant-message .ant-message-notice-content {
+  padding: 8px 16px;
+  border: 0.5px solid var(--ss-line);
+  border-radius: 999px;
+  background: var(--ss-panel);
+  color: var(--ss-ink);
+  font-size: 13px;
+  font-weight: 450;
+  box-shadow: var(--ss-pop);
+}
+
+/* 5. 搜索空状态（EmptyResults）：去所有硬灰边框，统一无框胶囊层级 */
+html body .studio .ranking-empty {
+  padding: 36px 20px 40px;
+}
+html body .studio .ranking-empty .ranking-empty-title {
+  color: var(--ss-ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+html body .studio .ranking-empty .ranking-empty-hint {
+  color: var(--ss-muted);
+  font-size: 13px;
+}
+html body .studio .ranking-empty .ranking-empty-actions .ant-btn {
+  height: 34px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+html body .studio .ranking-empty .ranking-empty-actions .ant-btn-default {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+}
+html body .studio .ranking-empty .ranking-empty-actions .ant-btn-default:hover {
+  background: var(--ss-soft-hover);
+  color: var(--ss-ink);
+}
+html body .studio .ranking-empty .ranking-empty-actions .ant-btn-primary {
+  background: var(--ss-ink);
+  color: var(--ss-panel);
+}
+html body .studio .ranking-empty .ranking-empty-actions .ant-btn-primary:hover {
+  opacity: 0.88;
+}
+html body .studio .ranking-empty .ranking-empty-keyword-pill {
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-soft);
+  color: var(--ss-body);
+  font-size: 12.5px;
+  font-weight: 450;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+html body .studio .ranking-empty .ranking-empty-keyword-pill:hover {
+  background: var(--ss-soft-hover);
+  color: var(--ss-accent-text);
+}
+html body .studio .ranking-empty .ranking-empty-count {
+  background: var(--ss-panel);
+  color: var(--ss-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+html body .studio .ranking-empty .ranking-empty-suggest {
+  color: var(--ss-muted);
+  text-decoration: none;
+  font-size: 12.5px;
+  transition: color 160ms ease;
+}
+html body .studio .ranking-empty .ranking-empty-suggest:hover {
+  color: var(--ss-accent-text);
+}

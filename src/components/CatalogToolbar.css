@@ -1,0 +1,367 @@
+/* P3-4 搜索框与筛选工具栏（含 4 大下拉/筛选浮层：专业双栏 / 平台与排序 / 高级筛选 / 导出菜单） */
+
+/* 1. 搜索结果页顶部紧凑搜索框：对齐首页无框柔光胶囊（悬停/聚焦柔光，不增边框） */
+html body .studio .catalog-compact-search .ant-input-affix-wrapper {
+  height: 38px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--ss-soft) !important;
+  box-shadow: none !important;
+  transition: background-color 180ms ease, box-shadow 200ms ease !important;
+}
+html body .studio .catalog-compact-search .ant-input-affix-wrapper:hover {
+  box-shadow: 0 0 6px 1px rgb(255 99 33 / 14%) !important;
+}
+html body .studio .catalog-compact-search .ant-input-affix-wrapper-focused {
+  background: var(--ss-panel) !important;
+  box-shadow: 0 0 6px 1px rgb(255 99 33 / 24%) !important;
+}
+
+/* 2. 全部专业双栏浮层（.discipline-overlay）：紧凑满格双栏，零右侧空洞 */
+.discipline-overlay :is(.ant-popover-inner, .ant-popover-container) {
+  border: 0.5px solid var(--ss-line) !important;
+  border-radius: 16px !important;
+  background: var(--ss-panel) !important;
+  box-shadow: var(--ss-pop) !important;
+}
+.discipline-overlay .discipline-popover-body {
+  width: min(468px, calc(100vw - 48px));
+  gap: 10px;
+}
+.discipline-overlay .discipline-selector-heading {
+  border-bottom: 0.5px solid var(--ss-line);
+  padding-bottom: 8px;
+}
+.discipline-overlay .discipline-popover-close {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ss-muted);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.discipline-overlay .discipline-popover-close:hover {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+}
+.discipline-overlay .discipline-col-left {
+  border-right: 0.5px solid var(--ss-line);
+}
+.discipline-overlay .discipline-options {
+  gap: 3px 6px;
+}
+.discipline-overlay .discipline-options button {
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ss-body);
+  font-size: 12.5px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.discipline-overlay .discipline-options button:hover:not([aria-pressed="true"]) {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+}
+.discipline-overlay .discipline-options button[aria-pressed="true"] {
+  background: var(--ss-ink);
+  color: var(--ss-panel);
+}
+.discipline-overlay .discipline-options button[aria-pressed="true"] span:last-child {
+  color: color-mix(in srgb, var(--ss-panel) 72%, transparent);
+}
+.discipline-overlay .discipline-quick-majors,
+.discipline-overlay .discipline-majors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.discipline-overlay :is(.discipline-majors button, .discipline-quick-major-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-soft);
+  color: var(--ss-body);
+  font-size: 12px;
+  font-weight: 450;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.discipline-overlay :is(.discipline-majors button, .discipline-quick-major-btn):hover:not([aria-pressed="true"]) {
+  background: var(--ss-soft-hover);
+  color: var(--ss-ink);
+}
+.discipline-overlay :is(.discipline-majors button, .discipline-quick-major-btn)[aria-pressed="true"] {
+  background: var(--ss-ink);
+  color: var(--ss-panel);
+  font-weight: 500;
+}
+.discipline-overlay .discipline-popover-footer {
+  border-top: 0.5px solid var(--ss-line);
+  padding-top: 12px;
+}
+.discipline-overlay .discipline-reset-btn {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-soft);
+  color: var(--ss-body);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.discipline-overlay .discipline-reset-btn:hover {
+  background: var(--ss-soft-hover);
+  color: var(--ss-ink);
+}
+.discipline-overlay .discipline-apply-btn {
+  height: 32px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-ink);
+  color: var(--ss-panel);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: none;
+}
+.discipline-overlay .discipline-apply-btn:hover {
+  opacity: 0.88;
+}
+
+/* 3. 全部平台 & 排序下拉菜单（.sort-dropdown-overlay） */
+.sort-dropdown-overlay :is(.ant-popover-inner, .ant-popover-container) {
+  border: 0.5px solid var(--ss-line) !important;
+  border-radius: 14px !important;
+  background: var(--ss-panel) !important;
+  box-shadow: var(--ss-pop) !important;
+}
+.sort-dropdown-overlay .sort-dropdown-item {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 10px;
+  color: var(--ss-body);
+  font-size: 13px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.sort-dropdown-overlay .sort-dropdown-item:hover {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+}
+.sort-dropdown-overlay .sort-dropdown-item.is-active {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+  font-weight: 560;
+}
+.sort-dropdown-overlay .sort-dropdown-item.is-active svg {
+  color: var(--ss-accent-text);
+}
+
+/* 4. 高级筛选弹出面板（.filter-overlay + .filter-controls-stack）：2 列满格紧凑布局，一屏看全 */
+.filter-overlay :is(.ant-popover-inner, .ant-popover-container) {
+  border: 0.5px solid var(--ss-line) !important;
+  border-radius: 16px !important;
+  background: var(--ss-panel) !important;
+  box-shadow: var(--ss-pop) !important;
+}
+.filter-overlay .filter-panel-content {
+  width: 296px;
+}
+.filter-overlay .popover-panel-heading {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 0.5px solid var(--ss-line);
+}
+.filter-overlay .popover-panel-heading strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ss-ink);
+}
+.filter-overlay .popover-panel-heading > button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ss-muted);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.filter-overlay .popover-panel-heading > button:hover {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+}
+.filter-overlay .filter-controls-stack {
+  gap: 10px;
+}
+.filter-overlay .filter-quick-section {
+  margin-top: 0;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--ss-line);
+}
+.filter-overlay .filter-controls-stack .stage-quick-bar {
+  padding-top: 0;
+  border-top: 0;
+}
+.filter-overlay .filter-quick-heading {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--ss-muted);
+}
+.filter-overlay .filter-controls-stack .stage-pill-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.filter-overlay .filter-controls-stack .stage-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-soft);
+  color: var(--ss-body);
+  font-size: 12px;
+  font-weight: 450;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.filter-overlay .filter-controls-stack .stage-pill:hover:not(.is-active) {
+  background: var(--ss-soft-hover);
+  color: var(--ss-ink);
+}
+.filter-overlay .filter-controls-stack .stage-pill.is-active {
+  background: var(--ss-ink);
+  color: var(--ss-panel);
+  font-weight: 500;
+}
+.filter-overlay .filter-select-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--ss-line);
+}
+.filter-overlay .filter-select-row label {
+  margin: 0;
+  gap: 5px;
+  font-size: 12px;
+}
+.filter-overlay .filter-controls-stack .ant-select,
+.filter-overlay .filter-controls-stack .ant-select-selector {
+  height: 34px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--ss-soft) !important;
+  box-shadow: none !important;
+  transition: background-color 160ms ease, box-shadow 200ms ease;
+}
+.filter-overlay .filter-controls-stack .ant-select:hover,
+.filter-overlay .filter-controls-stack .ant-select:hover .ant-select-selector {
+  background: var(--ss-soft-hover) !important;
+}
+.filter-overlay .filter-controls-stack .ant-select-focused,
+.filter-overlay .filter-controls-stack .ant-select-focused .ant-select-selector {
+  background: var(--ss-panel) !important;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ss-brand) 55%, transparent) !important;
+}
+.filter-overlay .filter-toggle-grid .filter-grid-btn.ant-btn {
+  height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ss-soft);
+  color: var(--ss-body);
+  font-size: 12.5px;
+  font-weight: 450;
+  box-shadow: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.filter-overlay .filter-toggle-grid .filter-grid-btn.ant-btn:not(:disabled):hover {
+  background: var(--ss-soft-hover);
+  color: var(--ss-ink);
+}
+.filter-overlay .filter-toggle-grid .filter-grid-btn.ant-btn-primary {
+  background: var(--ss-ink);
+  color: var(--ss-panel);
+  font-weight: 500;
+}
+.filter-overlay .filter-toggle-grid .filter-grid-btn .ant-tag {
+  margin: 0;
+  border-radius: 999px;
+  background: var(--ss-panel);
+  color: var(--ss-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.filter-overlay .filter-toggle-grid .filter-grid-btn.ant-btn-primary .ant-tag {
+  background: color-mix(in srgb, var(--ss-panel) 18%, transparent);
+  color: var(--ss-panel);
+}
+.filter-overlay .filter-grid-btn .case-trust-dot {
+  background: var(--ss-verified);
+}
+.filter-overlay .filter-grid-btn.ant-btn-primary .case-trust-dot {
+  background: var(--ss-brand);
+}
+
+/* 5. 导出与课题组工具包下拉菜单（.export-options.more-menu-options） */
+html body .studio .export-options.more-menu-options {
+  padding: 8px;
+  border: 0.5px solid var(--ss-line);
+  border-radius: 14px;
+  background: var(--ss-panel);
+  box-shadow: var(--ss-pop);
+}
+html body .studio .export-options .more-menu-heading {
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ss-muted);
+  letter-spacing: 0.03em;
+}
+html body .studio .export-options .more-menu-downloads {
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html body .studio .export-options .more-menu-downloads a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+html body .studio .export-options .more-menu-downloads a:hover {
+  background: var(--ss-ink);
+  color: var(--ss-panel);
+}
+html body .studio .export-options > button {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--ss-body);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+html body .studio .export-options > button:not(:disabled):hover {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+}
+html body .studio .export-options > button strong {
+  font-weight: 500;
+}

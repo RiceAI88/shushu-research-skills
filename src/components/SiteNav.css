@@ -1,0 +1,120 @@
+/* P3-5 顶部导航附属层（语言下拉菜单 + 移动端/平板端展开导航收口，统一消费 --ss-* 全局变量） */
+
+/* 1. 语言下拉菜单：对齐全站下拉浮层（0.5px 细边 / 14px 圆角 / 浅灰选中态 + 暖橙勾标） */
+html body .studio .site-nav .nav-lang-menu {
+  min-width: 132px;
+  padding: 6px;
+  border: 0.5px solid var(--ss-line);
+  border-radius: 14px;
+  background: var(--ss-panel);
+  box-shadow: var(--ss-pop);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+html body .studio .site-nav .nav-lang-option {
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ss-body);
+  font-size: 13px;
+  font-weight: 450;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+html body .studio .site-nav .nav-lang-option:hover {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+}
+html body .studio .site-nav .nav-lang-option.is-active {
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+  font-weight: 560;
+}
+html body .studio .site-nav .nav-lang-option.is-active .nav-lang-check {
+  color: var(--ss-accent-text);
+}
+
+/* 2. 移动端 / 窄屏展开菜单：纯实底不透底、去卡套卡、紧凑 2 列胶囊 + 居中主按钮 */
+@media (max-width: 900px) {
+  html body .studio .site-nav.is-mobile-open .nav-actions {
+    padding: 14px;
+    gap: 12px;
+    border: 0.5px solid var(--ss-line);
+    border-radius: 16px;
+    background: var(--ss-panel);
+    box-shadow: var(--ss-float);
+    backdrop-filter: none;
+  }
+  html body .studio .site-nav.is-mobile-open .nav-primary-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  html body .studio .site-nav.is-mobile-open .nav-page-tabs.is-four-tabs {
+    grid-column: 1 / -1;
+    padding: 0 !important;
+    gap: 6px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html body .studio .site-nav.is-mobile-open .nav-page-tabs.is-four-tabs::before {
+    display: none;
+  }
+  html body .studio .site-nav.is-mobile-open .nav-page-tabs.is-four-tabs .ant-btn {
+    height: 36px !important;
+    min-height: 36px !important;
+    border-radius: 10px !important;
+    background: var(--ss-soft) !important;
+    color: var(--ss-body) !important;
+    font-size: 13.5px;
+    font-weight: 500 !important;
+  }
+  html body .studio .site-nav.is-mobile-open .nav-page-tabs.is-four-tabs .ant-btn::after {
+    display: none !important;
+  }
+  html body .studio .site-nav.is-mobile-open .nav-page-tabs.is-four-tabs .ant-btn[aria-selected="true"] {
+    background: var(--ss-ink) !important;
+    color: var(--ss-panel) !important;
+  }
+  html body .studio .site-nav.is-mobile-open .nav-page-tabs.is-four-tabs .ant-btn[aria-selected="true"] * {
+    color: var(--ss-panel) !important;
+  }
+  /* 5 个导航项仅第 5 项跨两列居中铺满，前 4 项严格 2×2 配对 */
+  html body .studio .site-nav.is-mobile-open .nav-page-tabs.is-four-tabs > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* 交流群与推荐 Skill 并排两格紧凑胶囊，省去冗余留白 */
+  html body .studio .site-nav.is-mobile-open .nav-community-entry,
+  html body .studio .site-nav.is-mobile-open .nav-suggest-secondary {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 36px !important;
+    padding: 0 10px !important;
+    border-radius: 10px;
+    background: var(--ss-soft) !important;
+    color: var(--ss-ink) !important;
+    font-size: 13px;
+    font-weight: 500 !important;
+  }
+  html body .studio .site-nav.is-mobile-open .nav-shop-primary {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 38px !important;
+    justify-content: center;
+    border-radius: 999px;
+  }
+
+  /* 底部工具条（语言 / 主题 / GitHub）统一 0.5px 发丝线分隔 */
+  html body .studio .site-nav.is-mobile-open .nav-utility-group {
+    padding-top: 10px;
+    border-top: 0.5px solid var(--ss-line);
+  }
+}

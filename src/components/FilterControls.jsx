@@ -46,46 +46,48 @@ export default function FilterControls({ state, update, t, platformIds, relatedC
           })}
         </div>
       </section>
-      <label htmlFor="agentFilter">
-        <span>{t("agentLabel")}</span>
-        <Select
-          id="agentFilter"
-          getPopupContainer={(node) => node.parentElement}
-          value={state.agent}
-          onChange={(agent) => update((s) => ({ ...s, agent }))}
-          options={[
-            { value: "all", label: t("allAgents") },
-            ...AGENT_PLATFORMS.filter((a) => platformIds.has(a.id)).map((a) => ({
-              value: a.id,
-              label: a.label,
-            })),
-          ]}
-        />
-      </label>
-      <label htmlFor="sortSelect">
-        <span>{t("sortLabel")}</span>
-        <Select
-          id="sortSelect"
-          getPopupContainer={(node) => node.parentElement}
-          value={state.sort === "stars" ? "rank" : state.sort}
-          onChange={(sort) => update((s) => ({ ...s, sort }))}
-          options={[
-            ...(state.discipline !== "all"
-              ? [["fit", zh ? "专业适用优先" : "Discipline fit first"]]
-              : []),
-            ["rank", "Stars"],
-            ["installs", t("sortInstalls")],
-            ["delta7", t("sortDelta7")],
-            ["newest", t("sortNewest")],
-            ["updated", t("sortUpdated")],
-            ["trend", t("sortTrend")],
-            ["delta30", t("sortDelta30")],
-          ].map(([value, label]) => ({
-            value,
-            label,
-          }))}
-        />
-      </label>
+      <div className="filter-select-row">
+        <label htmlFor="agentFilter">
+          <span>{t("agentLabel")}</span>
+          <Select
+            id="agentFilter"
+            getPopupContainer={(node) => node.parentElement}
+            value={state.agent}
+            onChange={(agent) => update((s) => ({ ...s, agent }))}
+            options={[
+              { value: "all", label: t("allAgents") },
+              ...AGENT_PLATFORMS.filter((a) => platformIds.has(a.id)).map((a) => ({
+                value: a.id,
+                label: a.label,
+              })),
+            ]}
+          />
+        </label>
+        <label htmlFor="sortSelect">
+          <span>{t("sortLabel")}</span>
+          <Select
+            id="sortSelect"
+            getPopupContainer={(node) => node.parentElement}
+            value={state.sort === "stars" ? "rank" : state.sort}
+            onChange={(sort) => update((s) => ({ ...s, sort }))}
+            options={[
+              ...(state.discipline !== "all"
+                ? [["fit", zh ? "专业适用优先" : "Discipline fit first"]]
+                : []),
+              ["rank", "Stars"],
+              ["installs", t("sortInstalls")],
+              ["delta7", t("sortDelta7")],
+              ["newest", t("sortNewest")],
+              ["updated", t("sortUpdated")],
+              ["trend", t("sortTrend")],
+              ["delta30", t("sortDelta30")],
+            ].map(([value, label]) => ({
+              value,
+              label,
+            }))}
+          />
+        </label>
+      </div>
 
       <div className="filter-quick-section">
         <span className="filter-quick-heading">

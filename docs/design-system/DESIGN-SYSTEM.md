@@ -100,3 +100,4 @@
 - **性能实测（1440px）**：首页 DCL `101ms` / FCP `292ms`，预渲染长文章页 DCL `50ms` / FCP `56ms`，AI 商城 DCL `29ms` / FCP `116ms`。
 - **全套 Studio 回归**：`studio-detail`、`studio-featured`、`studio-showcase`、`studio-workflow`、`studio-leaderboard`、`studio-guides`（16 / 16）与 `studio-discovery`（25 / 25）全绿通过。
 - **全站筛选 Tab 统一规范**：一级主筛选 Tab（搜索页主任务、科研案例、科研工作流、排行榜维度、教程攻略、AI 商城）统一为 `MD · 32px / 13px / 透明底悬停浅灰 / 黑胶囊物理滑块`；二级子筛选条（搜索页细分场景、排行榜科研任务）统一为 `SM · 28px / 12px / 透明底悬停浅灰 / 黑胶囊物理滑块`；已选条件（当前筛选）统一为 `SM · 28px / 12px` 零边框浅灰可移除胶囊。
+- **P3 全站八大组件迁移完结**：补齐全部 Skills 列表（[RepositoryViews.css](../../src/components/RepositoryViews.css)，含卡片明暗色、表格 `0.5px` 发丝线与底部对比托盘）、搜索与 4 大筛选浮层（[CatalogToolbar.css](../../src/components/CatalogToolbar.css)，含双列紧凑重排）、顶栏语言菜单与移动端展开导航（[SiteNav.css](../../src/components/SiteNav.css)）、以及弹窗 / Toast / 空状态（[FeedbackAndModals.css](../../src/components/FeedbackAndModals.css)）。

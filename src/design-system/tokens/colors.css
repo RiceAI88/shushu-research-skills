@@ -1,13 +1,41 @@
-/* 来源色也用于抽屉之外的列表与成果墙。 */
+/* 来源色与基础语义变量：供抽屉、列表、浮层、导航、弹窗与空状态全站共享，防止硬编码色值漂移。 */
 :root, [data-ss="light"] {
   --ss-official: #2563eb;
   --ss-accent-text: #c93d00;
   --ss-verified: var(--ss-accent-text);
+  --ss-bg: #fff;
+  --ss-panel: #fff;
+  --ss-soft: #f6f6f7;
+  --ss-soft-hover: #ececee;
+  --ss-ink: #101010;
+  --ss-body: #242424;
+  --ss-muted: #66686c;
+  --ss-brand: #ff6321;
+  --ss-action: #ff5c16;
+  --ss-action-hover: #f2500b;
+  --ss-on-action: #fff;
+  --ss-line: #eaeaec;
+  --ss-pop: 0 8px 30px rgb(16 16 18 / 9%), 0 1px 3px rgb(16 16 18 / 4%);
+  --ss-float: 0 20px 56px rgb(16 16 18 / 15%), 0 2px 8px rgb(16 16 18 / 5%);
 }
 :root[data-theme="dark"], [data-ss="dark"] {
   --ss-official: #93baff;
   --ss-accent-text: #ff8a54;
   --ss-verified: var(--ss-accent-text);
+  --ss-bg: #0e0e10;
+  --ss-panel: #161618;
+  --ss-soft: #232326;
+  --ss-soft-hover: #2d2d32;
+  --ss-ink: #f5f5f7;
+  --ss-body: #e2e2e5;
+  --ss-muted: #aaabb0;
+  --ss-brand: #ff783e;
+  --ss-action: #ff6a2b;
+  --ss-action-hover: #ff7f47;
+  --ss-on-action: #fff;
+  --ss-line: #333337;
+  --ss-pop: 0 14px 40px rgb(0 0 0 / 54%);
+  --ss-float: 0 24px 64px rgb(0 0 0 / 70%);
 }
 
 [data-ss] {

@@ -1,3 +1,6 @@
+import "./components/CatalogToolbar.css";
+import "./components/SiteNav.css";
+import "./components/FeedbackAndModals.css";
 import { useToolbox } from "./useToolbox";
 import { OverlaySkeleton } from "./components/OverlaySkeleton";
 import { growthState } from "./projectFacts";
@@ -2079,6 +2082,7 @@ function Dashboard({ state, update, switchLang }) {
           id="panel-ranking"
           role="tabpanel"
           aria-labelledby="tab-ranking"
+          data-ss={studioPreview ? state.theme : undefined}
           hidden={state.section !== "ranking"}
         >
           {(!studioPreview || state.section === "ranking") && <>
@@ -2358,7 +2362,11 @@ function Dashboard({ state, update, switchLang }) {
         />
       )}
       {state.compare.length > 0 && (
-        <div className="compare-tray" data-testid="compare-tray">
+        <div
+          className="compare-tray"
+          data-testid="compare-tray"
+          data-ss={studioPreview ? state.theme : undefined}
+        >
           <strong>
             {t("compareTray")} ({state.compare.length}/3)
           </strong>

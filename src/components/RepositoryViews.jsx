@@ -1,3 +1,4 @@
+import "./RepositoryViews.css";
 import { ProjectFacts, GrowthValue } from "./ProjectFacts";
 import { updateDateLabel } from "../projectFacts";
 import { SearchHighlight } from "./SearchHighlight";
